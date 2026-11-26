@@ -83,18 +83,282 @@
         <main class="main-wrapper">
             <!-- SUBJECT SELECTOR (LANDING PAGE) -->
             <section class="landing-panel" id="landing-panel">
-                <!-- 外部精選推薦系統傳送門（位於 AI 應用規劃師能力鑑定考古題系統 之上） -->
-                <div class="featured-external-links-container" style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; width: 100%;">
-                    <a href="https://echomanrido.github.io/node-red_AI_115-1/index.html" target="_blank" rel="noopener noreferrer" class="portal-card-btn portal-nodered" style="display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.6rem; border-radius: 12px; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #ffffff; text-decoration: none; font-size: 1.05rem; font-weight: 800; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.2s ease;">
-                        <span style="font-size: 1.35rem;">🤖</span>
-                        <span>Node-RED&C# 機電 AI 整合教學系統</span>
-                        <span style="font-size: 0.9rem; opacity: 0.85;">↗</span>
-                    </a>
-                    <a href="https://echomanrido.github.io/ipas-ai-note/" target="_blank" rel="noopener noreferrer" class="portal-card-btn portal-note" style="display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.6rem; border-radius: 12px; background: linear-gradient(135deg, #0284c7 0%, #075985 100%); color: #ffffff; text-decoration: none; font-size: 1.05rem; font-weight: 800; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.2s ease;">
-                        <span style="font-size: 1.35rem;">📝</span>
-                        <span>AI 筆記（iPAS AI 學習筆記精華）</span>
-                        <span style="font-size: 0.9rem; opacity: 0.85;">↗</span>
-                    </a>
+                <!-- 外部精選推薦系統傳送門看板（依據設計圖精準還原） -->
+                <div class="portal-showcase-wrapper" style="width: 100%; margin: 0 0 2rem 0;">
+                    <style>
+                        .portal-showcase-card {
+                            background: linear-gradient(135deg, #091322 0%, #0d1e38 50%, #0a1426 100%);
+                            border: 1px solid rgba(56, 189, 248, 0.28);
+                            border-radius: 18px;
+                            padding: 1.25rem 1.5rem;
+                            box-shadow: 0 12px 36px rgba(2, 6, 23, 0.45), 0 0 20px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                            color: #f8fafc;
+                            position: relative;
+                            overflow: hidden;
+                        }
+                        .portal-showcase-card::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            height: 1px;
+                            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.6), transparent);
+                        }
+                        .portal-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 0.85rem;
+                            margin-bottom: 1rem;
+                        }
+                        .portal-header-icon {
+                            width: 36px;
+                            height: 36px;
+                            border-radius: 10px;
+                            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+                            color: #ffffff;
+                            flex-shrink: 0;
+                        }
+                        .portal-header-text {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 2px;
+                        }
+                        .portal-title-row {
+                            display: flex;
+                            align-items: center;
+                            gap: 0.55rem;
+                            flex-wrap: wrap;
+                        }
+                        .portal-main-title {
+                            font-size: 1.08rem;
+                            font-weight: 800;
+                            letter-spacing: -0.01em;
+                            color: #ffffff;
+                        }
+                        .portal-badge-recommend {
+                            background: rgba(14, 165, 233, 0.18);
+                            border: 1px solid rgba(56, 189, 248, 0.4);
+                            color: #38bdf8;
+                            font-size: 0.72rem;
+                            font-weight: 700;
+                            padding: 1.5px 8px;
+                            border-radius: 12px;
+                            line-height: 1.4;
+                        }
+                        .portal-sub-desc {
+                            font-size: 0.82rem;
+                            color: #94a3b8;
+                            line-height: 1.4;
+                        }
+                        .portal-grid {
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                            gap: 1rem;
+                            width: 100%;
+                        }
+                        .portal-item-link {
+                            background: rgba(15, 23, 42, 0.65);
+                            border: 1px solid rgba(255, 255, 255, 0.08);
+                            border-radius: 13px;
+                            padding: 1rem 1.15rem;
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 0.95rem;
+                            text-decoration: none;
+                            color: inherit;
+                            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+                            position: relative;
+                        }
+                        .portal-item-link:hover {
+                            transform: translateY(-2px);
+                            background: rgba(30, 41, 59, 0.85);
+                            border-color: rgba(56, 189, 248, 0.45);
+                            box-shadow: 0 8px 24px rgba(2, 6, 23, 0.5), 0 0 16px rgba(56, 189, 248, 0.15);
+                        }
+                        .portal-item-icon-box {
+                            width: 44px;
+                            height: 44px;
+                            border-radius: 11px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            flex-shrink: 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+                        }
+                        .portal-icon-nodered {
+                            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+                            color: #ffffff;
+                            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+                        }
+                        .portal-icon-note {
+                            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+                            color: #ffffff;
+                            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+                        }
+                        .portal-item-content {
+                            flex: 1;
+                            min-width: 0;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.32rem;
+                        }
+                        .portal-item-top {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 0.5rem;
+                        }
+                        .portal-item-title {
+                            font-size: 0.98rem;
+                            font-weight: 800;
+                            color: #ffffff;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+                        .portal-item-tag {
+                            font-size: 0.72rem;
+                            font-weight: 700;
+                            padding: 1.5px 7.5px;
+                            border-radius: 9px;
+                            white-space: nowrap;
+                            flex-shrink: 0;
+                        }
+                        .tag-nodered {
+                            background: rgba(6, 182, 212, 0.16);
+                            border: 1px solid rgba(6, 182, 212, 0.4);
+                            color: #22d3ee;
+                        }
+                        .tag-note {
+                            background: rgba(168, 85, 247, 0.16);
+                            border: 1px solid rgba(168, 85, 247, 0.4);
+                            color: #c084fc;
+                        }
+                        .portal-item-desc {
+                            font-size: 0.82rem;
+                            color: #94a3b8;
+                            line-height: 1.45;
+                        }
+                        .portal-item-bottom {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            margin-top: 0.15rem;
+                        }
+                        .portal-item-url {
+                            font-size: 0.76rem;
+                            color: #64748b;
+                            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+                        .portal-item-link:hover .portal-item-url {
+                            color: #94a3b8;
+                        }
+                        .portal-item-arrow {
+                            color: #64748b;
+                            display: flex;
+                            align-items: center;
+                            transition: transform 0.2s ease, color 0.2s ease;
+                        }
+                        .portal-item-link:hover .portal-item-arrow {
+                            color: #38bdf8;
+                            transform: translate(2px, -2px);
+                        }
+                        @media (max-width: 640px) {
+                            .portal-showcase-card {
+                                padding: 1rem;
+                            }
+                            .portal-grid {
+                                grid-template-columns: 1fr;
+                            }
+                            .portal-item-title {
+                                white-space: normal;
+                            }
+                        }
+                    </style>
+
+                    <div class="portal-showcase-card">
+                        <!-- 看板頂部 Header -->
+                        <div class="portal-header">
+                            <div class="portal-header-icon" title="外部學習系統推薦">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                            </div>
+                            <div class="portal-header-text">
+                                <div class="portal-title-row">
+                                    <span class="portal-main-title">精選推薦外部學習系統</span>
+                                    <span class="portal-badge-recommend">外鏈推薦</span>
+                                </div>
+                                <div class="portal-sub-desc">智慧機電 AI 控制課程實務 · 200題完整考古題研習系統 / 精選筆記精華</div>
+                            </div>
+                        </div>
+
+                        <!-- 雙卡片展示區 -->
+                        <div class="portal-grid">
+                            <!-- 卡片 1: Node-RED & C# 機電 AI 整合教學系統 -->
+                            <a href="https://echomanrido.github.io/node-red_AI_115-1/index.html" target="_blank" rel="noopener noreferrer" class="portal-item-link">
+                                <div class="portal-item-icon-box portal-icon-nodered">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="18" cy="5" r="3"></circle>
+                                        <circle cx="6" cy="12" r="3"></circle>
+                                        <circle cx="18" cy="19" r="3"></circle>
+                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                    </svg>
+                                </div>
+                                <div class="portal-item-content">
+                                    <div class="portal-item-top">
+                                        <span class="portal-item-title">Node-RED&C# 機電 AI 整合教學系統</span>
+                                        <span class="portal-item-tag tag-nodered">Node-RED 實務</span>
+                                    </div>
+                                    <div class="portal-item-desc">教學大綱與目標 · 智慧機電控制 · 8大分組實戰儀表板</div>
+                                    <div class="portal-item-bottom">
+                                        <span class="portal-item-url">echomanrido.github.io/node-red_AI_115-1</span>
+                                        <span class="portal-item-arrow">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                                <polyline points="7 7 17 7 17 17"></polyline>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- 卡片 2: iPAS AI 學習筆記精華 -->
+                            <a href="https://echomanrido.github.io/ipas-ai-note/" target="_blank" rel="noopener noreferrer" class="portal-item-link">
+                                <div class="portal-item-icon-box portal-icon-note">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+                                    </svg>
+                                </div>
+                                <div class="portal-item-content">
+                                    <div class="portal-item-top">
+                                        <span class="portal-item-title">iPAS AI 學習筆記精華</span>
+                                        <span class="portal-item-tag tag-note">AI 學習王</span>
+                                    </div>
+                                    <div class="portal-item-desc">官方指引精華速記 · 關鍵考點提煉 · 實戰核心概念全面整理</div>
+                                    <div class="portal-item-bottom">
+                                        <span class="portal-item-url">echomanrido.github.io/ipas-ai-note</span>
+                                        <span class="portal-item-arrow">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                                <polyline points="7 7 17 7 17 17"></polyline>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <h2 class="landing-title">AI 應用規劃師能力鑑定考古題系統</h2>
