@@ -1,0 +1,100 @@
+初級】AI應用規劃師
+科目一：人工智慧基礎概論
+機器學習（Machine Learning, ML）基礎與經典演算法
+線性迴歸（Linear Regression）
+邏輯迴歸（Logistic Regression）
+[0] K-最近鄰演算法（K-Nearest Neighbors, KNN）
+決策樹（Decision Tree）
+隨機森林（Random Forest）
+[0] 支援向量機（Support Vector Machine, SVM）
+時間序列模型（ARIMA、SARIMA）
+深度學習（Deep Learning, DL）經典模型
+卷積神經網路（Convolutional Neural Networks, CNN）
+循環神經網路（Recurrent Neural Networks, RNN）
+長短期記憶網路（Long Short-Term Memory, LSTM）
+模型優化與防範過擬合技術
+梯度下降演算法（Gradient Descent）
+正則化（Regularization，包含 L1 與 L2 正則化）
+提前停止（Early Stopping）
+資料增強（Data Augmentation）
+模型評估、驗證與超參數調校
+評估指標（Accuracy、Precision、Recall、F1 Score、MSE）
+K 折交叉驗證（K-Fold Cross-Validation）
+超參數調整方法（Grid Search、Random Search、Bayesian Optimization）
+深度學習主流開發框架
+TensorFlow
+PyTorch
+
+科目二：生成式 AI應用與規劃
+深度學習與序列數據處理基礎技術
+多層神經網路（Multi-layer Neural Network）
+注意力機制（Attention Mechanism / Self-Attention）
+數據清洗（Data Cleaning）
+數據標記化處理（Tokenization）
+向量化表示（Vectorization）<---------------------------------------------
+推理機制控制：溫度參數（Temperature Parameter）
+
+
+【中級】AI應用規劃師
+科目一：人工智慧技術應用與規劃
+自然語言處理（NLP）與深度學習模型
+命名實體辨識（NER, Named Entity Recognition）
+循環神經網路（RNN）
+長短期記憶網路（LSTM）
+門控循環單元（GRU, Gated Recurrent Unit）
+Transformer 架構
+電腦視覺（Computer Vision）技術
+卷積神經網路（CNN）
+物件偵測（Object Detection）與影像辨識技術
+
+科目二：大數據處理分析與應用
+分散式運算與大數據處理工具
+MapReduce 分散式運算模型
+Spark 記憶體運算平台
+Hadoop 分散式架構
+大數據分析與關聯挖掘演算法
+Apriori 關聯分析演算法
+數據可視化技術
+箱型圖（Box Plot）
+
+
+科目三：機器學習技術與應用
+機器學習數學基礎與優化技術
+機率與統計分佈（Bernoulli Distribution、Gaussian Distribution、PDF、PMF、CDF）
+線性代數與矩陣分解（PCA 主成分分析、特徵值分解、NMF 非負矩陣分解）
+最佳化演算法（Gradient Descent、Momentum、Adagrad、Adam）
+數值穩定與梯度控制（Gradient Clipping、Batch Normalization）
+常見機器學習演算法（監督式學習）
+迴歸模型（Linear Regression、Decision Tree Regression、Random Forest Regression、Gradient Boosting Regression、SVR 支持向量迴歸）
+分類模型（Logistic Regression、Decision Tree Classification、Random Forest Classification、SVM 支持向量機、KNN、Gradient Boosting Classification）
+集成學習技術（Bagging、隨機森林 Random Forest、Boosting、GBDT、XGBoost、LightGBM、Stacking、Voting 投票機制）
+常見機器學習演算法（非監督式學習）
+聚類/分群演算法（K-means、DBSCAN）
+降維與潛在特徵提取（PCA、t-SNE、UMAP、Autoencoder 自編碼器）
+關聯規則學習（Apriori 演算法，評估指標包含 Support 支持度、Confidence 信賴度）
+常見機器學習演算法（強化式學習）
+Q-learning
+深度 Q 網路（DQN, Deep Q Network）
+深度學習架構與生成模型
+基礎多層網路機制（Perceptron 感知器、MLP 多層感知器、前向傳播、反向傳播、激活函數）
+網路經典架構（AlexNet、VGGNet、LSTM、GRU）
+自注意力機制與 Transformer 架構（Self-Attention、Encoder/Decoder Stack）
+預訓練大語言模型（BERT、GPT）
+生成式模型（GANs 生成對抗網路、VAE 變分自編碼器、Diffusion Models 擴散模型）
+深度學習與數值開發框架
+PyTorch
+TensorFlow（與 Keras）
+JAX
+Apache MXNet
+PaddlePaddle
+數據準備、特徵工程與模型驗證
+缺失值填補技術（Deletion 刪除法、Mean Imputation 均值填補、Predictive Imputation 預測模型填補）
+異常值偵測技術（IQR 四分位距法、Isolation Forest 孤立森林）
+特徵選擇技術（Filter 方法、Wrapper 方法、Embedded 方法）
+特徵轉換技術（Square Root 平方根轉換、Log Transform 對數轉換、One-hot Encoding、Label Encoding）
+交叉驗證技術（K-fold、Stratified K-fold、LOOCV 留一法、Repeated K-fold）
+聚類評估指標（Silhouette score 輪廓係數、Davies-Bouldin 指數）
+混合精度訓練（FP16 / FP32 精度轉換、Gradient Scaling 梯度縮放）
+機器學習治理與安全
+隱私保護與去識別化（K-Anonymity K-匿名、L-Diversity L-多樣性、T-Closeness T-接近性）
+分佈式建模技術（Federated Learning 聯邦學習）

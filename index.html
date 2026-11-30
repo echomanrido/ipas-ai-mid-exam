@@ -505,15 +505,24 @@
                 </div>
                 
                 <h3 style="font-size: 1.35rem; font-weight: 700; text-align: left; width: 100%; margin: 1.5rem 0 1rem 0; border-left: 4px solid var(--primary); padding-left: 0.75rem; color: var(--text-primary);">
-                    ⚙️ 中級能力鑑定考古題 (六科)
+                    ⚙️ 中級能力鑑定考古題 (九科)
                 </h3>
-                <div class="subjects-grid">
+                                <div class="subjects-grid">
+                    <!-- 114 年第二次 (三科) -->
                     <div class="subject-card" data-subject="114_2_1">
                         <span class="subject-tag">第一科</span>
                         <h3 class="subject-name">114 年第二次 人工智慧技術應用與規劃</h3>
                         <div class="subject-info">
                             <span>共 50 題</span>
                             <span class="subj-progress-status" data-subj="114_2_1">未開始</span>
+                        </div>
+                    </div>
+                    <div class="subject-card" data-subject="114_2_2">
+                        <span class="subject-tag">第二科</span>
+                        <h3 class="subject-name">114 年第二次 大數據處理分析與應用</h3>
+                        <div class="subject-info">
+                            <span>共 50 題</span>
+                            <span class="subj-progress-status" data-subj="114_2_2">未開始</span>
                         </div>
                     </div>
                     <div class="subject-card" data-subject="114_2_3">
@@ -524,6 +533,8 @@
                             <span class="subj-progress-status" data-subj="114_2_3">未開始</span>
                         </div>
                     </div>
+
+                    <!-- 115 年第一次 (三科) -->
                     <div class="subject-card" data-subject="115_1_1">
                         <span class="subject-tag">第一科</span>
                         <h3 class="subject-name">115 年第一次 人工智慧技術應用與規劃</h3>
@@ -532,12 +543,30 @@
                             <span class="subj-progress-status" data-subj="115_1_1">未開始</span>
                         </div>
                     </div>
+                    <div class="subject-card" data-subject="115_1_2">
+                        <span class="subject-tag">第二科</span>
+                        <h3 class="subject-name">115 年第一次 大數據處理分析與應用</h3>
+                        <div class="subject-info">
+                            <span>共 50 題</span>
+                            <span class="subj-progress-status" data-subj="115_1_2">未開始</span>
+                        </div>
+                    </div>
                     <div class="subject-card" data-subject="115_1_3">
                         <span class="subject-tag ml-tag">第三科</span>
                         <h3 class="subject-name">115 年第一次 機器學習技術與應用</h3>
                         <div class="subject-info">
                             <span>共 50 題</span>
                             <span class="subj-progress-status" data-subj="115_1_3">未開始</span>
+                        </div>
+                    </div>
+
+                    <!-- 115 年第二次 (三科) -->
+                    <div class="subject-card" data-subject="115_2_1">
+                        <span class="subject-tag">第一科</span>
+                        <h3 class="subject-name">115 年第二次 人工智慧技術應用與規劃</h3>
+                        <div class="subject-info">
+                            <span>共 50 題</span>
+                            <span class="subj-progress-status" data-subj="115_2_1">未開始</span>
                         </div>
                     </div>
                     <div class="subject-card" data-subject="115_2_2">
@@ -1796,15 +1825,22 @@
                 
                 const subjShortNames = {
                     "114_2_1": "114年第二次 - 第一科",
+                    "114_2_2": "114年第二次 - 第二科",
                     "114_2_3": "114年第二次 - 第三科",
                     "115_1_1": "115年第一次 - 第一科",
+                    "115_1_2": "115年第一次 - 第二科",
                     "115_1_3": "115年第一次 - 第三科",
+                    "115_2_1": "115年第二次 - 第一科",
+                    "115_2_2": "115年第二次 - 第二科",
+                    "115_2_3": "115年第二次 - 第三科",
                     "primary_115_1_1": "115年第一次初級 - 第一科",
                     "primary_115_1_2": "115年第一次初級 - 第二科",
                     "primary_115_2_1": "115年第二次初級 - 第一科",
                     "primary_115_2_2": "115年第二次初級 - 第二科",
                     "primary_115_3_1": "115年第三次初級 - 第一科",
-                    "primary_115_3_2": "115年第三次初級 - 第二科"
+                    "primary_115_3_2": "115年第三次初級 - 第二科",
+                    "primary_115_4_1": "115年第四次初級 - 第一科",
+                    "primary_115_4_2": "115年第四次初級 - 第二科"
                 };
 
                 for (let subjKey in EXAM_DATA) {
