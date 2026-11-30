@@ -1956,6 +1956,10 @@
             const targetSubj = urlParams.get("subj");
             const targetQid = parseInt(urlParams.get("qid"), 10);
             if (targetSubj && typeof EXAM_DATA !== 'undefined' && EXAM_DATA[targetSubj]) {
+                // 自動開啟背題模式以直觀呈現正確答案與詳細解題百科
+                studyMode = true;
+                if (modeToggle) modeToggle.checked = true;
+                
                 loadSubject(targetSubj);
                 if (!isNaN(targetQid)) {
                     const qIdx = EXAM_DATA[targetSubj].questions.findIndex(q => q.id === targetQid);
@@ -1964,6 +1968,14 @@
                         renderSidebarGrid();
                         renderQuestion();
                         updateStats();
+                        
+                        // 平滑滾動定位至題目主卡片
+                        setTimeout(() => {
+                            const qCard = document.getElementById("question-card") || document.getElementById("practice-container");
+                            if (qCard) {
+                                qCard.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }
+                        }, 120);
                     }
                 }
             }
