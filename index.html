@@ -60,6 +60,7 @@
                 <a href="quick_notes_coding.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #0284c7; font-weight: 700;">💻 程式速記</a>
                 <a href="https://echomanrido.github.io/wugu_mechatronics_AI/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #ef4444; font-weight: 700;" title="前往 智慧機電 AI 實務控制課程 — PC-based AI開發實務(Node-RED & C#)">🔴 智慧機電 AI 實務 ↗</a>
                 <a href="https://echomanrido.github.io/ipas-ai-note/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #0284c7; font-weight: 700;" title="前往 iPAS AI 學習筆記精華">📝 AI 筆記 ↗</a>
+                <a href="https://echomanrido.github.io/ipas-net_zero/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #10b981; font-weight: 700;" title="前往 淨零碳規劃管理師 考古題學習系統（初級 & 中級）">🌱 淨零碳考古題 ↗</a>
                 <a href="official_glossary_analysis.html" target="_blank" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #a855f7; font-weight: 700;" title="前往官方考題專有名詞深度剖析大典">📘 專有名詞大典</a>
                 <a href="study_guide_notes.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #7c3aed; font-weight: 700;">📖 學習指引精華</a>
                 <button class="btn btn-secondary" id="btn-toggle-view">📚 技術百科</button>
@@ -205,6 +206,11 @@
                             color: #ffffff;
                             box-shadow: 0 0 18px rgba(217, 70, 239, 0.6);
                         }
+                        .portal-icon-netzero {
+                            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                            color: #ffffff;
+                            box-shadow: 0 0 18px rgba(16, 185, 129, 0.6);
+                        }
                         .portal-item-content {
                             flex: 1;
                             min-width: 0;
@@ -246,6 +252,12 @@
                             border: 1.5px solid #f472b6;
                             color: #f472b6;
                             box-shadow: 0 0 10px rgba(244, 114, 182, 0.35);
+                        }
+                        .tag-netzero {
+                            background: rgba(16, 185, 129, 0.22);
+                            border: 1.5px solid #34d399;
+                            color: #6ee7b7;
+                            box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
                         }
                         .portal-item-desc {
                             font-size: 0.85rem;
@@ -310,11 +322,11 @@
                                     <span class="portal-main-title">精選推薦外部學習系統</span>
                                     <span class="portal-badge-recommend">外鏈推薦</span>
                                 </div>
-                                <div class="portal-sub-desc">智慧機電 AI 控制課程實務 · 200題完整考古題研習系統 / 精選筆記精華</div>
+                                <div class="portal-sub-desc">智慧機電 AI 控制課程實務 · AI 學習筆記精華 · 淨零碳規劃管理師考古題系統</div>
                             </div>
                         </div>
 
-                        <!-- 雙卡片展示區 -->
+                        <!-- 三卡片展示區 -->
                         <div class="portal-grid">
                             <!-- 卡片 1: 智慧機電 AI 實務控制課程 -->
                             <a href="https://echomanrido.github.io/wugu_mechatronics_AI/" target="_blank" rel="noopener noreferrer" class="portal-item-link">
@@ -360,6 +372,32 @@
                                     <div class="portal-item-desc">官方指引精華速記 · 關鍵考點提煉 · 實戰核心概念全面整理</div>
                                     <div class="portal-item-bottom">
                                         <span class="portal-item-url">echomanrido.github.io/ipas-ai-note</span>
+                                        <span class="portal-item-arrow">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                                <polyline points="7 7 17 7 17 17"></polyline>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- 卡片 3: 淨零碳規劃管理師 考古題學習系統 -->
+                            <a href="https://echomanrido.github.io/ipas-net_zero/" target="_blank" rel="noopener noreferrer" class="portal-item-link">
+                                <div class="portal-item-icon-box portal-icon-netzero">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                                    </svg>
+                                </div>
+                                <div class="portal-item-content">
+                                    <div class="portal-item-top">
+                                        <span class="portal-item-title">淨零碳規劃管理師 考古題學習系統</span>
+                                        <span class="portal-item-tag tag-netzero">初級 &amp; 中級</span>
+                                    </div>
+                                    <div class="portal-item-desc">500 題完整收錄 · 評鑑大綱與勘誤表 · 指引章節精讀與速記</div>
+                                    <div class="portal-item-bottom">
+                                        <span class="portal-item-url">echomanrido.github.io/ipas-net_zero</span>
                                         <span class="portal-item-arrow">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                                 <line x1="7" y1="17" x2="17" y2="7"></line>
