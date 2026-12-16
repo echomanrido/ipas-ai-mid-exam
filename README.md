@@ -9,6 +9,17 @@
 
 ---
 
+> [!IMPORTANT]
+> ## 🔗 相關延伸學習系統
+>
+> | 系統名稱 | 簡介與定位 | 立即前往 |
+> | :--- | :--- | :--- |
+> | **🤖 智慧機電 AI 實務控制課程（Node-RED & C#）** | PC-based AI 開發實務 · 智慧機電控制 · 實戰儀表板 | 🔗 [https://wugu-mechatronics-ai.web.app](https://wugu-mechatronics-ai.web.app) |
+> | **👑 iPAS 淨零碳規劃管理師考古題系統** | iPAS 初級 & 中級能力鑑定互動式研習系統（500 題完整收錄） | 🔗 [https://echomanrido.github.io/ipas-net_zero/](https://echomanrido.github.io/ipas-net_zero/) |
+> | **📝 iPAS AI 學習筆記精華** | 官方指引精華速記 · 關鍵考點提煉 · 實戰核心概念整理 | 🔗 [https://ipas-ai-note-7913.web.app](https://ipas-ai-note-7913.web.app) |
+
+---
+
 ## 🌟 核心功能特色
 
 ### 1. 📝 智能考古題刷題系統（500 題真題詳解）
