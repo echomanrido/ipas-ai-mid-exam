@@ -909,6 +909,76 @@
       height: auto;
     }
 
+    .flowchart-canvas.is-svg-mode {
+      width: 100%;
+      height: 100%;
+    }
+
+    .flowchart-canvas.is-svg-mode svg {
+      width: 100%;
+      height: auto;
+      max-width: 100% !important;
+      max-height: 100%;
+      display: block;
+    }
+
+    .visual-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .visual-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .visual-tab:hover {
+      color: var(--text-main);
+    }
+
+    .visual-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(217, 119, 6, 0.28);
+    }
+
+    html[data-theme="dark"] .visual-tab.active {
+      color: #0f172a;
+    }
+
+    .pill-svg {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    html[data-theme="dark"] .pill-svg {
+      background: rgba(52, 211, 153, 0.14);
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .slide-nav-svg-badge {
+      margin-left: auto;
+      font-size: 0.76rem;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
     .flowchart-hint {
       position: absolute;
       bottom: 8px;
@@ -1106,9 +1176,13 @@
         <div class="slide-body-grid">
           <div class="left-pane" id="left-pane"></div>
 
-          <div class="right-pane">
+          <div class="right-pane visual-panel">
             <div class="flowchart-toolbar">
-              <div class="flowchart-toolbar-title">📊 互動式知識流程圖 (Mermaid)</div>
+              <div class="flowchart-toolbar-title" id="flowchart-toolbar-title">📊 互動式知識流程圖 (Mermaid)</div>
+              <div class="visual-tabs" id="visual-tabs" style="display: none;">
+                <button type="button" class="visual-tab active" id="tab-visual-svg" data-visual-mode="svg">🎨 PDF 原圖重繪 SVG</button>
+                <button type="button" class="visual-tab" id="tab-visual-mermaid" data-visual-mode="mermaid">📊 邏輯流程圖 (Mermaid)</button>
+              </div>
               <div class="zoom-controls">
                 <button class="zoom-btn" id="btn-zoom-out" title="縮小">−</button>
                 <span class="zoom-label" id="zoom-label">100%</span>
@@ -1150,6 +1224,13 @@
   <script src="ai_course_data/unit6.js"></script>
   <script src="ai_course_data/capstone.js"></script>
   <script src="ai_course_data/exam_links.js"></script>
+  <!-- 載入各單元 PDF 原圖重繪向量 SVG（尚未產出的檔案將由瀏覽器略過，不影響正常運作） -->
+  <script src="ai_course_data/unit1_svg.js"></script>
+  <script src="ai_course_data/unit2_svg.js"></script>
+  <script src="ai_course_data/unit3_svg.js"></script>
+  <script src="ai_course_data/unit4_svg.js"></script>
+  <script src="ai_course_data/unit5_svg.js"></script>
+  <script src="ai_course_data/unit6_svg.js"></script>
 
   <script>
     (function () {
@@ -1175,6 +1256,7 @@
         lastIndexByMode: { overview: 0, detail: 0 },
         searchQuery: "",
         collapsedUnits: new Set(),
+        visualMode: "svg", // "svg" | "mermaid"
         zoom: 1,
         panX: 0,
         panY: 0,
@@ -1211,6 +1293,17 @@
           architectureLayers: raw.architecture_layers ?? null,
           isPlaceholder: Boolean(raw.isPlaceholder)
         };
+      }
+
+      function getSlideSvg(slide) {
+        if (!slide || typeof slide.groupKey !== "string") return null;
+        const match = /^unit([1-6])$/.exec(slide.groupKey);
+        if (!match) return null;
+        const unitNum = match[1];
+        const svgMap = window[`UNIT_${unitNum}_SVG`];
+        if (!svgMap || typeof svgMap !== "object") return null;
+        const rawSvg = svgMap[slide.indexInGroup] ?? svgMap[String(slide.indexInGroup)];
+        return (typeof rawSvg === "string" && rawSvg.trim().length > 0) ? rawSvg : null;
       }
 
       function buildCourseData() {
@@ -1343,9 +1436,12 @@
           if (!isCollapsed) {
             groupSlides.forEach(({ slide, globalIdx }) => {
               const isActive = globalIdx === state.currentIndex ? "active" : "";
+              const hasSvg = Boolean(getSlideSvg(slide));
+              const svgBadge = hasSvg ? `<span class="slide-nav-svg-badge" title="含 PDF 原圖重繪 SVG">🎨</span>` : "";
               html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
                 <span class="slide-nav-num">#${globalIdx + 1}</span>
                 <span>${escapeHtml(slide.title)}</span>
+                ${svgBadge}
               </div>`;
             });
           }
@@ -1388,6 +1484,7 @@
 
       async function renderMermaid(flowchartCode) {
         const canvas = document.getElementById("flowchart-canvas");
+        canvas.classList.remove("is-svg-mode");
         resetViewport();
 
         if (!flowchartCode || !flowchartCode.trim()) {
@@ -1447,11 +1544,51 @@
         }
       }
 
+      function renderSvgDiagram(svgStr) {
+        const canvas = document.getElementById("flowchart-canvas");
+        resetViewport();
+        canvas.classList.add("is-svg-mode");
+        canvas.innerHTML = svgStr;
+      }
+
+      function renderVisualPanel(slide) {
+        const svgStr = getSlideSvg(slide);
+        const tabsEl = document.getElementById("visual-tabs");
+        const titleEl = document.getElementById("flowchart-toolbar-title");
+        const tabSvg = document.getElementById("tab-visual-svg");
+        const tabMermaid = document.getElementById("tab-visual-mermaid");
+
+        if (svgStr) {
+          if (tabsEl) tabsEl.style.display = "inline-flex";
+          if (titleEl) titleEl.style.display = "none";
+          const useSvg = state.visualMode !== "mermaid";
+          tabSvg?.classList.toggle("active", useSvg);
+          tabMermaid?.classList.toggle("active", !useSvg);
+          if (useSvg) {
+            renderSvgDiagram(svgStr);
+          } else {
+            renderMermaid(slide.flowchart);
+          }
+        } else {
+          if (tabsEl) tabsEl.style.display = "none";
+          if (titleEl) titleEl.style.display = "flex";
+          renderMermaid(slide.flowchart);
+        }
+      }
+
+      function switchVisualMode(newVisualMode) {
+        if (state.visualMode === newVisualMode) return;
+        state.visualMode = newVisualMode;
+        const slide = state.slides[state.currentIndex];
+        if (slide) renderVisualPanel(slide);
+      }
+
       function renderSlide() {
         const slide = state.slides[state.currentIndex];
         if (!slide) return;
 
         // Meta & Title
+        const hasSvg = Boolean(getSlideSvg(slide));
         const metaRow = document.getElementById("slide-meta-row");
         let metaHtml = `<span class="pill">${escapeHtml(slide.groupLabel)}</span>`;
         if (slide.section && slide.section !== slide.groupLabel) {
@@ -1459,6 +1596,9 @@
         }
         if (slide.pdfPage) {
           metaHtml += `<span class="pill pill-muted">原教材 P.${escapeHtml(slide.pdfPage)}</span>`;
+        }
+        if (hasSvg) {
+          metaHtml += `<span class="pill pill-svg" title="此頁提供 PDF 原圖重繪向量 SVG 圖解">🎨 原圖 SVG</span>`;
         }
         metaRow.innerHTML = metaHtml;
         document.getElementById("slide-title").textContent = slide.title;
@@ -1597,8 +1737,9 @@
           el.classList.toggle("active", Boolean(currentGroup && el.dataset.chapter === currentGroup.key));
         });
 
+        state.visualMode = hasSvg ? "svg" : "mermaid";
         renderSidebar();
-        renderMermaid(slide.flowchart);
+        renderVisualPanel(slide);
       }
 
       function goToSlide(index) {
@@ -1625,7 +1766,9 @@
         html.setAttribute("data-theme", next);
         localStorage.setItem("ai_course_theme", next);
         const slide = state.slides[state.currentIndex];
-        if (slide) renderMermaid(slide.flowchart);
+        if (slide && (!getSlideSvg(slide) || state.visualMode === "mermaid")) {
+          renderMermaid(slide.flowchart);
+        }
       }
 
       function toggleSidebar() {
@@ -1702,6 +1845,8 @@
       function bindEvents() {
         document.getElementById("tab-overview").addEventListener("click", () => switchMode("overview"));
         document.getElementById("tab-detail").addEventListener("click", () => switchMode("detail"));
+        document.getElementById("tab-visual-svg")?.addEventListener("click", () => switchVisualMode("svg"));
+        document.getElementById("tab-visual-mermaid")?.addEventListener("click", () => switchVisualMode("mermaid"));
         document.getElementById("btn-toggle-sidebar").addEventListener("click", toggleSidebar);
         document.getElementById("btn-collapse-sidebar").addEventListener("click", toggleSidebar);
         document.getElementById("btn-expand-sidebar").addEventListener("click", toggleSidebar);
