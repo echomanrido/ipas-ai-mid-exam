@@ -315,7 +315,6 @@ header {
 .practice-container {
     display: none; /* Shown dynamically */
     flex: 1;
-    display: flex;
     width: 100%;
 }
 

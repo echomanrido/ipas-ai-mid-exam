@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎓 AI 核心課程重製投影片 — 產業 AI 三日班實戰教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --analogy-bg: #f0fdf4;
+      --analogy-border: #bbf7d0;
+      --analogy-text: #166534;
+      --industrial-bg: #eff6ff;
+      --industrial-border: #bfdbfe;
+      --industrial-text: #1e40af;
+      --exam-bg: #fffbeb;
+      --exam-border: #fde68a;
+      --exam-text: #92400e;
+      --exam-pill-bg: #ffffff;
+      --exam-pill-border: #f59e0b;
+      --exam-pill-hover-bg: #d97706;
+      --exam-pill-hover-text: #ffffff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+      --header-h: 62px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #263348;
+      --bg-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --accent-text: #fcd34d;
+      --analogy-bg: rgba(22, 101, 52, 0.22);
+      --analogy-border: rgba(74, 222, 128, 0.35);
+      --analogy-text: #86efac;
+      --industrial-bg: rgba(30, 64, 175, 0.24);
+      --industrial-border: rgba(96, 165, 250, 0.35);
+      --industrial-text: #93c5fd;
+      --exam-bg: rgba(217, 119, 6, 0.14);
+      --exam-border: rgba(251, 191, 36, 0.35);
+      --exam-text: #fcd34d;
+      --exam-pill-bg: rgba(15, 23, 42, 0.72);
+      --exam-pill-border: rgba(251, 191, 36, 0.5);
+      --exam-pill-hover-bg: #fbbf24;
+      --exam-pill-hover-text: #0f172a;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .app-header {
+      height: var(--header-h);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .btn-home-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-home-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+    }
+
+    /* Mode Tabs */
+    .tab-container {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.38rem 0.9rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    html[data-theme="dark"] .mode-tab.active {
+      color: #0f172a;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .chapter-select {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      max-width: 240px;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.05rem 0.32rem;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    /* Sub-nav Quick Links Strip */
+    .sub-nav-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.42rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .sub-nav-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sub-nav-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sub-nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sub-nav-link.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.active {
+      color: #0f172a;
+    }
+
+    /* Main Layout */
+    .main-container {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 320px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: margin-left 0.22s ease, opacity 0.22s ease;
+      z-index: 20;
+    }
+
+    .sidebar.collapsed {
+      margin-left: -320px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-search {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .unit-group {
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0.25rem;
+    }
+
+    .unit-group-header .unit-count {
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    .slide-nav-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: var(--text-main);
+      transition: background 0.12s ease;
+      margin-bottom: 2px;
+    }
+
+    .slide-nav-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .slide-nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .slide-nav-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      min-width: 26px;
+      padding-top: 1px;
+    }
+
+    .slide-nav-item.active .slide-nav-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      overflow: hidden;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 1320px;
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide-header {
+      padding: 1rem 1.4rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .slide-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .pill-muted {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .slide-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .slide-body-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+    }
+
+    .left-pane {
+      padding: 1.1rem 1.4rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Outline points */
+    .points-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .point-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    html[data-theme="dark"] .point-num {
+      color: #0f172a;
+    }
+
+    /* Detail prose */
+    .detail-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    /* Analogy & Industrial Cards */
+    .insight-card {
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      border: 1px solid;
+    }
+
+    .analogy-card {
+      background: var(--analogy-bg);
+      border-color: var(--analogy-border);
+      color: var(--analogy-text);
+    }
+
+    .industrial-card {
+      background: var(--industrial-bg);
+      border-color: var(--industrial-border);
+      color: var(--industrial-text);
+    }
+
+    .insight-title {
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Exam Links Card */
+    .exam-links-card {
+      background: var(--exam-bg);
+      border: 1px solid var(--exam-border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--exam-text);
+    }
+
+    .exam-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      margin-top: 0.45rem;
+    }
+
+    .exam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background: var(--exam-pill-bg);
+      border: 1px solid var(--exam-pill-border);
+      color: var(--exam-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .exam-pill:hover {
+      background: var(--exam-pill-hover-bg);
+      color: var(--exam-pill-hover-text);
+      border-color: var(--exam-pill-hover-bg);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -2px rgba(217, 119, 6, 0.28);
+    }
+
+    /* Comparison table & Code blocks for Capstone */
+    .comp-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .comp-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .code-block-card {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.85rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .code-block-desc {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .code-pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Right Flowchart Pane */
+    .right-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .flowchart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .flowchart-toolbar-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .zoom-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .zoom-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .flowchart-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      user-select: none;
+    }
+
+    .flowchart-viewport:active {
+      cursor: grabbing;
+    }
+
+    .flowchart-canvas {
+      transform-origin: center center;
+      transition: transform 0.05s linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flowchart-canvas svg {
+      max-width: none !important;
+      height: auto;
+    }
+
+    .flowchart-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .mermaid-fallback {
+      padding: 1rem;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      background: var(--bg-card);
+      max-width: 92%;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mermaid-fallback pre {
+      margin-top: 0.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      white-space: pre-wrap;
+      color: var(--text-main);
+    }
+
+    /* Footer Controls */
+    .stage-footer {
+      width: 100%;
+      max-width: 1320px;
+      padding-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .shortcut-hints {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hints kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .page-counter {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .nav-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.48rem 1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .nav-btn.primary {
+      color: #0f172a;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-body-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 320px;
+      }
+      .left-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        box-shadow: 8px 0 24px rgba(0,0,0,0.2);
+      }
+      .brand-badge, .shortcut-hints {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <a href="index.html" class="btn-home-link" title="返回考古題學習系統首頁">← 返回題庫首頁</a>
+      <div class="brand-title">
+        <span>🎓 AI 核心課程重製投影片</span>
+        <span class="brand-badge">產業 AI 三日班核心教材</span>
+      </div>
+    </div>
+
+    <div class="tab-container" role="tablist">
+      <button class="mode-tab active" id="tab-overview" data-mode="overview">簡報大綱 (Overview)</button>
+      <button class="mode-tab" id="tab-detail" data-mode="detail">詳細說明 (Detail)</button>
+    </div>
+
+    <div class="header-right">
+      <select class="chapter-select" id="chapter-select" aria-label="快速切換章節"></select>
+      <button class="icon-btn" id="btn-toggle-sidebar" title="開關側邊欄 (M)">☰ 目錄 <kbd>M</kbd></button>
+      <button class="icon-btn" id="btn-toggle-theme" title="切換深淺主題 (D)">🌓 主題 <kbd>D</kbd></button>
+      <button class="icon-btn" id="btn-fullscreen" title="切換全螢幕 (F)">⛶ 全螢幕 <kbd>F</kbd></button>
+    </div>
+  </header>
+
+  <nav class="sub-nav-strip" aria-label="核心總覽快速切換">
+    <span class="sub-nav-label">📌 核心總覽直達：</span>
+    <a href="?chapter=summary" class="sub-nav-link" id="nav-quick-summary" data-chapter="summary">★ 全篇內容總結</a>
+    <a href="?chapter=global_architecture" class="sub-nav-link" id="nav-quick-architecture" data-chapter="global_architecture">🗺️ 全域架構圖</a>
+  </nav>
+
+  <div class="main-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 搜尋關鍵字或頁碼（如：CNN、RAG、12）..." />
+      </div>
+      <div class="sidebar-list" id="sidebar-list"></div>
+    </aside>
+
+    <main class="stage">
+      <article class="slide-card">
+        <div class="slide-header">
+          <div>
+            <div class="slide-meta-row" id="slide-meta-row"></div>
+            <h1 class="slide-title" id="slide-title">載入課程資料中...</h1>
+          </div>
+        </div>
+
+        <div class="slide-body-grid">
+          <div class="left-pane" id="left-pane"></div>
+
+          <div class="right-pane">
+            <div class="flowchart-toolbar">
+              <div class="flowchart-toolbar-title">📊 互動式知識流程圖 (Mermaid)</div>
+              <div class="zoom-controls">
+                <button class="zoom-btn" id="btn-zoom-out" title="縮小">−</button>
+                <span class="zoom-label" id="zoom-label">100%</span>
+                <button class="zoom-btn" id="btn-zoom-in" title="放大">+</button>
+                <button class="zoom-btn" id="btn-zoom-reset" title="重置視角">↺</button>
+              </div>
+            </div>
+            <div class="flowchart-viewport" id="flowchart-viewport">
+              <div class="flowchart-canvas" id="flowchart-canvas"></div>
+              <div class="flowchart-hint">滾輪縮放 · 拖曳平移 · ↺ 重置</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <footer class="stage-footer">
+        <div class="shortcut-hints">
+          <span>快捷鍵：</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> 翻頁</span>
+          <span><kbd>M</kbd> 目錄</span>
+          <span><kbd>D</kbd> 主題</span>
+          <span><kbd>F</kbd> 全螢幕</span>
+        </div>
+        <div class="nav-controls">
+          <button class="nav-btn" id="btn-prev">← 上一頁</button>
+          <span class="page-counter" id="page-counter">0 / 0</span>
+          <button class="nav-btn primary" id="btn-next">下一頁 →</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 載入各單元與整合專題資料（尚未產出的檔案將由瀏覽器略過，不影響其餘單元顯示） -->
+  <script src="ai_course_data/unit1.js"></script>
+  <script src="ai_course_data/unit2.js"></script>
+  <script src="ai_course_data/unit3.js"></script>
+  <script src="ai_course_data/unit4.js"></script>
+  <script src="ai_course_data/unit5.js"></script>
+  <script src="ai_course_data/unit6.js"></script>
+  <script src="ai_course_data/capstone.js"></script>
+  <script src="ai_course_data/exam_links.js"></script>
+
+  <script>
+    (function () {
+      const UNIT_DEFS = [
+        { key: "unit1", globalVar: "UNIT_1_DATA", label: "單元一：AI 基礎理論" },
+        { key: "unit2", globalVar: "UNIT_2_DATA", label: "單元二：產業常見的 AI 應用功能" },
+        { key: "unit3", globalVar: "UNIT_3_DATA", label: "單元三：負責任的 AI 應用" },
+        { key: "unit4", globalVar: "UNIT_4_DATA", label: "單元四：機器學習技術理論與案例" },
+        { key: "unit5", globalVar: "UNIT_5_DATA", label: "單元五：鑑別式 AI 的原理與應用" },
+        { key: "unit6", globalVar: "UNIT_6_DATA", label: "單元六：生成式 AI 的原理與應用" }
+      ];
+
+      const CAPSTONE_DEFS = [
+        { key: "summary", prop: "summary", label: "全篇內容總結" },
+        { key: "global_architecture", prop: "global_architecture", label: "全域架構圖" }
+      ];
+
+      const state = {
+        mode: "overview", // "overview" | "detail"
+        slides: [],
+        groups: [],
+        currentIndex: 0,
+        lastIndexByMode: { overview: 0, detail: 0 },
+        searchQuery: "",
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        isDragging: false,
+        dragStartX: 0,
+        dragStartY: 0
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeSlide(raw, groupKey, groupLabel, indexInGroup) {
+        return {
+          groupKey,
+          groupLabel,
+          indexInGroup,
+          slideNumber: raw.slide_number ?? raw.slideNumber ?? raw.id ?? (indexInGroup + 1),
+          pdfPage: raw.pdf_page ?? raw.pdfPages ?? raw.pdf_pages ?? raw.page ?? raw.pageRange ?? "",
+          section: raw.section ?? groupLabel,
+          title: raw.title ?? "未命名投影片",
+          subtitle: raw.subtitle ?? "",
+          outlinePoints: raw.outline_points ?? raw.outlinePoints ?? raw.points ?? [],
+          detail: raw.detail ?? raw.description ?? "",
+          flowchart: raw.flowchart ?? "",
+          analogy: raw.analogy ?? "",
+          industrialApp: raw.industrial_app ?? raw.industrialApp ?? "",
+          comparisonTable: raw.comparison_table ?? null,
+          architectureLayers: raw.architecture_layers ?? null,
+          isPlaceholder: Boolean(raw.isPlaceholder)
+        };
+      }
+
+      function buildCourseData() {
+        const slides = [];
+        const groups = [];
+
+        // 1. 載入最前面兩大整合專題（全篇內容總結、全域架構圖）
+        const cap = window.CAPSTONE_DATA;
+        CAPSTONE_DEFS.forEach((cDef) => {
+          const startIdx = slides.length;
+          const mod = cap ? (cap[cDef.prop] || (Array.isArray(cap.slides) ? cap.slides.find(s => s.id === cDef.prop) : null)) : null;
+
+          if (mod) {
+            slides.push(normalizeSlide(mod, cDef.key, cDef.label, 0));
+            groups.push({
+              key: cDef.key,
+              label: `★ ${cDef.label}`,
+              startIndex: startIdx,
+              count: 1
+            });
+          } else {
+            slides.push(normalizeSlide({
+              slide_number: 1,
+              title: `${cDef.label}（資料建置中）`,
+              outline_points: ["等待 ai_course_data/capstone.js 載入。"],
+              detail: "等待整合專題資料載入。",
+              flowchart: `flowchart LR\n  A["${cDef.label}"] --> B["載入中"]`,
+              isPlaceholder: true
+            }, cDef.key, cDef.label, 0));
+            groups.push({
+              key: cDef.key,
+              label: `★ ${cDef.label} (建置中)`,
+              startIndex: startIdx,
+              count: 1
+            });
+          }
+        });
+
+        // 2. 載入 6 大單元（單元一 ～ 單元六）
+        UNIT_DEFS.forEach((def) => {
+          const data = window[def.globalVar];
+          const startIdx = slides.length;
+
+          if (data && Array.isArray(data.slides) && data.slides.length > 0) {
+            const unitTitle = data.title || def.label;
+            data.slides.forEach((raw, idx) => {
+              slides.push(normalizeSlide(raw, def.key, unitTitle, idx));
+            });
+            groups.push({
+              key: def.key,
+              label: unitTitle,
+              startIndex: startIdx,
+              count: data.slides.length
+            });
+          } else {
+            // 尚未產出時建立佔位投影片
+            slides.push(normalizeSlide({
+              slide_number: 1,
+              title: `${def.label}（資料建置中）`,
+              outline_points: [
+                `系統尚未偵測到 ai_course_data/${def.key}.js 或資料尚未載入完成。`,
+                "當資料檔產出後重新整理本頁，即可自動載入完整投影片、流程圖與案例。"
+              ],
+              detail: `目前正在等待 ${def.label} 的結構化教材資料檔（ai_course_data/${def.key}.js）。您可以先切換上方下拉選單瀏覽其他已完成的單元與實務專題。`,
+              flowchart: `flowchart LR\n  A["${def.label}"] --> B["等待 ai_course_data/${def.key}.js 產出"]`,
+              analogy: "就像建築工地正在分區施工，其他棟大樓已經開放參觀，這一區完成驗收後就會立刻開放。",
+              industrial_app: "模組化資料架構讓課程網站與教材製作可以平行進行，互不阻塞。",
+              isPlaceholder: true
+            }, def.key, def.label, 0));
+            groups.push({
+              key: def.key,
+              label: `${def.label} (建置中)`,
+              startIndex: startIdx,
+              count: 1
+            });
+          }
+        });
+
+        state.slides = slides;
+        state.groups = groups;
+      }
+
+      function populateChapterSelect() {
+        const select = document.getElementById("chapter-select");
+        select.innerHTML = state.groups.map(g =>
+          `<option value="${g.startIndex}">${escapeHtml(g.label)} (${g.count}頁)</option>`
+        ).join("");
+      }
+
+      function renderSidebar() {
+        const listEl = document.getElementById("sidebar-list");
+        const q = state.searchQuery.trim().toLowerCase();
+        let html = "";
+
+        state.groups.forEach((g) => {
+          const groupSlides = [];
+          for (let i = g.startIndex; i < g.startIndex + g.count; i++) {
+            const s = state.slides[i];
+            const hay = `${i + 1} ${s.slideNumber} ${s.title} ${s.section} ${s.outlinePoints.join(" ")} ${s.detail}`.toLowerCase();
+            if (!q || hay.includes(q)) {
+              groupSlides.push({ slide: s, globalIdx: i });
+            }
+          }
+
+          if (groupSlides.length === 0) return;
+
+          html += `<div class="unit-group">
+            <div class="unit-group-header" data-jump="${g.startIndex}">
+              <span>${escapeHtml(g.label)}</span>
+              <span class="unit-count">${groupSlides.length} 頁</span>
+            </div>`;
+
+          groupSlides.forEach(({ slide, globalIdx }) => {
+            const isActive = globalIdx === state.currentIndex ? "active" : "";
+            html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
+              <span class="slide-nav-num">#${globalIdx + 1}</span>
+              <span>${escapeHtml(slide.title)}</span>
+            </div>`;
+          });
+
+          html += `</div>`;
+        });
+
+        listEl.innerHTML = html || `<div style="padding:1rem;color:var(--text-muted);font-size:0.85rem;">找不到符合「${escapeHtml(state.searchQuery)}」的投影片</div>`;
+
+        listEl.querySelectorAll(".slide-nav-item").forEach(el => {
+          el.addEventListener("click", () => {
+            goToSlide(parseInt(el.dataset.index, 10));
+          });
+        });
+
+        listEl.querySelectorAll(".unit-group-header").forEach(el => {
+          el.addEventListener("click", () => {
+            goToSlide(parseInt(el.dataset.jump, 10));
+          });
+        });
+
+        const activeItem = listEl.querySelector(".slide-nav-item.active");
+        if (activeItem) {
+          activeItem.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      async function renderMermaid(flowchartCode) {
+        const canvas = document.getElementById("flowchart-canvas");
+        resetViewport();
+
+        if (!flowchartCode || !flowchartCode.trim()) {
+          canvas.innerHTML = `<div class="mermaid-fallback">此頁無流程圖定義。</div>`;
+          return;
+        }
+
+        if (typeof mermaid === "undefined") {
+          canvas.innerHTML = `<div class="mermaid-fallback"><strong>Mermaid 函式庫未載入（離線或 CDN 無法連線）</strong><pre>${escapeHtml(flowchartCode)}</pre></div>`;
+          return;
+        }
+
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? "dark" : "default",
+          securityLevel: "loose",
+          flowchart: {
+            useMaxWidth: false,
+            htmlLabels: true,
+            curve: "basis"
+          },
+          themeVariables: {
+            fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif',
+            fontSize: "14px"
+          }
+        });
+
+        try {
+          const id = "mmd-" + Date.now() + "-" + Math.floor(Math.random() * 10000);
+          const { svg } = await mermaid.render(id, flowchartCode.trim());
+          canvas.innerHTML = svg;
+
+          // 自動依容器大小微調初始縮放，避免過大超出視窗
+          requestAnimationFrame(() => {
+            const viewport = document.getElementById("flowchart-viewport");
+            const svgEl = canvas.querySelector("svg");
+            if (viewport && svgEl) {
+              const vw = viewport.clientWidth - 32;
+              const vh = viewport.clientHeight - 32;
+              const rect = svgEl.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0) {
+                const fitScale = Math.min(1.1, vw / rect.width, vh / rect.height);
+                if (fitScale < 0.95) {
+                  state.zoom = Math.max(0.35, Number(fitScale.toFixed(2)));
+                  applyViewportTransform();
+                }
+              }
+            }
+          });
+        } catch (err) {
+          console.error("Mermaid render error:", err);
+          canvas.innerHTML = `<div class="mermaid-fallback">
+            <strong>⚠️ 流程圖渲染失敗，已顯示原始語法：</strong>
+            <pre>${escapeHtml(flowchartCode)}</pre>
+          </div>`;
+        }
+      }
+
+      function renderSlide() {
+        const slide = state.slides[state.currentIndex];
+        if (!slide) return;
+
+        // Meta & Title
+        const metaRow = document.getElementById("slide-meta-row");
+        let metaHtml = `<span class="pill">${escapeHtml(slide.groupLabel)}</span>`;
+        if (slide.section && slide.section !== slide.groupLabel) {
+          metaHtml += `<span class="pill pill-muted">${escapeHtml(slide.section)}</span>`;
+        }
+        if (slide.pdfPage) {
+          metaHtml += `<span class="pill pill-muted">原教材 P.${escapeHtml(slide.pdfPage)}</span>`;
+        }
+        metaRow.innerHTML = metaHtml;
+        document.getElementById("slide-title").textContent = slide.title;
+
+        // Left Pane
+        const leftPane = document.getElementById("left-pane");
+        let leftHtml = "";
+
+        if (state.mode === "overview") {
+          leftHtml += `<div>
+            <div class="section-label">📌 核心簡報大綱 (Overview)</div>
+            <ul class="points-list">
+              ${slide.outlinePoints.map((pt, i) => `
+                <li class="point-item">
+                  <span class="point-num">${i + 1}</span>
+                  <span>${escapeHtml(pt)}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>`;
+        } else {
+          leftHtml += `<div>
+            <div class="section-label">📖 深度原理與詳細說明 (Detail)</div>
+            <div class="detail-box">${escapeHtml(slide.detail || "暫無詳細說明。")}</div>
+          </div>`;
+        }
+
+        // Comparison Table (Capstone Summary)
+        if (Array.isArray(slide.comparisonTable) && slide.comparisonTable.length > 0) {
+          leftHtml += `<div>
+            <div class="section-label">⚖️ 四大 AI 範疇核心對比</div>
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>比較維度</th>
+                    <th>機器學習</th>
+                    <th>鑑別式 AI</th>
+                    <th>生成式 AI</th>
+                    <th>負責任 AI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${slide.comparisonTable.map(row => `
+                    <tr>
+                      <td><strong>${escapeHtml(row.dimension)}</strong></td>
+                      <td>${escapeHtml(row.ml)}</td>
+                      <td>${escapeHtml(row.discriminative)}</td>
+                      <td>${escapeHtml(row.generative)}</td>
+                      <td>${escapeHtml(row.responsible_ai)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        }
+
+        // Architecture Layers Table (Capstone Global Architecture)
+        if (Array.isArray(slide.architectureLayers) && slide.architectureLayers.length > 0) {
+          leftHtml += `<div>
+            <div class="section-label">🏗️ 五層架構與單元對應總表</div>
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>架構層級</th>
+                    <th>對應單元</th>
+                    <th>關鍵元件 / 技術</th>
+                    <th>核心職責</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${slide.architectureLayers.map(row => `
+                    <tr>
+                      <td><strong>${escapeHtml(row.layer)}</strong></td>
+                      <td>${escapeHtml(row.mapped_units)}</td>
+                      <td>${escapeHtml(row.components)}</td>
+                      <td>${escapeHtml(row.responsibility)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        }
+
+        // Analogy Card
+        if (slide.analogy) {
+          leftHtml += `<div class="insight-card analogy-card">
+            <div class="insight-title">💡 生活上比喻</div>
+            <div>${escapeHtml(slide.analogy)}</div>
+          </div>`;
+        }
+
+        // Industrial Application Card
+        if (slide.industrialApp) {
+          leftHtml += `<div class="insight-card industrial-card">
+            <div class="insight-title">🏭 工業上應用</div>
+            <div>${escapeHtml(slide.industrialApp)}</div>
+          </div>`;
+        }
+
+        // Exam Links Card (Overview & Detail 皆顯示)
+        const examLinksMap = (typeof window !== "undefined" && window.AI_COURSE_EXAM_LINKS && typeof window.AI_COURSE_EXAM_LINKS === "object")
+          ? window.AI_COURSE_EXAM_LINKS
+          : null;
+        const slideExamLinks = examLinksMap?.[slide.groupKey]?.[slide.indexInGroup]
+          ?? examLinksMap?.[slide.groupKey]?.[String(slide.indexInGroup)];
+        if (Array.isArray(slideExamLinks) && slideExamLinks.length > 0) {
+          const validLinks = slideExamLinks.filter(q => q && q.subj != null && q.qid != null && q.label);
+          if (validLinks.length > 0) {
+            leftHtml += `<div class="exam-links-card" id="exam-links-card">
+              <div class="insight-title">🎯 相關歷屆考古題直達</div>
+              <div class="exam-links-list">
+                ${validLinks.map(q => `<a class="exam-pill" href="index.html?subj=${encodeURIComponent(String(q.subj))}&qid=${encodeURIComponent(String(q.qid))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(q.preview || "")}">${escapeHtml(q.label)} ↗</a>`).join("")}
+              </div>
+            </div>`;
+          }
+        }
+
+        leftPane.innerHTML = leftHtml;
+        leftPane.scrollTop = 0;
+
+        // Update footer & header selectors
+        document.getElementById("page-counter").textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
+        document.getElementById("btn-prev").disabled = state.currentIndex <= 0;
+        document.getElementById("btn-next").disabled = state.currentIndex >= state.slides.length - 1;
+
+        const currentGroup = state.groups.find(g => state.currentIndex >= g.startIndex && state.currentIndex < g.startIndex + g.count);
+        if (currentGroup) {
+          document.getElementById("chapter-select").value = String(currentGroup.startIndex);
+        }
+        document.querySelectorAll(".sub-nav-link[data-chapter]").forEach((el) => {
+          el.classList.toggle("active", Boolean(currentGroup && el.dataset.chapter === currentGroup.key));
+        });
+
+        renderSidebar();
+        renderMermaid(slide.flowchart);
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= state.slides.length) return;
+        state.currentIndex = index;
+        state.lastIndexByMode[state.mode] = index;
+        renderSlide();
+      }
+
+      function switchMode(newMode) {
+        if (state.mode === newMode) return;
+        state.lastIndexByMode[state.mode] = state.currentIndex;
+        state.mode = newMode;
+
+        document.getElementById("tab-overview").classList.toggle("active", newMode === "overview");
+        document.getElementById("tab-detail").classList.toggle("active", newMode === "detail");
+
+        renderSlide();
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("ai_course_theme", next);
+        const slide = state.slides[state.currentIndex];
+        if (slide) renderMermaid(slide.flowchart);
+      }
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Flowchart Viewport Pan & Zoom
+      function applyViewportTransform() {
+        const canvas = document.getElementById("flowchart-canvas");
+        canvas.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        document.getElementById("zoom-label").textContent = `${Math.round(state.zoom * 100)}%`;
+      }
+
+      function resetViewport() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyViewportTransform();
+      }
+
+      function setupFlowchartInteraction() {
+        const viewport = document.getElementById("flowchart-viewport");
+
+        viewport.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.12 : -0.12;
+          state.zoom = Math.min(2.8, Math.max(0.3, Number((state.zoom + delta).toFixed(2))));
+          applyViewportTransform();
+        }, { passive: false });
+
+        viewport.addEventListener("mousedown", (e) => {
+          state.isDragging = true;
+          state.dragStartX = e.clientX - state.panX;
+          state.dragStartY = e.clientY - state.panY;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!state.isDragging) return;
+          state.panX = e.clientX - state.dragStartX;
+          state.panY = e.clientY - state.dragStartY;
+          applyViewportTransform();
+        });
+
+        window.addEventListener("mouseup", () => {
+          state.isDragging = false;
+        });
+
+        document.getElementById("btn-zoom-in").addEventListener("click", () => {
+          state.zoom = Math.min(2.8, Number((state.zoom + 0.15).toFixed(2)));
+          applyViewportTransform();
+        });
+
+        document.getElementById("btn-zoom-out").addEventListener("click", () => {
+          state.zoom = Math.max(0.3, Number((state.zoom - 0.15).toFixed(2)));
+          applyViewportTransform();
+        });
+
+        document.getElementById("btn-zoom-reset").addEventListener("click", resetViewport);
+      }
+
+      function bindEvents() {
+        document.getElementById("tab-overview").addEventListener("click", () => switchMode("overview"));
+        document.getElementById("tab-detail").addEventListener("click", () => switchMode("detail"));
+        document.getElementById("btn-toggle-sidebar").addEventListener("click", toggleSidebar);
+        document.getElementById("btn-toggle-theme").addEventListener("click", toggleTheme);
+        document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
+
+        document.getElementById("btn-prev").addEventListener("click", () => goToSlide(state.currentIndex - 1));
+        document.getElementById("btn-next").addEventListener("click", () => goToSlide(state.currentIndex + 1));
+
+        document.getElementById("chapter-select").addEventListener("change", (e) => {
+          goToSlide(parseInt(e.target.value, 10));
+        });
+
+        document.querySelectorAll(".sub-nav-link[data-chapter]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            const targetGroup = state.groups.find(g => g.key === link.dataset.chapter);
+            if (targetGroup) {
+              goToSlide(targetGroup.startIndex);
+            }
+          });
+        });
+
+        document.getElementById("search-input").addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          renderSidebar();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          const tag = document.activeElement?.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+            if (e.key === "Escape") document.activeElement.blur();
+            return;
+          }
+
+          if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            goToSlide(state.currentIndex - 1);
+          } else if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+            e.preventDefault();
+            goToSlide(state.currentIndex + 1);
+          } else if (e.key === "m" || e.key === "M") {
+            toggleSidebar();
+          } else if (e.key === "d" || e.key === "D") {
+            toggleTheme();
+          } else if (e.key === "f" || e.key === "F") {
+            toggleFullscreen();
+          }
+        });
+      }
+
+      function init() {
+        const savedTheme = localStorage.getItem("ai_course_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        buildCourseData();
+        populateChapterSelect();
+
+        // 支援 URL Query 參數 ?chapter=... 自動切換至對應章節
+        const params = new URLSearchParams(window.location.search);
+        const chapterParam = params.get("chapter");
+        if (chapterParam) {
+          const targetGroup = state.groups.find(g => g.key === chapterParam);
+          if (targetGroup) {
+            state.currentIndex = targetGroup.startIndex;
+            state.lastIndexByMode[state.mode] = targetGroup.startIndex;
+          }
+        }
+
+        setupFlowchartInteraction();
+        bindEvents();
+        renderSlide();
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
