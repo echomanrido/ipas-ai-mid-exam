@@ -315,9 +315,74 @@
       pointer-events: none;
     }
 
-    .sidebar-search {
-      padding: 0.75rem;
+    .sidebar-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem 0.5rem;
       border-bottom: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .sidebar-top-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-collapse-sidebar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-collapse-sidebar:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .sidebar-search {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 0.45rem;
+    }
+
+    .btn-toggle-all-units {
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-all-units:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
     }
 
     .search-input {
@@ -350,6 +415,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.4rem;
       padding: 0.45rem 0.6rem;
       font-size: 0.8rem;
       font-weight: 800;
@@ -359,11 +425,38 @@
       cursor: pointer;
       user-select: none;
       margin-bottom: 0.25rem;
+      transition: filter 0.15s ease;
+    }
+
+    .unit-group-header:hover {
+      filter: brightness(0.97);
+    }
+
+    .unit-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .unit-arrow {
+      display: inline-block;
+      width: 0.9rem;
+      text-align: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .unit-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .unit-group-header .unit-count {
       font-size: 0.72rem;
       opacity: 0.85;
+      flex-shrink: 0;
     }
 
     .slide-nav-item {
@@ -412,6 +505,41 @@
       justify-content: space-between;
       padding: 1rem 1.25rem;
       overflow: hidden;
+      position: relative;
+    }
+
+    .sidebar.collapsed ~ .stage {
+      padding-top: 2.85rem;
+    }
+
+    .floating-expand-btn {
+      display: none;
+      position: absolute;
+      top: 0.65rem;
+      left: 1.25rem;
+      z-index: 15;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-card);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .floating-expand-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sidebar.collapsed ~ .stage .floating-expand-btn {
+      display: inline-flex;
     }
 
     .slide-card {
@@ -905,7 +1033,15 @@
         top: 0;
         bottom: 0;
         left: 0;
+        max-width: 85vw;
         box-shadow: 8px 0 24px rgba(0,0,0,0.2);
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+      .sidebar.collapsed {
+        margin-left: 0;
+        transform: translateX(-100%);
+        opacity: 0;
+        pointer-events: none;
       }
       .brand-badge, .shortcut-hints {
         display: none;
@@ -944,13 +1080,21 @@
 
   <div class="main-container">
     <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top-bar">
+        <span class="sidebar-top-title">📑 課程目錄</span>
+        <button type="button" class="btn-collapse-sidebar" id="btn-collapse-sidebar" title="收起左側目錄 (M)">« 收起</button>
+      </div>
       <div class="sidebar-search">
         <input type="text" class="search-input" id="search-input" placeholder="🔍 搜尋關鍵字或頁碼（如：CNN、RAG、12）..." />
+        <div class="sidebar-actions">
+          <button type="button" class="btn-toggle-all-units" id="btn-toggle-all-units">▾ 全部展開</button>
+        </div>
       </div>
       <div class="sidebar-list" id="sidebar-list"></div>
     </aside>
 
     <main class="stage">
+      <button type="button" class="floating-expand-btn" id="btn-expand-sidebar" title="展開左側目錄 (M)" aria-label="展開左側目錄">☰ 展開目錄</button>
       <article class="slide-card">
         <div class="slide-header">
           <div>
@@ -1030,6 +1174,7 @@
         currentIndex: 0,
         lastIndexByMode: { overview: 0, detail: 0 },
         searchQuery: "",
+        collapsedUnits: new Set(),
         zoom: 1,
         panX: 0,
         panY: 0,
@@ -1155,9 +1300,20 @@
         ).join("");
       }
 
+      function initCollapsedUnits() {
+        state.collapsedUnits.clear();
+        const currentGroup = state.groups.find(g => state.currentIndex >= g.startIndex && state.currentIndex < g.startIndex + g.count);
+        state.groups.forEach(g => {
+          if (!currentGroup || g.key !== currentGroup.key) {
+            state.collapsedUnits.add(g.key);
+          }
+        });
+      }
+
       function renderSidebar() {
         const listEl = document.getElementById("sidebar-list");
         const q = state.searchQuery.trim().toLowerCase();
+        const isSearching = q.length > 0;
         let html = "";
 
         state.groups.forEach((g) => {
@@ -1172,19 +1328,27 @@
 
           if (groupSlides.length === 0) return;
 
+          const isCollapsed = !isSearching && state.collapsedUnits.has(g.key);
+          const arrow = isCollapsed ? "▸" : "▾";
+
           html += `<div class="unit-group">
-            <div class="unit-group-header" data-jump="${g.startIndex}">
-              <span>${escapeHtml(g.label)}</span>
+            <div class="unit-group-header" data-unit-key="${escapeHtml(g.key)}" aria-expanded="${!isCollapsed}">
+              <span class="unit-header-left">
+                <span class="unit-arrow">${arrow}</span>
+                <span class="unit-title-text">${escapeHtml(g.label)}</span>
+              </span>
               <span class="unit-count">${groupSlides.length} 頁</span>
             </div>`;
 
-          groupSlides.forEach(({ slide, globalIdx }) => {
-            const isActive = globalIdx === state.currentIndex ? "active" : "";
-            html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
-              <span class="slide-nav-num">#${globalIdx + 1}</span>
-              <span>${escapeHtml(slide.title)}</span>
-            </div>`;
-          });
+          if (!isCollapsed) {
+            groupSlides.forEach(({ slide, globalIdx }) => {
+              const isActive = globalIdx === state.currentIndex ? "active" : "";
+              html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
+                <span class="slide-nav-num">#${globalIdx + 1}</span>
+                <span>${escapeHtml(slide.title)}</span>
+              </div>`;
+            });
+          }
 
           html += `</div>`;
         });
@@ -1199,9 +1363,22 @@
 
         listEl.querySelectorAll(".unit-group-header").forEach(el => {
           el.addEventListener("click", () => {
-            goToSlide(parseInt(el.dataset.jump, 10));
+            const key = el.dataset.unitKey;
+            if (!key) return;
+            if (state.collapsedUnits.has(key)) {
+              state.collapsedUnits.delete(key);
+            } else {
+              state.collapsedUnits.add(key);
+            }
+            renderSidebar();
           });
         });
+
+        const toggleAllBtn = document.getElementById("btn-toggle-all-units");
+        if (toggleAllBtn) {
+          const hasCollapsed = state.collapsedUnits.size > 0;
+          toggleAllBtn.textContent = hasCollapsed ? "▾ 全部展開" : "▸ 全部收合";
+        }
 
         const activeItem = listEl.querySelector(".slide-nav-item.active");
         if (activeItem) {
@@ -1414,6 +1591,7 @@
         const currentGroup = state.groups.find(g => state.currentIndex >= g.startIndex && state.currentIndex < g.startIndex + g.count);
         if (currentGroup) {
           document.getElementById("chapter-select").value = String(currentGroup.startIndex);
+          state.collapsedUnits.delete(currentGroup.key);
         }
         document.querySelectorAll(".sub-nav-link[data-chapter]").forEach((el) => {
           el.classList.toggle("active", Boolean(currentGroup && el.dataset.chapter === currentGroup.key));
@@ -1451,7 +1629,12 @@
       }
 
       function toggleSidebar() {
-        document.getElementById("sidebar").classList.toggle("collapsed");
+        const sidebar = document.getElementById("sidebar");
+        const isCollapsed = sidebar.classList.toggle("collapsed");
+        const expanded = String(!isCollapsed);
+        document.getElementById("btn-toggle-sidebar")?.setAttribute("aria-expanded", expanded);
+        document.getElementById("btn-collapse-sidebar")?.setAttribute("aria-expanded", expanded);
+        document.getElementById("btn-expand-sidebar")?.setAttribute("aria-expanded", expanded);
       }
 
       function toggleFullscreen() {
@@ -1520,6 +1703,16 @@
         document.getElementById("tab-overview").addEventListener("click", () => switchMode("overview"));
         document.getElementById("tab-detail").addEventListener("click", () => switchMode("detail"));
         document.getElementById("btn-toggle-sidebar").addEventListener("click", toggleSidebar);
+        document.getElementById("btn-collapse-sidebar").addEventListener("click", toggleSidebar);
+        document.getElementById("btn-expand-sidebar").addEventListener("click", toggleSidebar);
+        document.getElementById("btn-toggle-all-units").addEventListener("click", () => {
+          if (state.collapsedUnits.size > 0) {
+            state.collapsedUnits.clear();
+          } else {
+            state.groups.forEach(g => state.collapsedUnits.add(g.key));
+          }
+          renderSidebar();
+        });
         document.getElementById("btn-toggle-theme").addEventListener("click", toggleTheme);
         document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
 
@@ -1590,6 +1783,7 @@
 
         setupFlowchartInteraction();
         bindEvents();
+        initCollapsedUnits();
         renderSlide();
       }
 
