@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 程式實戰速記 - NumPy / pandas / scikit-learn / PyTorch / Keras / Matplotlib</title>
-    <link rel="stylesheet" href="styles.css?v=20261220_mobile3">
+    <link rel="stylesheet" href="styles.css?v=20261220_mobile4">
     <style>
         :root {
             --card-border: #e2e8f0;
@@ -707,6 +707,102 @@
             .filter-bar, .search-bar, .controls-bar, .progress-bar-container {
                 flex-wrap: wrap !important;
                 gap: 0.5rem !important;
+            }
+        }
+
+        /* Mobile Truncation Root-Cause Fix (v4) */
+        @media (max-width: 768px) {
+            *, *::before, *::after {
+                box-sizing: border-box;
+            }
+            .notes-main-container,
+            .notes-controls,
+            .notes-grid {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+            }
+            .notes-main-container {
+                padding: 0.9rem 0.75rem 3rem !important;
+            }
+            .notes-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            .note-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                padding: 1rem 0.9rem !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+            .note-card > *,
+            .note-card div,
+            .note-card ul,
+            .note-card li,
+            .note-card p,
+            .card-top-row,
+            .card-title-row,
+            .card-title,
+            .card-meta-badges,
+            .card-summary-text,
+            .formula-box,
+            .confusing-alert-box,
+            .confusing-alert-list,
+            .card-tags,
+            .card-footer,
+            .code-card-body {
+                min-width: 0 !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .card-title,
+            .card-summary-text,
+            .confusing-alert-list li,
+            .card-body {
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+            .card-meta-badges,
+            .card-tags,
+            .card-footer {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 0.35rem !important;
+            }
+            .formula-box,
+            mjx-container[display="true"],
+            mjx-container {
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+            .formula-box {
+                display: block !important;
+                width: 100% !important;
+                padding: 0.55rem 0.65rem !important;
+            }
+            pre,
+            .code-block,
+            .code-box,
+            .code-wrapper {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                box-sizing: border-box !important;
+            }
+            .code-block code,
+            pre code {
+                white-space: pre !important;
+                word-break: normal !important;
+            }
+            p code, li code {
+                overflow-wrap: anywhere !important;
+                word-break: break-word !important;
             }
         }
     </style>
