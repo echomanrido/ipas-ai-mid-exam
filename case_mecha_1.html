@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔧 機電丙級 1：順序控制與異常診斷 — AI 實戰全攻略（單元一～六）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border-color: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --analogy-bg: #f0fdf4;
+      --analogy-border: #86efac;
+      --analogy-text: #166534;
+      --warn-bg: #fef2f2;
+      --warn-border: #fca5a5;
+      --warn-text: #991b1b;
+      --industrial-bg: #eff6ff;
+      --industrial-border: #93c5fd;
+      --industrial-text: #1e40af;
+      --exam-bg: #fffbeb;
+      --exam-border: #fcd34d;
+      --exam-text: #92400e;
+      --exam-pill-bg: #ffffff;
+      --exam-pill-border: #f59e0b;
+      --exam-pill-hover-bg: #d97706;
+      --exam-pill-hover-text: #ffffff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.08);
+      --hero-grad-a: #0f172a;
+      --hero-grad-b: #1e3a5f;
+      --hero-accent: #fbbf24;
+      --header-h: 60px;
+      --u1: #0284c7;
+      --u2: #0d9488;
+      --u3: #7c3aed;
+      --u4: #d97706;
+      --u5: #db2777;
+      --u6: #16a34a;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #263348;
+      --bg-hover: #334155;
+      --border-color: #475569;
+      --border-soft: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-hover: #f59e0b;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --accent-text: #fcd34d;
+      --analogy-bg: rgba(22, 101, 52, 0.22);
+      --analogy-border: rgba(74, 222, 128, 0.42);
+      --analogy-text: #86efac;
+      --warn-bg: rgba(153, 27, 27, 0.24);
+      --warn-border: rgba(248, 113, 113, 0.42);
+      --warn-text: #fca5a5;
+      --industrial-bg: rgba(30, 64, 175, 0.25);
+      --industrial-border: rgba(96, 165, 250, 0.42);
+      --industrial-text: #93c5fd;
+      --exam-bg: rgba(217, 119, 6, 0.14);
+      --exam-border: rgba(251, 191, 36, 0.42);
+      --exam-text: #fcd34d;
+      --exam-pill-bg: rgba(15, 23, 42, 0.78);
+      --exam-pill-border: rgba(251, 191, 36, 0.55);
+      --exam-pill-hover-bg: #fbbf24;
+      --exam-pill-hover-text: #0f172a;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --hero-grad-a: #020617;
+      --hero-grad-b: #1e293b;
+      --hero-accent: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-h);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .btn-home-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-home-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sub-nav for all 6 case pages */
+    .sub-nav-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.48rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-nav-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 0.2rem;
+    }
+
+    .sub-nav-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sub-nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sub-nav-link.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.32);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.active {
+      color: #0f172a;
+    }
+
+    /* Container */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.15rem 3.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--hero-grad-a) 0%, var(--hero-grad-b) 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 2rem 2rem 1.8rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-card::after {
+      content: "⚙️";
+      position: absolute;
+      right: 1.4rem;
+      top: 0.8rem;
+      font-size: 5.5rem;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-card h1 span {
+      color: var(--hero-accent);
+    }
+
+    .hero-desc {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      max-width: 920px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 0.15rem;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    }
+
+    /* Quick Jump Bar */
+    .stage-jump-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      align-items: center;
+    }
+
+    .stage-jump-bar .jump-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .jump-pill {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Generic Section Card */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.45rem 1.55rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .section-heading h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Before/After Compare Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .compare-box {
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+
+    .compare-box.is-after {
+      background: var(--industrial-bg);
+      border-color: var(--industrial-border);
+    }
+
+    .compare-box h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .compare-box.is-after h3 {
+      color: var(--industrial-text);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.9rem;
+    }
+
+    .clean-list li {
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.25rem;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Mermaid Wrapper */
+    .mermaid-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .mermaid-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+    }
+
+    /* Stage Card */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 6px solid var(--stage-color, var(--accent));
+      border-radius: 16px;
+      padding: 1.5rem 1.55rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: 84px;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .stage-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .stage-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--stage-color, var(--accent));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stage-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .unit-badge:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    html[data-theme="dark"] .unit-badge:hover {
+      color: #0f172a;
+    }
+
+    .stage-summary {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    /* I/P/O Grid */
+    .ipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .ipo-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .ipo-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.42rem;
+      letter-spacing: 0.02em;
+    }
+
+    .ipo-tag.in { background: rgba(2, 132, 199, 0.14); color: #0369a1; }
+    .ipo-tag.proc { background: rgba(217, 119, 6, 0.16); color: #b45309; }
+    .ipo-tag.out { background: rgba(22, 163, 74, 0.15); color: #15803d; }
+
+    html[data-theme="dark"] .ipo-tag.in { color: #7dd3fc; }
+    html[data-theme="dark"] .ipo-tag.proc { color: #fcd34d; }
+    html[data-theme="dark"] .ipo-tag.out { color: #86efac; }
+
+    .ipo-item p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* Tech & Safety Detail Block */
+    .tech-block {
+      background: var(--industrial-bg);
+      border: 1px solid var(--industrial-border);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .tech-block h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--industrial-text);
+      margin-bottom: 0.42rem;
+    }
+
+    .tech-block p,
+    .tech-block li {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .inline-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.81em;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+    }
+
+    html[data-theme="dark"] .inline-code {
+      background: rgba(241, 245, 249, 0.12);
+    }
+
+    .code-snippet {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 0.6rem;
+    }
+
+    /* Callouts: Analogy & Warning */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .callout-analogy {
+      background: var(--analogy-bg);
+      border: 1px solid var(--analogy-border);
+      color: var(--analogy-text);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .callout-warning {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .callout-analogy strong,
+    .callout-warning strong {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    table.map-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.86rem;
+    }
+
+    table.map-table th {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.72rem 0.8rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    table.map-table td {
+      padding: 0.72rem 0.8rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    table.map-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.map-table tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    .table-unit-link {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .table-unit-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Exam Links Card */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .exam-card {
+      background: var(--exam-bg);
+      border: 1px solid var(--exam-border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+
+    .exam-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .exam-unit-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--exam-text);
+      border: 1px solid var(--exam-border);
+    }
+
+    .exam-pill {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--exam-pill-bg);
+      color: var(--exam-text);
+      border: 1px solid var(--exam-pill-border);
+      transition: all 0.15s ease;
+    }
+
+    .exam-pill:hover {
+      background: var(--exam-pill-hover-bg);
+      color: var(--exam-pill-hover-text);
+      border-color: var(--exam-pill-hover-bg);
+    }
+
+    .exam-q-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .exam-q-reason {
+      font-size: 0.8rem;
+      color: var(--exam-text);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 2rem;
+    }
+
+    .page-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .page-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .hero-card {
+        padding: 1.4rem 1.25rem;
+      }
+      .stage-card,
+      .section-card {
+        padding: 1.15rem 1.1rem;
+      }
+      .brand-title {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a class="btn-home-link" href="index.html">← 考古題首頁</a>
+      <a class="btn-home-link" href="ai_course.html">📚 課程總覽</a>
+      <div class="brand-title">
+        <span>🔧 機電整合丙級 1</span>
+        <span class="brand-badge">單元一～六 端到端實戰</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切換淺色或深色主題">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">深色模式</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sub-nav: all 6 case pages -->
+  <nav class="sub-nav-strip" aria-label="六大 AI 教學實例直達導覽">
+    <span class="sub-nav-label">🧭 六大實例直達：</span>
+    <a class="sub-nav-link" href="case_life_1.html">🏠 生活實例 1：智慧家庭節能管家</a>
+    <a class="sub-nav-link" href="case_life_2.html">✈️ 生活實例 2：智慧多語旅遊規劃師</a>
+    <a class="sub-nav-link" href="case_ind_1.html">🏭 工業實例 1：AOI 瑕疵檢測與良率改善</a>
+    <a class="sub-nav-link" href="case_ind_2.html">⚙️ 工業實例 2：馬達預測性維護與派工</a>
+    <a class="sub-nav-link active" href="case_mecha_1.html" aria-current="page">🔧 機電丙級 1：順序控制與異常診斷</a>
+    <a class="sub-nav-link" href="case_mecha_2.html">🤖 機電丙級 2：材質分揀 AI 智慧升級</a>
+  </nav>
+
+  <main class="page-wrap">
+
+    <!-- Hero -->
+    <section class="hero-card">
+      <div class="hero-kicker">MECHATRONICS LEVEL-C · STATION 1 + AI</div>
+      <h1>機電整合丙級 1：<span>氣壓缸／電動機順序控制</span> 與 AI 異常診斷</h1>
+      <p class="hero-desc">
+        機電整合丙級「第一站」是學習 PLC 順序控制、氣壓迴路與感測器互鎖的經典起點。傳統做法靠磁簧開關與計時器「壞了才停機」；本實例示範如何在<strong>不取代硬體急停與 PLC 安全互鎖</strong>的前提下，完整串聯課程<strong>單元一～單元六</strong>，打造一套「能看懂氣缸行程退化、會提前預警、且能秒查檢修手冊」的智慧診斷輔助系統！
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-label">典型控制對象</div>
+          <div class="metric-value">雙作用氣缸 A/B + 電動機 M</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">核心診斷訊號</div>
+          <div class="metric-value">PLC I/O 時序 + 電流/氣壓</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">安全架構原則</div>
+          <div class="metric-value">PLC 硬控優先 / AI 旁路監診</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">貫通課程單元</div>
+          <div class="metric-value">Unit 1 → Unit 6 全串聯</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Jump -->
+    <div class="stage-jump-bar" aria-label="快速跳轉至各階段">
+      <span class="jump-label">⚡ 快速導覽：</span>
+      <a class="jump-pill" href="#arch">全域架構圖</a>
+      <a class="jump-pill" href="#stage-1">① 單元一：問題定義</a>
+      <a class="jump-pill" href="#stage-2">② 單元二：感測與異常功能</a>
+      <a class="jump-pill" href="#stage-3">③ 單元三：負責任與安全</a>
+      <a class="jump-pill" href="#stage-4">④ 單元四：特徵與驗證</a>
+      <a class="jump-pill" href="#stage-5">⑤ 單元五：LSTM 鑑別診斷</a>
+      <a class="jump-pill" href="#stage-6">⑥ 單元六：RAG 檢修助理</a>
+      <a class="jump-pill" href="#matrix">章節對照總表</a>
+      <a class="jump-pill" href="#exam-links">考古題直達</a>
+    </div>
+
+    <!-- Traditional vs AI Upgrade -->
+    <section class="section-card">
+      <div class="section-heading">
+        <h2>🔄 為什麼第一站需要 AI 異常診斷？（傳統 PLC vs 智慧升級）</h2>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>🧱 傳統機電丙級第一站（純邏輯互鎖）</h3>
+          <ul class="clean-list">
+            <li>順序流程：<span class="inline-code">A+（送料）→ B+（夾緊/壓入）→ B- → A- → M（傳送帶啟動）</span>，靠磁簧開關判斷到位。</li>
+            <li>偵錯方式：僅有<strong>單一逾時警示</strong>（例如超過 5 秒沒觸發磁簧開關才跳 <span class="inline-code">T0 Timeout</span>）。</li>
+            <li>隱性痛點：氣壓調壓閥壓力偏低、節流閥鬆脫、電磁閥卡滯或馬達軸承輕微卡阻時，往往<strong>停機前毫無預兆</strong>。</li>
+            <li>查修門檻：新手學員或夜班技師面對紅燈，得人工對照梯形圖、氣壓迴路圖與紙本故障表。</li>
+          </ul>
+        </div>
+        <div class="compare-box is-after">
+          <h3>🚀 AI 旁路賦能升級（順序控制 + 預警 + 檢修助理）</h3>
+          <ul class="clean-list">
+            <li><strong>保留安全底線</strong>：PLC 仍負責所有動作輸出、雙手啟動與硬體急停（EMG），AI 只透過讀取端（唯讀）收集資料。</li>
+            <li><strong>早期微異常預警</strong>：偵測「A+ 伸出時間從 0.82s 緩慢拉長到 1.18s」或「馬達啟動峰值電流偏移」等前兆。</li>
+            <li><strong>異常根因自動分類</strong>：區分是「氣壓不足」、「磁簧開關抖動」、「電磁閥響應延遲」還是「馬達過載」。</li>
+            <li><strong>一鍵白話檢修指引</strong>：結合 RAG 檢索第一站 SOP 與歷史維修日誌，直接回覆學員/技師檢查點與處置步驟。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mermaid Global Architecture -->
+    <section class="section-card" id="arch">
+      <div class="section-heading">
+        <h2>🗺️ 端到端全域實戰架構圖（單元一～單元六）</h2>
+      </div>
+      <div class="mermaid-box">
+        <pre class="mermaid" id="main-mermaid">
+flowchart LR
+  S1["1. 問題定義與分工\n(單元一: AI 基礎理論)\n確定 PLC 硬控 + AI 旁路監診"]
+  S2["2. 現場資料擷取與應用定位\n(單元二: 產業 AI 應用功能)\nI/O 時序 + 氣壓 + 馬達電流"]
+  S3["3. 安全防呆與人工覆核邊界\n(單元三: 負責任的 AI)\nEMG 優先 / 可解釋 / 低漏檢"]
+  S4["4. 資料清洗與特徵驗證\n(單元四: 機器學習理論)\n去離群值 / 時間窗 / 滑動驗證"]
+  S5["5. 時序模型與異常分類\n(單元五: 鑑別式 AI)\nLSTM + 分類器判斷故障類型"]
+  S6["6. 生成式檢修問答與工單\n(單元六: 生成式 AI)\nRAG 檢索 SOP + 維修日誌"]
+  FB["現場技師確認並記錄\n(回流持續優化模型與知識庫)"]
+
+  S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> FB
+  FB -.-> S4
+        </pre>
+        <p class="mermaid-hint">💡 提示：本架構為「<strong>唯讀旁路（Sidecar）監診</strong>」設計——任何 AI 預測或 RAG 建議都不直接寫入 PLC 輸出線圈（Y 接點），確保實作與考場安全 100%。</p>
+      </div>
+    </section>
+
+    <!-- Stage 1 -->
+    <article class="stage-card" id="stage-1" style="--stage-color: var(--u1);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 01 · PROBLEM FRAMING &amp; DATA READINESS</span>
+          <h3 class="stage-title">① 釐清邊界：哪些交給 PLC，哪些交給 AI？</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit1">📌 使用章節：單元一 — AI 基礎理論（AI 定義、機器學習三大範式與資料清洗）</a>
+      </div>
+      <p class="stage-summary">
+        導入 AI 的第一步不是挑最炫的深度學習模型，而是先用單元一的基礎思維判斷<strong>「是否真的適合用 AI？」</strong>以及<strong>「該選監督式還是非監督式學習？」</strong>。在第一站，氣壓缸動作先後順序已有明確規則，應交給 PLC；而「行程時間慢慢變慢是否代表快故障？」沒有固定單一門檻，才交給 AI 學習正常分佈與異常樣式。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>第一站既有 I/O 清單（啟動/停止/急停、氣缸磁簧 <span class="inline-code">X1~X4</span>、光電感測 <span class="inline-code">X5</span>、電磁閥 <span class="inline-code">Y0~Y3</span>、馬達 <span class="inline-code">Y4</span>）與常見故障紀錄。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>以<strong>任務分工</strong>區隔規則控制與 AI 預測；因故障樣本少、正常運轉樣本多，採「<strong>非監督式異常偵測 + 少量標註監督式分類</strong>」混合策略。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>《第一站 AI 導入規格書》：明確界定 AI 負責「提前預警與故障歸類」，成功標準為「在逾時停機前 10~30 循環發出黃燈預警」。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul class="clean-list">
+          <li><strong>弱 AI（ANI）務實定位</strong>：不追求通用型全自動修機機器人，只聚焦「偵測第一站循環異常」這個明確單一任務。</li>
+          <li><strong>資料品質優先（5V 中的 Veracity）</strong>：先排除通訊斷線造成的 <span class="inline-code">999°C</span> 或 <span class="inline-code">-1 ms</span> 假數值，避免「垃圾進、垃圾出」。</li>
+          <li><strong>硬體安全隔離</strong>：PLC 輸出迴路與 AI 邊緣盒之間採<strong>單向讀取（RS-485 唯讀暫存器 / Modbus Read-Only）</strong>，徹底阻絕誤寫風險。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          PLC 就像汽車的「煞車踏板與安全氣囊」（必須確定、毫秒內反應）；AI 異常診斷則像「儀表板上的胎壓與引擎健康偵測燈」（平常默默觀察趨勢，快出事前提早提醒你進廠保養）。
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          切勿把「A+ 到位才能執行 B+」這種明確互鎖邏輯拿去訓練神經網路！用機率型 AI 取代確定性邏輯，只會把 100% 穩定的順序控制變成「99.2% 準確」的危險設備。
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 2 -->
+    <article class="stage-card" id="stage-2" style="--stage-color: var(--u2);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 02 · INDUSTRIAL AI APPLICATION CAPABILITY</span>
+          <h3 class="stage-title">② 打造現場「感官」：時序監控與異常偵測應用落地</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit2">📌 使用章節：單元二 — 產業常見的 AI 應用功能（異常偵測、設備監控與智慧製造場景）</a>
+      </div>
+      <p class="stage-summary">
+        對應單元二的產業應用視角，我們替第一站裝上低成本、好教學的「數位聽診器」：除了讀取 PLC 既有的數位 I/O 狀態切換時間戳，還可選配一組<strong>數位氣壓錶訊號</strong>與<strong>比流器（CT）量測馬達電流</strong>，形成多模態的「智慧製造異常偵測」資料源。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>PLC 狀態快照（每 10~20 ms 採樣一次 <span class="inline-code">X/Y</span> 位元）、氣源壓力（bar）及傳送帶馬達運轉電流（A）。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>將零散的 I/O 觸發事件，轉換為結構化 JSON 週期日誌（Cycle Log），計算每次 <span class="inline-code">A+、B+、B-、A-</span> 行程時間與馬達啟停曲線。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>即時三色燈看板（綠：正常／黃：效能漂移預警／紅：逾時或嚴重異常），以及可供後續建模與追溯的歷史時序資料庫。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計（單一循環 JSON 日誌範例）</h4>
+        <p>利用「邊緣採集閘道器」把每個工作循環封裝成標準日誌，並對遺漏時間戳或封包延遲加上 <span class="inline-code">valid_flag</span> 標記，避免網路瞬斷被誤判成氣缸卡住：</p>
+        <pre class="code-snippet">{
+  "cycle_id": "ST1-20261220-0412",
+  "pressure_bar": 5.2,
+  "steps_ms": { "A_extend": 840, "B_extend": 960, "B_retract": 910, "A_retract": 790 },
+  "motor_peak_amp": 1.48,
+  "sensor_bounce_cnt": { "X1": 0, "X2": 2, "X3": 0, "X4": 0 },
+  "plc_alarm": null,
+  "valid_flag": true
+}</pre>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          就像經驗老道的機電老師傅，站在機台旁邊聽「喀搭、嘶——」的聲音節奏，只要覺得氣缸伸縮慢半拍，還沒停機就先皺眉說：「欸，氣壓是不是掉了或節流閥鬆了？」
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          若採樣頻率設得太慢（例如每 1 秒才讀一次 PLC），就會漏抓僅持續數十毫秒的「磁簧開關接點抖動」或馬達啟動湧浪電流，導致 AI 完全失明。
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 3 -->
+    <article class="stage-card" id="stage-3" style="--stage-color: var(--u3);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 03 · RESPONSIBLE AI &amp; SAFETY GOVERNANCE</span>
+          <h3 class="stage-title">③ 先設安全護欄：負責任 AI 的五大原則落地</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit3">📌 使用章節：單元三 — 負責任的 AI 應用（可靠與安全、透明性、公平性與問責）</a>
+      </div>
+      <p class="stage-summary">
+        在實體氣壓缸與馬達面前，「安全與可靠性」遠比準確率多 1% 更重要。導入模型訓練前，必須先落實單元三的<strong>負責任 AI 治理規範</strong>：釐清錯誤代價（漏檢 vs 誤報）、要求告警必須附帶可解釋的證據，並保留人類最終決策權（Human-in-the-loop）。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>風險評估矩陣（夾傷/撞機風險、停機代價）、各班別與機台的操作差異，以及法規／職安稽核要求。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>建立<strong>漏檢優先防線</strong>（寧可黃燈多提醒，不可漏掉氣缸異常卡滯）、可解釋特徵貢獻（如「因 A+ 變慢 +38% 觸發告警」）及完整稽核紀錄。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>《人機協作與安全防呆規範》：明訂 AI 僅能亮黃燈與推播通知；所有復歸、停機與重新啟動皆由操作員確認執行。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 負責任 AI 在第一站的 4 個落地檢查點</h4>
+        <ul class="clean-list">
+          <li><strong>可靠與安全（Reliability &amp; Safety）</strong>：當 AI 邊緣盒斷電或當機時，第一站 PLC 仍可照常獨立運作，符合「失效安全（Fail-Safe）」。</li>
+          <li><strong>透明與可解釋（Transparency &amp; Explainability）</strong>：介面不准只顯示「異常機率 0.87」，必須列出「<span class="inline-code">A+ 行程 1.18s（基準 0.82s ± 0.08s）</span>」讓技師一眼驗證。</li>
+          <li><strong>公平性／避免環境偏誤（Inclusiveness）</strong>：若訓練資料只收夏天白天（氣溫 30°C）的數據，冬天早晨氣溫低導致氣體黏度與阻力變化時，可能造成系統性誤報，需涵蓋多時段工況。</li>
+          <li><strong>問責性（Accountability）</strong>：每次告警、技師確認結果（真實故障／誤報）與處置時間都寫入不可竄改的日誌，清楚追蹤責任。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          就像飛機的副駕駛告警系統：系統可以大喊「Pull Up（拉高）」並亮紅燈指出高度過低的原因，但它必須聽從機長判斷，且黑盒子會把每一次警報與操作都完整記錄下來。
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          若忽略「誤報疲勞（Alert Fatigue）」——一天亂跳 50 次假警報——現場技師很快就會直接把 AI 警示喇叭貼膠帶關掉，導致真正故障時反而沒人理會！
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 4 -->
+    <article class="stage-card" id="stage-4" style="--stage-color: var(--u4);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 04 · MACHINE LEARNING &amp; FEATURE ENGINEERING</span>
+          <h3 class="stage-title">④ 整理好資料再建模：特徵工程與時間序列驗證</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit4">📌 使用章節：單元四 — 機器學習技術理論與案例（特徵工程、資料正規化、交叉驗證與防過擬合）</a>
+      </div>
+      <p class="stage-summary">
+        原始 PLC 訊號是連續跳動的 0 與 1，直接丟進模型效果通常很差。本階段運用單元四的<strong>機器學習資料科學流程</strong>：先做異常極端值清洗與標準化，再透過時間窗口（Time Window）萃取出「氣缸伸出耗時、氣壓斜率、磁簧抖動次數」等關鍵特徵，並用正確的<strong>時間序列滑動視窗驗證</strong>防止資料洩漏！
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>連續收集的 3,000 筆正常循環日誌 + 模擬注入的 120 筆異常循環（調低氣壓、微調鬆節流閥、遮蔽感測器）。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>① 巢狀 JSON 展開與時間窗聚合；② 連續特徵（行程時間、壓力、電流）做<strong>標準化（Z-score）</strong>；③ 類別特徵（工站模式/產品批次）編碼；④ <strong>時間序列滑動視窗驗證</strong>。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>乾淨的特徵矩陣 <span class="inline-code">X_train / X_val / X_test</span>，以及可解釋的基線模型（如孤立森林 Isolation Forest 或隨機森林），作為深度學習的比較基準。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 關鍵特徵清單與防呆設計</h4>
+        <ul class="clean-list">
+          <li><strong>時間特徵</strong>：單步動作時間（<span class="inline-code">t_A+</span>、<span class="inline-code">t_B+</span>）、最近 10 次循環的移動平均與標準差（捕捉緩慢退化）。</li>
+          <li><strong>抖動與穩定度特徵</strong>：磁簧開關在單一動作中出現 0→1→0→1 的次數（判斷固定座鬆動或接點氧化）。</li>
+          <li><strong>嚴禁隨機切分（No Random Shuffle）</strong>：時序設備資料若用一般隨機 K-Fold 交叉驗證，等於拿「明天的氣缸狀態」去預測「今天」，會造成虛假高分！必須改用<strong>時間序列交叉驗證／滑動視窗驗證</strong>。</li>
+          <li><strong>超參數與學習率控管</strong>：搭配早期停止（Early Stopping）與驗證集監控，避免模型背誦少數實習機台的雜訊而<strong>過擬合（Overfitting）</strong>。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          特徵工程就像準備考試前的「重點筆記整理」：你不會把一整本 500 頁雜亂的逐字稿直接硬背，而是會先刪掉錯字（清洗），再整理出公式表與趨勢圖（特徵萃取），成績自然大幅提升！
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          「只做訓練期標準化」常被新手遺忘：若直接把全部資料（含未來測試集）一起算平均值與標準差再切分，會發生<strong>資料洩漏（Data Leakage）</strong>，上線後準確率會明顯下滑。
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 5 -->
+    <article class="stage-card" id="stage-5" style="--stage-color: var(--u5);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 05 · DISCRIMINATIVE AI &amp; TEMPORAL DIAGNOSIS</span>
+          <h3 class="stage-title">⑤ 精準診斷大腦：鑑別式 AI（LSTM / 分類模型）判斷異常與根因</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit5">📌 使用章節：單元五 — 鑑別式 AI 的原理與應用（神經網路、RNN/LSTM 時序辨識與評估指標）</a>
+      </div>
+      <p class="stage-summary">
+        對應單元五的<strong>鑑別式 AI（Discriminative AI）</strong>核心原理，模型要學習決策邊界 <span class="inline-code">P(故障類型 | 時序感測特徵)</span>。我們以 <strong>LSTM（長短期記憶網路）</strong>讀取連續 20 個循環的氣壓、行程時間與電流序列，捕捉「緩慢漂移 vs 突然卡死」的細微差異，並同時監控「精確率（Precision）、召回率（Recall）與 F1 分數」！
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>長度為 20 個工作循環的多維度時序張量 <span class="inline-code">(batch, 20 steps, 10 features)</span>。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>輕量 LSTM 編碼器抽取時間依賴特徵 → Dense + Softmax 輸出 5 類機率：① 正常運轉、② 氣壓不足、③ 節流閥/氣缸遲滯、④ 磁簧感測異常、⑤ 馬達負載異常。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>結構化診斷結果 JSON：包含異常類別、信心度、觸發黃/紅燈之門檻判斷，以及關鍵偏差特徵（供下一階段 RAG 使用）。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 模型評估防呆：為什麼不能只看 Accuracy（準確率）？</h4>
+        <p>假設第一站 100 次循環中有 95 次正常、只有 5 次異常。一個「永遠猜正常」的偷懶模型，準確率也高達 <strong>95%</strong>，但漏檢率卻是致命的 100%！因此我們必須同時檢視：</p>
+        <ul class="clean-list">
+          <li><strong>Recall（召回率）優先</strong>：把「真正的故障」抓出來的能力，機電安全情境目標需 <span class="inline-code">&gt;= 0.90</span>，避免漏檢導致停線或撞機。</li>
+          <li><strong>F1 分數兼顧誤報</strong>：使用 Precision 與 Recall 的調和平均（<span class="inline-code">2PR / (P+R)</span>），例如 Precision = 0.80、Recall = 0.60 時，F1 = <strong>0.686</strong>（而非算術平均 0.700），確保不因追求高召回而狂跳假警報。</li>
+          <li><strong>資料漂移（Data Drift）監控</strong>：當機台更換新氣缸或重新調整節流閥後，輸入分佈與原訓練集不同時，可搭配重建誤差或潛在空間分佈監控提醒團隊進行校正與微調。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          如果一般分類器像「只看單張心跳截圖的護士」，LSTM 就像「看著一整段心電圖（連續 20 下心跳）的資深心臟科醫師」，更能看出心跳是偶爾漏拍，還是正在規律變慢。
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          訓練故障預測 DNN/LSTM 時，若「學習率（Learning Rate）」設得過大，損失曲線會劇烈震盪甚至無法收斂；設得太小則訓練極慢或停在局部解，應搭配驗證集曲線與調度器調整。
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 6 -->
+    <article class="stage-card" id="stage-6" style="--stage-color: var(--u6);">
+      <div class="stage-top">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 06 · GENERATIVE AI &amp; RAG ASSISTANT</span>
+          <h3 class="stage-title">⑥ 讓警報會說話：生成式 AI + RAG 檢修指引助理</h3>
+        </div>
+        <a class="unit-badge" href="ai_course.html?chapter=unit6">📌 使用章節：單元六 — 生成式 AI 的原理與應用（NLP 關鍵片語、LLM 與 RAG 檢索增強生成）</a>
+      </div>
+      <p class="stage-summary">
+        光看到「類別 3：氣缸遲滯」對新手學員或夜班技師還是不夠直覺。在最後一關，我們把單元五的診斷結果接上單元六的<strong>生成式 AI + RAG（檢索增強生成）</strong>知識助理：先從「第一站檢修 SOP、氣壓元件手冊、歷史維修紀錄」中精準檢索出相關段落，再由 LLM 整理成「<strong>白話原因 → 3 步驟檢查清單 → 維修工單草稿</strong>」。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-item">
+          <span class="ipo-tag in">INPUT 輸入</span>
+          <p>單元五診斷 JSON（如 <span class="inline-code">A_extend 遲滯 +38%、pressure 5.2 bar 正常</span>）＋ 技師補充的自然語言現象（如「伸出末端有輕微漏氣聲」）。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag proc">PROCESS 處理</span>
+          <p>① 關鍵片語擷取（<span class="inline-code">A+ 氣缸</span>、<span class="inline-code">節流閥</span>、<span class="inline-code">O型環</span>）；② <strong>混合搜尋 Hybrid Search</strong>（語意向量 + BM25 關鍵字 + RRF 排序）；③ 嚴格 Prompt 約束 LLM 僅依據檢索文件回答並標註來源。</p>
+        </div>
+        <div class="ipo-item">
+          <span class="ipo-tag out">OUTPUT 輸出</span>
+          <p>螢幕顯示繁體中文處置卡（含<strong>SOP 章節出處</strong>、斷氣斷電安全提醒、檢查順序）及一鍵填入的標準化維修紀錄草稿。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 防止 LLM 幻覺（Hallucination）的三道鎖</h4>
+        <ul class="clean-list">
+          <li><strong>強制引用來源（Grounding &amp; Citation）</strong>：規定 LLM 每個維修步驟都必須標出如 <span class="inline-code">[SOP_ST1_第4.2節]</span>，找不到依據時誠實回答「知識庫無此紀錄，請通知指導老師/資深工程師」。</li>
+          <li><strong>混合搜尋解決專有名詞盲點</strong>：純向量搜尋有時會混淆「<span class="inline-code">X2</span> 磁簧開關」與「<span class="inline-code">X4</span> 磁簧開關」這類語意很像但編號不同的查詢；加入 <strong>BM25 關鍵字搜尋 + RRF 融合排序</strong>才能精準命中。</li>
+          <li><strong>人機閉環更新知識庫</strong>：技師修好後點擊「確認根因與處置有效」，該筆工單經審核去識別化後可增量寫入 RAG 索引，讓系統越用越懂這台機台！</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-analogy">
+          <strong>🏠 生活／實務小比喻</strong>
+          RAG 助理就像一位「永遠開書考、且必附頁碼的助教」：他不會憑印象瞎猜螺絲要轉幾圈，而是先把官方檢修手冊翻到那一頁，再用最白話的方式唸給你聽。
+        </div>
+        <div class="callout-warning">
+          <strong>⚠️ 常見錯誤／風險警示</strong>
+          絕不可在沒有安全護欄的情況下，直接讓 LLM 自己「推測」拆解氣壓接頭的步驟而不提醒<strong>先關閉氣源並洩壓</strong>！高風險操作提示必須放在固定模板中強制置頂。
+        </div>
+      </div>
+    </article>
+
+    <!-- Mapping Matrix Table -->
+    <section class="section-card" id="matrix">
+      <div class="section-heading">
+        <h2>📊 章節對照總表：一眼看清單元一～單元六如何完整串聯</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>階段</th>
+              <th>對應課程單元與章節</th>
+              <th>第一站落地功能</th>
+              <th>關鍵輸入 → 輸出</th>
+              <th>安全防呆／驗收指標</th>
+              <th>課程直達</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 問題定義</strong></td>
+              <td>單元一：AI 基礎理論<br /><span style="color:var(--text-muted);font-size:0.8rem;">弱 AI 定位、學習範式、資料品質</span></td>
+              <td>界定 PLC 硬控 vs AI 旁路監診範圍</td>
+              <td>I/O 點位與故障表 → AI 導入規格書</td>
+              <td>唯讀通訊、不取代 EMG 急停</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit1">前往單元一 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>② 感知應用</strong></td>
+              <td>單元二：產業常見的 AI 應用功能<br /><span style="color:var(--text-muted);font-size:0.8rem;">異常偵測、智慧製造感測監控</span></td>
+              <td>擷取 I/O 切換時間、氣壓與馬達電流</td>
+              <td>PLC/感測串流 → 標準化 JSON 循環日誌</td>
+              <td>採樣頻率 10~20ms、異常封包標記</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit2">前往單元二 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>③ 安全治理</strong></td>
+              <td>單元三：負責任的 AI 應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">可靠安全、透明解釋、公平問責</span></td>
+              <td>設定黃燈預警門檻與人工複核機制</td>
+              <td>風險矩陣 → 人機協作與稽核規範</td>
+              <td>Fail-Safe 失效安全、避免誤報疲勞</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit3">前往單元三 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>④ 特徵驗證</strong></td>
+              <td>單元四：機器學習技術理論與案例<br /><span style="color:var(--text-muted);font-size:0.8rem;">清洗、標準化、特徵工程、驗證</span></td>
+              <td>萃取行程耗時/抖動次數並防過擬合</td>
+              <td>循環日誌 → 標準化特徵矩陣與基線</td>
+              <td>滑動視窗時序驗證、防資料洩漏</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit4">前往單元四 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>⑤ 鑑別診斷</strong></td>
+              <td>單元五：鑑別式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">LSTM 時序辨識、Precision/Recall/F1</span></td>
+              <td>預測異常前兆並分類 5 種常見根因</td>
+              <td>連續 20 循環張量 → 異常類別與機率</td>
+              <td>Recall 優先、F1 評估、漂移監控</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit5">前往單元五 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>⑥ 檢修助理</strong></td>
+              <td>單元六：生成式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">關鍵片語、Hybrid Search、RAG</span></td>
+              <td>依診斷結果自動檢索 SOP 與產生工單</td>
+              <td>診斷 JSON + 提問 → 附出處檢修步驟</td>
+              <td>強制引述來源、置頂斷氣洩壓提醒</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit6">前往單元六 ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Summary & Takeaways -->
+    <section class="section-card">
+      <div class="section-heading">
+        <h2>🏁 實例總結：機電整合丙級學員帶走的 3 個核心觀念</h2>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>1️⃣ 先保安全，再談智慧</h3>
+          <p style="font-size:0.89rem;">PLC 負責「一定不能錯的順序與急停」，AI 負責「幫忙提早發現慢慢變差的地方」。兩者各司其職，才是真正能落地的工業 AI。</p>
+        </div>
+        <div class="compare-box">
+          <h3>2️⃣ 鑑別式抓異常，生成式給建議</h3>
+          <p style="font-size:0.89rem;">不要把所有問題都丟給大型語言模型（LLM）硬猜數值！先用 LSTM/分類器穩健辨識時序異常，再交給 RAG 翻譯成白話檢修指南。</p>
+        </div>
+        <div class="compare-box is-after">
+          <h3>3️⃣ 閉環資料讓機台越用越聰明</h3>
+          <p style="font-size:0.89rem;">每次技師修好第一站並確認「真實故障 vs 誤報」，同時強化了單元四/五的標註資料，也擴充了單元六的檢修知識庫。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Real Exam Questions -->
+    <section class="section-card" id="exam-links">
+      <div class="section-heading">
+        <h2>🎯 相關考古題直達（已實查題幹・100% 切題）</h2>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
+        以下 12 題皆已直接核對 <span class="inline-code">questions_data.js</span> 題庫真實存在，點擊膠囊即可直接跳轉至對應考題解析：
+      </p>
+      <div class="exam-grid">
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元一 · 學習範式</span>
+            <a class="exam-pill" href="index.html?subj=primary_115_1_1&qid=43">初級 115-1-1 Q43 ↗</a>
+          </div>
+          <div class="exam-q-title">辨析監督式、非監督式、半監督式與強化式學習的差異</div>
+          <div class="exam-q-reason">對應階段①：判斷故障樣本稀缺時如何選擇學習模式</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元一／二 · 資料清洗</span>
+            <a class="exam-pill" href="index.html?subj=115_1_1&qid=38">115-1-1 Q38 ↗</a>
+          </div>
+          <div class="exam-q-title">工廠 IoT 感測器出現 999°C 極端離群值的資料清洗策略</div>
+          <div class="exam-q-reason">對應階段①②：排除通訊錯誤造成的假異常數值</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元二／四 · 時序日誌</span>
+            <a class="exam-pill" href="index.html?subj=114_2_1&qid=27">114-2-1 Q27 ↗</a>
+          </div>
+          <div class="exam-q-title">半結構化 JSON 系統日誌巢狀欄位展開與時間窗口特徵萃取</div>
+          <div class="exam-q-reason">對應階段②④：將 PLC 循環日誌轉為故障預測特徵</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元三 · 漏檢權衡</span>
+            <a class="exam-pill" href="index.html?subj=primary_115_4_1&qid=50">初級 115-4-1 Q50 ↗</a>
+          </div>
+          <div class="exam-q-title">異常漏檢遠比誤報嚴重時，如何安排人工複核優先序</div>
+          <div class="exam-q-reason">對應階段③：人機協作與安全優先的告警複核設計</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元三 · 可解釋性</span>
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=14">114-2-3 Q14 ↗</a>
+          </div>
+          <div class="exam-q-title">哪一種 AI 應用情境中模型的可解釋性（Explainability）最關鍵</div>
+          <div class="exam-q-reason">對應階段③：高風險診斷需提供依據而非黑箱機率</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元四 · 特徵工程</span>
+            <a class="exam-pill" href="index.html?subj=114_2_1&qid=28">114-2-1 Q28 ↗</a>
+          </div>
+          <div class="exam-q-title">連續型特徵標準化與類別型特徵編碼之特徵工程最佳實務</div>
+          <div class="exam-q-reason">對應階段④：同時處理行程時間/氣壓與工站模式特徵</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元四 · 時序驗證</span>
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=29">114-2-3 Q29 ↗</a>
+          </div>
+          <div class="exam-q-title">工業設備故障預測採用時間序列交叉驗證／滑動視窗驗證</div>
+          <div class="exam-q-reason">對應階段④：因應設備工況變化並避免資料洩漏</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元四／五 · 訓練穩定</span>
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=12">114-2-3 Q12 ↗</a>
+          </div>
+          <div class="exam-q-title">設備故障預測 DNN 訓練收斂不穩定與過擬合：調整學習率</div>
+          <div class="exam-q-reason">對應階段⑤：優化感測器異常模型訓練收斂品質</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元五 · 時序模型</span>
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=7">114-2-3 Q7 ↗</a>
+          </div>
+          <div class="exam-q-title">長短期記憶網路（LSTM）最適合處理的時序趨勢預測應用</div>
+          <div class="exam-q-reason">對應階段⑤：理解為何用 LSTM 分析連續循環訊號</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元五 · 評估指標</span>
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=16">114-2-3 Q16 ↗</a>
+          </div>
+          <div class="exam-q-title">二元分類 Precision=0.8、Recall=0.6 計算 F1 分數（0.686）</div>
+          <div class="exam-q-reason">對應階段⑤：量化平衡漏檢與誤報的調和平均指標</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元六 · RAG 挑戰</span>
+            <a class="exam-pill" href="index.html?subj=114_2_1&qid=17">114-2-1 Q17 ↗</a>
+          </div>
+          <div class="exam-q-title">RAG 檢索階段關鍵挑戰：避免語意相似但與查詢意圖無實質關聯</div>
+          <div class="exam-q-reason">對應階段⑥：確保檢修手冊段落精準對應實際故障</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元六 · 混合搜尋</span>
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=22">115-1-3 Q22 ↗</a>
+          </div>
+          <div class="exam-q-title">RAG 採用 Hybrid Search（向量搜尋＋BM25＋RRF 融合排序）</div>
+          <div class="exam-q-reason">對應階段⑥：精準命中 X2/X4 等接點編號與專有名詞</div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>
+        本頁為「AI 應用規劃師（中級）× 機電整合丙級」端到端教學實例 ·
+        <a href="ai_course.html">返回 AI 核心課程總覽</a> ·
+        <a href="index.html">返回考古題首頁</a> ·
+        下一站：<a href="case_mecha_2.html">🤖 機電丙級 2：材質分揀 AI 智慧升級 →</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ai_course_theme";
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+      const mermaidEl = document.getElementById("main-mermaid");
+      const originalMermaidDef = mermaidEl ? mermaidEl.textContent.trim() : "";
+
+      function getInitialTheme() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === "dark" || saved === "light") return saved;
+        } catch (e) {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      function updateThemeButton(theme) {
+        if (!iconEl || !labelEl) return;
+        if (theme === "dark") {
+          iconEl.textContent = "☀️";
+          labelEl.textContent = "淺色模式";
+        } else {
+          iconEl.textContent = "🌙";
+          labelEl.textContent = "深色模式";
+        }
+      }
+
+      async function renderMermaid(theme) {
+        if (!mermaidEl || typeof mermaid === "undefined") return;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: theme === "dark" ? "dark" : "default",
+          securityLevel: "strict",
+          flowchart: {
+            useMaxWidth: true,
+            htmlLabels: false,
+            curve: "basis"
+          }
+        });
+        try {
+          const renderId = "mecha1-arch-" + Date.now();
+          const { svg } = await mermaid.render(renderId, originalMermaidDef);
+          mermaidEl.innerHTML = svg;
+          mermaidEl.removeAttribute("data-processed");
+        } catch (err) {
+          console.error("Mermaid render error:", err);
+        }
+      }
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        updateThemeButton(theme);
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch (e) {}
+        renderMermaid(theme);
+      }
+
+      const initialTheme = getInitialTheme();
+      applyTheme(initialTheme);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

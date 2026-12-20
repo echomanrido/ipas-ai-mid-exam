@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師 — 全單元貫通實戰教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --life-accent: #059669;
+      --life-soft: #ecfdf5;
+      --life-border: #a7f3d0;
+      --life-text: #065f46;
+      --analogy-bg: #f0fdf4;
+      --analogy-border: #bbf7d0;
+      --analogy-text: #166534;
+      --warning-bg: #fef2f2;
+      --warning-border: #fecaca;
+      --warning-text: #991b1b;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1e40af;
+      --exam-bg: #fffbeb;
+      --exam-border: #fde68a;
+      --exam-text: #92400e;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --header-h: 62px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #263348;
+      --bg-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --accent-text: #fcd34d;
+      --life-accent: #34d399;
+      --life-soft: rgba(16, 185, 129, 0.16);
+      --life-border: rgba(52, 211, 153, 0.35);
+      --life-text: #6ee7b7;
+      --analogy-bg: rgba(22, 101, 52, 0.22);
+      --analogy-border: rgba(74, 222, 128, 0.35);
+      --analogy-text: #86efac;
+      --warning-bg: rgba(153, 27, 27, 0.22);
+      --warning-border: rgba(248, 113, 113, 0.38);
+      --warning-text: #fca5a5;
+      --info-bg: rgba(30, 64, 175, 0.24);
+      --info-border: rgba(96, 165, 250, 0.35);
+      --info-text: #93c5fd;
+      --exam-bg: rgba(217, 119, 6, 0.14);
+      --exam-border: rgba(251, 191, 36, 0.35);
+      --exam-text: #fcd34d;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Sticky Top Chrome */
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.18);
+    }
+
+    .app-header {
+      min-height: var(--header-h);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .btn-home-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-home-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: var(--life-soft);
+      color: var(--life-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--life-border);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sub-nav Strip */
+    .sub-nav-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.46rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-nav-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 0.15rem;
+    }
+
+    .sub-nav-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sub-nav-link.sub-nav-case-life {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-life:hover {
+      border-color: #10b981;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-life:hover {
+      color: #6ee7b7;
+    }
+
+    .sub-nav-link.sub-nav-case-ind {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-ind:hover {
+      border-color: #0284c7;
+      color: #0369a1;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-ind:hover {
+      color: #7dd3fc;
+    }
+
+    .sub-nav-link.sub-nav-case-mecha {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-mecha:hover {
+      border-color: #d97706;
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-mecha:hover {
+      color: #fcd34d;
+    }
+
+    .sub-nav-link.active {
+      background: var(--life-accent) !important;
+      border-color: var(--life-accent) !important;
+      color: #ffffff !important;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.32);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.active {
+      color: #022c22 !important;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--life-soft) 100%);
+      border: 1px solid var(--life-border);
+      border-radius: 20px;
+      padding: 2rem 2rem 1.65rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--life-text);
+      background: var(--bg-card);
+      border: 1px solid var(--life-border);
+      padding: 0.25rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 860px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc strong {
+      color: var(--text-main);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--life-border);
+    }
+
+    .jump-pill {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--life-accent);
+      color: var(--life-accent);
+      transform: translateY(-1px);
+    }
+
+    /* Generic Section Card */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.6rem 1.7rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.6rem;
+      scroll-margin-top: 124px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Mermaid Wrapper */
+    .mermaid-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .mermaid-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .mermaid-note {
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .mermaid-fallback {
+      text-align: left;
+      padding: 1rem;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 10px;
+      color: var(--warning-text);
+      font-size: 0.85rem;
+    }
+
+    .mermaid-fallback pre {
+      margin-top: 0.5rem;
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    /* Stage Cards */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 6px solid var(--life-accent);
+      border-radius: 16px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.35rem;
+      scroll-margin-top: 124px;
+    }
+
+    .stage-card[data-unit="unit1"] { border-left-color: #6366f1; }
+    .stage-card[data-unit="unit2"] { border-left-color: #0ea5e9; }
+    .stage-card[data-unit="unit3"] { border-left-color: #10b981; }
+    .stage-card[data-unit="unit4"] { border-left-color: #f59e0b; }
+    .stage-card[data-unit="unit5"] { border-left-color: #ec4899; }
+    .stage-card[data-unit="unit6"] { border-left-color: #8b5cf6; }
+
+    .stage-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .stage-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.22rem 0.68rem;
+      border-radius: 8px;
+      background: var(--code-bg);
+      color: #f8fafc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stage-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .chapter-badge-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.82rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .chapter-badge-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    html[data-theme="dark"] .chapter-badge-link:hover {
+      color: #0f172a;
+    }
+
+    .stage-body-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    /* IPO Grid */
+    .ipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .ipo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ipo-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .ipo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .ipo-in .ipo-tag { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+    .ipo-proc .ipo-tag { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--exam-border); }
+    .ipo-out .ipo-tag { background: var(--life-soft); color: var(--life-text); border: 1px solid var(--life-border); }
+
+    .ipo-box p {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Tech List */
+    .tech-block {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tech-block h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--info-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .tech-block ul {
+      padding-left: 1.2rem;
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    .tech-block li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      .callout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .callout-box {
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+    }
+
+    .callout-box h4 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .analogy-box {
+      background: var(--analogy-bg);
+      border: 1px solid var(--analogy-border);
+      color: var(--analogy-text);
+    }
+
+    .warning-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .analogy-box p, .warning-box p {
+      color: var(--text-main);
+    }
+
+    /* Sample Output Card */
+    .code-snippet {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin-bottom: 0.95rem;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* Mapping Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.mapping-table th,
+    table.mapping-table td {
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.mapping-table thead th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    table.mapping-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .table-unit-link {
+      text-decoration: none;
+      color: var(--accent-text);
+      font-weight: 700;
+      border-bottom: 1px dashed var(--accent);
+    }
+
+    .table-unit-link:hover {
+      color: var(--accent);
+    }
+
+    /* Takeaway Box */
+    .takeaway-box {
+      background: var(--exam-bg);
+      border: 1px solid var(--exam-border);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .takeaway-box h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--exam-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .takeaway-box ul {
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .takeaway-box li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Exam Cards */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .exam-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .exam-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .exam-source {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--exam-text);
+      background: var(--exam-bg);
+      border: 1px solid var(--exam-border);
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .exam-unit-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .exam-q {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .exam-ans {
+      font-size: 0.8rem;
+      color: var(--life-text);
+      background: var(--life-soft);
+      border: 1px solid var(--life-border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      line-height: 1.5;
+    }
+
+    .exam-link-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: opacity 0.15s ease;
+    }
+
+    html[data-theme="dark"] .exam-link-btn {
+      color: #0f172a;
+    }
+
+    .exam-link-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      padding: 0.34rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .footer-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header + Sub-nav -->
+  <div class="top-chrome">
+    <header class="app-header">
+      <div class="header-left">
+        <a href="index.html" class="btn-home-link">🏠 考古題首頁</a>
+        <a href="ai_course.html" class="btn-home-link">🎓 課程總覽</a>
+        <div class="brand-title">
+          <span>✈️ 個人智慧旅遊與多語行程規劃師</span>
+          <span class="brand-badge">生活實例 2・全單元貫通</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換淺色或深色主題">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="sub-nav-strip" aria-label="六大實例網頁快速切換">
+      <span class="sub-nav-label">🎯 六大貫通實例：</span>
+      <a href="case_life_1.html" class="sub-nav-link sub-nav-case-life">🏠 生活實例 1：智慧家庭節能管家</a>
+      <a href="case_life_2.html" class="sub-nav-link sub-nav-case-life active" aria-current="page">✈️ 生活實例 2：智慧多語旅遊規劃師</a>
+      <a href="case_ind_1.html" class="sub-nav-link sub-nav-case-ind">🏭 工業實例 1：AOI 瑕疵檢測與良率改善</a>
+      <a href="case_ind_2.html" class="sub-nav-link sub-nav-case-ind">⚙️ 工業實例 2：馬達預測性維護與派工</a>
+      <a href="case_mecha_1.html" class="sub-nav-link sub-nav-case-mecha">🔧 機電丙級 1：順序控制與異常診斷</a>
+      <a href="case_mecha_2.html" class="sub-nav-link sub-nav-case-mecha">🤖 機電丙級 2：材質分揀 AI 智慧升級</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-eyebrow">📌 端到端實戰教學｜從 5 天 4 夜東京自由行看懂 AI 全六大單元</div>
+      <h1 class="hero-title">個人智慧旅遊與多語行程規劃師</h1>
+      <p class="hero-desc">
+        規劃出國自由行常同時面臨<strong>語言隔閡（日文菜單與路標看不懂）、資訊過載（網紅評論真偽難辨）、行程變動（天氣與班次即時更新）與個資風險（護照／訂位代號外洩）</strong>。本實例用一套「智慧旅遊小幫手」架構，帶你從頭到尾走過經濟部產業發展署公版教材的<strong>單元一～單元六</strong>，理解每個 AI 概念在真實生活系統中各司其職的位置。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <div class="kpi-label">貫通課程範圍</div>
+          <div class="kpi-value">單元一 ～ 單元六（全覆蓋）</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">核心應用場景</div>
+          <div class="kpi-value">拍照識菜單・多語翻譯・排行程</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">三重安全防線</div>
+          <div class="kpi-value">個資遮罩・RAG 查證・分級審核</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">實證對應考題</div>
+          <div class="kpi-value">9 題真實考古題直達驗證</div>
+        </div>
+      </div>
+
+      <div class="jump-bar">
+        <a href="#architecture" class="jump-pill">🗺️ 全域架構圖</a>
+        <a href="#stage-1" class="jump-pill">1️⃣ 價值與範式</a>
+        <a href="#stage-2" class="jump-pill">2️⃣ 功能藍圖</a>
+        <a href="#stage-3" class="jump-pill">3️⃣ 隱私與負責任 AI</a>
+        <a href="#stage-4" class="jump-pill">4️⃣ 分群與防洩漏</a>
+        <a href="#stage-5" class="jump-pill">5️⃣ 視覺辨識 OCR</a>
+        <a href="#stage-6" class="jump-pill">6️⃣ 生成・RAG・工具呼叫</a>
+        <a href="#mapping-table" class="jump-pill">📋 章節對照總表</a>
+        <a href="#exam-links" class="jump-pill">📝 相關考古題</a>
+      </div>
+    </section>
+
+    <!-- Section 1: Global Architecture Mermaid -->
+    <section id="architecture" class="section-card">
+      <div class="section-heading">
+        <h2>🗺️ 全域實戰架構圖（End-to-End Pipeline）</h2>
+        <span class="section-subtitle">資料由左至右流動：先定義價值與合規邊界，再進入機器學習、視覺辨識與生成式代理</span>
+      </div>
+      <div class="mermaid-wrap">
+        <div id="mermaid-canvas" class="mermaid-target"></div>
+        <p class="mermaid-note">
+          💡 <strong>讀圖重點：</strong>真正的 AI 旅遊產品不會「把所有問題丟給單一聊天機器人」。正確做法是將<strong>規則查詢（即時 API）、鑑別式模型（拍照 OCR 與偏好分群）、生成式 LLM（多語翻譯與行程敘述）與負責任 AI 護欄（個資遮罩、RAG 查證、人工分級審核）</strong>分層串接，並保留旅客回饋迴圈持續優化推薦品質。
+        </p>
+      </div>
+    </section>
+
+    <!-- Stage 1 -->
+    <article id="stage-1" class="stage-card" data-unit="unit1">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 01</span>
+          <h3 class="stage-title">問題定義、AI 價值盤點與 ROI 試算</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit1" class="chapter-badge-link">📌 使用章節：單元一 — 2-1. AI 基礎概論與演進 / 2-2. AI 應用概論</a>
+      </div>
+      <p class="stage-body-text">
+        專案啟動第一步不是挑最貴的大模型，而是先釐清<strong>哪些旅遊任務適合用規則程式（Rule-based）、哪些才需要弱人工智慧（ANI）</strong>，同時量化導入效益。例如「計算 5 天總預算不超過 4 萬元」或「匯率換算」用傳統程式最準確；而「理解旅客自然語言需求、辨識日文手寫菜單、將長篇評論濃縮成避雷重點」才屬於 AI 的核心強項。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>旅客痛點清單（排行程耗時 8 小時、語言不通、臨時變更交通）、人工多語客服成本（例如每月 600 則訊息、每則 50 元）。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>套用 AI 任務分類矩陣（區分規則計算、預測分類與內容生成）並執行 API Token 成本與系統整合費的 ROI 回收期估算。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>明確的 MVP 範疇定義書（聚焦行程排程、拍照菜單翻譯、即時票務查詢三大高價值功能）與投資回收期目標（如 7 個月回本）。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>人機分工界線：</strong>財務加減、日期跨日計算、票價比較交給確定性程式；語意理解與跨語言生成才交給 AI 模型。</li>
+          <li><strong>成本護欄：</strong>設定每位旅客每日 Token 預算上限與常見問答快取（Cache），避免重複翻譯同一張熱門景點介紹。</li>
+          <li><strong>成功指標先行：</strong>定義「行程規劃時間縮短 70%」、「翻譯誤解回報率 &lt; 2%」而非只看模型技術分數。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>就像開旅行社不會叫「精通八國語言的導遊」整天手算發票金額——算帳交給計算機（傳統程式），接待外國旅客與講解景點故事才交給導遊（AI）。</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>拿大砲打小鳥：</strong>把「兩站地鐵票價查詢」硬塞給 LLM 回答，不僅浪費推論成本與延遲時間，還可能因數字幻覺報錯票價。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 2 -->
+    <article id="stage-2" class="stage-card" data-unit="unit2">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 02</span>
+          <h3 class="stage-title">旅遊應用功能藍圖與多模態管線設計</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit2" class="chapter-badge-link">📌 使用章節：單元二 — 2-1. 電腦視覺 / 2-2. NLP / 2-4. 智慧文件處理 / 2-5. 生成式 AI</a>
+      </div>
+      <p class="stage-body-text">
+        旅遊體驗天生是<strong>多模態（Multimodal）</strong>的：出發前收到 PDF 機票與飯店確認信、旅途中會拍路牌與菜單、搜尋景點時要讀幾百則多語評論、遇到狀況則需要口語對話翻譯。這個階段依照單元二介紹的產業常見 AI 功能，把需求拆解成四條協作管線。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>電子機票 PDF、飯店確認信、手機拍攝的日文菜單與交通告示、多語景點評論文字、旅客即時語音提問。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>智慧文件處理（IDP）抽欄位 → CV 辨識菜單圖文 → NLP 做評論情感分析與意圖分類 → 生成式 AI 產出個人化攻略與多語小卡。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>結構化行程時間軸（含航班、報到時間、訂位碼摘要）、中英日對照菜單卡、景點優缺點情感摘要與緊急對話句庫。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>智慧文件處理（IDP）：</strong>自動從確認信擷取「起飛時間、航廈、行李額度、免費取消期限」，並以行事曆預覽要求旅客確認一次。</li>
+          <li><strong>NLP 情感分析與摘要：</strong>將數百則 Google／社群評論歸納為「排隊時間長」「適合長輩」「刷卡友善」等正負向標籤。</li>
+          <li><strong>跨語言一致性：</strong>將同一份景點專有名詞建立對照詞典（如「浅草寺 = Senso-ji」），避免同一行程裡前後譯名不一。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>就像出國前準備「隨身旅遊助理團隊」：文書祕書幫你整理機票信（IDP）、眼睛幫你翻譯招牌（CV）、情報員幫你過濾評價（NLP）、文案師幫你寫好每日手冊（GenAI）。</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>忽略跨語種效能落差：</strong>英文評論情感分析準確率很高（如 F1 = 0.91），但直接套用到日文或西班牙文反諷語氣評論時，召回率可能驟降，必須分語系驗證！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 3 -->
+    <article id="stage-3" class="stage-card" data-unit="unit3">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 03</span>
+          <h3 class="stage-title">旅客隱私保護與負責任 AI 治理閘道</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit3" class="chapter-badge-link">📌 使用章節：單元三 — 2. 負責任 AI 六大核心原則 / 3. 核心技術工具</a>
+      </div>
+      <p class="stage-body-text">
+        智慧旅遊規劃師會接觸到極度敏感的個人資料：<strong>護照號碼、信用卡資訊、航班訂位代號、即時 GPS 定位與同行家人名單</strong>。依據單元三的負責任 AI 六大核心原則（公平性、可靠性與安全、隱私與安全性、包容性、透明度、當責性），必須在資料送出雲端或發布內容前設立治理閘道。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>旅客對話紀錄、訂位確認信原文、定位軌跡，以及 AI 代理自動生成的景點介紹、入境規定與緊急安全提醒草稿。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>PII 個資掃描與遮罩（Regex + NER）、代碼對照表分離控管、推薦偏差稽核、風險分級內容審核（低風險抽查／高風險發布前人工查證）。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>已去識別化的安全 Prompt（如 <code>[PASSPORT_MASKED]</code>）、附帶「資料來源與更新時間」標示的行程建議、可追蹤的審核稽核日誌。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>隱私去識別化：</strong>只把姓名與會員編號換成代碼還不夠！必須掃描自由對話文字中的電話、住址與護照號並遮罩，且將<strong>代碼對照表分離存放與控管</strong>。</li>
+          <li><strong>公平性與包容性：</strong>監控推薦結果是否過度偏向特定商業贊助景點，並主動提供無障礙坡道、素食、過敏原與親子友善篩選條件。</li>
+          <li><strong>風險分級審核機制（Human-in-the-Loop）：</strong>一般景點趣聞採抽查與異常通報；但<strong>入境簽證規定、醫療緊急提醒、災害避難訊息</strong>必須經官方來源核對與人工審核後才發布。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>就像把機票影本交給代辦前，先用黑筆塗掉身分證字號與卡號（去識別化），而且對照本鎖在家裡保險箱（分離控管），不能連同資料一起寄出去。</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>假去識別化：</strong>以為把姓名改成 <code>USER_001</code> 就安全了，卻忽略對話裡寫了「我住在台北市信義區某號、明天飛 JL098」，交叉比對依然能還原真實身分！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 4 -->
+    <article id="stage-4" class="stage-card" data-unit="unit4">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 04</span>
+          <h3 class="stage-title">旅客偏好分群、特徵工程與防資料洩漏評估</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit4" class="chapter-badge-link">📌 使用章節：單元四 — 機器學習三大類型 / 監督式與非監督式 / 特徵工程</a>
+      </div>
+      <p class="stage-body-text">
+        同樣去東京 5 天，大學生特種兵行程與帶長輩親子團的節奏截然不同。這個階段運用單元四的機器學習方法：先以<strong>非監督式學習</strong>將歷史旅遊行為分群，搭配<strong>監督式學習</strong>預測景點熱門擁擠度與訂單取消風險，同時做好特徵工程與嚴謹的驗證集切分。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>去識別化旅客偏好（預算區間、每日步行上限、飲食禁忌、歷史收藏景點）與外部環境特徵（星期、季節、節慶、天氣預報）。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>非監督式分群（K-Means / DBSCAN）建立「藝文慢遊／美食購物／親子放電」群組；監督式模型（XGBoost / 羅吉斯迴歸）預測擁擠度與取消機率。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>Top-K 個人化景點候選清單（含距離權重、預算適配分數與預期排隊等級），供後續生成式排程使用。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>高基數特徵防爆：</strong>全球數萬個景點若直接做 One-Hot Encoding 會導致維度爆炸；改用嵌入向量（Embedding）或類別群組編碼（如「博物館」「拉麵店」）。</li>
+          <li><strong>解決冷啟動（Cold Start）：</strong>新用戶沒有歷史紀錄時，透過 3 題快速問答（預算／體力／必去主題）映射到最接近的旅客群集。</li>
+          <li><strong>嚴防資料洩漏（Data Leakage）：</strong>預測旅客取消或偏好時，同一位旅客有多筆歷史訂單；<strong>必須依「旅客 ID」分組切出獨立測試集（GroupKFold）</strong>，且測試集只在最後評估一次！</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>分群就像旅行社先把客群分為「衝刺血拚組、溫泉慢活組、親子放電組」；而依旅客分組驗證就像模擬考題目不能先給同一個考生背過，否則考高分也只是假象。</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>隨機切分訂單 + 反覆調參看測試集：</strong>同一旅客的相似訂單同時落入訓練集與測試集，會讓離線測試分數虛高，一上線面對新旅客時準確率立刻崩跌！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 5 -->
+    <article id="stage-5" class="stage-card" data-unit="unit5">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 05</span>
+          <h3 class="stage-title">實景菜單／路標辨識與多任務視覺引擎（鑑別式 AI）</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit5" class="chapter-badge-link">📌 使用章節：單元五 — 卷積神經網路 (CNN) / 物件偵測 / 電腦視覺服務</a>
+      </div>
+      <p class="stage-body-text">
+        旅途中最常見的即時需求是「舉起手機拍一張日文居酒屋菜單、車站發車看板或藥妝店說明書」。這裡由<strong>鑑別式 AI（電腦視覺）</strong>負責把像素陣列精準轉譯成結構化資訊，並透過門檻判定避免錯誤辨識誤導飲食過敏者。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>手機實拍 RGB 彩色影像（可能含斜拍、反光、直排日文書法字體、手寫價格標籤）。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>卷積神經網路（CNN）與物件偵測定位文字框 → OCR 光學字元辨識 → 同時執行菜名分類與實體抽取（價格、辣度、牛肉／甲殼類等過敏原）。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>雙語對照菜單項目清單（含信心分數 Confidence、換算台幣價格與高風險過敏原醒目標示）。</p>
+        </div>
+      </div>
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>影像前處理：</strong>自動進行透視校正（Perspective Correction）、去反光與對比度增強，顯著提升斜拍菜單與反光玻璃看板的 OCR 辨識率。</li>
+          <li><strong>低信心度攔截：</strong>若菜名或過敏原關鍵字辨識信心值低於門檻（例如 <code>&lt; 0.80</code>），介面以橘色框標示「建議重新拍攝確認或向店員核對」，絕不瞎猜。</li>
+          <li><strong>多任務權重平衡：</strong>當單一模型同時訓練「文字區塊分類」與「命名實體辨識（NER）」時，須調整損失函數（Loss Function）權重，防止任務間互相競爭拉低準確率。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>CNN 的卷積濾鏡就像你拿放大鏡從左到右掃描菜單，先認出筆畫邊緣與價錢符號（¥），再組合成「唐揚雞 680 日圓」，看不清楚的地方會特別圈起來叫店員再確認。</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>把模糊影像硬翻成肯定答案：</strong>將手寫「豚（豬肉）」誤辨識成「鶏（雞肉）」卻未顯示信心警告，對於宗教禁忌或嚴重食物過敏旅客會造成真實的人身風險！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stage 6 -->
+    <article id="stage-6" class="stage-card" data-unit="unit6">
+      <div class="stage-header">
+        <div class="stage-title-group">
+          <span class="stage-num">STAGE 06</span>
+          <h3 class="stage-title">多語行程生成、RAG 知識查證與工具呼叫代理（生成式 AI）</h3>
+        </div>
+        <a href="ai_course.html?chapter=unit6" class="chapter-badge-link">📌 使用章節：單元六 — Transformer 注意力機制 / LLM 基礎 / 提示工程與應用</a>
+      </div>
+      <p class="stage-body-text">
+        最後一步由<strong>生成式 AI（LLM）</strong>整合前面所有成果：運用 Transformer 自注意力機制（Self-Attention）精準掌握長距離語境進行多語翻譯，透過 <strong>RAG（檢索增強生成）</strong>查證最新景點營業資訊，再搭配 <strong>Tool Calling（工具呼叫）</strong>即時取得天氣、航班座位與票價，並以結構化提示詞輸出可直接執行的每日行程表。
+      </p>
+      <div class="ipo-grid">
+        <div class="ipo-box ipo-in">
+          <span class="ipo-tag">INPUT 輸入</span>
+          <p>去識別化旅客需求、Stage 4 候選景點分數、Stage 5 辨識文字、RAG 官方知識庫片段、即時天氣與航班 API 回傳 JSON。</p>
+        </div>
+        <div class="ipo-box ipo-proc">
+          <span class="ipo-tag">PROCESS 處理</span>
+          <p>意圖判斷 → 觸發 Tool Calling 查即時數據 → RAG 語意檢索 + 重排序（Rerank）確保相關性 → 結構化 System Prompt 制約輸出格式與語氣。</p>
+        </div>
+        <div class="ipo-box ipo-out">
+          <span class="ipo-tag">OUTPUT 輸出</span>
+          <p>包含時間、交通轉乘、雨天備案與附引用來源的 5 日行程表（JSON／卡片介面），以及可播放的禮貌日文點餐／問路語音小卡。</p>
+        </div>
+      </div>
+
+      <div class="code-snippet">
+// 結構化行程輸出範例（Prompt 要求輸出固定 JSON Schema 以便 App 渲染卡片）
+{
+  "day": 2,
+  "theme": "淺草・隅田川慢遊（雨天備案已就緒）",
+  "weather_source": "tool_call:weather_api (2026-04-12 08:00 更新，降雨機率 20%)",
+  "stops": [
+    {
+      "time": "09:30 - 11:00",
+      "place": "淺草寺 (Senso-ji)",
+      "crowd_level": "中（ML 預測分數 0.58）",
+      "verified_source": "RAG: 官方觀光局頁面｜開放時間 06:00-17:00",
+      "phrase_card": "すみません、写真を撮っていただけますか？(請問可以幫我們拍照嗎？)"
+    }
+  ],
+  "disclaimer": "班次與營業資訊以現場公告為準；點擊景點可開啟官方來源連結"
+}</div>
+
+      <div class="tech-block">
+        <h4>🛠️ 具體技術與防呆設計</h4>
+        <ul>
+          <li><strong>RAG 檢索階段防呆：</strong>結合「向量語意搜尋 + 關鍵字混合檢索 + Rerank」，避免檢索出「語意看起來很像、但其實是別的城市或已歇業門市」的誤導資料。</li>
+          <li><strong>Tool Calling 即時同步：</strong>凡涉及天氣、航班座位、即時匯率與動態票價等持續變動資訊，禁止 LLM 憑記憶回答，強制透過外部 API 工具呼叫取回最新數據。</li>
+          <li><strong>幻覺壓制參數：</strong>排行程與查證時刻表時將 <code>Temperature</code> 調低（如 <code>0.1–0.3</code>），並強制每個景點標註引用來源；查無資料時坦白回覆「無法確認，請以官方公告為準」。</li>
+        </ul>
+      </div>
+      <div class="callout-grid">
+        <div class="callout-box analogy-box">
+          <h4>💡 生活小比喻</h4>
+          <p>單純的 LLM 像憑記憶寫遊記的部落客（偶爾會記錯公休日）；加上 <strong>RAG</strong> 就像帶了一疊官方最新旅遊手冊邊查邊寫；加上 <strong>Tool Calling</strong> 則像他還會即時打電話問航空公司今天有沒有延誤！</p>
+        </div>
+        <div class="callout-box warning-box">
+          <h4>⚠️ 常見錯誤／風險警示</h4>
+          <p><strong>把生成式模型當即時資料庫：</strong>未接 RAG 與工具呼叫就問「明天這班新幹線還有空位嗎？」或「這家拉麵禮拜三有開嗎？」，模型極可能用流暢自信的語氣編造錯誤資訊，導致旅客白跑一趟！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section 3: Chapter Mapping Summary Table -->
+    <section id="mapping-table" class="section-card">
+      <div class="section-heading">
+        <h2>📋 六大單元 × 旅遊實戰章節對照總表</h2>
+        <span class="section-subtitle">點擊「對應單元章節」可直接跳回 ai_course.html 複習該單元完整投影片</span>
+      </div>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>階段</th>
+              <th>旅遊規劃師實戰任務</th>
+              <th>對應單元與具體章節（可點擊）</th>
+              <th>核心 AI 技術</th>
+              <th>關鍵防呆／檢核指標</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>階段 1</strong></td>
+              <td>問題定義與 ROI 盤點</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit1">單元一：2-1 AI 基礎概論 / 2-2 AI 應用概論</a></td>
+              <td>弱人工智慧 (ANI)、規則 vs AI 分工、ROI 評估</td>
+              <td>Token 預算上限、7 個月成本回收期</td>
+            </tr>
+            <tr>
+              <td><strong>階段 2</strong></td>
+              <td>多模態功能藍圖拆解</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit2">單元二：2-1 CV / 2-2 NLP / 2-4 IDP / 2-5 GenAI</a></td>
+              <td>IDP 抽確認信、情感分析、專有名詞統一</td>
+              <td>跨語種 F1-score 分語系驗證</td>
+            </tr>
+            <tr>
+              <td><strong>階段 3</strong></td>
+              <td>隱私保護與內容治理</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit3">單元三：2. 負責任 AI 六大原則 / 3. 核心工具</a></td>
+              <td>PII 個資遮罩、分離對照表、分級人工審核</td>
+              <td>高風險入境／緊急訊息 100% 發布前查證</td>
+            </tr>
+            <tr>
+              <td><strong>階段 4</strong></td>
+              <td>旅客分群與擁擠度預測</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit4">單元四：機器學習三大類型 / 特徵工程</a></td>
+              <td>K-Means 分群、監督式預測、Embedding</td>
+              <td>依旅客 ID 分組交叉驗證（防資料洩漏）</td>
+            </tr>
+            <tr>
+              <td><strong>階段 5</strong></td>
+              <td>菜單與路標拍照辨識</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit5">單元五：CNN / 物件偵測 / 電腦視覺服務</a></td>
+              <td>透視校正、OCR 文字辨識、多任務 NER</td>
+              <td>信心分數 &lt; 0.80 警示重拍、損失權重平衡</td>
+            </tr>
+            <tr>
+              <td><strong>階段 6</strong></td>
+              <td>多語翻譯・行程生成・即時查詢</td>
+              <td><a class="table-unit-link" href="ai_course.html?chapter=unit6">單元六：Transformer 注意力 / LLM / 提示工程</a></td>
+              <td>Self-Attention、RAG 混合檢索、Tool Calling</td>
+              <td>低 Temperature、引用來源連結、查無資料拒答</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Summary & Verified Past Exam Links -->
+    <section id="exam-links" class="section-card">
+      <div class="section-heading">
+        <h2>📝 實例總結與相關考古題直達（已實查驗證）</h2>
+        <span class="section-subtitle">每一題皆來自 questions_data.js 真實題庫，點擊按鈕即可直達原題與詳解</span>
+      </div>
+
+      <div class="takeaway-box">
+        <h3>🎯 如果這個實例只記住三句話</h3>
+        <ul>
+          <li><strong>先分工再選模型：</strong>能用確定性 API 算的（票價、匯率、即時航班）交給程式與 Tool Calling；語意理解、影像轉譯與多語潤飾才交給 AI。</li>
+          <li><strong>先設護欄再上線：</strong>送往雲端前必做「完整個資遮罩與對照表分離控管」，高風險資訊（入境規定、緊急提醒、飲食過敏原）必備人工或信心度把關。</li>
+          <li><strong>RAG + 分組驗證缺一不可：</strong>對外知識靠 RAG 減少幻覺，對內模型靠依旅客分組的交叉驗證防止測試分數虛高。</li>
+        </ul>
+      </div>
+
+      <div class="exam-grid">
+        <!-- Q1: primary_115_1_2 #25 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第一次初級・第二科 #25</span>
+              <span class="exam-unit-tag">對應 單元一 / ROI</span>
+            </div>
+            <p class="exam-q">某機構計畫導入生成式 AI 旅遊資訊服務對話系統自動生成多語言對話。每月人工翻譯 600 則（每則 50 元），改用 API 每則 2000 Tokens（0.8 元/1000 Tokens），整合費 20 萬元，ROI 評估為何？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：每月節省成本 29,040 元，系統整合成本約 7 個月回收</div>
+          <a class="exam-link-btn" href="index.html?subj=primary_115_1_2&qid=25">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q2: 114_2_3 #30 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第三科 #30</span>
+              <span class="exam-unit-tag">對應 單元二 / 多語 NLP</span>
+            </div>
+            <p class="exam-q">某情感分析模型在英文資料集 macro F1-score = 0.91，部署於西班牙文資料集時驟降至 0.58，下列哪一項解釋最合理？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：語言轉移造成召回率（Recall）下降，模型無法正確辨識關鍵情緒詞彙</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_3&qid=30">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q3: primary_115_4_1 #16 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第四次初級・第一科 #16</span>
+              <span class="exam-unit-tag">對應 單元三 / 隱私治理</span>
+            </div>
+            <p class="exam-q">含個資的客服紀錄不得離開內網，團隊已將姓名及會員編號改為代碼，但對話文字仍可能包含電話、地址等資訊且代碼對照表同處一空間，正式訓練前應如何處理？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：檢查並遮罩對話中的識別資訊，分離控管對照表後在內網訓練</div>
+          <a class="exam-link-btn" href="index.html?subj=primary_115_4_1&qid=16">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q4: primary_115_4_2 #49 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第四次初級・第二科 #49</span>
+              <span class="exam-unit-tag">對應 單元三 / 風險審核</span>
+            </div>
+            <p class="exam-q">某旅遊平台導入 AI 代理自動產生景點介紹、優惠資訊、入境規定及緊急事件提醒文章。為兼顧發布效率與內容風險，何種審核機制最適當？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：依內容錯誤可能造成的影響分級，入境規定與緊急提醒發布前查證，低風險內容採抽查及異常通報</div>
+          <a class="exam-link-btn" href="index.html?subj=primary_115_4_2&qid=49">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q5: 115_2_1 #38 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第二次中級・第一科 #38</span>
+              <span class="exam-unit-tag">對應 單元四 / 驗證設計</span>
+            </div>
+            <p class="exam-q">某旅遊平台建立訂單取消預測模型（8,000 筆訂單來自 2,000 位旅客），先前隨機 8:2 切分並反覆依測試集調參，結果上線表現明顯下滑。最合理的評估設計為何？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：依旅客切出獨立測試集，其餘資料依旅客分組的交叉驗證選擇超參數，測試集只在最後評估一次</div>
+          <a class="exam-link-btn" href="index.html?subj=115_2_1&qid=38">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q6: 114_2_1 #47 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #47</span>
+              <span class="exam-unit-tag">對應 單元五 / OCR 多任務</span>
+            </div>
+            <p class="exam-q">導入多任務學習架構同時執行 OCR 後文檔分類與命名實體辨識（NER），部署初期發現 NER 準確率提升時分類準確率反而下降，最可能原因為何？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：損失函數（Loss Function）未進行權重平衡，導致任務間競爭</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=47">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q7: 114_2_1 #2 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #2</span>
+              <span class="exam-unit-tag">對應 單元六 / Transformer</span>
+            </div>
+            <p class="exam-q">導入 Transformer 架構開發多語客服系統以提升長篇文件自動翻譯品質，下列何者為該模型能顯著改善翻譯準確度的主要原因？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：透過自注意力機制（Self-Attention Mechanism）捕捉長距離語境依賴關係</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=2">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q8: 114_2_1 #17 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #17</span>
+              <span class="exam-unit-tag">對應 單元六 / RAG</span>
+            </div>
+            <p class="exam-q">建立高效能檢索增強生成（RAG）系統以減少知識過時與幻覺時，下列何者為在「檢索階段」最關鍵的挑戰？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (D)：避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯的情況</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=17">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q9: primary_115_4_2 #19 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第四次初級・第二科 #19</span>
+              <span class="exam-unit-tag">對應 單元六 / Tool Calling</span>
+            </div>
+            <p class="exam-q">某旅遊平台的 AI 客服需查詢最新天氣、航班座位及即時票價等持續變動的資訊，且資料分散於不同外部系統。下列哪一種系統設計最適合？</p>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果</div>
+          <a class="exam-link-btn" href="index.html?subj=primary_115_4_2&qid=19">前往題庫作答與看詳解 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <footer class="page-footer">
+      <div>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師｜AI 應用規劃師（中級）全單元貫通教學</div>
+      <div class="footer-links">
+        <a href="case_life_1.html" class="footer-link">← 上一個實例：智慧家庭節能管家</a>
+        <a href="ai_course.html" class="footer-link">🎓 返回課程總覽</a>
+        <a href="case_ind_1.html" class="footer-link">下一個實例：AOI 瑕疵檢測與良率改善 →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ai_case_theme";
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const mermaidCanvas = document.getElementById("mermaid-canvas");
+
+      const FLOWCHART_DEF = [
+        "flowchart LR",
+        '  U["旅客輸入需求: 語音 / 文字 / 菜單照片 / 確認信PDF"]',
+        '  S1["單元一: AI價值盤點與規則分工 (ANI / ROI試算)"]',
+        '  S2["單元二: 多模態藍圖 (CV + NLP + IDP + GenAI)"]',
+        '  S3["單元三: 負責任AI護欄 (個資遮罩 / 對照表分離)"]',
+        '  S4["單元四: 偏好分群與擁擠度預測 (K-Means / GroupKFold)"]',
+        '  S5["單元五: 鑑別式視覺引擎 (CNN / OCR / 過敏原偵測)"]',
+        '  S6["單元六: 生成式代理 (Self-Attention + RAG + Tool Calling)"]',
+        '  API["即時外部系統: 天氣 / 航班 / 票價 API"]',
+        '  KB["官方景點知識庫: 開放時間 / 入境規定"]',
+        '  GATE{"風險分級審核閘道"}',
+        '  OUT["輸出: 多語行程卡片 / 菜單翻譯 / 語音小卡"]',
+        '  HUMAN["人工查證與官方核對"]',
+        "  U --> S1",
+        "  S1 --> S2",
+        "  S2 --> S3",
+        "  S3 --> S4",
+        "  S3 --> S5",
+        "  S4 --> S6",
+        "  S5 --> S6",
+        "  API <--> S6",
+        "  KB --> S6",
+        "  S6 --> GATE",
+        '  GATE -->|"一般景點與行程建議"| OUT',
+        '  GATE -->|"入境規定與緊急提醒"| HUMAN',
+        "  HUMAN --> OUT",
+        '  OUT -.->|"行程滿意度回饋"| S4'
+      ].join("\n");
+
+      function updateThemeButton(theme) {
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "淺色模式";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "深色模式";
+        }
+      }
+
+      let renderSeq = 0;
+      async function renderDiagram() {
+        if (!mermaidCanvas) return;
+        if (typeof mermaid === "undefined") {
+          mermaidCanvas.innerHTML = "";
+          const box = document.createElement("div");
+          box.className = "mermaid-fallback";
+          const title = document.createElement("strong");
+          title.textContent = "Mermaid 函式庫未載入（目前可能為離線環境），以下為原始流程定義：";
+          const pre = document.createElement("pre");
+          pre.textContent = FLOWCHART_DEF;
+          box.appendChild(title);
+          box.appendChild(pre);
+          mermaidCanvas.appendChild(box);
+          return;
+        }
+
+        const isDark = htmlEl.getAttribute("data-theme") === "dark";
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? "dark" : "default",
+          securityLevel: "loose",
+          flowchart: {
+            useMaxWidth: true,
+            htmlLabels: false,
+            curve: "basis"
+          },
+          themeVariables: {
+            fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif',
+            fontSize: "13px"
+          }
+        });
+
+        try {
+          renderSeq += 1;
+          const id = "travel-ai-flow-" + renderSeq;
+          const result = await mermaid.render(id, FLOWCHART_DEF);
+          mermaidCanvas.innerHTML = result.svg;
+        } catch (err) {
+          mermaidCanvas.innerHTML = "";
+          const box = document.createElement("div");
+          box.className = "mermaid-fallback";
+          const title = document.createElement("strong");
+          title.textContent = "流程圖繪製失敗：" + (err && err.message ? err.message : String(err));
+          const pre = document.createElement("pre");
+          pre.textContent = FLOWCHART_DEF;
+          box.appendChild(title);
+          box.appendChild(pre);
+          mermaidCanvas.appendChild(box);
+        }
+      }
+
+      function applyTheme(theme) {
+        const next = theme === "dark" ? "dark" : "light";
+        htmlEl.setAttribute("data-theme", next);
+        updateThemeButton(next);
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (_) {
+          // ignore storage restrictions
+        }
+        renderDiagram();
+      }
+
+      let initialTheme = "light";
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "dark" || saved === "light") {
+          initialTheme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          initialTheme = "dark";
+        }
+      } catch (_) {
+        initialTheme = "light";
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          const current = htmlEl.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      applyTheme(initialTheme);
+    })();
+  </script>
+</body>
+</html>

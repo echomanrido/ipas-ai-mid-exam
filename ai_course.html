@@ -33,6 +33,8 @@
       --exam-pill-border: #f59e0b;
       --exam-pill-hover-bg: #d97706;
       --exam-pill-hover-text: #ffffff;
+      --exam-reason-text: #78350f;
+      --exam-row-border: rgba(217, 119, 6, 0.16);
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
       --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
@@ -63,6 +65,8 @@
       --exam-pill-border: rgba(251, 191, 36, 0.5);
       --exam-pill-hover-bg: #fbbf24;
       --exam-pill-hover-text: #0f172a;
+      --exam-reason-text: #fde68a;
+      --exam-row-border: rgba(251, 191, 36, 0.18);
       --code-bg: #020617;
       --code-text: #e2e8f0;
       --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
@@ -287,6 +291,86 @@
 
     html[data-theme="dark"] .sub-nav-link.active {
       color: #0f172a;
+    }
+
+    .sub-nav-divider {
+      width: 1px;
+      height: 1.35rem;
+      background: var(--border-color);
+      margin: 0 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .sub-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .sub-nav-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-left: 0.1rem;
+    }
+
+    .sub-nav-link.sub-nav-case {
+      font-size: 0.76rem;
+      padding: 0.24rem 0.65rem;
+      gap: 0.28rem;
+    }
+
+    .sub-nav-link.sub-nav-case-life {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-life:hover {
+      border-color: #10b981;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-life:hover {
+      color: #6ee7b7;
+    }
+
+    .sub-nav-link.sub-nav-case-ind {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-ind:hover {
+      border-color: #0284c7;
+      color: #0369a1;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-ind:hover {
+      color: #7dd3fc;
+    }
+
+    .sub-nav-link.sub-nav-case-mecha {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .sub-nav-link.sub-nav-case-mecha:hover {
+      border-color: #d97706;
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-mecha:hover {
+      color: #fcd34d;
+    }
+
+    @media (max-width: 900px) {
+      .sub-nav-divider {
+        display: none;
+      }
     }
 
     /* Main Layout */
@@ -710,29 +794,56 @@
       background: var(--exam-bg);
       border: 1px solid var(--exam-border);
       border-radius: 12px;
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 0.95rem;
       color: var(--exam-text);
+    }
+
+    .exam-links-card.is-empty {
+      background: var(--bg-subtle);
+      border-color: var(--border-color);
+      color: var(--text-muted);
     }
 
     .exam-links-list {
       display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.42rem;
+    }
+
+    .exam-links-list.compact-pills {
+      flex-direction: row;
       flex-wrap: wrap;
       gap: 0.48rem;
-      margin-top: 0.45rem;
+    }
+
+    .exam-link-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-bottom: 0.36rem;
+      border-bottom: 1px dashed var(--exam-row-border);
+    }
+
+    .exam-link-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .exam-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      padding: 0.3rem 0.72rem;
+      padding: 0.24rem 0.68rem;
       border-radius: 999px;
       background: var(--exam-pill-bg);
       border: 1px solid var(--exam-pill-border);
       color: var(--exam-text);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -742,6 +853,29 @@
       border-color: var(--exam-pill-hover-bg);
       transform: translateY(-1px);
       box-shadow: 0 4px 10px -2px rgba(217, 119, 6, 0.28);
+    }
+
+    .exam-reason {
+      font-size: 0.78rem;
+      line-height: 1.42;
+      color: var(--exam-reason-text);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .exam-empty-note {
+      margin-top: 0.2rem;
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .exam-link-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
     }
 
     /* Comparison table & Code blocks for Capstone */
@@ -1142,10 +1276,26 @@
     </div>
   </header>
 
-  <nav class="sub-nav-strip" aria-label="核心總覽快速切換">
+  <nav class="sub-nav-strip" aria-label="核心總覽與實例教學快速切換">
     <span class="sub-nav-label">📌 核心總覽直達：</span>
     <a href="?chapter=summary" class="sub-nav-link" id="nav-quick-summary" data-chapter="summary">★ 全篇內容總結</a>
     <a href="?chapter=global_architecture" class="sub-nav-link" id="nav-quick-architecture" data-chapter="global_architecture">🗺️ 全域架構圖</a>
+    <span class="sub-nav-divider" aria-hidden="true"></span>
+    <div class="sub-nav-group" role="group" aria-label="生活實例">
+      <span class="sub-nav-group-label">生活：</span>
+      <a href="case_life_1.html" class="sub-nav-link sub-nav-case sub-nav-case-life" title="生活實例 1：智慧家庭節能">🏠 智慧家庭節能</a>
+      <a href="case_life_2.html" class="sub-nav-link sub-nav-case sub-nav-case-life" title="生活實例 2：智慧旅遊規劃">✈️ 智慧旅遊規劃</a>
+    </div>
+    <div class="sub-nav-group" role="group" aria-label="工業實例">
+      <span class="sub-nav-group-label">工業：</span>
+      <a href="case_ind_1.html" class="sub-nav-link sub-nav-case sub-nav-case-ind" title="工業實例 1：AOI 瑕疵檢測">🏭 AOI 瑕疵檢測</a>
+      <a href="case_ind_2.html" class="sub-nav-link sub-nav-case sub-nav-case-ind" title="工業實例 2：馬達預測性維護">⚙️ 馬達預測性維護</a>
+    </div>
+    <div class="sub-nav-group" role="group" aria-label="機電整合丙級實例">
+      <span class="sub-nav-group-label">機電丙級：</span>
+      <a href="case_mecha_1.html" class="sub-nav-link sub-nav-case sub-nav-case-mecha" title="機電丙級 1：順序控制診斷">🔧 順序控制診斷</a>
+      <a href="case_mecha_2.html" class="sub-nav-link sub-nav-case sub-nav-case-mecha" title="機電丙級 2：材質分揀升級">🤖 材質分揀升級</a>
+    </div>
   </nav>
 
   <div class="main-container">
@@ -1708,14 +1858,32 @@
           : null;
         const slideExamLinks = examLinksMap?.[slide.groupKey]?.[slide.indexInGroup]
           ?? examLinksMap?.[slide.groupKey]?.[String(slide.indexInGroup)];
-        if (Array.isArray(slideExamLinks) && slideExamLinks.length > 0) {
+        if (Array.isArray(slideExamLinks)) {
           const validLinks = slideExamLinks.filter(q => q && q.subj != null && q.qid != null && q.label);
           if (validLinks.length > 0) {
+            const hasAnyReason = validLinks.some(q => typeof q.reason === "string" && q.reason.trim().length > 0);
+            const itemsHtml = validLinks.map(q => {
+              const reasonText = typeof q.reason === "string" ? q.reason.trim() : "";
+              const previewText = typeof q.preview === "string" ? q.preview.trim() : "";
+              const tooltipParts = [];
+              if (reasonText) tooltipParts.push(`考點對應：${reasonText}`);
+              if (previewText) tooltipParts.push(previewText);
+              const titleAttr = escapeHtml(tooltipParts.join("\n"));
+              const href = `index.html?subj=${encodeURIComponent(String(q.subj))}&qid=${encodeURIComponent(String(q.qid))}`;
+              const pillHtml = `<a class="exam-pill" href="${href}" target="_blank" rel="noopener noreferrer" title="${titleAttr}">${escapeHtml(q.label)} ↗</a>`;
+              if (!hasAnyReason) return pillHtml;
+              return `<div class="exam-link-row">${pillHtml}${reasonText ? `<span class="exam-reason">${escapeHtml(reasonText)}</span>` : ""}</div>`;
+            }).join("");
             leftHtml += `<div class="exam-links-card" id="exam-links-card">
               <div class="insight-title">🎯 相關歷屆考古題直達</div>
-              <div class="exam-links-list">
-                ${validLinks.map(q => `<a class="exam-pill" href="index.html?subj=${encodeURIComponent(String(q.subj))}&qid=${encodeURIComponent(String(q.qid))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(q.preview || "")}">${escapeHtml(q.label)} ↗</a>`).join("")}
+              <div class="exam-links-list${hasAnyReason ? "" : " compact-pills"}">
+                ${itemsHtml}
               </div>
+            </div>`;
+          } else {
+            leftHtml += `<div class="exam-links-card is-empty" id="exam-links-card">
+              <div class="insight-title">🎯 相關歷屆考古題直達</div>
+              <div class="exam-empty-note">ℹ️ 本頁為導論／背景／架構總覽說明，目前 850 題考古題中尚無直接對應單題。</div>
             </div>`;
           }
         }
