@@ -130,6 +130,7 @@
                             display: flex;
                             flex-direction: column;
                             gap: 3px;
+                            min-width: 0;
                         }
                         .portal-title-row {
                             display: flex;
@@ -163,9 +164,10 @@
                         }
                         .portal-grid {
                             display: grid;
-                            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
                             gap: 1.15rem;
                             width: 100%;
+                            min-width: 0;
                         }
                         .portal-item-link {
                             background: linear-gradient(145deg, rgba(13, 31, 60, 0.88) 0%, rgba(18, 42, 80, 0.92) 100%);
@@ -175,6 +177,9 @@
                             display: flex;
                             align-items: flex-start;
                             gap: 1rem;
+                            min-width: 0;
+                            max-width: 100%;
+                            box-sizing: border-box;
                             text-decoration: none;
                             color: inherit;
                             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -269,7 +274,9 @@
                             display: flex;
                             align-items: center;
                             justify-content: space-between;
+                            gap: 0.5rem;
                             margin-top: 0.2rem;
+                            min-width: 0;
                         }
                         .portal-item-url {
                             font-size: 0.78rem;
@@ -279,6 +286,8 @@
                             overflow: hidden;
                             text-overflow: ellipsis;
                             white-space: nowrap;
+                            min-width: 0;
+                            flex: 1;
                         }
                         .portal-item-link:hover .portal-item-url {
                             color: #7dd3fc;
@@ -296,10 +305,21 @@
                         }
                         @media (max-width: 640px) {
                             .portal-showcase-card {
-                                padding: 1.15rem 1rem;
+                                padding: 1.1rem 0.95rem;
+                                border-radius: 16px;
                             }
                             .portal-grid {
-                                grid-template-columns: 1fr;
+                                grid-template-columns: minmax(0, 1fr);
+                                gap: 0.85rem;
+                            }
+                            .portal-item-link {
+                                padding: 0.95rem 0.9rem;
+                                gap: 0.75rem;
+                            }
+                            .portal-item-icon-box {
+                                width: 42px;
+                                height: 42px;
+                                border-radius: 11px;
                             }
                             .portal-item-top {
                                 flex-direction: column;
@@ -417,17 +437,17 @@
 
                 <!-- AI 核心課程重製投影片教學系統 (主視覺旗艦入口卡片) -->
                 <div class="ai-course-portal-banner" style="width: 100%; margin: 1.25rem 0 1.25rem 0;">
-                    <div style="background: linear-gradient(135deg, #0b192c 0%, #172554 50%, #0f172a 100%); border: 1.5px solid rgba(245, 158, 11, 0.72); border-radius: 20px; padding: 1.5rem 1.75rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.55), 0 0 35px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); color: #f8fafc; position: relative; overflow: hidden;">
+                    <div class="flagship-banner-card" style="background: linear-gradient(135deg, #0b192c 0%, #172554 50%, #0f172a 100%); border: 1.5px solid rgba(245, 158, 11, 0.72); border-radius: 20px; padding: 1.5rem 1.75rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.55), 0 0 35px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); color: #f8fafc; position: relative; overflow: hidden;">
                         <!-- 頂部雙色漸層霓虹光條 (深邃科技藍 × 琥珀金) -->
                         <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #06b6d4, #3b82f6, #f59e0b, #fbbf24);"></div>
 
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">
+                        <div class="flagship-banner-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">
                             <!-- 左側主資訊 -->
-                            <div style="display: flex; align-items: flex-start; gap: 1.25rem; flex: 1; min-width: 300px;">
-                                <div style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #f59e0b, #0284c7); display: flex; align-items: center; justify-content: center; font-size: 1.85rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.42); flex-shrink: 0;">
+                            <div class="flagship-banner-main" style="display: flex; align-items: flex-start; gap: 1.25rem; flex: 1; min-width: 0;">
+                                <div class="flagship-banner-icon" style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #f59e0b, #0284c7); display: flex; align-items: center; justify-content: center; font-size: 1.85rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.42); flex-shrink: 0;">
                                     🎓
                                 </div>
-                                <div>
+                                <div class="flagship-banner-body" style="min-width: 0; flex: 1;">
                                     <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
                                         <h3 style="font-size: 1.35rem; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.01em;">🎓 AI 核心課程重製投影片教學系統</h3>
                                         <span style="background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(251, 191, 36, 0.65); color: #fde68a; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 9999px;">✨ 互動教學旗艦版</span>
@@ -448,11 +468,11 @@
                             </div>
 
                             <!-- 右側直達按鈕 -->
-                            <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-end;">
-                                <a href="ai_course.html" class="btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; font-size: 1rem; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 12px; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.48); border: 1px solid rgba(255, 255, 255, 0.25); transition: all 0.2s ease;">
+                            <div class="flagship-banner-actions" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-end;">
+                                <a href="ai_course.html" class="btn flagship-cta-btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #ffffff; text-decoration: none; font-size: 1rem; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 12px; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.48); border: 1px solid rgba(255, 255, 255, 0.25); transition: all 0.2s ease;">
                                     進入 AI 課程互動投影片 ➔
                                 </a>
-                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end;">
+                                <div class="flagship-banner-subactions" style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end;">
                                     <a href="ai_course.html?chapter=summary" class="btn" style="background: rgba(56, 189, 248, 0.16); color: #e0f2fe; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 0.48rem 0.9rem; border-radius: 10px; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(56, 189, 248, 0.48); transition: all 0.2s ease;">
                                         📊 全篇內容總結 ➔
                                     </a>
@@ -460,7 +480,7 @@
                                         🗺️ 全域架構圖 ➔
                                     </a>
                                 </div>
-                                <span style="font-size: 0.75rem; color: #94a3b8;">支援大綱/詳解切換 • 互動圖表 • 考古題直達</span>
+                                <span class="flagship-actions-hint" style="font-size: 0.75rem; color: #94a3b8;">支援大綱/詳解切換 • 互動圖表 • 考古題直達</span>
                             </div>
                         </div>
 
@@ -470,7 +490,7 @@
                                 <span style="font-size: 0.82rem; font-weight: 800; color: #fde68a; letter-spacing: 0.02em;">🚀 六大獨立實例教學網頁直達</span>
                                 <span style="font-size: 0.74rem; color: #94a3b8;">從生活到工業與機電整合丙級，完整串接 AI 規劃師實戰思維</span>
                             </div>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem;">
+                            <div class="flagship-cases-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem;">
                                 <!-- 生活實例 ×2 -->
                                 <div style="background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 0.65rem 0.75rem; display: flex; flex-direction: column; gap: 0.45rem;">
                                     <span style="font-size: 0.76rem; font-weight: 800; color: #6ee7b7;">🏠 生活實例 ×2</span>
@@ -502,17 +522,17 @@
 
                 <!-- 官方考題專有名詞深度剖析大典 (旗艦入口看板) -->
                 <div class="glossary-portal-banner" style="width: 100%; margin: 1.25rem 0 2rem 0;">
-                    <div style="background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #0f172a 100%); border: 1.5px solid rgba(168, 85, 247, 0.65); border-radius: 20px; padding: 1.5rem 1.75rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5), 0 0 35px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2); color: #f8fafc; position: relative; overflow: hidden;">
+                    <div class="flagship-banner-card" style="background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #0f172a 100%); border: 1.5px solid rgba(168, 85, 247, 0.65); border-radius: 20px; padding: 1.5rem 1.75rem; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5), 0 0 35px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2); color: #f8fafc; position: relative; overflow: hidden;">
                         <!-- 頂部霓虹光條 -->
                         <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #eab308);"></div>
                         
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">
+                        <div class="flagship-banner-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">
                             <!-- 左側主資訊 -->
-                            <div style="display: flex; align-items: flex-start; gap: 1.25rem; flex: 1; min-width: 300px;">
-                                <div style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #6366f1); display: flex; align-items: center; justify-content: center; font-size: 1.85rem; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.45); flex-shrink: 0;">
+                            <div class="flagship-banner-main" style="display: flex; align-items: flex-start; gap: 1.25rem; flex: 1; min-width: 0;">
+                                <div class="flagship-banner-icon" style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #6366f1); display: flex; align-items: center; justify-content: center; font-size: 1.85rem; box-shadow: 0 8px 20px rgba(168, 85, 247, 0.45); flex-shrink: 0;">
                                     📘
                                 </div>
-                                <div>
+                                <div class="flagship-banner-body" style="min-width: 0; flex: 1;">
                                     <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
                                         <h3 style="font-size: 1.35rem; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.01em;">官方考題專有名詞深度剖析大典</h3>
                                         <span style="background: rgba(168, 85, 247, 0.25); border: 1px solid rgba(168, 85, 247, 0.6); color: #e9d5ff; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 9999px;">🌟 官方評鑑對齊</span>
@@ -534,18 +554,18 @@
                             </div>
                             
                             <!-- 右側直達按鈕 -->
-                            <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
-                                <a href="official_glossary_analysis.html" target="_blank" class="btn" style="background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); color: #ffffff; text-decoration: none; font-size: 1rem; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 12px; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.2s ease;">
+                            <div class="flagship-banner-actions" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+                                <a href="official_glossary_analysis.html" target="_blank" class="btn flagship-cta-btn" style="background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); color: #ffffff; text-decoration: none; font-size: 1rem; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 12px; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.2s ease;">
                                     進入專有名詞大典 (考題直達) ➔
                                 </a>
-                                <span style="font-size: 0.75rem; color: #94a3b8;">支援關鍵字搜尋 • 跨科篩選 • 新分頁直接背題</span>
+                                <span class="flagship-actions-hint" style="font-size: 0.75rem; color: #94a3b8;">支援關鍵字搜尋 • 跨科篩選 • 新分頁直接背題</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Quick Tools Feature Cards -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; width: 100%; margin-bottom: 2rem;">
+                <div class="quick-tools-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; width: 100%; margin-bottom: 2rem;">
                     
                     <!-- Official Study Guide Cheat Sheet Card -->
                     <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; box-shadow: var(--shadow-sm); border-left: 4px solid #7c3aed; text-align: left;">
@@ -849,7 +869,7 @@
                         <strong id="busuanzi_value_site_uv" style="color: var(--primary); font-size: 1.05rem; font-weight: 800;">--</strong>
                         <span>人</span>
                     </span>
-                    <span style="color: var(--border-color);">|</span>
+                    <span class="site-stats-divider" style="color: var(--border-color);">|</span>
                     <span id="busuanzi_container_site_pv" style="display: inline-flex; align-items: center; gap: 0.45rem;">
                         <span>👀</span>
                         <span>總瀏覽次數：</span>

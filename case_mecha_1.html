@@ -1168,6 +1168,175 @@
       .stage-card, .section-card { padding: 1.15rem 1.05rem; }
       .brand-title { font-size: 0.9rem; }
     }
+
+    /* Prevent grid children with wide code/pre blocks from causing overflow */
+    .two-col-grid > *, .detail-grid > *, .split-grid > *, .compare-grid > *, .ipo-grid > *, .callout-grid > * { min-width: 0; }
+    pre, .code-block, .math-formula { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* ===== Mobile RWD Enhancement (<= 768px) ===== */
+    @media (max-width: 768px) {
+      /* Global overflow & word-wrap safety */
+      pre, code, .code-block, .math-formula {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box;
+      }
+      .code-inline {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      [class*="-grid"] > *,
+      [class*="-list"] > *,
+      .section-card > *,
+      .stage-card > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+      /* Header: wrap gracefully on mobile */
+      .app-header {
+        padding: 0.5rem 0.75rem;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .header-left {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.45rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .header-right {
+        flex: 0 0 auto;
+        margin-left: auto;
+        flex-wrap: wrap;
+      }
+      .brand-title {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        line-height: 1.35;
+        padding-left: 0;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .brand-badge {
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.3;
+      }
+      .btn-home-link, .icon-btn {
+        font-size: 0.76rem;
+        padding: 0.34rem 0.6rem;
+        min-height: 36px;
+      }
+      .icon-btn kbd { display: none; }
+      /* Sub-nav strip: smooth horizontal touch scrolling */
+      .sub-nav-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.45rem 0.75rem;
+        gap: 0.4rem;
+      }
+      .sub-nav-strip::-webkit-scrollbar { display: none; }
+      .sub-nav-label, .sub-nav-link { flex: 0 0 auto; white-space: nowrap; }
+      .sub-nav-link {
+        font-size: 0.76rem;
+        padding: 0.34rem 0.65rem;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+      }
+      /* Containers & cards: comfortable mobile padding */
+      .page-container, main {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        max-width: 100%;
+      }
+      .hero-card, .section-card, .stage-card {
+        padding: 1.1rem 0.95rem;
+        border-radius: 14px;
+      }
+      .hero-title {
+        font-size: 1.35rem;
+        line-height: 1.32;
+        overflow-wrap: anywhere;
+      }
+      .section-title, .stage-title {
+        font-size: 1.12rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .hero-eyebrow, .chapter-badge-link, .chapter-badge, .stage-step-tag {
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      /* All multi-column grids collapse to single column */
+      .kpi-grid,
+      .ipo-grid,
+      .two-col-grid,
+      .callout-grid,
+      .checklist-grid,
+      .quiz-grid,
+      .summary-grid,
+      .exam-list,
+      .exam-grid,
+      .detail-grid,
+      .faq-grid,
+      .roi-grid,
+      .compare-grid,
+      .split-grid,
+      .hero-meta-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0.7rem;
+      }
+      /* Tables: horizontal scroll without pushing page width */
+      .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      /* SVG / Mermaid containers */
+      .svg-figure, .mermaid-wrap, .mermaid-box {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.65rem;
+      }
+      .svg-figure svg, .mermaid svg, .mermaid-wrap svg, .mermaid-box svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .svg-figure-header {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      /* Jump bar & Footer */
+      .jump-bar {
+        gap: 0.35rem;
+      }
+      .jump-pill {
+        font-size: 0.74rem;
+        padding: 0.28rem 0.55rem;
+      }
+      .case-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .case-footer-nav a {
+        justify-content: center;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
