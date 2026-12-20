@@ -1340,6 +1340,24 @@
   
     @media (max-width: 768px) { .app-header, .sub-nav-strip { position: relative !important; top: auto !important; } }
 </style>
+  <!-- Highlight.js 彩色程式碼語法突顯 (Python / JSON) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+  <style>
+    pre code.hljs {
+      background: transparent !important;
+      padding: 0 !important;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      font-size: inherit;
+      line-height: inherit;
+    }
+    .hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #c678dd !important; font-weight: 700; }
+    .hljs-string, .hljs-attr { color: #98c379 !important; }
+    .hljs-number, .hljs-literal { color: #d19a66 !important; font-weight: 600; }
+    .hljs-title, .hljs-title.function_, .hljs-title.class_ { color: #61afef !important; font-weight: 700; }
+    .hljs-comment { color: #7f848e !important; font-style: italic; }
+    .hljs-params, .hljs-variable { color: #e5c07b !important; }
+    .hljs-meta { color: #56b6c2 !important; }
+  </style>
 </head>
 <body>
 
@@ -3474,6 +3492,46 @@ model.fit(X_tr, y_tr, validation_data=(X_va, y_va),
       }
 
       refreshChecklistUI();
+    })();
+  </script>
+  <!-- Highlight.js 彩色 Python / JSON 語法突顯 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/json.min.js"></script>
+  <script>
+    (function () {
+      function applySyntaxColor() {
+        if (typeof window.hljs === "undefined") return;
+        document.querySelectorAll("pre").forEach(function (pre) {
+          if (pre.classList.contains("mermaid") || pre.hasAttribute("data-mermaid-id")) return;
+          if (pre.querySelector("code.hljs")) return;
+          var text = pre.textContent || "";
+          var trimmed = text.trim();
+          var lang = null;
+          if (/\b(import|from|def|class|return|lambda|elif|np\.|pd\.|torch\.|nn\.|tf\.|keras\.|sklearn\.|model\.)\b/.test(text)) {
+            lang = "python";
+          } else if ((trimmed.startsWith("{") || trimmed.startsWith("[")) && trimmed.indexOf('":') !== -1) {
+            lang = "json";
+          }
+          if (!lang) return;
+          var codeEl = pre.querySelector("code");
+          if (!codeEl) {
+            codeEl = document.createElement("code");
+            codeEl.className = "language-" + lang;
+            codeEl.textContent = text;
+            pre.textContent = "";
+            pre.appendChild(codeEl);
+          } else {
+            codeEl.classList.add("language-" + lang);
+          }
+          window.hljs.highlightElement(codeEl);
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applySyntaxColor);
+      } else {
+        applySyntaxColor();
+      }
     })();
   </script>
 </body>
