@@ -1399,7 +1399,7 @@
     .stage-footer {
       width: 100%;
       max-width: 1320px;
-      padding-top: 0.75rem;
+      padding: 0 0 0.65rem 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1904,19 +1904,23 @@
         overflow-x: auto;
       }
 
-      /* Footer Sticky Nav */
+      /* Top Sticky Nav on Mobile */
       .stage-footer {
         position: sticky;
-        bottom: 0;
-        z-index: 20;
+        top: 0;
+        bottom: auto;
+        z-index: 25;
         width: calc(100% + 1.3rem);
         margin-left: -0.65rem;
         margin-right: -0.65rem;
-        margin-top: 0.25rem;
+        margin-top: 0;
+        margin-bottom: 0.45rem;
         max-width: none;
         background: var(--bg-app);
-        border-top: 1px solid var(--border-color);
-        padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+        border-bottom: 1px solid var(--border-color);
+        border-top: none;
+        padding: 0.5rem 0.75rem;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
         gap: 0.5rem;
       }
 
@@ -2029,6 +2033,20 @@
 
     <main class="stage">
       <button type="button" class="floating-expand-btn" id="btn-expand-sidebar" title="展開左側目錄 (M)" aria-label="展開左側目錄">☰ 展開目錄</button>
+      <nav class="stage-footer" aria-label="投影片換頁導覽">
+        <div class="shortcut-hints">
+          <span>快捷鍵：</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> 翻頁</span>
+          <span><kbd>M</kbd> 目錄</span>
+          <span><kbd>D</kbd> 主題</span>
+          <span><kbd>F</kbd> 全螢幕</span>
+        </div>
+        <div class="nav-controls">
+          <button class="nav-btn" id="btn-prev">← 上一頁</button>
+          <span class="page-counter" id="page-counter">0 / 0</span>
+          <button class="nav-btn primary" id="btn-next">下一頁 →</button>
+        </div>
+      </nav>
       <article class="slide-card">
         <div class="slide-header">
           <div>
@@ -2061,21 +2079,6 @@
           </div>
         </div>
       </article>
-
-      <footer class="stage-footer">
-        <div class="shortcut-hints">
-          <span>快捷鍵：</span>
-          <span><kbd>←</kbd> <kbd>→</kbd> 翻頁</span>
-          <span><kbd>M</kbd> 目錄</span>
-          <span><kbd>D</kbd> 主題</span>
-          <span><kbd>F</kbd> 全螢幕</span>
-        </div>
-        <div class="nav-controls">
-          <button class="nav-btn" id="btn-prev">← 上一頁</button>
-          <span class="page-counter" id="page-counter">0 / 0</span>
-          <button class="nav-btn primary" id="btn-next">下一頁 →</button>
-        </div>
-      </footer>
     </main>
   </div>
 
