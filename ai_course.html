@@ -39,6 +39,33 @@
       --code-text: #e2e8f0;
       --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
       --header-h: 62px;
+      /* Supplement Slide Tokens (Light) */
+      --supp-accent: #2563eb;
+      --supp-badge-bg: #dbeafe;
+      --supp-badge-border: #60a5fa;
+      --supp-badge-text: #1e3a8a;
+      --supp-ref-bg: #f1f5f9;
+      --supp-ref-border: #cbd5e1;
+      --supp-ref-text: #334155;
+      --supp-deep-bg: #eff6ff;
+      --supp-deep-border: #93c5fd;
+      --supp-deep-title: #1d4ed8;
+      --supp-deep-text: #1e3a8a;
+      --supp-deep-bullet: #2563eb;
+      --supp-gap-bg: #fff7ed;
+      --supp-gap-border: #fdba74;
+      --supp-gap-title: #c2410c;
+      --supp-gap-text: #7c2d12;
+      --supp-gap-bullet: #ea580c;
+      --supp-future-bg: #ecfdf5;
+      --supp-future-border: #6ee7b7;
+      --supp-future-title: #047857;
+      --supp-future-text: #064e3b;
+      --supp-future-bullet: #059669;
+      --supp-takeaway-bg: #eef2ff;
+      --supp-takeaway-border: #a5b4fc;
+      --supp-takeaway-text: #312e81;
+      --supp-nav-line: #93c5fd;
     }
 
     html[data-theme="dark"] {
@@ -70,6 +97,33 @@
       --code-bg: #020617;
       --code-text: #e2e8f0;
       --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+      /* Supplement Slide Tokens (Dark) */
+      --supp-accent: #60a5fa;
+      --supp-badge-bg: rgba(37, 99, 235, 0.25);
+      --supp-badge-border: rgba(96, 165, 250, 0.55);
+      --supp-badge-text: #bfdbfe;
+      --supp-ref-bg: rgba(51, 65, 85, 0.55);
+      --supp-ref-border: #475569;
+      --supp-ref-text: #cbd5e1;
+      --supp-deep-bg: rgba(30, 64, 175, 0.2);
+      --supp-deep-border: rgba(96, 165, 250, 0.42);
+      --supp-deep-title: #93c5fd;
+      --supp-deep-text: #dbeafe;
+      --supp-deep-bullet: #60a5fa;
+      --supp-gap-bg: rgba(154, 52, 18, 0.22);
+      --supp-gap-border: rgba(251, 146, 60, 0.45);
+      --supp-gap-title: #fdba74;
+      --supp-gap-text: #ffedd5;
+      --supp-gap-bullet: #fb923c;
+      --supp-future-bg: rgba(6, 95, 70, 0.24);
+      --supp-future-border: rgba(52, 211, 153, 0.42);
+      --supp-future-title: #6ee7b7;
+      --supp-future-text: #d1fae5;
+      --supp-future-bullet: #34d399;
+      --supp-takeaway-bg: rgba(67, 56, 202, 0.24);
+      --supp-takeaway-border: rgba(129, 140, 248, 0.48);
+      --supp-takeaway-text: #e0e7ff;
+      --supp-nav-line: rgba(96, 165, 250, 0.55);
     }
 
     * {
@@ -446,8 +500,36 @@
     .sidebar-actions {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 0.45rem;
       margin-top: 0.45rem;
+    }
+
+    .supp-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--supp-badge-text);
+      background: var(--supp-badge-bg);
+      border: 1px solid var(--supp-badge-border);
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease;
+    }
+
+    .supp-toggle-label:hover {
+      filter: brightness(0.96);
+    }
+
+    .supp-toggle-label input[type="checkbox"] {
+      accent-color: var(--supp-accent);
+      cursor: pointer;
+      width: 13px;
+      height: 13px;
     }
 
     .btn-toggle-all-units {
@@ -578,6 +660,174 @@
     .slide-nav-item.active .slide-nav-num {
       color: var(--accent);
       font-weight: 700;
+    }
+
+    .slide-nav-item.is-supplement {
+      margin-left: 0.75rem;
+      padding: 0.36rem 0.55rem 0.36rem 0.6rem;
+      border-left: 2px solid var(--supp-nav-line);
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slide-nav-item.is-supplement:hover {
+      background: var(--supp-deep-bg);
+      color: var(--supp-deep-title);
+    }
+
+    .slide-nav-item.is-supplement.active {
+      background: var(--supp-badge-bg);
+      color: var(--supp-badge-text);
+      border-left-color: var(--supp-accent);
+      font-weight: 700;
+    }
+
+    .slide-nav-item.is-supplement.active .slide-nav-num {
+      color: var(--supp-accent);
+    }
+
+    .slide-nav-supp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+      margin-left: auto;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 0.08rem 0.36rem;
+      border-radius: 999px;
+      background: var(--supp-badge-bg);
+      border: 1px solid var(--supp-badge-border);
+      color: var(--supp-badge-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Supplement Slide Card & Cards */
+    .slide-card.is-supplement {
+      border-top: 4px solid var(--supp-accent);
+    }
+
+    .pill-supp-badge {
+      background: var(--supp-badge-bg);
+      border: 1px solid var(--supp-badge-border);
+      color: var(--supp-badge-text);
+      font-weight: 800;
+    }
+
+    .pill-supp-ref {
+      background: var(--supp-ref-bg);
+      border: 1px solid var(--supp-ref-border);
+      color: var(--supp-ref-text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-supp-ref:hover {
+      border-color: var(--supp-accent);
+      color: var(--supp-accent);
+    }
+
+    .supp-card {
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      border: 1px solid;
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    .supp-card-deep {
+      background: var(--supp-deep-bg);
+      border-color: var(--supp-deep-border);
+      color: var(--supp-deep-text);
+    }
+
+    .supp-card-gap {
+      background: var(--supp-gap-bg);
+      border-color: var(--supp-gap-border);
+      color: var(--supp-gap-text);
+    }
+
+    .supp-card-future {
+      background: var(--supp-future-bg);
+      border-color: var(--supp-future-border);
+      color: var(--supp-future-text);
+    }
+
+    .supp-card-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .supp-card-deep .supp-card-title {
+      color: var(--supp-deep-title);
+    }
+
+    .supp-card-gap .supp-card-title {
+      color: var(--supp-gap-title);
+    }
+
+    .supp-card-future .supp-card-title {
+      color: var(--supp-future-title);
+    }
+
+    .supp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .supp-list li {
+      position: relative;
+      padding-left: 1.05rem;
+    }
+
+    .supp-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.15rem;
+      top: 0;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .supp-card-deep .supp-list li::before {
+      color: var(--supp-deep-bullet);
+    }
+
+    .supp-card-gap .supp-list li::before {
+      color: var(--supp-gap-bullet);
+    }
+
+    .supp-card-future .supp-list li::before {
+      color: var(--supp-future-bullet);
+    }
+
+    .supp-takeaway-card {
+      background: var(--supp-takeaway-bg);
+      border: 1px solid var(--supp-takeaway-border);
+      color: var(--supp-takeaway-text);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .supp-takeaway-card .takeaway-label {
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Stage */
@@ -1307,6 +1557,10 @@
       <div class="sidebar-search">
         <input type="text" class="search-input" id="search-input" placeholder="🔍 搜尋關鍵字或頁碼（如：CNN、RAG、12）..." />
         <div class="sidebar-actions">
+          <label class="supp-toggle-label" title="顯示或暫時隱藏每頁後方的補充教材投影片">
+            <input type="checkbox" id="toggle-supplements" checked />
+            <span>📘 顯示補充教材</span>
+          </label>
           <button type="button" class="btn-toggle-all-units" id="btn-toggle-all-units">▾ 全部展開</button>
         </div>
       </div>
@@ -1381,6 +1635,14 @@
   <script src="ai_course_data/unit4_svg.js"></script>
   <script src="ai_course_data/unit5_svg.js"></script>
   <script src="ai_course_data/unit6_svg.js"></script>
+  <!-- 載入各單元與整合專題補充教材（尚未產出的檔案將由瀏覽器略過，不影響正常運作） -->
+  <script src="ai_course_data/capstone_supplements.js"></script>
+  <script src="ai_course_data/unit1_supplements.js"></script>
+  <script src="ai_course_data/unit2_supplements.js"></script>
+  <script src="ai_course_data/unit3_supplements.js"></script>
+  <script src="ai_course_data/unit4_supplements.js"></script>
+  <script src="ai_course_data/unit5_supplements.js"></script>
+  <script src="ai_course_data/unit6_supplements.js"></script>
 
   <script>
     (function () {
@@ -1406,6 +1668,7 @@
         lastIndexByMode: { overview: 0, detail: 0 },
         searchQuery: "",
         collapsedUnits: new Set(),
+        showSupplements: true,
         visualMode: "svg", // "svg" | "mermaid"
         zoom: 1,
         panX: 0,
@@ -1445,8 +1708,74 @@
         };
       }
 
+      function getSupplementForSlide(groupKey, localIdx) {
+        if (groupKey === "summary" || groupKey === "global_architecture") {
+          const capSupp = window.CAPSTONE_SUPPLEMENTS;
+          if (!capSupp || typeof capSupp !== "object") return null;
+          const bucket = capSupp[groupKey];
+          if (!bucket || typeof bucket !== "object") return null;
+          const item = (bucket[localIdx] ?? bucket[String(localIdx)]);
+          if (item && typeof item === "object") return item;
+          return (bucket.title || bucket.deep_dive || bucket.missing_gaps || bucket.current_and_future || bucket.flowchart || bucket.takeaway) ? bucket : null;
+        }
+        const match = /^unit([1-6])$/.exec(groupKey);
+        if (!match) return null;
+        const unitNum = match[1];
+        const unitSupp = window[`UNIT_${unitNum}_SUPPLEMENTS`];
+        if (!unitSupp || typeof unitSupp !== "object") return null;
+        const item = unitSupp[localIdx] ?? unitSupp[String(localIdx)];
+        return (item && typeof item === "object") ? item : null;
+      }
+
+      function normalizeSupplementSlide(supp, parentSlide, parentGlobalIdx) {
+        return {
+          groupKey: parentSlide.groupKey,
+          groupLabel: parentSlide.groupLabel,
+          indexInGroup: parentSlide.indexInGroup,
+          slideNumber: parentSlide.slideNumber,
+          pdfPage: parentSlide.pdfPage,
+          section: parentSlide.section,
+          title: supp.title || `補充教材：${parentSlide.title}`,
+          parentTitle: parentSlide.title,
+          parentGlobalIdx,
+          deepDive: Array.isArray(supp.deep_dive) ? supp.deep_dive : [],
+          missingGaps: Array.isArray(supp.missing_gaps) ? supp.missing_gaps : [],
+          currentAndFuture: Array.isArray(supp.current_and_future) ? supp.current_and_future : [],
+          takeaway: typeof supp.takeaway === "string" ? supp.takeaway : "",
+          flowchart: typeof supp.flowchart === "string" ? supp.flowchart : "",
+          outlinePoints: [],
+          detail: "",
+          analogy: "",
+          industrialApp: "",
+          comparisonTable: null,
+          architectureLayers: null,
+          isPlaceholder: false,
+          isSupplement: true
+        };
+      }
+
+      function isSlideVisible(slide) {
+        return Boolean(slide) && (state.showSupplements || !slide.isSupplement);
+      }
+
+      function getVisibleIndices() {
+        const res = [];
+        for (let i = 0; i < state.slides.length; i++) {
+          if (isSlideVisible(state.slides[i])) res.push(i);
+        }
+        return res;
+      }
+
+      function getAdjacentVisibleIndex(fromIdx, delta) {
+        const step = delta >= 0 ? 1 : -1;
+        for (let i = fromIdx + step; i >= 0 && i < state.slides.length; i += step) {
+          if (isSlideVisible(state.slides[i])) return i;
+        }
+        return -1;
+      }
+
       function getSlideSvg(slide) {
-        if (!slide || typeof slide.groupKey !== "string") return null;
+        if (!slide || slide.isSupplement || typeof slide.groupKey !== "string") return null;
         const match = /^unit([1-6])$/.exec(slide.groupKey);
         if (!match) return null;
         const unitNum = match[1];
@@ -1454,6 +1783,17 @@
         if (!svgMap || typeof svgMap !== "object") return null;
         const rawSvg = svgMap[slide.indexInGroup] ?? svgMap[String(slide.indexInGroup)];
         return (typeof rawSvg === "string" && rawSvg.trim().length > 0) ? rawSvg : null;
+      }
+
+      function pushSlideWithSupplement(slides, slideObj) {
+        const parentGlobalIdx = slides.length;
+        slides.push(slideObj);
+        if (!slideObj.isPlaceholder) {
+          const supp = getSupplementForSlide(slideObj.groupKey, slideObj.indexInGroup);
+          if (supp && (supp.title || supp.deep_dive || supp.missing_gaps || supp.current_and_future || supp.flowchart || supp.takeaway)) {
+            slides.push(normalizeSupplementSlide(supp, slideObj, parentGlobalIdx));
+          }
+        }
       }
 
       function buildCourseData() {
@@ -1467,12 +1807,12 @@
           const mod = cap ? (cap[cDef.prop] || (Array.isArray(cap.slides) ? cap.slides.find(s => s.id === cDef.prop) : null)) : null;
 
           if (mod) {
-            slides.push(normalizeSlide(mod, cDef.key, cDef.label, 0));
+            pushSlideWithSupplement(slides, normalizeSlide(mod, cDef.key, cDef.label, 0));
             groups.push({
               key: cDef.key,
               label: `★ ${cDef.label}`,
               startIndex: startIdx,
-              count: 1
+              count: slides.length - startIdx
             });
           } else {
             slides.push(normalizeSlide({
@@ -1500,13 +1840,13 @@
           if (data && Array.isArray(data.slides) && data.slides.length > 0) {
             const unitTitle = data.title || def.label;
             data.slides.forEach((raw, idx) => {
-              slides.push(normalizeSlide(raw, def.key, unitTitle, idx));
+              pushSlideWithSupplement(slides, normalizeSlide(raw, def.key, unitTitle, idx));
             });
             groups.push({
               key: def.key,
               label: unitTitle,
               startIndex: startIdx,
-              count: data.slides.length
+              count: slides.length - startIdx
             });
           } else {
             // 尚未產出時建立佔位投影片
@@ -1538,9 +1878,15 @@
 
       function populateChapterSelect() {
         const select = document.getElementById("chapter-select");
-        select.innerHTML = state.groups.map(g =>
-          `<option value="${g.startIndex}">${escapeHtml(g.label)} (${g.count}頁)</option>`
-        ).join("");
+        const prevVal = select.value;
+        select.innerHTML = state.groups.map(g => {
+          let visibleCount = 0;
+          for (let i = g.startIndex; i < g.startIndex + g.count; i++) {
+            if (isSlideVisible(state.slides[i])) visibleCount++;
+          }
+          return `<option value="${g.startIndex}">${escapeHtml(g.label)} (${visibleCount}頁)</option>`;
+        }).join("");
+        if (prevVal) select.value = prevVal;
       }
 
       function initCollapsedUnits() {
@@ -1563,7 +1909,11 @@
           const groupSlides = [];
           for (let i = g.startIndex; i < g.startIndex + g.count; i++) {
             const s = state.slides[i];
-            const hay = `${i + 1} ${s.slideNumber} ${s.title} ${s.section} ${s.outlinePoints.join(" ")} ${s.detail}`.toLowerCase();
+            if (!isSlideVisible(s)) continue;
+            const extraHay = s.isSupplement
+              ? `${s.parentTitle || ""} ${s.deepDive.join(" ")} ${s.missingGaps.join(" ")} ${s.currentAndFuture.join(" ")} ${s.takeaway || ""} 補充教材`
+              : `${s.outlinePoints.join(" ")} ${s.detail}`;
+            const hay = `${i + 1} ${s.slideNumber} ${s.title} ${s.section} ${extraHay}`.toLowerCase();
             if (!q || hay.includes(q)) {
               groupSlides.push({ slide: s, globalIdx: i });
             }
@@ -1584,15 +1934,28 @@
             </div>`;
 
           if (!isCollapsed) {
+            const visibleMap = new Map();
+            const vis = getVisibleIndices();
+            vis.forEach((gIdx, pos) => visibleMap.set(gIdx, pos + 1));
+
             groupSlides.forEach(({ slide, globalIdx }) => {
               const isActive = globalIdx === state.currentIndex ? "active" : "";
-              const hasSvg = Boolean(getSlideSvg(slide));
-              const svgBadge = hasSvg ? `<span class="slide-nav-svg-badge" title="含 PDF 原圖重繪 SVG">🎨</span>` : "";
-              html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
-                <span class="slide-nav-num">#${globalIdx + 1}</span>
-                <span>${escapeHtml(slide.title)}</span>
-                ${svgBadge}
-              </div>`;
+              const displayNum = visibleMap.get(globalIdx) ?? (globalIdx + 1);
+              if (slide.isSupplement) {
+                html += `<div class="slide-nav-item is-supplement ${isActive}" data-index="${globalIdx}">
+                  <span class="slide-nav-num">#${displayNum}</span>
+                  <span>${escapeHtml(slide.title)}</span>
+                  <span class="slide-nav-supp-badge">📘 補充</span>
+                </div>`;
+              } else {
+                const hasSvg = Boolean(getSlideSvg(slide));
+                const svgBadge = hasSvg ? `<span class="slide-nav-svg-badge" title="含 PDF 原圖重繪 SVG">🎨</span>` : "";
+                html += `<div class="slide-nav-item ${isActive}" data-index="${globalIdx}">
+                  <span class="slide-nav-num">#${displayNum}</span>
+                  <span>${escapeHtml(slide.title)}</span>
+                  ${svgBadge}
+                </div>`;
+              }
             });
           }
 
@@ -1721,7 +2084,12 @@
           }
         } else {
           if (tabsEl) tabsEl.style.display = "none";
-          if (titleEl) titleEl.style.display = "flex";
+          if (titleEl) {
+            titleEl.style.display = "flex";
+            titleEl.textContent = slide.isSupplement
+              ? "📊 延伸架構流程圖 (Mermaid)"
+              : "📊 互動式知識流程圖 (Mermaid)";
+          }
           renderMermaid(slide.flowchart);
         }
       }
@@ -1738,26 +2106,74 @@
         if (!slide) return;
 
         // Meta & Title
+        const slideCard = document.querySelector(".slide-card");
+        slideCard?.classList.toggle("is-supplement", Boolean(slide.isSupplement));
+
         const hasSvg = Boolean(getSlideSvg(slide));
         const metaRow = document.getElementById("slide-meta-row");
-        let metaHtml = `<span class="pill">${escapeHtml(slide.groupLabel)}</span>`;
-        if (slide.section && slide.section !== slide.groupLabel) {
-          metaHtml += `<span class="pill pill-muted">${escapeHtml(slide.section)}</span>`;
-        }
-        if (slide.pdfPage) {
-          metaHtml += `<span class="pill pill-muted">原教材 P.${escapeHtml(slide.pdfPage)}</span>`;
-        }
-        if (hasSvg) {
-          metaHtml += `<span class="pill pill-svg" title="此頁提供 PDF 原圖重繪向量 SVG 圖解">🎨 原圖 SVG</span>`;
+        let metaHtml = "";
+
+        if (slide.isSupplement) {
+          metaHtml += `<span class="pill pill-supp-badge">📘 補充教材 · 深度延伸</span>`;
+          metaHtml += `<span class="pill pill-muted">${escapeHtml(slide.groupLabel)}</span>`;
+          if (slide.parentTitle) {
+            metaHtml += `<button type="button" class="pill pill-supp-ref" id="btn-back-to-parent" data-parent-index="${slide.parentGlobalIdx}" title="點擊返回對應的原投影片">← 對應前頁：${escapeHtml(slide.parentTitle)}</button>`;
+          }
+        } else {
+          metaHtml += `<span class="pill">${escapeHtml(slide.groupLabel)}</span>`;
+          if (slide.section && slide.section !== slide.groupLabel) {
+            metaHtml += `<span class="pill pill-muted">${escapeHtml(slide.section)}</span>`;
+          }
+          if (slide.pdfPage) {
+            metaHtml += `<span class="pill pill-muted">原教材 P.${escapeHtml(slide.pdfPage)}</span>`;
+          }
+          if (hasSvg) {
+            metaHtml += `<span class="pill pill-svg" title="此頁提供 PDF 原圖重繪向量 SVG 圖解">🎨 原圖 SVG</span>`;
+          }
         }
         metaRow.innerHTML = metaHtml;
+        document.getElementById("btn-back-to-parent")?.addEventListener("click", (e) => {
+          const pIdx = parseInt(e.currentTarget.dataset.parentIndex, 10);
+          if (!Number.isNaN(pIdx)) goToSlide(pIdx);
+        });
         document.getElementById("slide-title").textContent = slide.title;
 
         // Left Pane
         const leftPane = document.getElementById("left-pane");
         let leftHtml = "";
 
-        if (state.mode === "overview") {
+        if (slide.isSupplement) {
+          if (slide.deepDive.length > 0) {
+            leftHtml += `<div class="supp-card supp-card-deep">
+              <div class="supp-card-title">🔬 內容再深入</div>
+              <ul class="supp-list">
+                ${slide.deepDive.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>`;
+          }
+          if (slide.missingGaps.length > 0) {
+            leftHtml += `<div class="supp-card supp-card-gap">
+              <div class="supp-card-title">🧩 哪邊沒講到，再補充</div>
+              <ul class="supp-list">
+                ${slide.missingGaps.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>`;
+          }
+          if (slide.currentAndFuture.length > 0) {
+            leftHtml += `<div class="supp-card supp-card-future">
+              <div class="supp-card-title">🚀 目前現況與未來展望</div>
+              <ul class="supp-list">
+                ${slide.currentAndFuture.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>`;
+          }
+          if (slide.takeaway) {
+            leftHtml += `<div class="supp-takeaway-card">
+              <span class="takeaway-label">💡 一句話重點：</span>
+              <span>${escapeHtml(slide.takeaway)}</span>
+            </div>`;
+          }
+        } else if (state.mode === "overview") {
           leftHtml += `<div>
             <div class="section-label">📌 核心簡報大綱 (Overview)</div>
             <ul class="points-list">
@@ -1892,9 +2308,11 @@
         leftPane.scrollTop = 0;
 
         // Update footer & header selectors
-        document.getElementById("page-counter").textContent = `${state.currentIndex + 1} / ${state.slides.length}`;
-        document.getElementById("btn-prev").disabled = state.currentIndex <= 0;
-        document.getElementById("btn-next").disabled = state.currentIndex >= state.slides.length - 1;
+        const visibleIndices = getVisibleIndices();
+        const visiblePos = visibleIndices.indexOf(state.currentIndex);
+        document.getElementById("page-counter").textContent = `${visiblePos >= 0 ? visiblePos + 1 : 0} / ${visibleIndices.length}`;
+        document.getElementById("btn-prev").disabled = getAdjacentVisibleIndex(state.currentIndex, -1) < 0;
+        document.getElementById("btn-next").disabled = getAdjacentVisibleIndex(state.currentIndex, 1) < 0;
 
         const currentGroup = state.groups.find(g => state.currentIndex >= g.startIndex && state.currentIndex < g.startIndex + g.count);
         if (currentGroup) {
@@ -1910,8 +2328,40 @@
         renderVisualPanel(slide);
       }
 
+      function toggleSupplements(show) {
+        state.showSupplements = Boolean(show);
+        localStorage.setItem("ai_course_show_supplements", state.showSupplements ? "1" : "0");
+        const checkbox = document.getElementById("toggle-supplements");
+        if (checkbox) checkbox.checked = state.showSupplements;
+
+        // 若關閉補充教材時正停留在補充頁，自動退回前一張原投影片
+        const curSlide = state.slides[state.currentIndex];
+        if (!state.showSupplements && curSlide && curSlide.isSupplement) {
+          const fallback = (typeof curSlide.parentGlobalIdx === "number" && curSlide.parentGlobalIdx >= 0)
+            ? curSlide.parentGlobalIdx
+            : getAdjacentVisibleIndex(state.currentIndex, -1);
+          if (fallback >= 0) {
+            state.currentIndex = fallback;
+            state.lastIndexByMode[state.mode] = fallback;
+          }
+        }
+        populateChapterSelect();
+        renderSlide();
+      }
+
+      function stepSlide(delta) {
+        const nextIdx = getAdjacentVisibleIndex(state.currentIndex, delta);
+        if (nextIdx >= 0) goToSlide(nextIdx);
+      }
+
       function goToSlide(index) {
         if (index < 0 || index >= state.slides.length) return;
+        const target = state.slides[index];
+        if (!isSlideVisible(target)) {
+          const fallback = getAdjacentVisibleIndex(index, -1);
+          if (fallback >= 0) index = fallback;
+          else return;
+        }
         state.currentIndex = index;
         state.lastIndexByMode[state.mode] = index;
         renderSlide();
@@ -2029,8 +2479,12 @@
         document.getElementById("btn-toggle-theme").addEventListener("click", toggleTheme);
         document.getElementById("btn-fullscreen").addEventListener("click", toggleFullscreen);
 
-        document.getElementById("btn-prev").addEventListener("click", () => goToSlide(state.currentIndex - 1));
-        document.getElementById("btn-next").addEventListener("click", () => goToSlide(state.currentIndex + 1));
+        document.getElementById("toggle-supplements")?.addEventListener("change", (e) => {
+          toggleSupplements(e.target.checked);
+        });
+
+        document.getElementById("btn-prev").addEventListener("click", () => stepSlide(-1));
+        document.getElementById("btn-next").addEventListener("click", () => stepSlide(1));
 
         document.getElementById("chapter-select").addEventListener("change", (e) => {
           goToSlide(parseInt(e.target.value, 10));
@@ -2061,10 +2515,10 @@
 
           if (e.key === "ArrowLeft" || e.key === "PageUp") {
             e.preventDefault();
-            goToSlide(state.currentIndex - 1);
+            stepSlide(-1);
           } else if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
             e.preventDefault();
-            goToSlide(state.currentIndex + 1);
+            stepSlide(1);
           } else if (e.key === "m" || e.key === "M") {
             toggleSidebar();
           } else if (e.key === "d" || e.key === "D") {
@@ -2080,6 +2534,10 @@
         if (savedTheme === "dark" || savedTheme === "light") {
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
+        const savedSupp = localStorage.getItem("ai_course_show_supplements");
+        state.showSupplements = savedSupp === null ? true : savedSupp === "1";
+        const suppToggle = document.getElementById("toggle-supplements");
+        if (suppToggle) suppToggle.checked = state.showSupplements;
         buildCourseData();
         populateChapterSelect();
 
