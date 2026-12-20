@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🏠 生活實例 1：智慧家庭節能與健康生活管家 — 貫通單元一～六</title>
+  <title>🏠 生活實例 1：智慧家庭節能與健康生活管家 — 貫通單元一～六（深度圖解版）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -49,6 +49,31 @@
       --u4: #7c3aed;
       --u5: #d97706;
       --u6: #059669;
+      /* SVG Theme Variables (Light) */
+      --svg-bg: #f8fafc;
+      --svg-card: #ffffff;
+      --svg-card-alt: #f1f5f9;
+      --svg-stroke: #cbd5e1;
+      --svg-stroke-strong: #64748b;
+      --svg-text: #0f172a;
+      --svg-muted: #475569;
+      --svg-grid: #e2e8f0;
+      --svg-blue-bg: #dbeafe;
+      --svg-blue-fg: #1d4ed8;
+      --svg-cyan-bg: #cffafe;
+      --svg-cyan-fg: #0e7490;
+      --svg-green-bg: #d1fae5;
+      --svg-green-fg: #047857;
+      --svg-amber-bg: #fef3c7;
+      --svg-amber-fg: #b45309;
+      --svg-red-bg: #fee2e2;
+      --svg-red-fg: #b91c1c;
+      --svg-purple-bg: #ede9fe;
+      --svg-purple-fg: #6d28d9;
+      --svg-slate-bg: #e2e8f0;
+      --svg-band-off: rgba(16, 185, 129, 0.10);
+      --svg-band-mid: rgba(245, 158, 11, 0.12);
+      --svg-band-peak: rgba(239, 68, 68, 0.12);
     }
 
     html[data-theme="dark"] {
@@ -90,18 +115,35 @@
       --u4: #a78bfa;
       --u5: #fbbf24;
       --u6: #34d399;
+      /* SVG Theme Variables (Dark) */
+      --svg-bg: #0f172a;
+      --svg-card: #1e293b;
+      --svg-card-alt: #263348;
+      --svg-stroke: #475569;
+      --svg-stroke-strong: #94a3b8;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-grid: #334155;
+      --svg-blue-bg: rgba(59, 130, 246, 0.22);
+      --svg-blue-fg: #93c5fd;
+      --svg-cyan-bg: rgba(6, 182, 212, 0.22);
+      --svg-cyan-fg: #67e8f9;
+      --svg-green-bg: rgba(16, 185, 129, 0.22);
+      --svg-green-fg: #6ee7b7;
+      --svg-amber-bg: rgba(245, 158, 11, 0.22);
+      --svg-amber-fg: #fcd34d;
+      --svg-red-bg: rgba(239, 68, 68, 0.22);
+      --svg-red-fg: #fca5a5;
+      --svg-purple-bg: rgba(139, 92, 246, 0.22);
+      --svg-purple-fg: #c4b5fd;
+      --svg-slate-bg: #334155;
+      --svg-band-off: rgba(52, 211, 153, 0.14);
+      --svg-band-mid: rgba(251, 191, 36, 0.15);
+      --svg-band-peak: rgba(248, 113, 113, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-app);
@@ -112,712 +154,293 @@
 
     /* Sticky Top Header */
     .app-header {
-      position: sticky;
-      top: 0;
-      min-height: var(--header-h);
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      z-index: 40;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      position: sticky; top: 0; min-height: var(--header-h);
+      background: var(--bg-card); border-bottom: 1px solid var(--border-color);
+      padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; z-index: 40; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
     }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
+    .header-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 0; }
     .btn-home-link {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.38rem 0.72rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.72rem; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--bg-subtle); color: var(--text-main); font-size: 0.82rem; font-weight: 600;
+      white-space: nowrap; transition: all 0.15s ease;
     }
-
-    .btn-home-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
+    .btn-home-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
     .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text-main);
-      padding-left: 0.25rem;
+      display: flex; align-items: center; gap: 0.45rem; font-size: 0.98rem; font-weight: 800;
+      color: var(--text-main); padding-left: 0.25rem;
     }
-
     .brand-badge {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.14rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid rgba(5, 150, 105, 0.28);
-      white-space: nowrap;
+      background: var(--accent-soft); color: var(--accent-text); font-size: 0.72rem; font-weight: 700;
+      padding: 0.14rem 0.55rem; border-radius: 999px; border: 1px solid rgba(5, 150, 105, 0.28); white-space: nowrap;
     }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
+    .header-right { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
     .icon-btn {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.38rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.38rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-subtle);
+      color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
       transition: all 0.15s ease;
     }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
     .icon-btn kbd {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      padding: 0.05rem 0.32rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; padding: 0.05rem 0.32rem;
+      border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-muted);
     }
 
-    /* Sub-nav Strip for all 6 Case Pages */
+    /* Sub-nav Strip */
     .sub-nav-strip {
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      z-index: 30;
+      background: var(--bg-subtle); border-bottom: 1px solid var(--border-color);
+      padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; z-index: 30;
     }
-
-    .sub-nav-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-right: 0.2rem;
-    }
-
+    .sub-nav-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; margin-right: 0.2rem; }
     .sub-nav-link {
-      text-decoration: none;
-      font-size: 0.79rem;
-      font-weight: 600;
-      padding: 0.28rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
-      white-space: nowrap;
-      transition: all 0.15s ease;
+      text-decoration: none; font-size: 0.79rem; font-weight: 600; padding: 0.28rem 0.68rem;
+      border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card);
+      color: var(--text-main); white-space: nowrap; transition: all 0.15s ease;
     }
-
-    .sub-nav-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
+    .sub-nav-link:hover { border-color: var(--accent); color: var(--accent); }
     .sub-nav-link.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--accent); border-color: var(--accent); color: #ffffff;
       box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
     }
+    html[data-theme="dark"] .sub-nav-link.active { color: #0f172a; }
 
-    html[data-theme="dark"] .sub-nav-link.active {
-      color: #0f172a;
-    }
-
-    /* Main Container */
-    .page-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 3.5rem;
-    }
+    /* Container */
+    .page-container { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
 
     /* Hero Card */
     .hero-card {
-      background: linear-gradient(135deg, rgba(5, 150, 105, 0.10) 0%, rgba(14, 165, 233, 0.08) 55%, rgba(217, 119, 6, 0.07) 100%), var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 1.75rem 1.85rem;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.11) 0%, rgba(14, 165, 233, 0.09) 52%, rgba(217, 119, 6, 0.08) 100%), var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: 18px; padding: 1.85rem 1.9rem;
+      box-shadow: var(--shadow-card); margin-bottom: 1.5rem;
     }
-
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.72rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
+      display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700;
+      color: var(--accent-text); background: var(--accent-soft); padding: 0.22rem 0.72rem;
+      border-radius: 999px; margin-bottom: 0.75rem;
     }
+    .hero-title { font-size: clamp(1.55rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.3; margin-bottom: 0.65rem; letter-spacing: -0.01em; }
+    .hero-desc { font-size: 0.98rem; color: var(--text-muted); max-width: 960px; margin-bottom: 1.25rem; }
+    .hero-desc strong { color: var(--text-main); }
 
-    .hero-title {
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 0.65rem;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-desc {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      max-width: 920px;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero-desc strong {
-      color: var(--text-main);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .kpi-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .kpi-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .kpi-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+    .kpi-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.85rem 1rem; }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .kpi-val { font-size: 1.18rem; font-weight: 800; color: var(--accent); }
+    .kpi-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
 
     /* Quick Jump Pills */
     .jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding-top: 0.95rem;
-      border-top: 1px dashed var(--border-color);
-      align-items: center;
+      display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 0.95rem;
+      border-top: 1px dashed var(--border-color); align-items: center;
     }
-
-    .jump-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-right: 0.2rem;
-    }
-
+    .jump-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-right: 0.2rem; }
     .jump-pill {
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.26rem 0.65rem;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      transition: all 0.15s ease;
+      text-decoration: none; font-size: 0.77rem; font-weight: 700; padding: 0.25rem 0.62rem;
+      border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-main); transition: all 0.15s ease;
     }
+    .jump-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
-    .jump-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    /* Generic Section Card */
+    /* Section & Stage Cards */
     .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 1.5rem 1.65rem;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 1.5rem;
-      scroll-margin-top: 118px;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;
+      padding: 1.5rem 1.65rem; box-shadow: var(--shadow-card); margin-bottom: 1.5rem; scroll-margin-top: 118px;
     }
-
     .section-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-color);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-color);
     }
+    .section-title { font-size: 1.28rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; line-height: 1.35; }
+    .section-subtitle { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.2rem; }
 
-    .section-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      line-height: 1.35;
-    }
-
-    .section-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
-
-    /* Mermaid Box */
-    .mermaid-wrap {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1rem;
-      overflow-x: auto;
-      text-align: center;
-    }
-
-    .mermaid-wrap .mermaid svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .diagram-hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.55rem;
-      text-align: right;
-    }
-
-    /* Stage Cards */
     .stage-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-left: 5px solid var(--stage-color, var(--accent));
-      border-radius: 16px;
-      padding: 1.45rem 1.65rem;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 1.35rem;
-      scroll-margin-top: 118px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-left: 5px solid var(--stage-color, var(--accent)); border-radius: 16px;
+      padding: 1.5rem 1.65rem; box-shadow: var(--shadow-card); margin-bottom: 1.5rem; scroll-margin-top: 118px;
     }
-
-    .stage-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .stage-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
+    .stage-header { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-color); }
+    .stage-top-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
     .stage-step-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      color: #ffffff;
-      background: var(--stage-color, var(--accent));
+      display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 800;
+      padding: 0.2rem 0.65rem; border-radius: 999px; color: #ffffff; background: var(--stage-color, var(--accent));
     }
-
-    html[data-theme="dark"] .stage-step-tag {
-      color: #0f172a;
-    }
-
+    html[data-theme="dark"] .stage-step-tag { color: #0f172a; }
     .chapter-badge-link {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.28rem 0.72rem;
-      border-radius: 999px;
-      background: var(--industrial-bg);
-      border: 1px solid var(--industrial-border);
-      color: var(--industrial-text);
-      transition: all 0.15s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.8rem; font-weight: 700;
+      padding: 0.28rem 0.72rem; border-radius: 999px; background: var(--industrial-bg);
+      border: 1px solid var(--industrial-border); color: var(--industrial-text); transition: all 0.15s ease;
     }
+    .chapter-badge-link:hover { transform: translateY(-1px); filter: brightness(0.96); }
+    .stage-title { font-size: 1.28rem; font-weight: 800; line-height: 1.35; }
+    .stage-intro { font-size: 0.94rem; color: var(--text-main); margin-bottom: 1rem; }
 
-    .chapter-badge-link:hover {
-      transform: translateY(-1px);
-      filter: brightness(0.96);
+    /* Sub-headings inside stages */
+    .sub-h3 {
+      font-size: 0.98rem; font-weight: 800; color: var(--text-main);
+      margin: 1.15rem 0 0.55rem; display: flex; align-items: center; gap: 0.4rem;
     }
+    .sub-p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.65rem; line-height: 1.65; }
+    .sub-p strong { color: var(--text-main); }
 
-    .stage-title {
-      font-size: 1.24rem;
-      font-weight: 800;
-      line-height: 1.35;
+    /* Mermaid & SVG Figure Containers */
+    .mermaid-wrap, .svg-figure {
+      background: var(--svg-bg); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 0.9rem; overflow-x: auto; margin: 0.9rem 0;
     }
-
-    .stage-intro {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      margin-bottom: 1rem;
+    .mermaid-wrap { text-align: center; }
+    .mermaid-wrap .mermaid svg { max-width: 100%; height: auto; }
+    .svg-figure svg { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .svg-caption {
+      font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 0.55rem;
+      line-height: 1.5;
     }
+    .svg-caption strong { color: var(--text-main); }
+    .diagram-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.55rem; text-align: right; }
 
     /* IPO Grid */
-    .ipo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
+    .ipo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    @media (max-width: 820px) { .ipo-grid { grid-template-columns: 1fr; } }
+    .ipo-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.85rem 1rem; }
+    .ipo-label { font-size: 0.78rem; font-weight: 800; color: var(--stage-color, var(--accent)); margin-bottom: 0.38rem; display: flex; align-items: center; gap: 0.3rem; }
+    .ipo-list { list-style: none; font-size: 0.86rem; color: var(--text-main); }
+    .ipo-list li { position: relative; padding-left: 0.95rem; margin-bottom: 0.28rem; }
+    .ipo-list li::before { content: "•"; position: absolute; left: 0; color: var(--stage-color, var(--accent)); font-weight: 800; }
 
-    @media (max-width: 820px) {
-      .ipo-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ipo-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-    }
-
-    .ipo-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--stage-color, var(--accent));
-      margin-bottom: 0.38rem;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .ipo-list {
-      list-style: none;
-      font-size: 0.86rem;
-      color: var(--text-main);
-    }
-
-    .ipo-list li {
-      position: relative;
-      padding-left: 0.95rem;
-      margin-bottom: 0.28rem;
-    }
-
-    .ipo-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--stage-color, var(--accent));
-      font-weight: 800;
-    }
-
-    /* Detail & Failsafe Box */
+    /* Tech Strip & Math Box */
     .tech-strip {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.88rem;
+      background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 0.9rem 1.05rem; margin-bottom: 0.95rem; font-size: 0.88rem; line-height: 1.65;
     }
-
-    .tech-strip-title {
-      font-weight: 800;
-      font-size: 0.84rem;
-      margin-bottom: 0.35rem;
-      color: var(--text-main);
+    .tech-strip-title { font-weight: 800; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-main); }
+    .math-box {
+      background: var(--industrial-bg); border: 1px solid var(--industrial-border); color: var(--industrial-text);
+      border-radius: 12px; padding: 0.95rem 1.1rem; margin: 0.9rem 0; font-size: 0.87rem; line-height: 1.7;
     }
-
+    .math-box h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .math-formula {
+      font-family: "JetBrains Mono", monospace; font-size: 0.82rem; background: var(--bg-card);
+      color: var(--text-main); border: 1px solid var(--industrial-border); border-radius: 8px;
+      padding: 0.55rem 0.78rem; margin: 0.45rem 0; overflow-x: auto; display: block;
+    }
     .code-inline {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.81em;
-      background: var(--code-bg);
-      color: var(--code-text);
-      padding: 0.1rem 0.42rem;
-      border-radius: 5px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.81em; background: var(--code-bg);
+      color: var(--code-text); padding: 0.1rem 0.42rem; border-radius: 5px;
     }
+    pre.code-block {
+      background: var(--code-bg); color: var(--code-text); border-radius: 10px;
+      padding: 0.9rem 1.05rem; font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+      overflow-x: auto; line-height: 1.55; margin: 0.55rem 0 0.85rem;
+    }
+    .two-col-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin: 0.8rem 0; }
+    @media (max-width: 820px) { .two-col-grid { grid-template-columns: 1fr; } }
 
-    /* Callouts: Analogy & Warning */
-    .callout-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
+    /* Callouts */
+    .callout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.95rem; }
+    @media (max-width: 780px) { .callout-grid { grid-template-columns: 1fr; } }
+    .callout-card { border-radius: 12px; padding: 0.9rem 1.05rem; font-size: 0.87rem; line-height: 1.65; }
+    .callout-analogy { background: var(--analogy-bg); border: 1px solid var(--analogy-border); color: var(--analogy-text); }
+    .callout-warning { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); }
+    .callout-title { font-weight: 800; font-size: 0.84rem; margin-bottom: 0.28rem; display: flex; align-items: center; gap: 0.3rem; }
 
-    @media (max-width: 780px) {
-      .callout-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-color); margin: 0.75rem 0 0.95rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 700px; }
+    th, td { text-align: left; padding: 0.66rem 0.82rem; border-bottom: 1px solid var(--border-color); vertical-align: top; line-height: 1.55; }
+    thead th { background: var(--bg-subtle); font-weight: 800; color: var(--text-main); font-size: 0.8rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+    .table-link { color: var(--industrial-text); font-weight: 700; text-decoration: none; }
+    .table-link:hover { text-decoration: underline; }
+    .badge-rule { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--industrial-bg); color: var(--industrial-text); border: 1px solid var(--industrial-border); }
+    .badge-ai { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); border: 1px solid rgba(5, 150, 105, 0.3); }
+    .badge-hyb { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--amber-soft); color: var(--amber-text); border: 1px solid rgba(217, 119, 6, 0.3); }
 
-    .callout-card {
-      border-radius: 12px;
-      padding: 0.88rem 1.05rem;
-      font-size: 0.87rem;
-      line-height: 1.65;
+    /* Accordion / FAQ / Quiz Details */
+    details.faq-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px;
+      margin-bottom: 0.65rem; overflow: hidden; transition: border-color 0.15s ease;
     }
+    details.faq-item[open] { border-color: var(--accent); }
+    details.faq-item summary {
+      cursor: pointer; list-style: none; padding: 0.85rem 1.05rem; font-weight: 700; font-size: 0.91rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; color: var(--text-main);
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "＋"; font-size: 1rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: "－"; }
+    .faq-body { padding: 0 1.05rem 0.95rem; font-size: 0.87rem; color: var(--text-muted); line-height: 1.7; border-top: 1px dashed var(--border-color); padding-top: 0.75rem; }
+    .faq-body strong { color: var(--text-main); }
 
-    .callout-analogy {
-      background: var(--analogy-bg);
-      border: 1px solid var(--analogy-border);
-      color: var(--analogy-text);
+    /* Interactive Checklist */
+    .checklist-progress-bar {
+      display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+      background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 0.75rem 1rem; margin-bottom: 0.9rem;
     }
+    .progress-track { flex: 1; min-width: 180px; height: 10px; background: var(--border-color); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-label { font-size: 0.82rem; font-weight: 800; color: var(--accent-text); white-space: nowrap; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.65rem; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 0.6rem; background: var(--bg-subtle);
+      border: 1px solid var(--border-color); border-radius: 10px; padding: 0.7rem 0.85rem;
+      cursor: pointer; font-size: 0.85rem; line-height: 1.5; transition: all 0.15s ease;
+    }
+    .chk-item:hover { border-color: var(--accent); }
+    .chk-item input[type="checkbox"] { margin-top: 0.25rem; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .chk-item.checked { background: var(--accent-soft); border-color: var(--accent); }
+    .chk-item.checked span { text-decoration: line-through; opacity: 0.82; }
 
-    .callout-warning {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-    }
-
-    .callout-title {
-      font-weight: 800;
-      font-size: 0.84rem;
-      margin-bottom: 0.28rem;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-      min-width: 720px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.72rem 0.88rem;
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: top;
-    }
-
-    thead th {
-      background: var(--bg-subtle);
-      font-weight: 800;
-      color: var(--text-main);
-      font-size: 0.82rem;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: var(--bg-hover);
-    }
-
-    .table-link {
-      color: var(--industrial-text);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .table-link:hover {
-      text-decoration: underline;
-    }
+    /* Quiz Card */
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0.9rem; }
+    .quiz-card { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.95rem 1.05rem; }
+    .quiz-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--industrial-text); background: var(--industrial-bg); padding: 0.12rem 0.5rem; border-radius: 999px; margin-bottom: 0.45rem; }
+    .quiz-q { font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.6rem; line-height: 1.55; }
+    .quiz-opts { list-style: none; font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .quiz-opts li { margin-bottom: 0.24rem; }
 
     /* Summary Grid */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+    .summary-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.95rem 1.05rem; font-size: 0.87rem; }
+    .summary-box h3 { font-size: 0.93rem; font-weight: 800; margin-bottom: 0.35rem; color: var(--accent-text); }
 
-    .summary-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      font-size: 0.87rem;
-    }
-
-    .summary-box h3 {
-      font-size: 0.93rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
-      color: var(--accent-text);
-    }
-
-    /* Exam Links */
-    .exam-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 0.85rem;
-    }
-
+    /* Exam Cards */
+    .exam-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.85rem; }
     .exam-card {
-      background: var(--exam-bg);
-      border: 1px solid var(--exam-border);
-      border-radius: 12px;
-      padding: 0.95rem 1.05rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.6rem;
+      background: var(--exam-bg); border: 1px solid var(--exam-border); border-radius: 12px;
+      padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;
     }
-
-    .exam-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .exam-tag {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--exam-text);
-      background: rgba(217, 119, 6, 0.14);
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-    }
-
-    .exam-unit-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .exam-q {
-      font-size: 0.86rem;
-      color: var(--text-main);
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    .exam-reason {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
+    .exam-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .exam-tag { font-size: 0.74rem; font-weight: 800; color: var(--exam-text); background: rgba(217, 119, 6, 0.14); padding: 0.16rem 0.55rem; border-radius: 999px; }
+    .exam-unit-tag { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .exam-q { font-size: 0.85rem; color: var(--text-main); font-weight: 600; line-height: 1.55; }
+    .exam-reason { font-size: 0.79rem; color: var(--text-muted); line-height: 1.5; }
     .exam-link-btn {
-      align-self: flex-start;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.32rem 0.78rem;
-      border-radius: 8px;
-      border: 1px solid var(--exam-pill-border);
-      background: var(--exam-pill-bg);
-      color: var(--exam-text);
-      transition: all 0.15s ease;
+      align-self: flex-start; text-decoration: none; font-size: 0.79rem; font-weight: 700;
+      padding: 0.32rem 0.78rem; border-radius: 8px; border: 1px solid var(--exam-pill-border);
+      background: var(--exam-pill-bg); color: var(--exam-text); transition: all 0.15s ease;
     }
+    .exam-link-btn:hover { background: var(--exam-pill-hover-bg); color: var(--exam-pill-hover-text); }
 
-    .exam-link-btn:hover {
-      background: var(--exam-pill-hover-bg);
-      color: var(--exam-pill-hover-text);
-    }
-
-    /* Next/Prev Case Footer */
+    /* Footer */
     .case-footer-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);
     }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 1rem;
-    }
-
-    /* Prompt / JSON Preview */
-    pre.code-block {
-      background: var(--code-bg);
-      color: var(--code-text);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      overflow-x: auto;
-      line-height: 1.55;
-      margin-top: 0.55rem;
-    }
+    .footer-note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 1rem; }
   </style>
 </head>
 <body>
-  <!-- Top Header -->
+  <!-- Sticky Top Header -->
   <header class="app-header">
     <div class="header-left">
       <a href="index.html" class="btn-home-link" title="返回考古題學習系統首頁">← 考古題首頁</a>
       <a href="ai_course.html" class="btn-home-link" title="返回 AI 核心課程總覽">← 課程總覽</a>
       <div class="brand-title">
         <span>🏠 智慧家庭節能與健康生活管家</span>
-        <span class="brand-badge">貫通單元一～六</span>
+        <span class="brand-badge">貫通單元一～六 ｜ 深度圖解版</span>
       </div>
     </div>
     <div class="header-right">
@@ -839,17 +462,22 @@
   <main class="page-container">
     <!-- Hero -->
     <section class="hero-card">
-      <div class="hero-eyebrow">📌 生活應用篇 ｜ End-to-End 六大單元全貫通</div>
+      <div class="hero-eyebrow">📌 生活應用篇 ｜ End-to-End 六大單元全貫通 ｜ 含 8 張純向量圖解與 18 題考古題</div>
       <h1 class="hero-title">🏠 生活實例 1：智慧家庭節能與健康生活管家</h1>
       <p class="hero-desc">
-        本案例模擬一個<strong>三代同堂住宅</strong>（長輩、上班族父母與學齡兒童）導入 AI 管家的完整歷程。系統整合室內溫濕度、空氣品質（CO₂/PM2.5）、智慧電表、毫米波/邊緣影像與家庭語音，示範如何從<strong>「定義問題價值」</strong>一路做到<strong>「邊緣預測控制」</strong>與<strong>「RAG 生成式管家對話」</strong>，在零隱私外洩的前提下同時達成節能省電與長輩健康守護。
+        本案例模擬一個<strong>三代同堂 45 坪住宅</strong>（兩位長輩、上班族父母與兩名學齡兒童，共 6 人）導入 AI 管家的完整工程歷程。系統整合室內溫濕度、空氣品質（CO₂ / PM2.5）、智慧電表 CT 電流夾、60GHz 毫米波雷達／低解析邊緣影像、壓力墊與家庭語音，完整示範如何從<strong>「定義問題價值與 ROI」</strong>一路做到<strong>「邊緣預測控制」</strong>與<strong>「RAG 生成式管家對話」</strong>，在零隱私外洩的前提下同時達成節能省電與長輩健康守護。
       </p>
 
       <div class="kpi-grid">
         <div class="kpi-item">
-          <div class="kpi-label">🎯 預期節能目標</div>
+          <div class="kpi-label">🎯 夏月實測節能率</div>
           <div class="kpi-val">18%～25%</div>
-          <div class="kpi-sub">結合時間電價離尖峰排程與冷氣負載預測</div>
+          <div class="kpi-sub">時間電價離尖峰排程 + 冷氣預冷負載預測</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label">💰 投資回收期（ROI）</div>
+          <div class="kpi-val">約 2.1 年</div>
+          <div class="kpi-sub">硬體建置 NT$36,800 ÷ 年省電費 NT$17,400</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-label">🛡️ 隱私防護層級</div>
@@ -859,26 +487,26 @@
         <div class="kpi-item">
           <div class="kpi-label">⏱️ 異常守護延遲</div>
           <div class="kpi-val">&lt; 500 ms</div>
-          <div class="kpi-sub">本地邊緣端即時判斷跌倒與設備過載</div>
-        </div>
-        <div class="kpi-item">
-          <div class="kpi-label">📚 串聯核心單元</div>
-          <div class="kpi-val">6 / 6 全貫通</div>
-          <div class="kpi-sub">從單元一基礎理論到單元六 LLM + RAG</div>
+          <div class="kpi-sub">本地 NPU 即時偵測跌倒、漏水與設備過載</div>
         </div>
       </div>
 
       <div class="jump-bar">
         <span class="jump-label">快速跳轉：</span>
-        <a href="#flow-diagram" class="jump-pill">🗺️ 全域架構圖</a>
-        <a href="#stage-1" class="jump-pill">1️⃣ 單元一：目標定義</a>
-        <a href="#stage-2" class="jump-pill">2️⃣ 單元二：功能藍圖</a>
-        <a href="#stage-3" class="jump-pill">3️⃣ 單元三：負責任 AI</a>
-        <a href="#stage-4" class="jump-pill">4️⃣ 單元四：資料與 ML</a>
-        <a href="#stage-5" class="jump-pill">5️⃣ 單元五：鑑別式感知</a>
-        <a href="#stage-6" class="jump-pill">6️⃣ 單元六：生成式管家</a>
-        <a href="#mapping-table" class="jump-pill">📊 章節對照表</a>
-        <a href="#exam-section" class="jump-pill">📝 相關考古題</a>
+        <a href="#flow-diagram" class="jump-pill">🗺️ 全域架構</a>
+        <a href="#floorplan-section" class="jump-pill">🏡 場域硬體圖</a>
+        <a href="#stage-1" class="jump-pill">1️⃣ 目標與 ROI</a>
+        <a href="#stage-2" class="jump-pill">2️⃣ 功能藍圖</a>
+        <a href="#stage-3" class="jump-pill">3️⃣ 負責任 AI</a>
+        <a href="#stage-4" class="jump-pill">4️⃣ 資料與 ML</a>
+        <a href="#stage-5" class="jump-pill">5️⃣ 鑑別式感知</a>
+        <a href="#stage-6" class="jump-pill">6️⃣ RAG 管家</a>
+        <a href="#kpi-compare" class="jump-pill">📈 前後對比</a>
+        <a href="#mapping-table" class="jump-pill">📊 章節對照</a>
+        <a href="#faq-section" class="jump-pill">🛠️ 除錯 FAQ</a>
+        <a href="#checklist-section" class="jump-pill">✅ 上線檢核</a>
+        <a href="#quiz-section" class="jump-pill">💡 隨堂測驗</a>
+        <a href="#exam-section" class="jump-pill">📝 18 題考古題</a>
       </div>
     </section>
 
@@ -893,7 +521,214 @@
       <div class="mermaid-wrap">
         <div class="mermaid" id="global-mermaid"></div>
       </div>
-      <div class="diagram-hint">提示：切換右上角「主題 (D)」時，架構圖配色會同步切換為淺色／深色模式。</div>
+      <div class="diagram-hint">提示：切換右上角「主題 (D)」時，所有 Mermaid 與純向量 SVG 圖解配色皆會同步切換淺色／深色模式。</div>
+    </section>
+
+    <!-- New Section: Floorplan SVG 1 + Hardware Spec Table -->
+    <section class="section-card" id="floorplan-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🏡 場域硬體配置與感測器佈署平面圖（SVG 圖解 1 / 8）</h2>
+          <p class="section-subtitle">呈現 45 坪三代同堂住宅各空間的感測器配置、本地區域網路（LAN）與雲端去識別化邊界。</p>
+        </div>
+      </div>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三代同堂智慧家庭感測器與邊緣閘道平面配置圖">
+          <defs>
+            <marker id="arr-g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u6)" />
+            </marker>
+            <marker id="arr-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u1)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="840" height="430" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="30" font-size="15" font-weight="800" fill="var(--svg-text)">45 坪三代同堂住宅 — 感測器、執行器與邊緣閘道（Edge-Only）空間配置圖</text>
+          <text x="24" y="49" font-size="11.5" fill="var(--svg-muted)">實線框：家庭內網 MQTT / Zigbee 區域網路（原始影像/音訊零上傳）｜ 虛線右區：經 Privacy Gate 匿名化後之雲端服務</text>
+
+          <!-- Home Outer Boundary -->
+          <rect x="24" y="64" width="560" height="332" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke-strong)" stroke-width="2" />
+
+          <!-- Living Room -->
+          <rect x="38" y="78" width="265" height="175" rx="8" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-width="1.6" />
+          <text x="50" y="99" font-size="13" font-weight="800" fill="var(--svg-green-fg)">🛋️ 客廳 / 用餐區（主要活動核心）</text>
+          <rect x="50" y="110" width="116" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="58" y="126" font-size="10.5" font-weight="700" fill="var(--svg-text)">60GHz 毫米波雷達</text>
+          <text x="58" y="140" font-size="9.5" fill="var(--svg-muted)">人數 / 呼吸 / 跌倒姿態</text>
+          <rect x="174" y="110" width="116" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="182" y="126" font-size="10.5" font-weight="700" fill="var(--svg-text)">CO₂ / PM2.5 / 溫濕</text>
+          <text x="182" y="140" font-size="9.5" fill="var(--svg-muted)">1 Hz 採樣 ｜ 聯動新風</text>
+          <rect x="50" y="154" width="116" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="58" y="170" font-size="10.5" font-weight="700" fill="var(--svg-text)">變頻冷氣 (IR/Wi-Fi)</text>
+          <text x="58" y="184" font-size="9.5" fill="var(--svg-muted)">PID 預冷 + 智慧排程</text>
+          <rect x="174" y="154" width="116" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="182" y="170" font-size="10.5" font-weight="700" fill="var(--svg-text)">語音管家音箱</text>
+          <text x="182" y="184" font-size="9.5" fill="var(--svg-muted)">本地喚醒詞 + 確認</text>
+          <rect x="50" y="200" width="240" height="40" rx="6" fill="var(--svg-blue-bg)" stroke="var(--u1)" stroke-width="1.5" />
+          <text x="62" y="218" font-size="11" font-weight="800" fill="var(--svg-blue-fg)">🧠 本地邊緣主機 (NPU 6 TOPS)</text>
+          <text x="62" y="233" font-size="9.5" fill="var(--svg-text)">MQTT Broker ＋ CNN/LSTM 推論 ＋ Privacy Gate</text>
+
+          <!-- Elder Bedroom -->
+          <rect x="315" y="78" width="255" height="175" rx="8" fill="var(--svg-amber-bg)" stroke="var(--u5)" stroke-width="1.6" />
+          <text x="327" y="99" font-size="13" font-weight="800" fill="var(--svg-amber-fg)">👵 長輩主臥室（健康守護優先）</text>
+          <rect x="327" y="110" width="112" height="38" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="335" y="126" font-size="10.5" font-weight="700" fill="var(--svg-text)">PIR + 離床壓力墊</text>
+          <text x="335" y="140" font-size="9.5" fill="var(--svg-muted)">交叉驗證防靜止誤關</text>
+          <rect x="447" y="110" width="112" height="38" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="455" y="126" font-size="10.5" font-weight="700" fill="var(--svg-text)">低解析骨架感測</text>
+          <text x="455" y="140" font-size="9.5" fill="var(--svg-muted)">記憶體轉骨架零留存</text>
+          <rect x="327" y="156" width="112" height="38" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="335" y="172" font-size="10.5" font-weight="700" fill="var(--svg-text)">高對比警示燈/按鈕</text>
+          <text x="335" y="186" font-size="9.5" fill="var(--svg-muted)">一鍵實體覆寫/求救</text>
+          <rect x="447" y="156" width="112" height="38" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="455" y="172" font-size="10.5" font-weight="700" fill="var(--svg-text)">溫濕感測 + 暖風機</text>
+          <text x="455" y="186" font-size="9.5" fill="var(--svg-muted)">夜間防失溫溫控 ±0.5°C</text>
+          <rect x="327" y="202" width="232" height="36" rx="6" fill="var(--svg-card)" stroke="var(--u5)" stroke-dasharray="4 3" />
+          <text x="337" y="220" font-size="10.5" font-weight="700" fill="var(--svg-amber-fg)">舒適區間設定：25°C～27°C（優先於節能）</text>
+          <text x="337" y="232" font-size="9.2" fill="var(--svg-muted)">若夜間溫差 &gt; 4°C 主動提前微幅調節</text>
+
+          <!-- Kids Room -->
+          <rect x="38" y="265" width="265" height="118" rx="8" fill="var(--svg-purple-bg)" stroke="var(--u4)" stroke-width="1.6" />
+          <text x="50" y="286" font-size="13" font-weight="800" fill="var(--svg-purple-fg)">🧒 兒童房 / 父母書房</text>
+          <rect x="50" y="298" width="116" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="58" y="313" font-size="10.5" font-weight="700" fill="var(--svg-text)">門窗磁簧感測器</text>
+          <text x="58" y="326" font-size="9.5" fill="var(--svg-muted)">開窗 &gt; 2min 暫停冷氣</text>
+          <rect x="174" y="298" width="116" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="182" y="313" font-size="10.5" font-weight="700" fill="var(--svg-text)">CO₂ 專注度監測</text>
+          <text x="182" y="326" font-size="9.5" fill="var(--svg-muted)">&gt; 1000ppm 開全熱交換</text>
+          <rect x="50" y="340" width="240" height="32" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="60" y="360" font-size="10.5" font-weight="700" fill="var(--svg-text)">照度感測 ＋ 智慧調光護眼燈 ＋ 除濕機插座</text>
+
+          <!-- Kitchen / Electrical Panel -->
+          <rect x="315" y="265" width="255" height="118" rx="8" fill="var(--svg-red-bg)" stroke="var(--u3)" stroke-width="1.6" />
+          <text x="327" y="286" font-size="13" font-weight="800" fill="var(--svg-red-fg)">⚡ 廚房 / 陽台配電箱（硬體保底）</text>
+          <rect x="327" y="298" width="112" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="335" y="313" font-size="10.5" font-weight="700" fill="var(--svg-text)">煙霧 / CO 獨立警報</text>
+          <text x="335" y="326" font-size="9.5" fill="var(--svg-red-fg)">硬體直通，不經 AI</text>
+          <rect x="447" y="298" width="112" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="455" y="313" font-size="10.5" font-weight="700" fill="var(--svg-text)">總電表 CT 電流夾</text>
+          <text x="455" y="326" font-size="9.5" fill="var(--svg-muted)">0.5 Hz 分迴路功率</text>
+          <rect x="327" y="340" width="232" height="32" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="337" y="360" font-size="10.5" font-weight="700" fill="var(--svg-text)">漏水斷水閥 / 冰箱門磁 / 儲熱式熱水器排程</text>
+
+          <!-- LAN -> Cloud Arrow -->
+          <line x1="584" y1="220" x2="624" y2="220" stroke="var(--u6)" stroke-width="2.5" marker-end="url(#arr-g1)" />
+          <text x="604" y="207" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--u6)">TLS</text>
+          <text x="604" y="236" text-anchor="middle" font-size="9" fill="var(--svg-muted)">匿名JSON</text>
+
+          <!-- Cloud Zone -->
+          <rect x="630" y="64" width="186" height="332" rx="10" fill="var(--svg-card-alt)" stroke="var(--u1)" stroke-width="1.8" stroke-dasharray="6 4" />
+          <text x="723" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-blue-fg)">☁️ 雲端 / 外部服務</text>
+          <text x="723" y="109" text-anchor="middle" font-size="10" fill="var(--svg-muted)">（僅接收去識別化統計）</text>
+
+          <rect x="646" y="126" width="154" height="54" rx="7" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="723" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">氣象局 API &amp; 時間電價</text>
+          <text x="723" y="165" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">外氣溫濕度 / 日照 / 費率</text>
+
+          <rect x="646" y="194" width="154" height="58" rx="7" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="723" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">RAG 向量知識庫 + LLM</text>
+          <text x="723" y="233" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">家電手冊 / 錯誤碼 / 帳單</text>
+          <text x="723" y="246" text-anchor="middle" font-size="9" fill="var(--svg-green-fg)">回傳 Strict JSON 建議</text>
+
+          <rect x="646" y="266" width="154" height="54" rx="7" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="723" y="287" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">家人手機推播 / LINE</text>
+          <text x="723" y="305" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">異常警報 + 一鍵確認控制</text>
+
+          <rect x="646" y="334" width="154" height="48" rx="7" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="723" y="354" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">離線模型再訓練倉庫</text>
+          <text x="723" y="370" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">季更 LSTM / Data Drift 監控</text>
+
+          <!-- Return line -->
+          <path d="M 646 288 L 604 288 L 604 358 L 584 358" fill="none" stroke="var(--u1)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-b1)" />
+
+          <!-- Bottom Legend -->
+          <text x="24" y="416" font-size="10.5" fill="var(--svg-muted)">🔒 斷網保底設計：外網中斷時，本地邊緣主機仍可獨立維持溫控排程與跌倒警報；煙霧 / CO / 漏電斷路器維持純硬體直通零延遲。</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 1：</strong>智慧家庭場域感測器佈署平面圖。將「安全保底硬體」、「本地邊緣 AI（NPU）」與「去識別化雲端 RAG」清楚劃界。</div>
+      </div>
+
+      <h3 class="sub-h3">📋 核心感測器與邊緣硬體規格表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>設備／感測器</th>
+              <th>部署位置與數量</th>
+              <th>採樣頻率 / 協定</th>
+              <th>量測欄位與合理物理邊界</th>
+              <th>主要對應單元功能</th>
+              <th>預估單價 / 小計</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>智慧總電表 CT 電流夾</strong></td>
+              <td>配電箱 1 組（含冷氣/熱水器/總迴路）</td>
+              <td>0.5 Hz / Modbus-RTU → MQTT</td>
+              <td>功率 0～15,000 W、電壓 90～260 V、PF 0～1</td>
+              <td>單元四迴歸、單元五 LSTM 負載預測</td>
+              <td>NT$4,800</td>
+            </tr>
+            <tr>
+              <td><strong>溫濕度 + CO₂ + PM2.5</strong></td>
+              <td>客廳、長輩房、兒童房共 3 組</td>
+              <td>1/60 Hz / Zigbee 3.0</td>
+              <td>溫度 -5～60°C、RH 0～100%、CO₂ 400～5000 ppm</td>
+              <td>單元二多模態融合、單元四異常清洗</td>
+              <td>NT$1,800 × 3 = 5,400</td>
+            </tr>
+            <tr>
+              <td><strong>60GHz 毫米波雷達</strong></td>
+              <td>客廳、長輩房天花板共 2 組</td>
+              <td>10 Hz（事件觸發）/ Wi-Fi LAN</td>
+              <td>人數 0～10、移動狀態、跌倒信心值 0～1</td>
+              <td>單元二 CV/雷達、單元五姿態感知</td>
+              <td>NT$2,400 × 2 = 4,800</td>
+            </tr>
+            <tr>
+              <td><strong>PIR + 門窗磁簧 + 離床墊</strong></td>
+              <td>各房門窗與長輩床墊共 8 件</td>
+              <td>事件驅動 / Zigbee 3.0</td>
+              <td>布林狀態（開/關、在床/離床、動態/靜止）</td>
+              <td>單元二多感測交叉驗證防誤關</td>
+              <td>NT$5,200</td>
+            </tr>
+            <tr>
+              <td><strong>智慧插座（含功率計）</strong></td>
+              <td>冰箱、除濕機、熱水器排程 4 組</td>
+              <td>1/10 Hz / Matter over Thread</td>
+              <td>電流 0～15 A、功率 0～1,800 W、繼電器狀態</td>
+              <td>單元一排程控制、單元五壓縮機異常</td>
+              <td>NT$650 × 4 = 2,600</td>
+            </tr>
+            <tr>
+              <td><strong>IR / Wi-Fi 變頻冷氣模組</strong></td>
+              <td>客廳與臥室共 3 台冷氣</td>
+              <td>雙向狀態回饋 / LAN API</td>
+              <td>設定溫度 16～30°C、運轉模式、錯誤碼 E1～E9</td>
+              <td>單元一分層控制、單元六錯誤碼 RAG</td>
+              <td>NT$1,000 × 3 = 3,000</td>
+            </tr>
+            <tr>
+              <td><strong>本地邊緣運算主機 (NPU)</strong></td>
+              <td>客廳電視櫃（1 台，15W 低功耗）</td>
+              <td>Gigabit LAN / Docker Compose</td>
+              <td>ARM 8 核 + 6 TOPS NPU + 16GB RAM + 256GB SSD</td>
+              <td>單元三 Privacy Gate、單元四～五推論</td>
+              <td>NT$8,200</td>
+            </tr>
+            <tr>
+              <td><strong>高對比警示按鈕與語音音箱</strong></td>
+              <td>長輩房與客廳共 2 組</td>
+              <td>本地喚醒 / LAN TTS</td>
+              <td>實體求救按鈕、覆寫開關、語音播放</td>
+              <td>單元三包容性/HITL、單元六對話入口</td>
+              <td>NT$2,800（總計 NT$36,800）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Stage 1 -->
@@ -903,41 +738,102 @@
           <span class="stage-step-tag">階段 1 / 6</span>
           <a href="ai_course.html?chapter=unit1" class="chapter-badge-link">📌 使用章節：單元一 — 2-1 AI 基礎概論與演進 / 2-2 AI 應用概論（五大核心價值） ↗</a>
         </div>
-        <h2 class="stage-title">定義問題邊界、AI 五大核心價值與規則／AI 分工</h2>
+        <h2 class="stage-title">定義問題邊界、AI 五大核心價值、規則／AI 分工與 ROI 試算</h2>
       </div>
       <p class="stage-intro">
-        導入 AI 並不是把家裡所有開關都交給黑箱模型。我們先用單元一的<strong>「為什麼使用 AI：五大核心價值」</strong>釐清痛點：降低尖峰電費（節省成本）、改善長輩與孩童室內舒適度（提升體驗）、異常狀態即時通報（降低風險）、跨家電自動聯動（提升效率），並明確區分哪些該用傳統規則（Rule-based），哪些才需要 AI 模型。
+        導入 AI 並不是把家裡所有開關都交給黑箱模型。我們先用單元一的<strong>「為什麼使用 AI：五大核心價值」</strong>釐清家庭痛點：降低尖峰電費（<strong>節省成本</strong>）、改善長輩與孩童室內舒適度（<strong>提升體驗</strong>）、異常狀態即時通報（<strong>降低風險</strong>）、跨家電自動聯動（<strong>提升效率</strong>）、以及長期能源數據輔助家電汰換決策（<strong>數據驅動決策</strong>），並嚴格劃分傳統規則（Rule-based）與 AI 的責任邊界。
       </p>
       <div class="ipo-grid">
         <div class="ipo-box">
           <div class="ipo-label">📥 輸入（Input）</div>
           <ul class="ipo-list">
-            <li>近 12 個月台電電費帳單與家庭成員作息訪談</li>
-            <li>既有家電清單（變頻冷氣、除濕機、熱水器、智慧插座）</li>
-            <li>家庭優先順序：安全 &gt; 健康舒適 &gt; 節能省電</li>
+            <li>近 12 個月台電電費帳單（夏月月均 1,420 kWh，電費約 NT$6,840）</li>
+            <li>三代同堂作息訪談（長輩 21:30 就寢怕冷、小孩 16:30 放學易熱）</li>
+            <li>優先順序憲法：<strong>人身安全 &gt; 長輩健康舒適 &gt; 節能省電</strong></li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">⚙️ 處理（Process）</div>
           <ul class="ipo-list">
-            <li>繪製規則與 AI 分工矩陣：例如「煙霧偵測觸發警報」寫死規則，「預測未來 24 小時熱負荷」交給 AI</li>
-            <li>訂定可量化的 KPI（夏月尖峰用電降 18%、誤報率 &lt; 1 次/月）</li>
-            <li>確認斷網時的本地保底運作模式（Fallback）</li>
+            <li>繪製規則／AI／混合式分工矩陣，確保高風險安全不依賴模型</li>
+            <li>訂定 SMART KPI：夏月尖峰用電降 ≥18%、CO₂ &gt; 1000ppm 週時數降 ≥70%、誤報 &lt; 1 次/月</li>
+            <li>估算 5 年期總持有成本（TCO）與投資回收期（Payback Period）</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">📤 輸出（Output）</div>
           <ul class="ipo-list">
-            <li>《智慧家庭 AI 導入藍圖》與 ROI 評估表</li>
-            <li>明確的系統邊界：AI 負責「預測與建議」，硬體繼電器與安全閥保留最後防線</li>
-            <li>階段性驗收指標清單</li>
+            <li>《智慧家庭 AI 導入藍圖》與 ROI 財務評估表</li>
+            <li>系統邊界聲明：AI 負責「預測、建議與排程」，硬體繼電器與安全閥保底</li>
+            <li>斷網保底（Offline Fallback）驗收劇本</li>
           </ul>
         </div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        採用<strong>分層控制原則（Layered Control）</strong>：安全關鍵邏輯（如漏電保護、過溫斷電、一氧化碳警報）一律保留傳統感測器與硬體規則，絕不依賴雲端 LLM 或 AI 推論；AI 僅介入具備「多變數、非線性、需提前預測」的節能與個人化情境。
+
+      <h3 class="sub-h3">⚖️ 規則式（Rule-based） vs AI 模型分工決策矩陣</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>居家情境任務</th>
+              <th>決策屬性</th>
+              <th>採用方案</th>
+              <th>選擇理由與關鍵考量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>煙霧 / 一氧化碳 / 漏電斷路警報</td>
+              <td>安全關鍵、規則確定</td>
+              <td><span class="badge-rule">純硬體規則</span></td>
+              <td>要求 100% 確定性、零延遲、斷電斷網仍須動作，嚴禁經過雲端或 AI 模型。</td>
+            </tr>
+            <tr>
+              <td>每晚 23:30 關閉陽台景觀燈</td>
+              <td>單一時間條件、無變異</td>
+              <td><span class="badge-rule">傳統定時規則</span></td>
+              <td>用 50 元定時規則即可解決，導入 AI 只會徒增算力耗電與維護成本。</td>
+            </tr>
+            <tr>
+              <td>冷氣開窗超過 2 分鐘自動暫停</td>
+              <td>多條件邏輯（門磁 + 壓縮機）</td>
+              <td><span class="badge-rule">狀態機規則</span></td>
+              <td>邏輯清晰（<code>IF window_open &gt; 120s AND ac_on THEN eco_pause</code>），易除錯。</td>
+            </tr>
+            <tr>
+              <td>依天氣與作息預測明日尖峰熱負荷並預冷</td>
+              <td>多變數、非線性、具滯後效應</td>
+              <td><span class="badge-ai">AI 時序預測</span></td>
+              <td>需同時融合外氣溫、西曬日照、歷史慣性與時間電價，規則難以手寫涵蓋。</td>
+            </tr>
+            <tr>
+              <td>長輩異常跌倒與長時間靜止判斷</td>
+              <td>高維訊號、需區分「蹲下 vs 跌倒」</td>
+              <td><span class="badge-hyb">AI + 規則防呆</span></td>
+              <td>先以輕量 CNN/雷達輸出信心分數，再以規則（持續 8 秒 + 語音無回應）降低誤報。</td>
+            </tr>
+            <tr>
+              <td>回答「冷氣出現 E3 該怎麼處理？本週為何耗電？」</td>
+              <td>非結構化手冊 + 自然語言互動</td>
+              <td><span class="badge-ai">LLM + RAG</span></td>
+              <td>結合向量檢索查閱自家家電手冊與電費日誌，提供白話且具出處之解答。</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <div class="math-box">
+        <h4>💰 投資報酬率（ROI）與回收期試算算例</h4>
+        <p>假設家庭改用台電「住商型簡易時間電價（二段式）」，搭配 AI 預冷與熱水器離峰排程：</p>
+        <code class="math-formula">硬體總建置成本 (CAPEX) = NT$36,800 ｜ 年雲端 API 與維護費 (OPEX) = NT$1,800/年
+夏月（6-9 月，4 個月）預估月省 = NT$1,580 → NT$6,320/年
+非夏月（8 個月）預估月省 = NT$1,120 → NT$8,960/年
+加上抑制冰箱門未關 / 待機異常損耗 ≈ NT$2,120/年
+→ 總年省電費 ≈ NT$17,400/年
+→ 靜態回收期 = 36,800 ÷ (17,400 - 1,800) = 2.36 年（若含節能家電補助約 2.1 年）
+→ 5 年期累計淨效益 = (17,400 - 1,800) × 5 - 36,800 = +NT$41,200（ROI = 112%）</code>
+      </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
@@ -945,7 +841,7 @@
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          切忌「為了用 AI 而用 AI」：若只是每天固定晚上 11 點關客廳小燈，用 50 元的定時器就夠了，硬接 AI 模型只會增加耗電、延遲與維護故障點。
+          切忌「為了用 AI 而用 AI」：若只是固定晚上 11 點關小燈，硬接 AI 模型只會增加待機功耗、延遲與故障點；另需確認導入專案前是否已具備電表與感測資料基礎。
         </div>
       </div>
     </article>
@@ -957,50 +853,111 @@
           <span class="stage-step-tag">階段 2 / 6</span>
           <a href="ai_course.html?chapter=unit2" class="chapter-badge-link">📌 使用章節：單元二 — 2-1 電腦視覺 / 2-2 自然語言處理 / 2-3 知識挖掘 / 2-4 智慧文件處理 ↗</a>
         </div>
-        <h2 class="stage-title">盤點跨模態 AI 應用功能藍圖</h2>
+        <h2 class="stage-title">盤點跨模態 AI 應用功能藍圖與資料交換介面</h2>
       </div>
       <p class="stage-intro">
-        家庭環境充滿「異質多模態資料」——有影像、語音文字、數值時序，還有紙本帳單與家電說明書。依據單元二的產業 AI 應用分類，我們將需求拆解為四大功能模組，讓每個模組各司其職，避免把所有問題塞進單一模型。
+        家庭環境充滿「異質多模態資料」——有空間雷達/影像、語音文字、高頻電表時序，還有 PDF/紙本帳單與家電說明書。依據單元二的產業 AI 應用分類，我們將需求拆解為四大功能模組，並透過統一的 <span class="code-inline">MQTT</span> 主題樹（Topic Hierarchy）讓各模組低耦合協作。
       </p>
       <div class="ipo-grid">
         <div class="ipo-box">
           <div class="ipo-label">📥 輸入（Input）</div>
           <ul class="ipo-list">
-            <li>客廳與走廊邊緣影像／毫米波雷達訊號（人數與姿態）</li>
-            <li>家人語音指令（「我覺得客廳有點悶」）</li>
-            <li>PDF/紙本電費帳單、冷氣說明書與家電保固卡</li>
+            <li>客廳與長輩房 60GHz 毫米波／邊緣低解析影像訊號</li>
+            <li>家人語音指令（「客廳有點悶，幫我開舒服一點」）</li>
+            <li>台電 PDF 電子帳單、變頻冷氣說明書與家電保固卡</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">⚙️ 處理（Process）</div>
           <ul class="ipo-list">
-            <li><strong>電腦視覺 (CV)</strong>：房間無人偵測、長輩姿態／跌倒風險評估</li>
-            <li><strong>自然語言處理 (NLP)</strong>：語音轉文字與意圖辨識（調溫／查詢／報修）</li>
-            <li><strong>智慧文件處理 (IDP)</strong>：OCR 解析電費單各級距度數與錯誤碼手冊</li>
-            <li><strong>知識挖掘 (KM)</strong>：挖掘「午後西曬 + 高濕度 → 耗電驟升」關聯規則</li>
+            <li><strong>電腦視覺 (CV)</strong>：房間無人偵測、長輩姿態與跌倒風險評估</li>
+            <li><strong>自然語言處理 (NLP)</strong>：ASR 語音轉文字＋意圖辨識（調溫/查詢/報修）</li>
+            <li><strong>智慧文件處理 (IDP)</strong>：OCR 解析電費單級距度數與錯誤碼表格</li>
+            <li><strong>知識挖掘 (KM)</strong>：挖掘「午後西曬 + 高濕度 + 開窗 → 耗電驟升」關聯規則</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">📤 輸出（Output）</div>
           <ul class="ipo-list">
-            <li>模組化功能清單與資料流介面（JSON 事件格式）</li>
-            <li>結構化家電知識庫（含型號、耗電瓦數、故障碼對照）</li>
-            <li>多模態融合觸發事件（例：有人＋悶熱＋電價離峰）</li>
+            <li>標準化 MQTT JSON 事件流（含時間戳記與設備健康心跳）</li>
+            <li>結構化家電知識庫（型號、額定瓦數、錯誤碼 SOP）</li>
+            <li>多模態融合觸發事件（例：有人＋CO₂ 偏高＋離峰電價）</li>
           </ul>
         </div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        所有子模組統一透過輕量級 <span class="code-inline">MQTT</span> 訊息匯流排交換結構化事件（例如 <span class="code-inline">{ "room": "living", "people": 2, "co2_ppm": 980 }</span>），並設定感測器心跳逾時機制（超過 60 秒無回應即標記離線並維持目前空調設定，不誤判為「無人」而關機）。
+
+      <h3 class="sub-h3">📦 實戰資料格式範例：MQTT 感測事件 &amp; IDP OCR 帳單結構化輸出</h3>
+      <div class="two-col-grid">
+        <div>
+          <div class="tech-strip-title">Topic: <span class="code-inline">home/living/telemetry/v1</span></div>
+          <pre class="code-block">{
+  "ts": "2026-07-18T14:22:00+08:00",
+  "room": "living",
+  "sensors": {
+    "temp_c": 27.4,
+    "rh_pct": 66.2,
+    "co2_ppm": 1085,
+    "pm25": 11.4,
+    "window_open": false
+  },
+  "occupancy": {
+    "pir": true,
+    "mmwave_people": 2,
+    "posture_state": "sitting",
+    "confidence": 0.94
+  },
+  "tariff_tier": "peak",
+  "power_w": 1240,
+  "heartbeat_seq": 8412
+}</pre>
+        </div>
+        <div>
+          <div class="tech-strip-title">IDP（OCR + NER）解析台電電子帳單 JSON</div>
+          <pre class="code-block">{
+  "doc_type": "taipower_bill",
+  "billing_period": "2026-05-01 ~ 2026-06-30",
+  "plan": "time_of_use_2tier_summer",
+  "consumption_kwh": {
+    "peak": 812,
+    "off_peak": 1468,
+    "total": 2280
+  },
+  "total_amount_twd": 9415,
+  "extraction_confidence": 0.985,
+  "pii_masked": true
+}</pre>
+        </div>
       </div>
+
+      <h3 class="sub-h3">🔀 多模態感測融合真值表（防單一感測器誤判）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PIR 紅外線動態</th>
+              <th>60GHz 毫米波呼吸</th>
+              <th>長輩床墊壓力墊</th>
+              <th>融合判定狀態</th>
+              <th>空調與燈光執行策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>無動作</td><td>有微動/呼吸</td><td>在床上</td><td><strong>確定有人（熟睡/靜坐）</strong></td><td>維持舒適溫控，嚴禁關冷氣！</td></tr>
+            <tr><td>有動作</td><td>有人員回波</td><td>離床</td><td><strong>確定有人（活動中）</strong></td><td>依舒適區間與 CO₂ 聯動新風</td></tr>
+            <tr><td>無動作</td><td>無回波（持續 15 分鐘）</td><td>離床</td><td><strong>確認無人</strong></td><td>冷氣調高 2°C 進入 Eco 模式，關非必要燈</td></tr>
+            <tr><td>無回應（心跳逾時 &gt; 60s）</td><td>離線</td><td>離床</td><td><strong>感測器通訊異常</strong></td><td><strong>維持原設定（Fail-safe）</strong>並通知檢查電池</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
-          就像一個配合默契的家庭團隊：有人負責看門口（CV）、有人負責聽大家說話（NLP）、有人負責整理帳單與說明書（IDP），大家用同一本記事本（MQTT 事件）交接工作。
+          就像一個配合默契的家庭團隊：有人負責看環境狀態（CV/雷達）、有人負責聽大家說話（NLP）、有人負責整理帳單與說明書（IDP），大家用同一本記事本（MQTT JSON）交接工作。
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          如果只靠單一感測器（例如紅外線 PIR 人體偵測），長輩坐在沙發看電視不動就會被誤判「沒人」，冷氣突然關閉反而容易造成中暑或不適！必須結合多模態訊號（PIR + 毫米波/CV）做交叉驗證。
+          若只靠單一 PIR 紅外線感測器，長輩坐在沙發看電視不動就會被誤判「沒人」，冷氣突然關閉反而造成中暑！必須進行多模態交叉驗證並設計 60 秒心跳逾時保護。
         </div>
       </div>
     </article>
@@ -1012,50 +969,114 @@
           <span class="stage-step-tag">階段 3 / 6</span>
           <a href="ai_course.html?chapter=unit3" class="chapter-badge-link">📌 使用章節：單元三 — 2. 負責任 AI 六大核心原則 &amp; 4. 國內外 AI 應用準則 ↗</a>
         </div>
-        <h2 class="stage-title">建立負責任 AI、居家隱私與倫理護欄</h2>
+        <h2 class="stage-title">建立負責任 AI、Privacy Gate 隱私閘門與人機協作護欄</h2>
       </div>
       <p class="stage-intro">
-        家庭是最私密的場域，影像與健康作息一旦外洩就是重大風險。在開始寫任何模型訓練程式前，必須先依據單元三的<strong>負責任 AI 六大核心原則</strong>（公平性、可靠性與安全性、隱私與資安、包容性、透明性、問責性）設計系統護欄。
+        家庭是最私密的場域，影像、語音與長輩健康作息一旦外洩就是不可逆的重大傷害。在啟動任何模型訓練前，必須先依據單元三的<strong>負責任 AI 六大核心原則</strong>（公平性、可靠性與安全性、隱私與資安、包容性、透明性、問責性）與<strong>《個資法》資料最小化原則</strong>設計技術護欄。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入（Input）</div>
-          <ul class="ipo-list">
-            <li>家庭成員年齡層差異（長輩怕冷、小孩易流汗）</li>
-            <li>居家攝影機畫面、麥克風收音與健康手環生理數據</li>
-            <li>《個人資料保護法》與 EU AI Act 風險分級概念</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理（Process）</div>
-          <ul class="ipo-list">
-            <li><strong>隱私與資安</strong>：實施邊緣端骨架化／去識別化，雲端僅接收匿名化統計數值，並套用資料最小化與差分隱私概念</li>
-            <li><strong>公平與包容</strong>：分區溫控避免模型只迎合常操作 App 的年輕人，忽略長輩與孩童需求</li>
-            <li><strong>透明與可解釋</strong>：每次自動調溫或發出警示，均附白話原因（「因 CO₂ 達 1,100 ppm，啟動全熱交換」）</li>
-            <li><strong>問責與人機協作</strong>：設定「一鍵覆寫」與實體開關優先權</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出（Output）</div>
-          <ul class="ipo-list">
-            <li>《家庭資料隱私邊界清單》（本地留存 vs 允許上雲）</li>
-            <li>透明操作稽核日誌（誰／哪個規則在幾點調整了設備）</li>
-            <li>長輩友善的高對比語音與燈號通知介面</li>
-          </ul>
-        </div>
+
+      <!-- Inline SVG 7 (shown inside Stage 3 for tight narrative coupling) -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edge-Only 隱私閘門與人機協作 HITL 三層安全防護架構圖">
+          <defs>
+            <marker id="arr-r3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u3)" />
+            </marker>
+            <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u6)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="840" height="360" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="29" font-size="15" font-weight="800" fill="var(--svg-text)">Edge-Only Privacy Gate（隱私閘門）與 HITL 人機協作三層防護架構</text>
+          <text x="24" y="48" font-size="11.5" fill="var(--svg-muted)">確保原始影像「記憶體即轉即焚」、個資零上傳雲端，並保留長輩與家人隨時覆寫接手的最高權限</text>
+
+          <!-- Layer 1: Raw Capture -->
+          <rect x="24" y="70" width="176" height="225" rx="10" fill="var(--svg-red-bg)" stroke="var(--u3)" stroke-width="1.6" />
+          <text x="112" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-red-fg)">第 1 層：高敏原始輸入</text>
+          <text x="112" y="112" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">僅存於本地 RAM 暫存區</text>
+          <rect x="38" y="128" width="148" height="40" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="112" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">低解析 RGB / 紅外影格</text>
+          <text x="112" y="160" text-anchor="middle" font-size="9" fill="var(--svg-red-fg)">禁止寫入硬碟 / 禁止串流</text>
+          <rect x="38" y="178" width="148" height="40" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="112" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">家庭環境麥克風收音</text>
+          <text x="112" y="210" text-anchor="middle" font-size="9" fill="var(--svg-red-fg)">僅本地喚醒詞觸發錄音</text>
+          <rect x="38" y="228" width="148" height="46" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="112" y="247" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">長輩生理/作息與姓名</text>
+          <text x="112" y="263" text-anchor="middle" font-size="9" fill="var(--svg-red-fg)">屬特種/敏感個資保護範圍</text>
+
+          <line x1="200" y1="182" x2="238" y2="182" stroke="var(--u3)" stroke-width="2.5" marker-end="url(#arr-r3)" />
+
+          <!-- Layer 2: Privacy Gate -->
+          <rect x="244" y="70" width="236" height="225" rx="10" fill="var(--svg-blue-bg)" stroke="var(--u1)" stroke-width="1.8" />
+          <text x="362" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue-fg)">第 2 層：Privacy Gate 閘門</text>
+          <text x="362" y="112" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">去識別化 ＋ 資料最小化處理</text>
+          <rect x="260" y="128" width="204" height="42" rx="6" fill="var(--svg-card)" stroke="var(--u1)" />
+          <text x="362" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">骨架關鍵點轉換 (17 Keypoints)</text>
+          <text x="362" y="161" text-anchor="middle" font-size="9.2" fill="var(--svg-green-fg)">✓ 轉換完成立即 zeroize 覆寫影格</text>
+          <rect x="260" y="179" width="204" height="42" rx="6" fill="var(--svg-card)" stroke="var(--u1)" />
+          <text x="362" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">PII 遮罩與偽匿名化 (Masking)</text>
+          <text x="362" y="212" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">「王奶奶」→ elder_A ｜ 地址/電話移除</text>
+          <rect x="260" y="230" width="204" height="44" rx="6" fill="var(--svg-card)" stroke="var(--u1)" />
+          <text x="362" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">白名單欄位過濾 + TLS 1.3</text>
+          <text x="362" y="264" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">僅放行匿名數值與電器錯誤碼</text>
+
+          <line x1="480" y1="145" x2="520" y2="122" stroke="var(--u6)" stroke-width="2.2" marker-end="url(#arr-g3)" />
+          <line x1="480" y1="195" x2="520" y2="195" stroke="var(--u6)" stroke-width="2.2" marker-end="url(#arr-g3)" />
+          <line x1="480" y1="245" x2="520" y2="262" stroke="var(--u6)" stroke-width="2.2" marker-end="url(#arr-g3)" />
+
+          <!-- Layer 3: HITL & Governance -->
+          <rect x="526" y="70" width="290" height="225" rx="10" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-width="1.6" />
+          <text x="671" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-green-fg)">第 3 層：人機協作（HITL）與問責</text>
+          <text x="671" y="112" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">透明解釋 ＋ 人類最高覆寫權</text>
+
+          <rect x="542" y="124" width="258" height="46" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="554" y="142" font-size="10.5" font-weight="800" fill="var(--svg-text)">✅ 自動執行（低風險）</text>
+          <text x="554" y="159" font-size="9.3" fill="var(--svg-muted)">調高冷氣 1°C / 開全熱交換 → 附白話原因通知</text>
+
+          <rect x="542" y="178" width="258" height="46" rx="6" fill="var(--svg-card)" stroke="var(--u5)" />
+          <text x="554" y="196" font-size="10.5" font-weight="800" fill="var(--svg-amber-fg)">⚠️ 人類確認（高影響）</text>
+          <text x="554" y="213" font-size="9.3" fill="var(--svg-muted)">斷電/緊急聯絡家人/醫療就醫提醒 → 一鍵確認</text>
+
+          <rect x="542" y="232" width="258" height="48" rx="6" fill="var(--svg-card)" stroke="var(--u3)" />
+          <text x="554" y="250" font-size="10.5" font-weight="800" fill="var(--svg-red-fg)">🔴 實體覆寫 &amp; 不可變稽核日誌</text>
+          <text x="554" y="267" font-size="9.3" fill="var(--svg-muted)">實體遙控器/壁面開關優先於 AI；記錄觸發原因</text>
+
+          <!-- Audit Bar -->
+          <rect x="24" y="310" width="792" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="420" y="331" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--svg-text)">⚖️ 對應法規：臺灣《個人資料保護法》資料最小化原則 ｜ EU AI Act 風險分級（健康警示屬高風險需人類監督與可解釋紀錄）</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 2（SVG 2/8）：</strong>Privacy Gate 隱私閘門與 HITL 三層防護架構圖，落實「邊緣去識別化、低風險自動、高風險確認、實體優先」。</div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        導入<strong>資料分類閘門（Privacy Gate）</strong>：影像在本地邊緣主機（如 Raspberry Pi / NPU 盒）轉為骨架座標後<strong>立即於記憶體覆寫原始影格</strong>，硬碟零留存；健康提醒屬敏感資訊，若與雲端 LLM 互動則先執行去識別化（移除真實姓名、地址與身分資訊）。
+
+      <h3 class="sub-h3">🛡️ 負責任 AI 六大核心原則在智慧家庭的落地清單</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>負責任 AI 原則</th>
+              <th>家庭場域潛在風險</th>
+              <th>本案例具體技術與治理措施</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. 公平性 (Fairness)</strong></td><td>模型僅依最常操作 App 的年輕人偏好調溫，讓長輩受寒</td><td>分區獨立溫控參數，並對長輩房設定保護下限（不低於 25°C）</td></tr>
+            <tr><td><strong>2. 可靠與安全 (Reliability)</strong></td><td>感測器當機誤關空調、誤報跌倒造成驚慌</td><td>雙重確認防誤報、60 秒心跳逾時保底、硬體斷路器直通</td></tr>
+            <tr><td><strong>3. 隱私與資安 (Privacy &amp; Security)</strong></td><td>攝影機影像或健康作息遭雲端外洩／駭入</td><td>Edge-Only 推論、記憶體即時覆寫、PII 遮罩與本地加密儲存</td></tr>
+            <tr><td><strong>4. 包容性 (Inclusiveness)</strong></td><td>長輩不熟悉手機 App、視聽覺退化無法接收通知</td><td>提供高對比大字體燈號、國台語語音播報與實體單鍵覆寫按鈕</td></tr>
+            <tr><td><strong>5. 透明性 (Transparency)</strong></td><td>家人不知道冷氣為何突然變弱或啟動除濕</td><td>每次動作附一句白話理由（「因 CO₂ 達 1,100 ppm，啟動全熱交換」）</td></tr>
+            <tr><td><strong>6. 問責性 (Accountability)</strong></td><td>設備異常動作無法追溯是誰或哪條規則觸發</td><td>完整保存 90 天不可變 Audit Log（時間、規則版本、模型信心值、覆寫人）</td></tr>
+          </tbody>
+        </table>
       </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
-          就像家裡裝了一道單向霧面玻璃：管家看得到「客廳裡有人站著或跌倒了（骨架資訊）」，但不需要也不會把家人的長相、穿著或私密對話錄下來寄到外面。
+          就像家裡裝了一道單向霧面玻璃：管家看得到「客廳裡有人站著或跌倒了（17 點骨架資訊）」，但不需要也不會把家人的長相、穿著或私密對話錄下來寄到外面。
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          切勿為了省事直接把居家攝影機畫面串流到公有雲 API，或將全家人真實姓名與病史原封不動貼進雲端 LLM 訓練／對話！這不僅違反個資最小化原則，更有遭駭客外洩的重大風險。
+          切勿把居家攝影機串流直接丟給公有雲 API，或將全家人真實姓名與病史原封不動貼進 LLM 對話！若需使用統計分析，可進一步評估<strong>差分隱私（Differential Privacy）</strong>或 <strong>K-匿名</strong>。
         </div>
       </div>
     </article>
@@ -1067,50 +1088,258 @@
           <span class="stage-step-tag">階段 4 / 6</span>
           <a href="ai_course.html?chapter=unit4" class="chapter-badge-link">📌 使用章節：單元四 — 機器學習運作流程 / 監督式與非監督式學習 / 資料集特徵工程 ↗</a>
         </div>
-        <h2 class="stage-title">感測器資料清洗、特徵工程與機器學習建模</h2>
+        <h2 class="stage-title">感測器資料清洗、滑動窗口特徵工程、K-Means 分群與正則化迴歸</h2>
       </div>
       <p class="stage-intro">
-        真實世界的感測器訊號總是充滿雜訊、漏傳與極端值。本階段運用單元四的標準機器學習流程（資料收集 → 清洗 → 特徵工程 → 模型訓練與驗證），同時結合<strong>非監督式學習（分群）</strong>辨識家庭作息，以及<strong>監督式學習（迴歸）</strong>預測用電需求並預防過度擬合。
+        真實家庭的感測器資料充滿通訊溢位（如 <span class="code-inline">999°C</span>）、Wi-Fi 斷線缺值（<span class="code-inline">NaN</span>）與季節性週期。本階段展示完整 ML 資料管線，同時結合<strong>非監督式學習（K-Means 作息分群）</strong>與<strong>監督式學習（Lasso L1 正則化迴歸）</strong>，並嚴格防堵時間序列的<strong>資料洩漏（Data Leakage）</strong>。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入（Input）</div>
-          <ul class="ipo-list">
-            <li>每分鐘記錄的溫濕度、CO₂、PM2.5、智慧電表瓦數</li>
-            <li>外部氣象資料（氣溫、相對濕度、日照強度）</li>
-            <li>台電時間電價時段標籤（尖峰／半尖峰／離峰）</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理（Process）</div>
-          <ul class="ipo-list">
-            <li><strong>資料清洗</strong>：剔除通訊溢位極端值（例如室內溫度突然出現 <span class="code-inline">999°C</span>），缺值以中位數或線性插值填補</li>
-            <li><strong>特徵工程</strong>：使用<strong>滑動窗口（Sliding Window）</strong>建立滯後特徵（過去 1h/3h/24h 平均耗電與溫差變化率）</li>
-            <li><strong>K-Means 分群</strong>（非監督式）：自動找出 4 種生活作息群（平日外出、居家辦公、晚間聚會、深夜睡眠）</li>
-            <li><strong>正則化迴歸</strong>（監督式）：搭配 L1 (Lasso) / L2 (Ridge) 正則化預測尖峰耗電，避免模型過度擬合</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出（Output）</div>
-          <ul class="ipo-list">
-            <li>乾淨的時序特徵資料表（Training / Validation 依時間切分）</li>
-            <li>家庭作息模式標籤（Cluster 0～3）</li>
-            <li>用電預測基準模型（以 RMSE / MAE 評估誤差）</li>
-          </ul>
-        </div>
+
+      <!-- Inline SVG 2: Data Pipeline -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="感測器資料清洗與滑動窗口前處理管線圖">
+          <defs>
+            <marker id="arr-p4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u4)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="840" height="270" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="29" font-size="15" font-weight="800" fill="var(--svg-text)">時間序列感測器資料清洗、切分與特徵工程管線圖（嚴防 Data Leakage）</text>
+          <text x="24" y="48" font-size="11.2" fill="var(--svg-muted)">原則：切分訓練/驗證集必須「按時間先後」，標準化縮放器（Scaler）僅能 fit 於訓練集，滑動窗口嚴禁使用 center=True 偷看未來！</text>
+
+          <!-- Step 1 -->
+          <rect x="20" y="68" width="122" height="122" rx="8" fill="var(--svg-red-bg)" stroke="var(--u3)" stroke-width="1.5" />
+          <text x="81" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-red-fg)">① 原始髒資料</text>
+          <text x="81" y="109" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">2026-07-01 14:00</text>
+          <text x="81" y="126" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">temp: 27.1°C</text>
+          <text x="81" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--svg-red-fg)">temp: 999.0°C ⚠</text>
+          <text x="81" y="160" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--svg-red-fg)">co2: NaN ⚠</text>
+          <text x="81" y="177" text-anchor="middle" font-size="9" fill="var(--svg-muted)">每 1 分鐘採樣</text>
+
+          <line x1="142" y1="129" x2="158" y2="129" stroke="var(--u4)" stroke-width="2" marker-end="url(#arr-p4)" />
+
+          <!-- Step 2 -->
+          <rect x="160" y="68" width="128" height="122" rx="8" fill="var(--svg-amber-bg)" stroke="var(--u5)" stroke-width="1.5" />
+          <text x="224" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-amber-fg)">② 物理邊界清洗</text>
+          <text x="224" y="110" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">室溫 ∈ [-5, 60°C]</text>
+          <text x="224" y="127" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">CO₂ ∈ [350, 5000]</text>
+          <text x="224" y="146" text-anchor="middle" font-size="9.5" fill="var(--svg-amber-fg)">999°C → 剔除/NaN</text>
+          <text x="224" y="164" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">短缺值 → 中位數/線性</text>
+          <text x="224" y="180" text-anchor="middle" font-size="9" fill="var(--svg-muted)">+ 加缺失旗標欄位</text>
+
+          <line x1="288" y1="129" x2="304" y2="129" stroke="var(--u4)" stroke-width="2" marker-end="url(#arr-p4)" />
+
+          <!-- Step 3 -->
+          <rect x="306" y="68" width="128" height="122" rx="8" fill="var(--svg-blue-bg)" stroke="var(--u1)" stroke-width="1.5" />
+          <text x="370" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-blue-fg)">③ 時間序切分</text>
+          <rect x="318" y="106" width="76" height="24" rx="4" fill="var(--u1)" />
+          <text x="356" y="122" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">80% 訓練集</text>
+          <rect x="396" y="106" width="26" height="24" rx="4" fill="var(--u5)" />
+          <text x="409" y="122" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">20%</text>
+          <text x="370" y="148" text-anchor="middle" font-size="9.3" fill="var(--svg-text)">嚴禁 shuffle 隨機打亂</text>
+          <text x="370" y="165" text-anchor="middle" font-size="9.3" fill="var(--svg-blue-fg)">防止偷看未來溫度</text>
+          <text x="370" y="180" text-anchor="middle" font-size="9" fill="var(--svg-muted)">(TimeSeriesSplit)</text>
+
+          <line x1="434" y1="129" x2="450" y2="129" stroke="var(--u4)" stroke-width="2" marker-end="url(#arr-p4)" />
+
+          <!-- Step 4 -->
+          <rect x="452" y="68" width="132" height="122" rx="8" fill="var(--svg-purple-bg)" stroke="var(--u4)" stroke-width="1.5" />
+          <text x="518" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-purple-fg)">④ 滑動窗口特徵</text>
+          <text x="518" y="110" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">lag_1h / lag_3h / lag_24h</text>
+          <text x="518" y="127" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">rolling_mean(3h)</text>
+          <text x="518" y="144" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">溫差變化率 ΔT/Δt</text>
+          <text x="518" y="161" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">時段 sin/cos 週期編碼</text>
+          <text x="518" y="179" text-anchor="middle" font-size="9" fill="var(--svg-red-fg)">✓ 僅往回看過去資料</text>
+
+          <line x1="584" y1="129" x2="600" y2="129" stroke="var(--u4)" stroke-width="2" marker-end="url(#arr-p4)" />
+
+          <!-- Step 5 -->
+          <rect x="602" y="68" width="112" height="122" rx="8" fill="var(--svg-cyan-bg)" stroke="var(--u2)" stroke-width="1.5" />
+          <text x="658" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-cyan-fg)">⑤ 標準化縮放</text>
+          <text x="658" y="112" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">Z-Score：</text>
+          <text x="658" y="129" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">(x - μ_train) / σ_train</text>
+          <text x="658" y="150" text-anchor="middle" font-size="9.2" fill="var(--svg-cyan-fg)">只 fit 訓練集</text>
+          <text x="658" y="166" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">再 transform 驗證集</text>
+
+          <line x1="714" y1="129" x2="730" y2="129" stroke="var(--u4)" stroke-width="2" marker-end="url(#arr-p4)" />
+
+          <!-- Step 6 -->
+          <rect x="732" y="68" width="88" height="122" rx="8" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-width="1.5" />
+          <text x="776" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-green-fg)">⑥ 建模</text>
+          <text x="776" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">K-Means</text>
+          <text x="776" y="128" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">作息 4 群</text>
+          <text x="776" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">Lasso / L1</text>
+          <text x="776" y="166" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">耗電迴歸</text>
+
+          <!-- Bottom Sliding Window Diagram -->
+          <rect x="20" y="206" width="800" height="48" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="36" y="227" font-size="10.5" font-weight="800" fill="var(--svg-text)">滑動窗口示意：</text>
+          <rect x="135" y="216" width="120" height="24" rx="4" fill="var(--svg-purple-bg)" stroke="var(--u4)" />
+          <text x="195" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-purple-fg)">t-3h ~ t-1h (輸入窗口)</text>
+          <line x1="258" y1="228" x2="292" y2="228" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-p4)" />
+          <rect x="296" y="216" width="90" height="24" rx="4" fill="var(--svg-green-bg)" stroke="var(--u6)" />
+          <text x="341" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-green-fg)">預測 t+1h 瓦數</text>
+          <text x="412" y="232" font-size="10" fill="var(--svg-muted)">❌ 若誤用 <tspan font-family="JetBrains Mono, monospace" font-weight="700" fill="var(--svg-red-fg)">rolling(7, center=True)</tspan> 會涵蓋未來數值 → 離線高分、上線失準！</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 3（SVG 3/8）：</strong>感測器資料清洗與滑動窗口特徵工程管線圖。標示了 <code>999°C</code> 離群值處理與防資料洩漏（Data Leakage）的關鍵原則。</div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        時間序列資料嚴禁隨機打亂切分（會造成<strong>資料洩漏 Data Leakage</strong>，讓模型偷看到未來的溫度），必須採用<strong>時間序切分（前 80% 訓練、後 20% 驗證）</strong>。同時在模型輸入層加入合理物理邊界檢查（例如室溫必在 <span class="code-inline">[-5°C, 60°C]</span>）。
+
+      <!-- Inline SVG 3: K-Means Clustering -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="家庭 K-Means 四大作息分群散佈圖">
+          <rect x="0" y="0" width="840" height="330" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="28" font-size="15" font-weight="800" fill="var(--svg-text)">非監督式學習：K-Means 家庭 24 小時作息與耗電分群視覺化（k = 4）</text>
+          <text x="24" y="47" font-size="11.2" fill="var(--svg-muted)">依據「室內活動強度指標（雷達/人數加權）」與「總用電功率（W）」自動識別 4 種典型生活型態，作為後續排程模型條件特徵</text>
+
+          <!-- Chart Frame -->
+          <rect x="78" y="68" width="520" height="218" fill="var(--svg-card)" stroke="var(--svg-stroke-strong)" stroke-width="1.2" />
+          <!-- Grid -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="78" y1="112" x2="598" y2="112" />
+            <line x1="78" y1="156" x2="598" y2="156" />
+            <line x1="78" y1="200" x2="598" y2="200" />
+            <line x1="78" y1="244" x2="598" y2="244" />
+            <line x1="182" y1="68" x2="182" y2="286" />
+            <line x1="286" y1="68" x2="286" y2="286" />
+            <line x1="390" y1="68" x2="390" y2="286" />
+            <line x1="494" y1="68" x2="494" y2="286" />
+          </g>
+          <!-- Y Labels -->
+          <g font-size="10" fill="var(--svg-muted)" text-anchor="end">
+            <text x="70" y="73">2,500W</text>
+            <text x="70" y="116">2,000W</text>
+            <text x="70" y="160">1,500W</text>
+            <text x="70" y="204">1,000W</text>
+            <text x="70" y="248">500W</text>
+            <text x="70" y="288">0W</text>
+          </g>
+          <!-- X Labels -->
+          <g font-size="10" fill="var(--svg-muted)" text-anchor="middle">
+            <text x="78" y="303">0</text>
+            <text x="182" y="303">20</text>
+            <text x="286" y="303">40</text>
+            <text x="390" y="303">60</text>
+            <text x="494" y="303">80</text>
+            <text x="598" y="303">100</text>
+            <text x="338" y="320" font-weight="700" fill="var(--svg-text)">室內綜合活動度指標（雷達動態 × 人數加權，0～100）</text>
+          </g>
+
+          <!-- Cluster 0: Away (bottom-left) -->
+          <ellipse cx="122" cy="264" rx="34" ry="15" fill="var(--svg-cyan-bg)" stroke="var(--u2)" stroke-dasharray="4 3" opacity="0.85" />
+          <g fill="var(--u2)" opacity="0.85">
+            <circle cx="105" cy="268" r="3.5" /><circle cx="114" cy="260" r="3.5" /><circle cx="120" cy="270" r="3.5" />
+            <circle cx="128" cy="262" r="3.5" /><circle cx="136" cy="267" r="3.5" /><circle cx="142" cy="259" r="3.5" />
+            <circle cx="111" cy="265" r="3.5" /><circle cx="124" cy="257" r="3.5" /><circle cx="131" cy="271" r="3.5" />
+          </g>
+          <polygon points="122,256 128,268 116,268" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" />
+
+          <!-- Cluster 3: Sleep (mid-bottom-left) -->
+          <ellipse cx="195" cy="236" rx="44" ry="20" fill="var(--svg-purple-bg)" stroke="var(--u4)" stroke-dasharray="4 3" opacity="0.85" />
+          <g fill="var(--u4)" opacity="0.85">
+            <circle cx="168" cy="239" r="3.5" /><circle cx="179" cy="229" r="3.5" /><circle cx="186" cy="242" r="3.5" />
+            <circle cx="198" cy="233" r="3.5" /><circle cx="207" cy="244" r="3.5" /><circle cx="216" cy="228" r="3.5" />
+            <circle cx="222" cy="237" r="3.5" /><circle cx="175" cy="234" r="3.5" /><circle cx="202" cy="238" r="3.5" />
+            <circle cx="190" cy="225" r="3.5" /><circle cx="211" cy="240" r="3.5" />
+          </g>
+          <polygon points="195,228 201,240 189,240" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" />
+
+          <!-- Cluster 1: WFH (middle) -->
+          <ellipse cx="322" cy="204" rx="54" ry="26" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-dasharray="4 3" opacity="0.85" />
+          <g fill="var(--u6)" opacity="0.85">
+            <circle cx="284" cy="212" r="3.5" /><circle cx="295" cy="197" r="3.5" /><circle cx="306" cy="209" r="3.5" />
+            <circle cx="315" cy="191" r="3.5" /><circle cx="325" cy="202" r="3.5" /><circle cx="334" cy="216" r="3.5" />
+            <circle cx="346" cy="195" r="3.5" /><circle cx="357" cy="208" r="3.5" /><circle cx="300" cy="215" r="3.5" />
+            <circle cx="329" cy="187" r="3.5" /><circle cx="341" cy="204" r="3.5" /><circle cx="362" cy="199" r="3.5" />
+          </g>
+          <polygon points="322,196 328,208 316,208" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" />
+
+          <!-- Cluster 2: Evening Gathering (upper-right) -->
+          <ellipse cx="486" cy="126" rx="74" ry="38" fill="var(--svg-amber-bg)" stroke="var(--u5)" stroke-dasharray="4 3" opacity="0.85" />
+          <g fill="var(--u5)" opacity="0.9">
+            <circle cx="432" cy="142" r="3.8" /><circle cx="448" cy="122" r="3.8" /><circle cx="458" cy="138" r="3.8" />
+            <circle cx="470" cy="108" r="3.8" /><circle cx="482" cy="125" r="3.8" /><circle cx="496" cy="144" r="3.8" />
+            <circle cx="508" cy="116" r="3.8" /><circle cx="522" cy="132" r="3.8" /><circle cx="536" cy="112" r="3.8" />
+            <circle cx="455" cy="114" r="3.8" /><circle cx="488" cy="101" r="3.8" /><circle cx="515" cy="124" r="3.8" />
+            <circle cx="542" cy="129" r="3.8" /><circle cx="468" cy="146" r="3.8" />
+          </g>
+          <polygon points="486,118 492,130 480,130" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" />
+
+          <!-- Legend Panel -->
+          <rect x="616" y="68" width="202" height="218" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="630" y="92" font-size="11.5" font-weight="800" fill="var(--svg-text)">📌 分群中心（Centroid ▲）</text>
+
+          <circle cx="636" cy="118" r="5" fill="var(--u2)" />
+          <text x="648" y="116" font-size="10.5" font-weight="700" fill="var(--svg-text)">C0：平日外出待機</text>
+          <text x="648" y="131" font-size="9.5" fill="var(--svg-muted)">均耗 220W ｜ 活動度 8</text>
+
+          <circle cx="636" cy="158" r="5" fill="var(--u4)" />
+          <text x="648" y="156" font-size="10.5" font-weight="700" fill="var(--svg-text)">C3：深夜睡眠模式</text>
+          <text x="648" y="171" font-size="9.5" fill="var(--svg-muted)">均耗 490W ｜ 活動度 22</text>
+
+          <circle cx="636" cy="198" r="5" fill="var(--u6)" />
+          <text x="648" y="196" font-size="10.5" font-weight="700" fill="var(--svg-text)">C1：居家辦公 / 長輩在家</text>
+          <text x="648" y="211" font-size="9.5" fill="var(--svg-muted)">均耗 920W ｜ 活動度 47</text>
+
+          <circle cx="636" cy="238" r="5" fill="var(--u5)" />
+          <text x="648" y="236" font-size="10.5" font-weight="700" fill="var(--svg-text)">C2：晚間開伙與聚會</text>
+          <text x="648" y="251" font-size="9.5" fill="var(--svg-muted)">均耗 1,850W ｜ 活動度 79</text>
+
+          <text x="630" y="274" font-size="9.2" fill="var(--svg-muted)">輪廓係數 Silhouette = 0.74</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 4（SVG 4/8）：</strong>K-Means 作息分群散佈圖。三角標記為各群質心（Centroid），無須人工標記即可歸納出 4 種居家用電型態。</div>
       </div>
+
+      <h3 class="sub-h3">🐍 實戰 Python 程式碼：物理清洗 + 時間序切分 + Lasso L1 正則化</h3>
+      <pre class="code-block">import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LassoCV
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+
+# 1. 讀取感測器原始資料，並依時間排序
+df = pd.read_csv("home_telemetry_raw.csv", parse_dates=["ts"]).sort_values("ts").reset_index(drop=True)
+
+# 2. 物理邊界清洗：把通訊溢位 999°C 設為 NaN，記錄缺失旗標，再以中位數/前向填補
+df["temp_missing"] = (~df["temp_c"].between(-5, 60)).astype(int)
+df.loc[~df["temp_c"].between(-5, 60), "temp_c"] = np.nan
+df["temp_c"] = df["temp_c"].interpolate(method="linear").fillna(df["temp_c"].median())
+df["co2_ppm"] = df["co2_ppm"].clip(350, 5000).ffill()
+
+# 3. 滑動窗口建立滯後特徵（嚴格使用 shift / 往回看，絕不使用 center=True！）
+df["power_lag_1h"] = df["power_w"].shift(1)
+df["power_lag_24h"] = df["power_w"].shift(24)
+df["power_roll3h_mean"] = df["power_w"].shift(1).rolling(window=3, center=False).mean()
+df["temp_diff_1h"] = df["temp_c"] - df["temp_c"].shift(1)
+df = df.dropna().reset_index(drop=True)
+
+# 4. 時間序切分（前 80% 訓練，後 20% 驗證），嚴禁隨機打亂
+split = int(len(df) * 0.8)
+features = ["temp_c", "rh_pct", "co2_ppm", "power_lag_1h", "power_lag_24h", "power_roll3h_mean", "temp_diff_1h"]
+X_train, X_val = df.loc[:split-1, features], df.loc[split:, features]
+y_train, y_val = df.loc[:split-1, "power_w"], df.loc[split:, "power_w"]
+
+# 5. Z-Score 標準化（僅 fit 訓練集，防資料洩漏）+ Lasso (L1) 自動挑選關鍵特徵
+scaler = StandardScaler().fit(X_train)
+model = LassoCV(cv=5, random_state=42).fit(scaler.transform(X_train), y_train)
+pred = model.predict(scaler.transform(X_val))
+
+print(f"MAE: {mean_absolute_error(y_val, pred):.1f} W | RMSE: {root_mean_squared_error(y_val, pred):.1f} W")</pre>
+
+      <div class="math-box">
+        <h4>📐 迴歸誤差評估算例（MAE vs RMSE）</h4>
+        <p>假設連續 4 個小時的實際用電與模型預測如下（單位：W）：<code>y = [800, 1200, 1800, 900]</code>，<code>ŷ = [850, 1100, 1600, 950]</code>：</p>
+        <code class="math-formula">誤差 e = y - ŷ = [-50, +100, +200, -50]
+MAE  = (|−50| + |100| + |200| + |−50|) ÷ 4 = 400 ÷ 4 = 100.0 W  （平均誤差大小，對極端值較不敏感）
+RMSE = √[(50² + 100² + 200² + 50²) ÷ 4] = √[55,000 ÷ 4] = √13,750 ≈ 117.3 W  （放大懲罰大誤差）</code>
+      </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
-          資料清洗就像煮菜前先挑掉壞掉的菜葉（999°C 異常封包）；而滑動窗口就像看連續 3 天的體溫變化，而不是只看某一秒的溫度計，才能判斷人是不是正在發燒。
+          資料清洗就像煮菜前挑掉爛掉的菜葉（<code>999°C</code> 異常封包）；而滑動窗口就像看過去 3 小時的體溫趨勢，而不是只瞄某一秒的溫度計。<strong>L1 (Lasso)</strong> 則像幫模型斷捨離，把沒用的特徵權重直接歸零。
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          若未清除 <span class="code-inline">999°C</span> 極端離群值就直接算平均值或做 Z-score 標準化，會嚴重拉歪正常數值分佈，導致空調控制系統誤以為發生極端高溫而全力製冷！
+          若未剔除 <code>999°C</code> 就直接做 Z-Score 標準化，平均值與標準差會嚴重扭曲；另外在特徵工程誤用 <code>rolling(7, center=True)</code> 會把未來資訊偷渡給模型，導致離線誤差極低、上線後暴增！
         </div>
       </div>
     </article>
@@ -1122,49 +1351,207 @@
           <span class="stage-step-tag">階段 5 / 6</span>
           <a href="ai_course.html?chapter=unit5" class="chapter-badge-link">📌 使用章節：單元五 — 卷積神經網路 (CNN) / 進階視覺架構與鑑別式推論 ↗</a>
         </div>
-        <h2 class="stage-title">鑑別式 AI 驅動即時感知、異常偵測與負載預測</h2>
+        <h2 class="stage-title">鑑別式 AI 驅動即時感知、LSTM 負載預測、±3σ 異常偵測與狀態機</h2>
       </div>
       <p class="stage-intro">
-        進入即時運作層，系統需要「快速、穩定且高準確率地判斷當下與即將發生什麼事」。本階段結合單元五的鑑別式 AI 原理：在邊緣端使用輕量<strong>CNN／物件偵測模型</strong>做空間狀態辨識，並搭配<strong>LSTM 時序網路</strong>預測未來 24 小時至 7 天的電力需求與設備異常。
+        進入即時運作層，系統需要「低延遲、高準確且穩健」地判斷當下事件與未來負載。本階段部署<strong>結構化剪枝後的輕量 CNN</strong> 進行姿態骨架風險分類，並以<strong>長短期記憶網路（LSTM）</strong>捕捉長短期電力週期，結合 <strong>±3σ 統計異常偵測</strong>與<strong>防彈跳有限狀態機（FSM）</strong>確保守護可靠不擾民。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入（Input）</div>
-          <ul class="ipo-list">
-            <li>邊緣端低解析度灰階／骨架特徵張量（不含個人臉部細節）</li>
-            <li>過去 7 天滑動窗口內的用電瓦數、溫濕度與作息群標籤</li>
-            <li>冷氣與冰箱壓縮機電流週期波形</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理（Process）</div>
-          <ul class="ipo-list">
-            <li><strong>CNN 空間感知</strong>：透過卷積特徵擷取與分類頭判斷「人員在場數、是否長時間靜止於地面、門窗是否敞開」</li>
-            <li><strong>LSTM 時序預測</strong>：利用記憶細胞捕捉長短期趨勢，預測未來 7 天電力負載與最佳預冷時機</li>
-            <li><strong>異常偵測</strong>：比對「預測耗電 vs 實際耗電」，若連續偏差超過 3 個標準差即標記為異常（如冷氣漏冷媒或冰箱門未關）</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出（Output）</div>
-          <ul class="ipo-list">
-            <li>結構化判斷結果與信心分數（例：<span class="code-inline">fall_risk: 0.92</span>）</li>
-            <li>未來 24h 建議冷氣設定曲線與家電離峰排程表</li>
-            <li>即時異常事件代碼與嚴重度分級（Info / Warn / Critical）</li>
-          </ul>
-        </div>
+
+      <!-- Inline SVG 4: LSTM Waveform & Anomaly Detection -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LSTM 24小時電力負載預測與異常偵測波形圖">
+          <rect x="0" y="0" width="840" height="330" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="28" font-size="15" font-weight="800" fill="var(--svg-text)">LSTM 未來 24 小時電力負載預測 vs 實際用電與異常偵測（±3σ 警戒帶）</text>
+          <text x="24" y="47" font-size="11.2" fill="var(--svg-muted)">底色區分台電時間電價（綠：離峰｜黃：半尖峰｜紅：夏月尖峰），當實際耗電持續突破 +3σ 即觸發設備異常警報</text>
+
+          <!-- Tariff Background Bands -->
+          <rect x="70" y="64" width="218" height="205" fill="var(--svg-band-off)" />
+          <rect x="288" y="64" width="155" height="205" fill="var(--svg-band-mid)" />
+          <rect x="443" y="64" width="248" height="205" fill="var(--svg-band-peak)" />
+          <rect x="691" y="64" width="119" height="205" fill="var(--svg-band-off)" />
+
+          <!-- Band Labels -->
+          <text x="179" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-green-fg)">離峰 00:00–07:30</text>
+          <text x="365" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-amber-fg)">半尖峰 07:30–13:00</text>
+          <text x="567" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-red-fg)">尖峰 13:00–21:00（重點節電）</text>
+          <text x="750" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-green-fg)">離峰 21:00–24:00</text>
+
+          <!-- Axes & Grid -->
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="70" y1="115" x2="810" y2="115" />
+            <line x1="70" y1="166" x2="810" y2="166" />
+            <line x1="70" y1="217" x2="810" y2="217" />
+          </g>
+          <rect x="70" y="64" width="740" height="205" fill="none" stroke="var(--svg-stroke-strong)" stroke-width="1.2" />
+
+          <!-- Y Axis Labels -->
+          <g font-size="10" fill="var(--svg-muted)" text-anchor="end">
+            <text x="62" y="70">2,800W</text>
+            <text x="62" y="119">2,100W</text>
+            <text x="62" y="170">1,400W</text>
+            <text x="62" y="221">700W</text>
+            <text x="62" y="272">0W</text>
+          </g>
+          <!-- X Axis Labels -->
+          <g font-size="10" fill="var(--svg-muted)" text-anchor="middle">
+            <text x="70" y="286">00:00</text><text x="193" y="286">04:00</text><text x="316" y="286">08:00</text>
+            <text x="440" y="286">12:00</text><text x="563" y="286">16:00</text><text x="686" y="286">20:00</text>
+            <text x="810" y="286">24:00</text>
+          </g>
+
+          <!-- ±3σ Shaded Band -->
+          <polygon points="70,224 132,226 193,222 255,212 316,184 378,162 440,145 502,135 563,115 625,110 686,138 748,195 810,218 810,248 748,229 686,180 625,152 563,157 502,175 440,185 378,200 316,220 255,244 193,254 132,256 70,254" fill="var(--u1)" opacity="0.16" />
+
+          <!-- LSTM Predicted Dashed Line -->
+          <polyline points="70,239 132,241 193,238 255,228 316,202 378,181 440,165 502,155 563,136 625,131 686,159 748,212 810,233" fill="none" stroke="var(--u1)" stroke-width="2.4" stroke-dasharray="6 4" />
+
+          <!-- Actual Power Solid Line (with anomaly spike at ~15:30) -->
+          <polyline points="70,241 132,243 193,236 255,225 316,206 378,177 415,152 440,171 502,158 532,144 550,94 568,90 584,132 625,135 686,162 748,214 810,235" fill="none" stroke="var(--u6)" stroke-width="2.6" />
+
+          <!-- Pre-cooling Annotation -->
+          <circle cx="415" cy="152" r="5" fill="var(--u5)" stroke="#ffffff" stroke-width="1.5" />
+          <line x1="415" y1="147" x2="365" y2="108" stroke="var(--u5)" stroke-width="1.3" />
+          <rect x="275" y="92" width="122" height="22" rx="4" fill="var(--svg-card)" stroke="var(--u5)" />
+          <text x="336" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber-fg)">❄ 12:30 離峰預冷</text>
+
+          <!-- Anomaly Point Annotation -->
+          <circle cx="560" cy="91" r="7" fill="var(--u3)" stroke="#ffffff" stroke-width="2" />
+          <line x1="567" y1="91" x2="620" y2="91" stroke="var(--u3)" stroke-width="1.5" />
+          <rect x="622" y="79" width="174" height="32" rx="5" fill="var(--svg-card)" stroke="var(--u3)" />
+          <text x="631" y="94" font-size="9.6" font-weight="800" fill="var(--svg-red-fg)">⚠ 異常尖峰 (+4.1σ)</text>
+          <text x="631" y="106" font-size="8.8" fill="var(--svg-muted)">冰箱門未關 / 壓縮機連續滿載</text>
+
+          <!-- Legend -->
+          <g font-size="10.2" fill="var(--svg-text)">
+            <line x1="80" y1="312" x2="112" y2="312" stroke="var(--u6)" stroke-width="2.6" />
+            <text x="118" y="316">實際用電功率 (W)</text>
+            <line x1="250" y1="312" x2="282" y2="312" stroke="var(--u1)" stroke-width="2.4" stroke-dasharray="6 4" />
+            <text x="288" y="316">LSTM 預測基線 (ŷ)</text>
+            <rect x="424" y="305" width="24" height="12" rx="2" fill="var(--u1)" opacity="0.25" />
+            <text x="454" y="316">正常區間 (±3σ 誤差帶)</text>
+            <circle cx="622" cy="312" r="5" fill="var(--u3)" />
+            <text x="634" y="316">突破閾值異常事件</text>
+          </g>
+        </svg>
+        <div class="svg-caption"><strong>圖 5（SVG 5/8）：</strong>LSTM 未來 24 小時負載預測與 ±3σ 異常偵測波形圖。清楚展現「離峰預冷」與「異常尖峰即時抓漏」機制。</div>
       </div>
+
+      <!-- Inline SVG 5: Confusion Matrix & Threshold Tradeoff -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="長輩跌倒邊緣偵測混淆矩陣與閾值權衡圖">
+          <rect x="0" y="0" width="840" height="315" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="28" font-size="15" font-weight="800" fill="var(--svg-text)">邊緣跌倒偵測評估：混淆矩陣（n = 1,000 筆模擬事件）與信心閾值權衡</text>
+          <text x="24" y="47" font-size="11.2" fill="var(--svg-muted)">健康守護優先追求高召回率（Recall，不漏報真跌倒），再以「持續 8 秒 + 語音確認」消除誤報（FP）</text>
+
+          <!-- Left: Confusion Matrix -->
+          <rect x="24" y="66" width="388" height="228" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="218" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">2×2 混淆矩陣（閾值 θ = 0.85 + 8 秒確認）</text>
+
+          <text x="195" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">預測：跌倒 (P)</text>
+          <text x="325" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">預測：正常 (N)</text>
+          <text x="78" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">實際</text>
+          <text x="78" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">跌倒</text>
+          <text x="78" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">實際</text>
+          <text x="78" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">正常</text>
+
+          <!-- TP -->
+          <rect x="128" y="122" width="132" height="66" rx="8" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-width="1.6" />
+          <text x="194" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-green-fg)">TP = 46</text>
+          <text x="194" y="167" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">正確偵測跌倒並通報</text>
+          <!-- FN -->
+          <rect x="266" y="122" width="132" height="66" rx="8" fill="var(--svg-red-bg)" stroke="var(--u3)" stroke-width="1.6" />
+          <text x="332" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-red-fg)">FN = 2</text>
+          <text x="332" y="167" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">漏報（最嚴重風險！）</text>
+          <!-- FP -->
+          <rect x="128" y="196" width="132" height="66" rx="8" fill="var(--svg-amber-bg)" stroke="var(--u5)" stroke-width="1.6" />
+          <text x="194" y="220" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-amber-fg)">FP = 4</text>
+          <text x="194" y="241" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">誤報（如彎腰撿東西）</text>
+          <!-- TN -->
+          <rect x="266" y="196" width="132" height="66" rx="8" fill="var(--svg-blue-bg)" stroke="var(--u1)" stroke-width="1.4" />
+          <text x="332" y="220" text-anchor="middle" font-size="18" font-weight="800" fill="var(--svg-blue-fg)">TN = 948</text>
+          <text x="332" y="241" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">正常活動未干擾</text>
+
+          <text x="218" y="282" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">Precision 92.0% ｜ Recall 95.8% ｜ F1-Score 93.9%</text>
+
+          <!-- Right: Threshold Curve -->
+          <rect x="430" y="66" width="386" height="228" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="623" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">信心閾值 θ 對 Precision 與 Recall 影響</text>
+
+          <rect x="480" y="106" width="310" height="140" fill="var(--svg-bg)" stroke="var(--svg-stroke-strong)" />
+          <g stroke="var(--svg-grid)" stroke-width="1">
+            <line x1="480" y1="141" x2="790" y2="141" />
+            <line x1="480" y1="176" x2="790" y2="176" />
+            <line x1="480" y1="211" x2="790" y2="211" />
+          </g>
+          <g font-size="9.5" fill="var(--svg-muted)" text-anchor="end">
+            <text x="474" y="110">100%</text><text x="474" y="145">75%</text><text x="474" y="180">50%</text><text x="474" y="215">25%</text>
+          </g>
+          <g font-size="9.5" fill="var(--svg-muted)" text-anchor="middle">
+            <text x="480" y="261">θ=0.50</text><text x="583" y="261">θ=0.70</text><text x="686" y="261">θ=0.85</text><text x="790" y="261">θ=0.95</text>
+          </g>
+
+          <!-- Precision Curve (rises with θ) -->
+          <polyline points="480,194 583,154 686,118 790,108" fill="none" stroke="var(--u1)" stroke-width="2.6" />
+          <!-- Recall Curve (drops with θ) -->
+          <polyline points="480,108 583,110 686,113 790,164" fill="none" stroke="var(--u3)" stroke-width="2.6" />
+
+          <!-- Chosen operating point line -->
+          <line x1="686" y1="106" x2="686" y2="246" stroke="var(--u6)" stroke-width="2" stroke-dasharray="4 3" />
+          <circle cx="686" cy="118" r="5" fill="var(--u1)" stroke="#ffffff" stroke-width="1.2" />
+          <circle cx="686" cy="113" r="5" fill="var(--u3)" stroke="#ffffff" stroke-width="1.2" />
+          <text x="686" y="278" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--svg-green-fg)">★ 最佳工作點 θ=0.85</text>
+
+          <line x1="485" y1="282" x2="508" y2="282" stroke="var(--u1)" stroke-width="2.6" />
+          <text x="513" y="286" font-size="9.5" fill="var(--svg-text)">Precision</text>
+          <line x1="565" y1="282" x2="588" y2="282" stroke="var(--u3)" stroke-width="2.6" />
+          <text x="593" y="286" font-size="9.5" fill="var(--svg-text)">Recall</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 6（SVG 6/8）：</strong>長輩跌倒邊緣偵測混淆矩陣與閾值權衡曲線。當 θ 設於 0.85 並加上 8 秒防彈跳規則時，同時兼顧高召回率與極低誤報。</div>
+      </div>
+
+      <div class="math-box">
+        <h4>🧮 混淆矩陣指標與 ±3σ 異常 Z-Score 計算算例</h4>
+        <code class="math-formula">Precision (精確率) = TP ÷ (TP + FP) = 46 ÷ (46 + 4) = 0.920 (92.0%)
+Recall    (召回率) = TP ÷ (TP + FN) = 46 ÷ (46 + 2) = 0.958 (95.8%)
+F1-Score           = 2 × (0.920 × 0.958) ÷ (0.920 + 0.958) = 0.939 (93.9%)
+
+異常 Z-Score（15:30 冰箱門未關情境）：
+LSTM 預測基線 ŷ = 1,810 W，歷史預測殘差標準差 σ = 120 W，實際功率 y = 2,302 W
+→ Z = (y − ŷ) ÷ σ = (2,302 − 1,810) ÷ 120 = +4.10σ  （&gt; 3.0σ，連續 3 分鐘觸發「設備異常」警告！）</code>
+      </div>
+
+      <h3 class="sub-h3">⚙️ 邊緣推論防彈跳有限狀態機（FSM）與模型壓縮比較</h3>
       <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        導入<strong>雙重確認防誤報機制（Debouncing &amp; Hysteresis）</strong>：判斷「長輩跌倒」必須同時滿足（1）姿態信心分數 &gt; 0.85、（2）連續持續 8 秒未起身、（3）語音詢問 15 秒無回應，才發送高優先手機警報給家人，避免長輩只是蹲下撿東西就觸發緊急鈴聲。
+        <div class="tech-strip-title">🔄 跌倒偵測 FSM 狀態轉換（Debouncing &amp; Hysteresis）</div>
+        <span class="code-inline">S0 正常監控</span> →（姿態信心值 &gt; 0.85）→ <span class="code-inline">S1 疑似倒地</span> →（連續 8 秒未起身）→ <span class="code-inline">S2 本地語音確認</span>（播放「您還好嗎？若沒事請說沒事或按按鈕」）→（15 秒無回應）→ <span class="code-inline">S3 高優先警報</span>（推播家人手機 + 閃爍廊燈 + 記錄 Audit Log）。任何狀態只要偵測到起身或按下「沒事」鍵，立即安全退回 <span class="code-inline">S0</span>。
       </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型壓縮／優化方式</th>
+              <th>模型檔案大小</th>
+              <th>邊緣 NPU 單幀延遲</th>
+              <th>跌倒 Recall</th>
+              <th>結論</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>原始 FP32 模型</td><td>48.2 MB</td><td>118 ms</td><td>96.1%</td><td>耗電較高、不利多路同時推論</td></tr>
+            <tr><td>非結構化剪枝 50%（權重歸零）</td><td>24.6 MB</td><td>112 ms（幾乎沒加速！）</td><td>95.4%</td><td>密集矩陣框架無法跳過零元素運算</td></tr>
+            <tr><td><strong>結構化通道剪枝 + INT8 量化</strong></td><td><strong>9.4 MB</strong></td><td><strong>28 ms（快 4.2 倍）</strong></td><td><strong>95.8%</strong></td><td><strong>✅ 本專案最終邊緣部署版本</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
-          鑑別式 AI 就像家裡訓練有素的「警衛與氣象員」：一個一眼就能分辨是有人跌倒還是小狗趴著（CNN）；另一個根據過去一週天氣和作息，準確預測今天下午兩點會不會最熱最耗電（LSTM）。
+          鑑別式 AI 就像訓練有素的警衛與氣象員：一個一眼就分辨有人跌倒還是寵物趴著（CNN）；另一個根據過去一週天氣與作息預測下午兩點會最熱最耗電（LSTM）。
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          上線後若遇到季節交替（夏轉冬）或家裡添購新電暖器，輸入資料分佈會改變（<strong>資料漂移 Data Drift</strong>），必須持續監控預測誤差並安排定期再訓練，否則模型會越猜越不準。
+          換季（夏轉冬）或家裡添購新電暖器時，輸入分佈改變即產生<strong>資料漂移（Data Drift）</strong>；需以 <strong>KL 散度</strong>或 <strong>PSI</strong> 監控，一旦超出門檻就安排季節性再訓練。
         </div>
       </div>
     </article>
@@ -1176,65 +1563,210 @@
           <span class="stage-step-tag">階段 6 / 6</span>
           <a href="ai_course.html?chapter=unit6" class="chapter-badge-link">📌 使用章節：單元六 — Transformer、大型語言模型 (LLM)、RAG 與提示工程治理 ↗</a>
         </div>
-        <h2 class="stage-title">生成式 AI 打造可對話、可解釋的 RAG 家庭管家</h2>
+        <h2 class="stage-title">生成式 AI 打造可對話、可解釋、防幻覺的 RAG 家庭管家</h2>
       </div>
       <p class="stage-intro">
-        前面五個階段已經把數據算得很準，但一般家人不想看冷冰冰的折線圖或錯誤碼。單元六的<strong>大型語言模型 (LLM) + 檢索增強生成 (RAG)</strong> 正是最後一哩路：它把感測結果、電費帳單與家電說明書轉化成「聽得懂、問得到、可執行且不亂掰」的白話建議。
+        前面五個階段已經把感測與預測算得很準，但家人不想每天看折線圖或錯誤代碼。單元六的<strong>大型語言模型（LLM）+ 檢索增強生成（RAG）</strong>正是最後一哩路：先用「向量語意 + BM25 關鍵字」雙軌檢索出自家家電手冊與本週用電數據，再由 LLM 轉化為白話建議與需人類確認的結構化 JSON 動作。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入（Input）</div>
-          <ul class="ipo-list">
-            <li>階段五輸出的結構化異常／趨勢事件與統計摘要</li>
-            <li>家人自然語言提問（「這週電費為什麼變貴？冷氣 E3 是什麼？」）</li>
-            <li>私有向量知識庫（家電手冊、台電費率表、衛教建議文件）</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理（Process）</div>
-          <ul class="ipo-list">
-            <li><strong>RAG 檢索</strong>：先針對問題做向量＋關鍵字混合檢索，抓出對應的家電錯誤碼段落與本週耗電數據，避免 LLM 憑空幻想</li>
-            <li><strong>提示工程 (Prompting)</strong>：透過 System Prompt 限制角色、語氣與安全邊界（引用來源出處）</li>
-            <li><strong>結構化輸出</strong>：將「文字回覆」與「建議設備動作 JSON」分離，敏感動作需使用者點擊確認</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出（Output）</div>
-          <ul class="ipo-list">
-            <li>每日／每週白話《家庭節能與健康摘要卡》</li>
-            <li>附帶參考依據的即時問答（例：引用說明書第 14 頁濾網清潔步驟）</li>
-            <li>經人確認後才執行的控制建議 JSON</li>
-          </ul>
-        </div>
+
+      <!-- Inline SVG 8: RAG Hybrid Retrieval & Grounding -->
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RAG 混合檢索與 Strict JSON Grounding 防幻覺流程圖">
+          <defs>
+            <marker id="arr-g6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--u6)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="840" height="285" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="28" font-size="15" font-weight="800" fill="var(--svg-text)">RAG 混合檢索（BM25 + 向量語意）＋ 權限過濾 ＋ Strict JSON 防幻覺架構圖</text>
+          <text x="24" y="47" font-size="11.2" fill="var(--svg-muted)">解決純向量檢索容易「語意相似但錯誤碼抓錯（如 E3 vs E5）」與 LLM 憑空幻想（Hallucination）兩大痛點</text>
+
+          <!-- Query -->
+          <rect x="20" y="102" width="128" height="86" rx="8" fill="var(--svg-card)" stroke="var(--u1)" stroke-width="1.6" />
+          <text x="84" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-blue-fg)">① 家人自然提問</text>
+          <text x="84" y="147" text-anchor="middle" font-size="9.6" fill="var(--svg-text)">「冷氣跳 E3 是什麼？</text>
+          <text x="84" y="162" text-anchor="middle" font-size="9.6" fill="var(--svg-text)">這週電費怎麼變貴？」</text>
+          <text x="84" y="179" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">含 ACL 權限身分標籤</text>
+
+          <line x1="148" y1="130" x2="178" y2="108" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+          <line x1="148" y1="160" x2="178" y2="180" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+
+          <!-- Dual Retrieval -->
+          <rect x="182" y="68" width="166" height="68" rx="8" fill="var(--svg-purple-bg)" stroke="var(--u4)" stroke-width="1.5" />
+          <text x="265" y="90" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-purple-fg)">②-A 向量語意檢索</text>
+          <text x="265" y="108" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">抓「電費偏高原因、節能建議」</text>
+          <text x="265" y="123" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">Embedding Cosine Top-5</text>
+
+          <rect x="182" y="152" width="166" height="68" rx="8" fill="var(--svg-cyan-bg)" stroke="var(--u2)" stroke-width="1.5" />
+          <text x="265" y="174" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-cyan-fg)">②-B BM25 關鍵字檢索</text>
+          <text x="265" y="192" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">精確鎖定錯誤碼「E3」段落</text>
+          <text x="265" y="207" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">防止錯抓 E5 / E8 手冊頁</text>
+
+          <line x1="348" y1="102" x2="380" y2="132" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+          <line x1="348" y1="186" x2="380" y2="156" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+
+          <!-- RRF & Gate -->
+          <rect x="384" y="94" width="142" height="102" rx="8" fill="var(--svg-amber-bg)" stroke="var(--u5)" stroke-width="1.6" />
+          <text x="455" y="117" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-amber-fg)">③ RRF 融合排序</text>
+          <text x="455" y="135" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">分數合併 + ACL 過濾</text>
+          <rect x="398" y="146" width="114" height="38" rx="5" fill="var(--svg-card)" stroke="var(--u5)" />
+          <text x="455" y="162" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-amber-fg)">相關度 ≥ 0.65？</text>
+          <text x="455" y="176" text-anchor="middle" font-size="8.5" fill="var(--svg-red-fg)">低於閾值 → 直接拒答</text>
+
+          <line x1="526" y1="145" x2="554" y2="145" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+
+          <!-- LLM -->
+          <rect x="558" y="94" width="118" height="102" rx="8" fill="var(--svg-blue-bg)" stroke="var(--u1)" stroke-width="1.6" />
+          <text x="617" y="118" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-blue-fg)">④ 受控 LLM</text>
+          <text x="617" y="138" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">System Prompt</text>
+          <text x="617" y="153" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">+ 強制引用出處</text>
+          <text x="617" y="168" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">+ 禁診斷疾病</text>
+          <text x="617" y="183" text-anchor="middle" font-size="8.6" fill="var(--svg-muted)">Temperature = 0.1</text>
+
+          <line x1="676" y1="145" x2="700" y2="145" stroke="var(--u6)" stroke-width="2" marker-end="url(#arr-g6)" />
+
+          <!-- Output -->
+          <rect x="704" y="68" width="118" height="154" rx="8" fill="var(--svg-green-bg)" stroke="var(--u6)" stroke-width="1.6" />
+          <text x="763" y="90" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-green-fg)">⑤ 雙分離輸出</text>
+          <rect x="714" y="102" width="98" height="48" rx="5" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="763" y="121" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--svg-text)">白話回覆 + 出處</text>
+          <text x="763" y="137" text-anchor="middle" font-size="8.4" fill="var(--svg-green-fg)">[AC_Manual_p14]</text>
+          <rect x="714" y="158" width="98" height="52" rx="5" fill="var(--svg-card)" stroke="var(--u5)" />
+          <text x="763" y="177" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--svg-amber-fg)">建議動作 JSON</text>
+          <text x="763" y="192" text-anchor="middle" font-size="8.3" fill="var(--svg-muted)">requires_confirm:</text>
+          <text x="763" y="203" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--svg-red-fg)">true</text>
+
+          <!-- KB Bar -->
+          <rect x="20" y="236" width="802" height="34" rx="7" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="421" y="257" text-anchor="middle" font-size="10.4" font-weight="700" fill="var(--svg-text)">📚 私有向量知識庫建置流程：PDF 清理 → 按標題/錯誤碼切分 (Chunk 350 字, Overlap 50 字) → 向量化索引 → 掛載家電型號 Metadata</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 7（SVG 7/8）：</strong>RAG 混合檢索與 Strict JSON Grounding 架構圖。低相關度自動拒答，將文字與設備動作 JSON 嚴格分離。</div>
       </div>
-      <div class="tech-strip">
-        <div class="tech-strip-title">🛠️ 具體技術與防呆設計</div>
-        Strict Schema + 引用強制（Grounding）：要求 LLM 必須回傳固定 JSON 結構，且<strong>嚴禁直接診斷疾病或開立處方用藥</strong>；若檢索不到家電錯誤碼或信心不足，必須回覆「未於手冊查得，建議聯繫原廠」：
-        <pre class="code-block">{
+
+      <h3 class="sub-h3">🧠 System Prompt 實戰範本與 Strict JSON 雙範例對照</h3>
+      <pre class="code-block">[System Prompt]
+你是「智慧家庭節能與健康生活管家」。請嚴格遵守：
+1. 僅能依據 &lt;RETRIEVED_CONTEXT&gt; 內提供的手冊段落與本週電表統計作答，嚴禁自行編造錯誤碼或電價。
+2. 若檢索片段不足以回答問題，必須回覆「未於家中手冊查得相關資料，建議聯繫原廠客服」。
+3. 嚴禁進行醫療診斷或建議用藥；若涉及長輩身體不適，務必提醒立即就醫或聯繫家人。
+4. 必須輸出合法 JSON，欄位包含 reply、source_refs、suggested_action、safety_notice。</pre>
+
+      <div class="two-col-grid">
+        <div>
+          <div class="tech-strip-title">✅ 成功檢索並強制引用（Grounding）</div>
+          <pre class="code-block">{
   "reply": "客廳冷氣出現 E3 通常代表室內溫度感測器異常（來源：冷氣手冊第 14 頁）。近 24 小時耗電較上週高 22%，建議先關閉電源 3 分鐘重啟並清潔濾網。",
-  "source_refs": ["AC_Manual_p14", "Power_Log_2026-W51"],
-  "suggested_action": { "device": "living_ac", "action": "set_eco_26", "requires_user_confirm": true },
-  "safety_notice": "若長輩出現頭暈或不適，請立即就醫或聯繫家人，AI 管家不替代醫療診斷。"
+  "source_refs": ["AC_Manual_p14", "Power_Log_2026-W29"],
+  "suggested_action": {
+    "device": "living_ac",
+    "action": "set_eco_26",
+    "requires_user_confirm": true
+  },
+  "safety_notice": "若長輩出現頭暈或不適，請立即就醫，AI 不替代醫療診斷。"
 }</pre>
+        </div>
+        <div>
+          <div class="tech-strip-title">🛡️ 檢索分數不足時的拒答防幻覺（Fallback）</div>
+          <pre class="code-block">{
+  "reply": "未於家中電器手冊查得「除濕機 F9」代碼說明，為避免誤判或損壞電器，建議拍照記錄顯示面板並聯繫原廠客服。",
+  "source_refs": [],
+  "suggested_action": null,
+  "safety_notice": "請勿自行拆解高壓電器外殼進行檢修。"
+}</pre>
+        </div>
       </div>
+
       <div class="callout-grid">
         <div class="callout-card callout-analogy">
           <div class="callout-title">💡 生活小比喻</div>
-          RAG 就像給這位總管一本裝訂好的「我家專屬資料夾」：你問他冷氣壞掉怎麼辦，他會先翻到你家冷氣說明書那一頁，再白話唸給你聽，而不是憑記憶亂猜別牌的修理方法。
+          RAG 就像給管家一本裝訂好的「我家專屬資料夾」：你問他冷氣故障怎麼辦，他會先翻到你家冷氣型號那一頁，再白話唸給你聽；翻不到就老實說不知道，而不是亂猜別牌的修理方法。
         </div>
         <div class="callout-card callout-warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          若未導入 RAG 或檢索結果不精準，LLM 容易產生<strong>幻覺（Hallucination）</strong>：可能把不存在的費率或錯誤的維修步驟講得頭頭是道，甚至誤導使用者拆解高壓電器造成危險。
+          未導入混合檢索或缺乏相關度門檻時，LLM 極易產生<strong>幻覺（Hallucination）</strong>；另需留意提示注入攻擊（Prompt Injection），避免外部文字誘導管家直接關閉重要家電。
         </div>
       </div>
     </article>
+
+    <!-- New Section: Before vs After KPI Visual SVG 6 + Comparison Table -->
+    <section class="section-card" id="kpi-compare">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📈 導入前 vs 導入後 KPI 效益對比（SVG 圖解 8 / 8）</h2>
+          <p class="section-subtitle">比較三代同堂住宅在「傳統人工／定時器」與「混合式 AI 管家」兩種模式下的 4 項核心量化指標。</p>
+        </div>
+      </div>
+
+      <div class="svg-figure">
+        <svg viewBox="0 0 840 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="導入前後四項 KPI 對比長條圖">
+          <rect x="0" y="0" width="840" height="310" rx="12" fill="var(--svg-bg)" />
+          <text x="24" y="29" font-size="15" font-weight="800" fill="var(--svg-text)">智慧家庭 AI 管家導入前 vs 導入後 KPI 實測模擬對比（改善幅度 %）</text>
+          <text x="24" y="48" font-size="11.2" fill="var(--svg-muted)">灰色長條：導入前基準（100%）｜ 綠色長條：導入混合式 AI 管家後（皆為越低越好之成本／風險／異常指標）</text>
+
+          <!-- Metric 1 -->
+          <text x="24" y="92" font-size="12" font-weight="800" fill="var(--svg-text)">1. 夏月月均電費</text>
+          <rect x="220" y="76" width="430" height="18" rx="4" fill="var(--svg-stroke)" />
+          <text x="660" y="89" font-size="10.5" font-weight="700" fill="var(--svg-muted)">NT$6,840 / 月</text>
+          <rect x="220" y="98" width="331" height="18" rx="4" fill="var(--u6)" />
+          <text x="561" y="111" font-size="10.5" font-weight="800" fill="var(--svg-green-fg)">NT$5,260 / 月（▼ 23.1%）</text>
+
+          <!-- Metric 2 -->
+          <text x="24" y="146" font-size="12" font-weight="800" fill="var(--svg-text)">2. 尖峰時段用電量</text>
+          <rect x="220" y="130" width="430" height="18" rx="4" fill="var(--svg-stroke)" />
+          <text x="660" y="143" font-size="10.5" font-weight="700" fill="var(--svg-muted)">412 kWh / 月</text>
+          <rect x="220" y="152" width="329" height="18" rx="4" fill="var(--u1)" />
+          <text x="559" y="165" font-size="10.5" font-weight="800" fill="var(--svg-blue-fg)">315 kWh / 月（▼ 23.5%）</text>
+
+          <!-- Metric 3 -->
+          <text x="24" y="200" font-size="12" font-weight="800" fill="var(--svg-text)">3. CO₂ &gt; 1000ppm 時數</text>
+          <rect x="220" y="184" width="430" height="18" rx="4" fill="var(--svg-stroke)" />
+          <text x="660" y="197" font-size="10.5" font-weight="700" fill="var(--svg-muted)">18.5 小時 / 週</text>
+          <rect x="220" y="206" width="98" height="18" rx="4" fill="var(--u4)" />
+          <text x="328" y="219" font-size="10.5" font-weight="800" fill="var(--svg-purple-fg)">4.2 小時 / 週（▼ 77.3%）</text>
+
+          <!-- Metric 4 -->
+          <text x="24" y="254" font-size="12" font-weight="800" fill="var(--svg-text)">4. 夜間異常誤報次數</text>
+          <rect x="220" y="238" width="430" height="18" rx="4" fill="var(--svg-stroke)" />
+          <text x="660" y="251" font-size="10.5" font-weight="700" fill="var(--svg-muted)">9.5 次 / 月（單一 PIR）</text>
+          <rect x="220" y="260" width="27" height="18" rx="4" fill="var(--u5)" />
+          <text x="257" y="273" font-size="10.5" font-weight="800" fill="var(--svg-amber-fg)">0.6 次 / 月（▼ 93.7%）</text>
+
+          <!-- Baseline guide -->
+          <line x1="220" y1="68" x2="220" y2="288" stroke="var(--svg-stroke-strong)" stroke-width="1.5" />
+          <text x="220" y="302" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">0%</text>
+          <text x="650" y="302" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">100%（導入前基準）</text>
+        </svg>
+        <div class="svg-caption"><strong>圖 8（SVG 8/8）：</strong>導入前 vs 導入後 KPI 效益長條圖。透過離峰預冷與多模態防誤報，同時達成省錢、健康與不擾民。</div>
+      </div>
+
+      <h3 class="sub-h3">⚔️ 傳統方法 vs AI 混合方案深度比較表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>傳統人工 / 定時器 / 單一 PIR</th>
+              <th>本案例混合式 AI 管家（Rule + ML + DL + RAG）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>節能策略</strong></td><td>固定 26°C 或離家手動關機，常忘記關或尖峰全力運轉</td><td>LSTM 預測熱負荷，離峰自動預冷、尖峰維持舒適下限降載</td></tr>
+            <tr><td><strong>有人在場判斷</strong></td><td>單一 PIR，長輩靜坐看電視易誤判「無人」而關機</td><td>PIR + 60GHz 毫米波 + 壓力墊交叉驗證 + 60s 心跳逾時保底</td></tr>
+            <tr><td><strong>長輩跌倒守護</strong></td><td>僅能靠長輩按急救鈴，失去意識即無法求救</td><td>邊緣骨架姿態辨識 + 8 秒防彈跳 + 語音確認，自動通知家人</td></tr>
+            <tr><td><strong>隱私保護</strong></td><td>傳統雲端攝影機需上傳串流影像至廠商伺服器</td><td>Edge-Only 本地記憶體轉骨架後即時覆寫，零影格上傳</td></tr>
+            <tr><td><strong>設備故障排解</strong></td><td>翻紙本說明書找錯誤碼，或打客服等待轉接</td><td>RAG 混合檢索自家手冊與用電日誌，秒給附頁碼白話步驟</td></tr>
+            <tr><td><strong>可維護與擴充</strong></td><td>條件一多就形成混亂 if-else，難適應換季</td><td>分層架構 + MQTT 解耦 + 漂移監控定期季更再訓練</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Chapter Mapping Summary Table -->
     <section class="section-card" id="mapping-table">
       <div class="section-head">
         <div>
           <h2 class="section-title">📊 六大單元章節對照總表（End-to-End Mapping）</h2>
-          <p class="section-subtitle">一眼掌握智慧家庭專案每一個階段使用了哪個單元概念、核心技術與防呆設計。</p>
+          <p class="section-subtitle">一眼掌握智慧家庭專案每一個階段使用了哪個單元概念、核心技術、對應圖解與防呆設計。</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -1244,7 +1776,7 @@
               <th>階段</th>
               <th>對應單元與章節（點擊複習）</th>
               <th>在智慧家庭中的關鍵技術</th>
-              <th>輸入 → 輸出重點</th>
+              <th>對應圖解</th>
               <th>核心風險防呆設計</th>
             </tr>
           </thead>
@@ -1252,197 +1784,287 @@
             <tr>
               <td><strong>階段 1</strong></td>
               <td><a href="ai_course.html?chapter=unit1" class="table-link">單元一：AI 基礎理論</a><br />（2-1 概論 / 2-2 五大核心價值）</td>
-              <td>AI 與規則分工矩陣、ROI 與 KPI 設計</td>
-              <td>帳單與痛點 → 系統邊界與 KPI 藍圖</td>
+              <td>規則／AI 分工矩陣、ROI 與 KPI 設計</td>
+              <td>圖 1 場域配置圖</td>
               <td>安全關鍵邏輯保留硬體規則與斷網本地保底</td>
             </tr>
             <tr>
               <td><strong>階段 2</strong></td>
               <td><a href="ai_course.html?chapter=unit2" class="table-link">單元二：產業常見 AI 應用功能</a><br />（CV / NLP / KM / IDP）</td>
-              <td>多模態整合、OCR 解析、MQTT 匯流排</td>
-              <td>影像/語音/帳單 → 統一結構化事件流</td>
+              <td>多模態融合真值表、OCR 帳單解析、MQTT</td>
+              <td>Mermaid 全域架構</td>
               <td>多感測交叉驗證 + 60 秒心跳逾時保護</td>
             </tr>
             <tr>
               <td><strong>階段 3</strong></td>
               <td><a href="ai_course.html?chapter=unit3" class="table-link">單元三：負責任的 AI 應用</a><br />（六大核心原則 / 法規準則）</td>
-              <td>邊緣骨架去識別化、資料最小化、透明稽核</td>
-              <td>敏感影像/生理資料 → 隱私合規與可解釋機制</td>
-              <td>原始影格記憶體即時覆寫、一鍵實體覆寫優先</td>
+              <td>Privacy Gate 骨架化、PII 遮罩、HITL</td>
+              <td>圖 2 隱私閘門圖</td>
+              <td>原始影格記憶體即時覆寫、實體覆寫優先</td>
             </tr>
             <tr>
               <td><strong>階段 4</strong></td>
               <td><a href="ai_course.html?chapter=unit4" class="table-link">單元四：機器學習技術理論</a><br />（監督/非監督/特徵工程）</td>
-              <td>極端值清洗、滑動窗口、K-Means、Lasso 迴歸</td>
-              <td>原始感測器數值 → 作息分群與用電預測基準</td>
+              <td>極端值清洗、滑動窗口、K-Means、Lasso</td>
+              <td>圖 3 清洗管線 / 圖 4 分群</td>
               <td>時間序切分防資料洩漏、物理範圍檢查</td>
             </tr>
             <tr>
               <td><strong>階段 5</strong></td>
               <td><a href="ai_course.html?chapter=unit5" class="table-link">單元五：鑑別式 AI 原理與應用</a><br />（CNN / 視覺與時序推論）</td>
-              <td>輕量 CNN 姿態判斷、LSTM 負載預測、異常偵測</td>
-              <td>特徵張量/時序視窗 → 跌倒風險與 7 天趨勢</td>
-              <td>雙重確認防誤報 + 監控資料漂移定期重訓</td>
+              <td>剪枝量化 CNN、LSTM、±3σ 異常、FSM</td>
+              <td>圖 5 波形 / 圖 6 混淆矩陣</td>
+              <td>8 秒防彈跳雙重確認 + 資料漂移監控重訓</td>
             </tr>
             <tr>
               <td><strong>階段 6</strong></td>
               <td><a href="ai_course.html?chapter=unit6" class="table-link">單元六：生成式 AI 原理與應用</a><br />（LLM / RAG / 提示工程）</td>
-              <td>RAG 混合檢索、System Prompt、JSON Schema</td>
-              <td>統計事件+提問 → 具來源出處的白話建議</td>
-              <td>強制引用防幻覺、控制動作需人為確認、禁用於醫療診斷</td>
+              <td>BM25+向量混合檢索、RRF、JSON Schema</td>
+              <td>圖 7 RAG 架構 / 圖 8 KPI</td>
+              <td>低相關度拒答防幻覺、控制需人為確認</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Summary & Exam Questions -->
+    <!-- FAQ Section (Accordion) -->
+    <section class="section-card" id="faq-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🛠️ 常見導入陷阱與除錯 FAQ（點擊展開深度解答）</h2>
+          <p class="section-subtitle">彙整智慧家庭 AI 專案在規劃、開發、上線與長期維運階段最常踩雷的 8 個實務問題。</p>
+        </div>
+      </div>
+
+      <details class="faq-item">
+        <summary>Q1. 家裡 Wi-Fi 斷線時，長輩的冷氣和跌倒警報會不會全部癱瘓？</summary>
+        <div class="faq-body">不會。本架構採用 <strong>LAN-first（本地優先）</strong>設計：MQTT Broker、Zigbee 閘道、CNN 跌倒推論與冷氣控制都在客廳的本地邊緣主機執行，斷外網時僅暫停雲端 LLM 對話與外部天氣 API，溫控改回本地歷史排程、煙霧/CO 警報維持純硬體直通。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q2. 為什麼資料清洗要用「中位數 Median」而不是「平均值 Mean」填補 999°C？</summary>
+        <div class="faq-body">因為平均值對極端離群值非常敏感！若 1,000 筆資料中有 5 筆 <code>999°C</code>，平均值就會被拉歪至約 <code>30°C</code> 以上；而<strong>中位數（Median）</strong>取排序中間值，幾乎不受極端值干擾，最適合作為感測異常的預設填補值（實務上會先直接剔除不合理溢位值，再做線性插值或中位數填補）。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q3. 離線測試 MAPE 只有 6%，為什麼上線後卻暴增到 25%？</summary>
+        <div class="faq-body">最常見的元兇是<strong>資料洩漏（Data Leakage）</strong>！例如在時間序列特徵工程時誤用了 <code>rolling(window=7, center=True).mean()</code>，或是在切分訓練/驗證集<strong>之前</strong>就先做了全域標準化（StandardScaler.fit）。這兩者都會讓模型「偷看到未來資訊」，上線面對未知未來時立即原形畢露。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q4. 我們做了非結構化剪枝砍掉 50% 權重，為何邊緣主機推論速度完全沒變快？</summary>
+        <div class="faq-body">因為非結構化剪枝只是把個別權重設為 0，矩陣形狀並沒有變小！一般的邊緣密集矩陣（Dense Matrix）運算庫仍會對那些零執行乘加。要真正降低延遲，必須改採<strong>結構化剪枝（Structured Pruning，以 Channel/Filter 為單位移除）</strong>並搭配 <strong>INT8 量化</strong>，並在目標硬體實測延遲。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q5. RAG 系統明明接了向量資料庫，為什麼問「冷氣 E3」卻回答「冷氣 E5」的步驟？</summary>
+        <div class="faq-body">這是純向量語意檢索的典型陷阱：<code>E3</code> 和 <code>E5</code> 在 Embedding 空間中語意高度相似（都是「冷氣錯誤代碼」），但對維修卻截然不同。解法是導入<strong>混合檢索（Hybrid Search：向量語意 + BM25 精確關鍵字）</strong>與 Metadata 過濾（如鎖定 <code>model=AC-X200</code>），再用 RRF 融合排序。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q6. 家裡有養貓或小型犬，毫米波雷達與骨架模型會不會一直誤報長輩跌倒？</summary>
+        <div class="faq-body">需透過三道防線降低誤報：（1）<strong>安裝高度與偵測區域遮蔽</strong>，過濾離地 50 cm 以下小型移動熱源；（2）在訓練資料中加入「寵物跳躍、家人蹲下綁鞋帶」的負樣本（Hard Negatives）；（3）套用 <strong>FSM 防彈跳機制</strong>（連續 8 秒靜止於地面 + 語音詢問無回應）。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q7. 系統剛上線很準，為什麼半年後（夏轉冬）預測冷暖氣用電越來越不準？</summary>
+        <div class="faq-body">這就是典型的<strong>資料漂移（Data Drift）與概念漂移（Concept Drift）</strong>：外氣溫度分佈改變、家中新增高耗電電暖器，或小孩長大改變作息。建議在 MLOps 管線中每週自動計算輸入特徵的 <strong>KL 散度或 PSI</strong>，並監控預測誤差 MAPE，超標即觸發再訓練流程。</div>
+      </details>
+      <details class="faq-item">
+        <summary>Q8. 若家中長輩不習慣講話問管家或看手機，如何兼顧包容性（Inclusiveness）？</summary>
+        <div class="faq-body">智慧家庭必須「配合人，而非人配合機器」。除了語音與 App，建議在長輩房配置<strong>三色高對比狀態燈號 + 實體大按鍵（綠：正常舒適 / 黃：請補水或開窗 / 紅：已啟動協助）</strong>，所有通知語氣簡短清楚並支援國／台語播報，且實體冷氣遙控器永遠擁有最高覆寫權。</div>
+      </details>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="section-card" id="checklist-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">✅ 專案上線前檢核清單（互動可勾選，自動記憶進度）</h2>
+          <p class="section-subtitle">正式交付三代同堂住宅試運行前，請逐項完成以下 12 項技術、安全與倫理驗收。</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-reset-checklist">↺ 重設勾選</button>
+      </div>
+      <div class="checklist-progress-bar">
+        <div class="progress-track"><div class="progress-fill" id="chk-progress-fill"></div></div>
+        <span class="progress-label" id="chk-progress-label">完成進度：0 / 12（0%）</span>
+      </div>
+      <div class="checklist-grid" id="checklist-container">
+        <label class="chk-item"><input type="checkbox" data-chk="c1" /><span><strong>[U1]</strong> 煙霧、CO 與漏電斷路器確認為純硬體直通，拔掉網路線測試仍正常響鈴。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c2" /><span><strong>[U1]</strong> 已確認台電時間電價方案與 ROI 回收試算表，家人同意安全優先於節能。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c3" /><span><strong>[U2]</strong> PIR + 毫米波 + 壓力墊多模態融合測試通過，長輩靜坐 30 分鐘不誤關冷氣。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c4" /><span><strong>[U2]</strong> 拔除單一感測器電池，系統於 60 秒後標記離線並維持原空調設定。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c5" /><span><strong>[U3]</strong> Privacy Gate 驗證：硬碟零原始影格檔案，上傳雲端封包不含姓名與地址。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c6" /><span><strong>[U3]</strong> 長輩實際測試實體大按鍵覆寫與國／台語語音提示音量，操作無障礙。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c7" /><span><strong>[U4]</strong> 注入模擬 <code>999°C</code> 與 <code>NaN</code> 封包，確認清洗管線能自動過濾不拉歪模型。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c8" /><span><strong>[U4]</strong> 驗證訓練/驗證集為時間序切分，滑動窗口程式碼無 <code>center=True</code> 洩漏。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c9" /><span><strong>[U5]</strong> 邊緣 NPU 實測結構化剪枝 + INT8 模型延遲 &lt; 50 ms，Recall ≥ 95%。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c10" /><span><strong>[U5]</strong> 跌倒 FSM 防彈跳演練通過（彎腰撿物不誤報，模擬倒地 23 秒內通知家人）。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c11" /><span><strong>[U6]</strong> 測試 RAG 查詢不存在的錯誤碼（如 F9），確認會正確拒答不產生幻覺。</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c12" /><span><strong>[U6]</strong> 確認 LLM 輸出為合法 Strict JSON，且敏感控制動作皆設 <code>requires_user_confirm: true</code>。</span></label>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section-card" id="quiz-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">💡 階段思考題／隨堂測驗（共 6 題，含折疊詳解）</h2>
+          <p class="section-subtitle">檢視自己是否真正融會貫通本案例中的六大單元核心考點！</p>
+        </div>
+      </div>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 1 ｜ 單元一（規則 vs AI）</span>
+          <p class="quiz-q">智慧家庭中哪一項功能<strong>最不適合</strong>直接交給雲端 AI 模型全權控制？</p>
+          <ul class="quiz-opts">
+            <li>A. 預測明日午後尖峰熱負荷並提前預冷</li>
+            <li>B. 一氧化碳濃度超標時切斷瓦斯閥與鳴響警報</li>
+            <li>C. 依據一週歷史用電推估下期電費級距</li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：B。</strong>安全關鍵、邏輯確定的保護裝置必須採用「純硬體規則直通」，避免雲端斷網或模型延遲造成生命危險。</div></details>
+        </div>
+
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 2 ｜ 單元二（多模態融合）</span>
+          <p class="quiz-q">客廳只裝單一 PIR 紅外線感測器時，長輩靜坐看電視最容易發生什麼問題？</p>
+          <ul class="quiz-opts">
+            <li>A. 誤判「無人」而自動關閉冷氣造成悶熱不適</li>
+            <li>B. 誤判「有人跌倒」而立即報警</li>
+            <li>C. 自動更改台電時間電價費率</li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：A。</strong>PIR 只偵測紅外線「變化量」，人員靜止時無法感測。必須結合 60GHz 毫米波呼吸偵測或壓力墊做交叉驗證。</div></details>
+        </div>
+
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 3 ｜ 單元三（隱私與倫理）</span>
+          <p class="quiz-q">關於本案例的「Privacy Gate」，下列哪一項作法最符合資料最小化原則？</p>
+          <ul class="quiz-opts">
+            <li>A. 將高清彩色影片 24 小時備份至免費公有雲</li>
+            <li>B. 在本地記憶體轉為 17 點骨架座標後立即覆寫原始影格</li>
+            <li>C. 把長輩姓名與慢性病史直接寫入雲端 LLM System Prompt</li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：B。</strong>只在本地保留判斷姿態所需的匿名骨架資訊，原始影像不落盤、不上雲，大幅降低個資外洩風險。</div></details>
+        </div>
+
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 4 ｜ 單元四（資料洩漏）</span>
+          <p class="quiz-q">建立用電預測模型時，下列哪一行程式最容易造成<strong>資料洩漏（Data Leakage）</strong>？</p>
+          <ul class="quiz-opts">
+            <li>A. <code>df["power_w"].shift(1).rolling(3).mean()</code></li>
+            <li>B. <code>df["power_w"].rolling(7, center=True).mean()</code></li>
+            <li>C. <code>df["temp_c"].clip(-5, 60)</code></li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：B。</strong><code>center=True</code> 會把當前時間點「之後」的未來數值納入平均，推論時不可能取得未來用電，導致離線虛高、上線失準。</div></details>
+        </div>
+
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 5 ｜ 單元五（指標權衡）</span>
+          <p class="quiz-q">在長輩跌倒偵測混淆矩陣中，哪一類錯誤的潛在風險<strong>最為嚴重</strong>？</p>
+          <ul class="quiz-opts">
+            <li>A. TN（正常未通報）</li>
+            <li>B. FP（誤報，彎腰撿東西響了語音確認）</li>
+            <li>C. FN（漏報，長輩真的跌倒卻完全沒有通報）</li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：C。</strong>漏報（False Negative）會錯過黃金救援時間，因此系統優先確保高 Recall（召回率），再利用 8 秒防彈跳規則壓低 FP 誤報。</div></details>
+        </div>
+
+        <div class="quiz-card">
+          <span class="quiz-tag">測驗 6 ｜ 單元六（RAG 檢索）</span>
+          <p class="quiz-q">為何本案例的 RAG 同時結合「向量語意」與「BM25 關鍵字」混合檢索？</p>
+          <ul class="quiz-opts">
+            <li>A. 減少 LLM 的參數量以執行跌倒影像辨識</li>
+            <li>B. 同時兼顧自然語意理解與精確鎖定錯誤碼（如 E3）</li>
+            <li>C. 讓 LLM 可以自由編造手冊中不存在的維修步驟</li>
+          </ul>
+          <details class="faq-item"><summary>查看答案與詳解</summary><div class="faq-body"><strong>答案：B。</strong>純向量容易把 E3 和 E5 混淆；加上 BM25 精確字詞匹配與低信心拒答閘門，能顯著降低錯誤答案與幻覺。</div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary & 18 Verified Exam Questions -->
     <section class="section-card" id="exam-section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🎓 實例核心總結與相關考古題直達</h2>
-          <p class="section-subtitle">以下考題均已從本系統 <code>questions_data.js</code> 驗證真實存在，點擊按鈕即可直接跳轉至對應題目練習。</p>
+          <h2 class="section-title">🎓 實例核心總結與 18 題相關歷屆考古題直達</h2>
+          <p class="section-subtitle">以下全部 <strong>18 題</strong> 皆已實查確認真實存在於本系統 <code>questions_data.js</code>，點擊按鈕即可直接跳轉練習！</p>
         </div>
       </div>
 
       <div class="summary-grid">
         <div class="summary-box">
           <h3>🔑 黃金架構原則：混合式 AI</h3>
-          真正可靠的智慧家庭不會只靠 LLM，而是<strong>「硬體規則保底 + 機器學習清洗預測 + 鑑別式即時感知 + 生成式人機互動」</strong>四層協作。
+          真正可靠的智慧家庭不會只靠單一 LLM，而是<strong>「硬體規則保底 + ML 清洗預測 + 鑑別式即時感知 + 生成式人機互動」</strong>四層協作。
         </div>
         <div class="summary-box">
-          <h3>🛡️ 隱私先於效能</h3>
-          居家影像與音訊採 <strong>Edge-Only 邊緣推論</strong>，只將匿名統計與非個資特徵送出，是家庭成員願意長期開啟系統的信任基礎。
+          <h3>🛡️ 隱私與合規先於效能</h3>
+          居家影像與音訊採 <strong>Edge-Only 邊緣推論</strong>與記憶體即時覆寫，只送出匿名統計與錯誤碼，是全家人願意長期開啟系統的信任基石。
         </div>
         <div class="summary-box">
-          <h3>🤝 以人為本的閉環</h3>
-          所有健康警示與高耗能控制都要能「說得出原因（可解釋）」並「隨時能接手（Human-in-the-Loop）」，才能避免系統變成擾民裝置。
+          <h3>🤝 以人為本的可解釋閉環</h3>
+          所有健康警示與節能建議都要能「說得出原因（引用出處）」並「隨時能接手（Human-in-the-Loop）」，才能真正達成安全、舒適與省錢三贏。
         </div>
       </div>
 
       <div class="exam-list">
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第二科 ｜ #19</span>
-              <span class="exam-unit-tag">對應：階段 2 / 3（邊緣＋雲端）</span>
-            </div>
-            <p class="exam-q">大量 IoT 感測器需在毫秒級回應異常，同時保留完整資料於雲端供後續 AI 訓練，哪一種資料流程設計最適合？</p>
-            <p class="exam-reason">官方答案：<strong>C</strong>（感測器 → 邊緣運算節點 → 流式資料處理框架 → 雲端訓練）</p>
-          </div>
-          <a href="index.html?subj=114_2_2&qid=19" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第二科 ｜ #19</span><span class="exam-unit-tag">對應：單元 2/3（邊緣＋雲端）</span></div><p class="exam-q">大量 IoT 感測器需在毫秒級回應異常，同時保留完整資料於雲端供後續 AI 訓練，哪一種資料流程最適合？</p><p class="exam-reason">官方答案：<strong>C</strong>（感測器 → 邊緣運算節點 → 流式資料處理框架 → 雲端資料湖）｜考點：低延遲邊緣推論與雲端訓練分工。</p></div><a href="index.html?subj=114_2_2&qid=19" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">115-1 第一科 ｜ #38</span>
-              <span class="exam-unit-tag">對應：階段 4（資料清洗）</span>
-            </div>
-            <p class="exam-q">IoT 平台接收溫度感測器資料（均值 25°C）中出現數筆通訊錯誤造成的「999°C」極端值，最適當的處理策略為何？</p>
-            <p class="exam-reason">官方答案：<strong>D</strong>（刪除異常記錄，或以中位數 Median 進行填補）</p>
-          </div>
-          <a href="index.html?subj=115_1_1&qid=38" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-1 第一科 ｜ #38</span><span class="exam-unit-tag">對應：單元 4（異常值清洗）</span></div><p class="exam-q">IoT 溫度感測器（均值 25°C）出現數筆通訊溢位「999°C」極端值，最適當的處理策略為何？</p><p class="exam-reason">官方答案：<strong>D</strong>（刪除異常記錄，或以中位數 Median 進行填補）｜考點：避免極端值拉歪平均值與標準化。</p></div><a href="index.html?subj=115_1_1&qid=38" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">115-1 第三科 ｜ #26</span>
-              <span class="exam-unit-tag">對應：階段 4（特徵工程）</span>
-            </div>
-            <p class="exam-q">在時間序列資料的特徵工程中，使用滑動窗口（Sliding Window）將過去多個時間點組合為輸入，主要目的為何？</p>
-            <p class="exam-reason">官方答案：<strong>D</strong>（建立滯後特徵 Lag Features）</p>
-          </div>
-          <a href="index.html?subj=115_1_3&qid=26" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-1 第三科 ｜ #26</span><span class="exam-unit-tag">對應：單元 4（滑動窗口）</span></div><p class="exam-q">時間序列資料特徵工程中使用滑動窗口（Sliding Window），將過去多個時間點組合為輸入，主要目的為何？</p><p class="exam-reason">官方答案：<strong>D</strong>（建立滯後特徵 Lag Features）｜考點：捕捉過去時間慣性預測未來負載。</p></div><a href="index.html?subj=115_1_3&qid=26" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第三科 ｜ #2</span>
-              <span class="exam-unit-tag">對應：階段 4（防過度擬合）</span>
-            </div>
-            <p class="exam-q">建立迴歸或分類模型時為避免過度擬合（Overfitting），L1 正則化（Lasso）的主要效果為何？</p>
-            <p class="exam-reason">官方答案：<strong>C</strong>（產生稀疏模型，使部分參數權重收斂為零）</p>
-          </div>
-          <a href="index.html?subj=114_2_3&qid=2" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-2 第一科 ｜ #40</span><span class="exam-unit-tag">對應：單元 4（資料洩漏）</span></div><p class="exam-q">時間序切分後離線 MAPE 僅 6%，上線卻飆到 25%，檢查發現使用 <code>rolling(window=7, center=True)</code>，原因為何？</p><p class="exam-reason">官方答案：<strong>A</strong>（移動平均涵蓋預測日之後的資料，造成資訊洩漏 Data Leakage）｜考點：滑動窗口嚴禁偷看未來。</p></div><a href="index.html?subj=115_2_1&qid=40" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第三科 ｜ #7</span>
-              <span class="exam-unit-tag">對應：階段 5（LSTM 時序預測）</span>
-            </div>
-            <p class="exam-q">下列哪一種應用最適合採用長短期記憶網路（Long Short-Term Memory, LSTM）模型？</p>
-            <p class="exam-reason">官方答案：<strong>A</strong>（預測未來七天的電力需求變化趨勢）</p>
-          </div>
-          <a href="index.html?subj=114_2_3&qid=7" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第三科 ｜ #2</span><span class="exam-unit-tag">對應：單元 4（正則化防過擬合）</span></div><p class="exam-q">為避免過度擬合，加入 L1 正則化（Lasso）的主要效果為何？</p><p class="exam-reason">官方答案：<strong>C</strong>（產生稀疏模型，使部分參數權重收斂為零）｜考點：自動特徵篩選與模型簡化。</p></div><a href="index.html?subj=114_2_3&qid=2" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第二科 ｜ #32</span>
-              <span class="exam-unit-tag">對應：階段 3（個資與隱私合規）</span>
-            </div>
-            <p class="exam-q">導入生成式 AI 時發現可能生成包含真實姓名或電話的內容，為符合個資法與隱私要求，哪一項作法最可行？</p>
-            <p class="exam-reason">官方答案：<strong>A</strong>（訓練前進行資料匿名化或偽匿名化去識別處理）</p>
-          </div>
-          <a href="index.html?subj=114_2_2&qid=32" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第二科 ｜ #10</span><span class="exam-unit-tag">對應：單元 4/5（異常偵測）</span></div><p class="exam-q">下列哪一種情境最適合應用異常偵測（Anomaly Detection）技術？</p><p class="exam-reason">官方答案：<strong>C</strong>（即時分析資料流，偵測與平常行為明顯不同的可疑紀錄）｜考點：冰箱門未關 / 壓縮機尖峰抓漏。</p></div><a href="index.html?subj=114_2_2&qid=10" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第三科 ｜ #14</span>
-              <span class="exam-unit-tag">對應：階段 3（可解釋性）</span>
-            </div>
-            <p class="exam-q">下列哪一種 AI 應用情境中，模型的可解釋性（Explainability）最為關鍵？</p>
-            <p class="exam-reason">官方答案：<strong>C</strong>（AI 分析病患影像並給出診斷依據的健康醫療情境）</p>
-          </div>
-          <a href="index.html?subj=114_2_3&qid=14" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-1 第二科 ｜ #17</span><span class="exam-unit-tag">對應：單元 4/5（生理時序感測）</span></div><p class="exam-q">高度不平衡的生理生命徵象時序資料（含連續缺失與感測器漂移），最適當的處理與評估方式為何？</p><p class="exam-reason">官方答案：<strong>D</strong>（前向填補加缺失指標、滾動中位數校正漂移、分組交叉驗證、採 PR-AUC 與 Recall）｜考點：健康守護指標選擇。</p></div><a href="index.html?subj=115_1_2&qid=17" class="exam-link-btn">前往練習此題 →</a></div>
 
-        <div class="exam-card">
-          <div>
-            <div class="exam-meta">
-              <span class="exam-tag">114-2 第一科 ｜ #17</span>
-              <span class="exam-unit-tag">對應：階段 6（RAG 降低幻覺）</span>
-            </div>
-            <p class="exam-q">建立高效能的檢索增強生成（RAG）系統時，在「檢索階段」最關鍵的挑戰為何？</p>
-            <p class="exam-reason">官方答案：<strong>D</strong>（避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯）</p>
-          </div>
-          <a href="index.html?subj=114_2_1&qid=17" class="exam-link-btn">前往練習此題 →</a>
-        </div>
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第三科 ｜ #7</span><span class="exam-unit-tag">對應：單元 5（LSTM 預測）</span></div><p class="exam-q">下列哪一種應用最適合採用長短期記憶網路（LSTM）模型？</p><p class="exam-reason">官方答案：<strong>A</strong>（預測未來七天的電力需求變化趨勢）｜考點：直擊本案例智慧家庭負載預測核心！</p></div><a href="index.html?subj=114_2_3&qid=7" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第三科 ｜ #5</span><span class="exam-unit-tag">對應：單元 5（CNN 特徵擷取）</span></div><p class="exam-q">卷積神經網路（CNN）影像辨識系統中，第一層卷積層（Convolutional Layer）主要負責的功能為何？</p><p class="exam-reason">官方答案：<strong>A</strong>（自動提取輸入影像中的局部特徵）｜考點：姿態/邊緣空間特徵擷取基礎。</p></div><a href="index.html?subj=114_2_3&qid=5" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-2 第一科 ｜ #46</span><span class="exam-unit-tag">對應：單元 5（邊緣剪枝加速）</span></div><p class="exam-q">邊緣裝置以非結構化剪枝砍掉 50% 權重卻幾乎未加速延遲，下一步最適合的做法為何？</p><p class="exam-reason">官方答案：<strong>A</strong>（改採結構化剪枝 Structured Pruning，以通道為單位剪枝並實測延遲）｜考點：邊緣 NPU 部署優化。</p></div><a href="index.html?subj=115_2_1&qid=46" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第一科 ｜ #22</span><span class="exam-unit-tag">對應：單元 5（KL 散度偵測漂移）</span></div><p class="exam-q">模型上線後準確率下降且懷疑出現資料漂移（Data Drift），最適合採用下列哪一種作法確認？</p><p class="exam-reason">官方答案：<strong>D</strong>（計算輸入特徵分佈間的 KL 散度）｜考點：換季或添購家電後的分佈偏移偵測。</p></div><a href="index.html?subj=114_2_1&qid=22" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第一科 ｜ #46</span><span class="exam-unit-tag">對應：單元 5（MLOps 漂移監測）</span></div><p class="exam-q">線上服務運作正常但預測準確率緩降，MLOps 流程中最應主動採用的措施為何？</p><p class="exam-reason">官方答案：<strong>A</strong>（建立即時的資料漂移與概念漂移監測機制）｜考點：智慧家庭長期維運與定期再訓練。</p></div><a href="index.html?subj=114_2_1&qid=46" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第二科 ｜ #32</span><span class="exam-unit-tag">對應：單元 3（個資去識別化）</span></div><p class="exam-q">導入生成式 AI 時可能輸出真實姓名與電話，為符合個資法與隱私要求，哪一項作法最可行？</p><p class="exam-reason">官方答案：<strong>A</strong>（訓練前進行匿名化／偽匿名化處理，並建立輸出稽核機制）｜考點：Privacy Gate 設計。</p></div><a href="index.html?subj=114_2_2&qid=32" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-1 第二科 ｜ #38</span><span class="exam-unit-tag">對應：單元 3（差分隱私觀念）</span></div><p class="exam-q">評估 K 匿名、差分隱私合成資料與亂數回應三種去識別化技術時，何項敘述<strong>不正確</strong>？</p><p class="exam-reason">官方答案：<strong>B</strong>（差分隱私合成資料並非「直接對原始資料加雜訊發布」）｜考點：進階隱私強化技術 (PETs)。</p></div><a href="index.html?subj=115_1_2&qid=38" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第三科 ｜ #14</span><span class="exam-unit-tag">對應：單元 3（可解釋性）</span></div><p class="exam-q">下列哪一種 AI 應用情境中，模型的可解釋性（Explainability）最為關鍵？</p><p class="exam-reason">官方答案：<strong>C</strong>（醫院分析影像並給出診斷依據的健康醫療情境）｜考點：長輩健康提醒與透明決策說明。</p></div><a href="index.html?subj=114_2_3&qid=14" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第一科 ｜ #47</span><span class="exam-unit-tag">對應：單元 2（OCR 多任務學習）</span></div><p class="exam-q">單一 Transformer 同時執行 OCR 後文檔分類與 NER 任務，分類準確率反而下降的最可能原因？</p><p class="exam-reason">官方答案：<strong>C</strong>（損失函數未進行權重平衡，導致任務間競爭）｜考點：IDP 智慧文件解析最佳化。</p></div><a href="index.html?subj=114_2_1&qid=47" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">114-2 第一科 ｜ #17</span><span class="exam-unit-tag">對應：單元 6（RAG 檢索挑戰）</span></div><p class="exam-q">建立高效能 RAG 系統時，在「檢索階段」最關鍵的挑戰為何？</p><p class="exam-reason">官方答案：<strong>D</strong>（避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯）｜考點：導入混合檢索防錯抓 E3/E5。</p></div><a href="index.html?subj=114_2_1&qid=17" class="exam-link-btn">前往練習此題 →</a></div>
+
+        <div class="exam-card"><div><div class="exam-meta"><span class="exam-tag">115-2 第一科 ｜ #43</span><span class="exam-unit-tag">對應：單元 6（RAG 權限與步驟）</span></div><p class="exam-q">建置具權限控管的內部 RAG 問答系統，下列 6 個執行步驟最合理的順序為何？</p><p class="exam-reason">官方答案：<strong>A</strong>（(3)清理切分 → (1)向量索引 → (2)身分權限過濾 → (6)檢索 → (4)生成 → (5)引用與回饋）｜考點：RAG 標準管線。</p></div><a href="index.html?subj=115_2_1&qid=43" class="exam-link-btn">前往練習此題 →</a></div>
       </div>
 
       <div class="case-footer-nav">
         <a href="ai_course.html" class="btn-home-link">← 返回 AI 核心課程總覽</a>
         <a href="case_life_2.html" class="btn-home-link">下一個實例：✈️ 生活實例 2 智慧多語旅遊規劃師 →</a>
       </div>
-      <p class="footer-note">AI 應用規劃師（中級）實戰案例教材 ｜ 智慧家庭節能與健康生活管家（生活實例 1）</p>
+      <p class="footer-note">AI 應用規劃師（中級）實戰案例教材 ｜ 智慧家庭節能與健康生活管家（生活實例 1・深度圖解擴充版）</p>
     </section>
   </main>
 
   <script>
     (function () {
       const THEME_KEY = "ai_course_theme";
+      const CHK_KEY = "case_life_1_checklist_v1";
       const htmlEl = document.documentElement;
       const mermaidContainer = document.getElementById("global-mermaid");
       const themeBtn = document.getElementById("btn-toggle-theme");
 
       const DIAGRAM_DEF = [
         "flowchart TD",
-        "  S1[\"階段1 單元一：定義目標與規則分工（安全規則保底 / 節能交給 AI）\"]",
-        "  S2[\"階段2 單元二：多模態功能藍圖（CV / NLP / IDP / MQTT 事件流）\"]",
-        "  S3[\"階段3 單元三：負責任 AI 隱私閘門（Edge 骨架化 / 去識別化 / 可解釋稽核）\"]",
-        "  S4[\"階段4 單元四：資料清洗與 ML（去除 999°C 異常 / 滑動窗口 / K-Means 與 Lasso）\"]",
-        "  S5[\"階段5 單元五：鑑別式 AI 感知（CNN 姿態辨識 / LSTM 未來 7 天負載與異常偵測）\"]",
-        "  S6[\"階段6 單元六：生成式 RAG 家庭管家（檢索手冊與費率 / 結構化 JSON 防幻覺）\"]",
-        "  OUT[\"🏠 執行閉環：冷氣排程建議 / 長輩健康通報 / 家人一鍵覆寫與回饋\"]",
-        "  SRC[\"感測層：溫濕度 / CO2 / 智慧電表 / 邊緣影像 / 語音 / 電費帳單\"]",
+        "  SRC[\"感測層：溫濕度 / CO2 / CT電表 / 60GHz雷達 / 門窗磁簧 / 語音 / 電費帳單\"]",
+        "  S1[\"階段1 單元一：定義目標、規則與AI分工、ROI 2.1年試算（安全硬體保底）\"]",
+        "  S2[\"階段2 單元二：多模態功能藍圖（CV / NLP / IDP / MQTT 事件與真值表）\"]",
+        "  S3[\"階段3 單元三：Privacy Gate（記憶體骨架化 / PII遮罩 / HITL實體優先）\"]",
+        "  S4[\"階段4 單元四：資料清洗與 ML（去 999°C / 滑動窗口 / K-Means / Lasso）\"]",
+        "  S5[\"階段5 單元五：鑑別式感知（剪枝量化CNN / LSTM 24h預測 / ±3σ異常 / FSM）\"]",
+        "  S6[\"階段6 單元六：RAG 家庭管家（BM25+向量混合檢索 / 拒答 / Strict JSON）\"]",
+        "  OUT[\"🏠 執行閉環：冷氣離峰預冷 / 長輩健康通報 / 白話解釋 / 一鍵覆寫回饋\"]",
         "  SRC --> S1",
         "  S1 --> S2",
         "  S2 --> S3",
@@ -1450,7 +2072,7 @@
         "  S4 --> S5",
         "  S5 --> S6",
         "  S6 --> OUT",
-        "  OUT -.->|\"作息與滿意度回饋（持續校準）\"| S4"
+        "  OUT -.->|\"作息與誤報回饋（監控 Data Drift 季更）\"| S4"
       ].join("\n");
 
       function applyTheme(theme) {
@@ -1508,11 +2130,69 @@
         }
       });
 
+      // Interactive Checklist Logic
+      const chkInputs = Array.from(document.querySelectorAll("#checklist-container input[type='checkbox']"));
+      const fillEl = document.getElementById("chk-progress-fill");
+      const labelEl = document.getElementById("chk-progress-label");
+      const resetBtn = document.getElementById("btn-reset-checklist");
+
+      function loadChecklist() {
+        try {
+          const raw = localStorage.getItem(CHK_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecklist(state) {
+        try {
+          localStorage.setItem(CHK_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function updateChecklistUI() {
+        const total = chkInputs.length;
+        let done = 0;
+        const state = {};
+        chkInputs.forEach(function (inp) {
+          const key = inp.getAttribute("data-chk");
+          const checked = Boolean(inp.checked);
+          state[key] = checked;
+          if (checked) done += 1;
+          const label = inp.closest(".chk-item");
+          if (label) label.classList.toggle("checked", checked);
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (labelEl) labelEl.textContent = "完成進度：" + done + " / " + total + "（" + pct + "%）";
+        saveChecklist(state);
+      }
+
+      if (chkInputs.length > 0) {
+        const saved = loadChecklist();
+        chkInputs.forEach(function (inp) {
+          const key = inp.getAttribute("data-chk");
+          if (saved[key]) inp.checked = true;
+          inp.addEventListener("change", updateChecklistUI);
+        });
+        updateChecklistUI();
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          chkInputs.forEach(function (inp) { inp.checked = false; });
+          updateChecklistUI();
+        });
+      }
+
       let initialTheme = "light";
       try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "dark" || saved === "light") {
-          initialTheme = saved;
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          initialTheme = savedTheme;
         }
       } catch (e) {
         // ignore storage errors

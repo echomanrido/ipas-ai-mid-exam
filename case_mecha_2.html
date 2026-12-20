@@ -49,8 +49,25 @@
       --purple-border: #ddd6fe;
       --purple-text: #5b21b6;
 
+      --cyan-bg: #ecfeff;
+      --cyan-border: #a5f3fc;
+      --cyan-text: #155e75;
+
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
+
+      --svg-bg: #ffffff;
+      --svg-panel: #f8fafc;
+      --svg-stroke: #94a3b8;
+      --svg-line: #475569;
+      --svg-grid: #e2e8f0;
+      --svg-teal: #0f766e;
+      --svg-blue: #2563eb;
+      --svg-amber: #d97706;
+      --svg-red: #dc2626;
+      --svg-purple: #7c3aed;
+      --svg-green: #059669;
+      --svg-cyan: #0891b2;
 
       --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
       --header-h: 60px;
@@ -96,8 +113,25 @@
       --purple-border: rgba(167, 139, 250, 0.4);
       --purple-text: #c4b5fd;
 
+      --cyan-bg: rgba(8, 145, 178, 0.22);
+      --cyan-border: rgba(34, 211, 238, 0.38);
+      --cyan-text: #67e8f9;
+
       --code-bg: #020617;
       --code-text: #e2e8f0;
+
+      --svg-bg: #1e293b;
+      --svg-panel: #0f172a;
+      --svg-stroke: #64748b;
+      --svg-line: #94a3b8;
+      --svg-grid: #334155;
+      --svg-teal: #2dd4bf;
+      --svg-blue: #60a5fa;
+      --svg-amber: #fbbf24;
+      --svg-red: #f87171;
+      --svg-purple: #a78bfa;
+      --svg-green: #34d399;
+      --svg-cyan: #22d3ee;
 
       --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
     }
@@ -116,8 +150,18 @@
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.72;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.85em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 0.08rem 0.35rem;
+      color: var(--mecha-text);
     }
 
     /* Sticky Top Navigation */
@@ -275,12 +319,12 @@
 
     /* Main Container */
     .page-container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 4rem;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.6rem;
     }
 
     /* Hero Card */
@@ -308,7 +352,7 @@
     }
 
     .hero-card h1 {
-      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 0.75rem;
@@ -318,7 +362,7 @@
     .hero-lead {
       font-size: 1rem;
       color: var(--text-body);
-      max-width: 920px;
+      max-width: 960px;
       margin-bottom: 1.25rem;
     }
 
@@ -412,11 +456,22 @@
       margin-top: 0.25rem;
     }
 
+    .sub-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 1.35rem 0 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
     /* Pain points compare grid */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .compare-col {
@@ -453,6 +508,67 @@
     .compare-list li + li {
       margin-top: 0.42rem;
     }
+
+    /* SVG Diagram Container */
+    .svg-wrap {
+      background: var(--svg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1rem 1.1rem 0.85rem;
+      margin: 1.15rem 0;
+      overflow-x: auto;
+    }
+
+    .svg-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .svg-tag {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      background: var(--mecha-soft);
+      color: var(--mecha-text);
+      border: 1px solid var(--mecha-border);
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 660px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .svg-caption {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .svg-card { fill: var(--svg-bg); stroke: var(--svg-stroke); stroke-width: 1.4; }
+    .svg-panel-rect { fill: var(--bg-subtle); stroke: var(--border-color); stroke-width: 1.2; }
+    .svg-title { fill: var(--text-main); font-size: 14px; font-weight: 800; }
+    .svg-label { fill: var(--text-main); font-size: 12px; font-weight: 700; }
+    .svg-sub { fill: var(--text-body); font-size: 10.5px; font-weight: 500; }
+    .svg-muted { fill: var(--text-muted); font-size: 9.5px; font-weight: 500; }
+    .svg-mono { font-family: "JetBrains Mono", "Noto Sans TC", monospace; font-size: 10px; font-weight: 700; }
+    .svg-blue-box { fill: var(--blue-bg); stroke: var(--svg-blue); stroke-width: 1.6; }
+    .svg-green-box { fill: var(--green-bg); stroke: var(--svg-green); stroke-width: 1.6; }
+    .svg-amber-box { fill: var(--amber-bg); stroke: var(--svg-amber); stroke-width: 1.6; }
+    .svg-red-box { fill: var(--red-bg); stroke: var(--svg-red); stroke-width: 1.6; }
+    .svg-purple-box { fill: var(--purple-bg); stroke: var(--svg-purple); stroke-width: 1.6; }
+    .svg-cyan-box { fill: var(--cyan-bg); stroke: var(--svg-cyan); stroke-width: 1.6; }
+    .svg-teal-box { fill: var(--mecha-soft); stroke: var(--svg-teal); stroke-width: 1.6; }
 
     /* Mermaid Wrapper */
     .mermaid-box {
@@ -605,11 +721,63 @@
       color: var(--text-body);
     }
 
+    .detail-block.purple {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+    }
+    .detail-block.purple strong.block-head { color: var(--purple-text); }
+
+    .detail-block.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .detail-block.green strong.block-head { color: var(--green-text); }
+
+    .detail-block.cyan {
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+    }
+    .detail-block.cyan strong.block-head { color: var(--cyan-text); }
+
     .detail-block strong.block-head {
       color: var(--blue-text);
       display: block;
       margin-bottom: 0.32rem;
+      font-size: 0.92rem;
+    }
+
+    /* Math / Worked Example Box */
+    .math-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--purple-text);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
       font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    .math-box-title {
+      font-weight: 800;
+      color: var(--purple-text);
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .formula-line {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      margin: 0.5rem 0;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      overflow-x: auto;
     }
 
     /* Mini Code Block */
@@ -617,13 +785,24 @@
       background: var(--code-bg);
       color: var(--code-text);
       border-radius: 10px;
-      padding: 0.85rem 1rem;
+      padding: 0.95rem 1.1rem;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      line-height: 1.55;
+      font-size: 0.79rem;
+      line-height: 1.58;
       overflow-x: auto;
       margin: 0.75rem 0 1rem;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      white-space: pre;
+    }
+
+    .code-label {
+      display: inline-block;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+      margin-top: 0.5rem;
     }
 
     /* Callouts: Analogy & Warning */
@@ -631,6 +810,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 0.9rem;
+      margin-top: 0.9rem;
     }
 
     .callout {
@@ -665,18 +845,85 @@
       color: var(--text-body);
     }
 
+    /* Stage Quiz Details */
+    details.quiz-box,
+    details.faq-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-top: 0.9rem;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    details.quiz-box[open],
+    details.faq-item[open] {
+      border-color: var(--mecha-accent);
+    }
+
+    details.quiz-box summary,
+    details.faq-item summary {
+      cursor: pointer;
+      padding: 0.78rem 1.05rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      user-select: none;
+    }
+
+    details.quiz-box summary::-webkit-details-marker,
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.quiz-box summary::after,
+    details.faq-item summary::after {
+      content: "展開詳解 ▾";
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--mecha-text);
+      flex-shrink: 0;
+    }
+
+    details.quiz-box[open] summary::after,
+    details.faq-item[open] summary::after {
+      content: "收合 ▴";
+    }
+
+    .details-body {
+      padding: 0.25rem 1.05rem 0.95rem;
+      font-size: 0.89rem;
+      color: var(--text-body);
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .details-body p {
+      margin-top: 0.5rem;
+    }
+
+    .details-body ul, .details-body ol {
+      padding-left: 1.25rem;
+      margin-top: 0.45rem;
+    }
+
     /* Matrix Table */
     .table-wrap {
       overflow-x: auto;
       border-radius: 12px;
       border: 1px solid var(--border-soft);
+      margin: 0.85rem 0 1.1rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      min-width: 760px;
+      font-size: 0.86rem;
+      min-width: 720px;
     }
 
     thead th {
@@ -684,13 +931,13 @@
       color: var(--text-main);
       font-weight: 800;
       text-align: left;
-      padding: 0.78rem 0.9rem;
+      padding: 0.72rem 0.85rem;
       border-bottom: 2px solid var(--border-color);
       white-space: nowrap;
     }
 
     tbody td {
-      padding: 0.75rem 0.9rem;
+      padding: 0.68rem 0.85rem;
       border-bottom: 1px solid var(--border-soft);
       vertical-align: top;
       color: var(--text-body);
@@ -708,6 +955,43 @@
 
     .tbl-link:hover {
       text-decoration: underline;
+    }
+
+    /* Status Badges */
+    .pill-ok {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      white-space: nowrap;
+    }
+
+    .pill-warn {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      white-space: nowrap;
+    }
+
+    .pill-no {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+      white-space: nowrap;
     }
 
     /* KPI Summary Cards */
@@ -744,6 +1028,113 @@
       color: var(--text-body);
     }
 
+    /* Checklist */
+    .checklist-progress-bar {
+      height: 10px;
+      background: var(--bg-hover);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.65rem 0 0.95rem;
+    }
+
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mecha-accent), #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.72rem 0.9rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.87rem;
+      color: var(--text-body);
+    }
+
+    .check-item:hover {
+      border-color: var(--mecha-accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--mecha-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    /* Exam Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .filter-btn.active {
+      color: #0f172a;
+    }
+
     /* Exam Questions Grid */
     .exam-grid {
       display: grid;
@@ -760,6 +1151,10 @@
       flex-direction: column;
       gap: 0.55rem;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .exam-card.hidden {
+      display: none;
     }
 
     .exam-card:hover {
@@ -883,7 +1278,7 @@
         <a href="ai_course.html" class="btn-home-link">🎓 課程總覽</a>
         <div class="brand-title">
           <span>🤖 機電丙級 2：材質分揀 AI 智慧升級</span>
-          <span class="brand-badge">單元一～六全貫通</span>
+          <span class="brand-badge">單元一～六全貫通 · 深度圖解版</span>
         </div>
       </div>
       <div class="header-right">
@@ -905,12 +1300,13 @@
   <main class="page-container">
     <!-- Hero -->
     <section class="hero-card" id="top">
-      <div class="hero-eyebrow">🛠️ 機電整合丙級第二站 × 產業 AI 端到端實戰案例</div>
+      <div class="hero-eyebrow">🛠️ 機電整合丙級第二站 × 產業 AI 端到端實戰案例（圖解深度擴充版）</div>
       <h1>第二站：形狀／材質分類加工與分揀系統 AI 智慧升級</h1>
       <p class="hero-lead">
         機電整合丙級第二站的核心任務是透過 <strong>供料 → 感測材質與高度 → 旋轉／推料分揀 → 加工指示／計數</strong> 完成自動化分類。
-        當產線面對「表面刮傷、新材質導入、異形混料、雙件黏連、交接班排查耗時」等真實挑戰時，本教材將帶你從頭到尾串聯
-        <strong>單元一到單元六</strong> 的完整 AI 技術棧，把傳統 PLC 硬體順序控制升級為「安全、可解釋、低延遲、可持續演進」的智慧分揀工作站。
+        當產線面對「表面刮傷、新材質導入、噴銀漆塑膠偽裝金屬、異形混料、雙件黏連、交接班排查耗時」等真實工業挑戰時，本教材將帶你從頭到尾貫通
+        <strong>單元一到單元六</strong> 的完整 AI 技術棧，搭配 <strong>8 張原創向量圖解、感測器與 PLC 暫存器規格、真實 JSON/CSV 範例、算例推導、實戰程式碼、除錯 FAQ、互動檢核清單與 18 題核實歷屆考古題</strong>，
+        把傳統 PLC 硬體順序控制升級為「安全、可解釋、低延遲、可持續演進」的智慧分揀工作站。
       </p>
 
       <div class="hero-meta-grid">
@@ -924,16 +1320,25 @@
         </div>
         <div class="meta-box">
           <div class="meta-box-label">多模態輸入訊號</div>
-          <div class="meta-box-val">工業相機影像 + 電感/光電讀值 + 氣壓壓力 + 工單料號</div>
+          <div class="meta-box-val">GigE 相機影像 + 電感/電容/測高 + 氣壓壓力 + 工單 OCR</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">目標產線節拍</div>
+          <div class="meta-box-val">60 件/分鐘（單件窗口 1,000ms · AI 預算 ≤ 30ms）</div>
         </div>
         <div class="meta-box">
           <div class="meta-box-label">串聯課程範圍</div>
           <div class="meta-box-val">單元一（基礎）→ 單元六（生成式維運 Copilot）</div>
         </div>
+        <div class="meta-box">
+          <div class="meta-box-label">圖解與考題收錄</div>
+          <div class="meta-box-val">1 張 Mermaid + 8 張向量 SVG + 18 題真實考古題</div>
+        </div>
       </div>
 
       <div class="toc-strip" aria-label="快速跳轉章節">
-        <a href="#pain-points" class="toc-pill">⚡ 痛點與升級藍圖</a>
+        <a href="#pain-points" class="toc-pill">⚡ 痛點與比較表</a>
+        <a href="#field-layout" class="toc-pill">🏗️ 場域硬體圖</a>
         <a href="#architecture" class="toc-pill">🗺️ 全域架構圖</a>
         <a href="#stage-1" class="toc-pill">階段 1：單元一</a>
         <a href="#stage-2" class="toc-pill">階段 2：單元二</a>
@@ -941,17 +1346,20 @@
         <a href="#stage-4" class="toc-pill">階段 4：單元四</a>
         <a href="#stage-5" class="toc-pill">階段 5：單元五</a>
         <a href="#stage-6" class="toc-pill">階段 6：單元六</a>
-        <a href="#mapping-table" class="toc-pill">📊 章節對照總表</a>
-        <a href="#summary-exam" class="toc-pill">🎯 總結與考古題</a>
+        <a href="#mapping-table" class="toc-pill">📊 章節對照</a>
+        <a href="#kpi-roi" class="toc-pill">💰 KPI 與 ROI</a>
+        <a href="#faq" class="toc-pill">🩺 除錯 FAQ</a>
+        <a href="#checklist" class="toc-pill">✅ 上線檢核</a>
+        <a href="#summary-exam" class="toc-pill">🎯 18 題考古題</a>
       </div>
     </section>
 
-    <!-- Pain Points -->
+    <!-- Pain Points & Deep Comparison -->
     <section class="section-card" id="pain-points">
       <div class="section-header">
         <div>
-          <h2 class="section-title">⚡ 為什麼要升級？傳統第二站 vs AI 智慧升級站</h2>
-          <p class="section-subtitle">保留 PLC 在毫秒級順序控制與安全連鎖上的優勢，補齊傳統二元感測器看不見的語意與外觀判讀能力。</p>
+          <h2 class="section-title">⚡ 為什麼要升級？傳統第二站 vs 單純視覺 AI vs 本案多模態 AI</h2>
+          <p class="section-subtitle">保留 PLC 在毫秒級順序控制與安全連鎖上的確定性優勢，補齊傳統二元感測器看不見的語意、材質細分與外觀瑕疵判讀能力。</p>
         </div>
       </div>
 
@@ -959,21 +1367,241 @@
         <div class="compare-col legacy">
           <h3>❌ 傳統純感測器 + PLC 架構的瓶頸</h3>
           <ul class="compare-list">
-            <li><strong>只能二元判斷：</strong>電感式開關僅分「金屬／非金屬」，無法分辨鋁合金、不鏽鋼、霧面塑膠、透明壓克力或氧化變色。</li>
-            <li><strong>看不見外觀瑕疵：</strong>毛邊、刮傷、歪斜或雙件黏連會照樣流入良品滑槽，造成後段加工撞機或客訴。</li>
-            <li><strong>換線成本高：</strong>每增加一種工件形狀或高度，往往需調整感測器距離甚至改寫 PLC 階梯圖邏輯。</li>
-            <li><strong>事後排查盲區：</strong>誤分揀時只有三色燈與計數器數字，技術員無法回看「當下為什麼判錯」的影像與感測快照。</li>
+            <li><strong>只能二元判斷：</strong>電感式開關僅分「金屬／非金屬」，無法分辨鋁合金、不鏽鋼、霧面塑膠、透明壓克力或噴銀漆塑膠。</li>
+            <li><strong>看不見外觀瑕疵：</strong>毛邊、刮傷、缺角、氧化變色、歪斜或雙件黏連會照樣流入良品滑槽，造成後段加工撞機或客訴。</li>
+            <li><strong>換線成本高：</strong>每增加一種工件形狀或高度，往往需調整感測器機構距離，甚至改寫 PLC 階梯圖邏輯並重新驗證。</li>
+            <li><strong>事後排查盲區：</strong>誤分揀時只有三色燈閃爍與計數器數字，技術員無法回看「當下為什麼判錯」的影像與感測快照。</li>
           </ul>
         </div>
         <div class="compare-col upgraded">
-          <h3>✅ 單元一～六全貫通的 AI 智慧升級站</h3>
+          <h3>✅ 單元一～六全貫通的多模態 AI 智慧升級站</h3>
           <ul class="compare-list">
-            <li><strong>多模態精準分類：</strong>結合工業相機（視覺）與電感/電容/光電訊號，同時輸出「形狀、材質、瑕疵、角度、是否重疊」。</li>
-            <li><strong>低延遲邊緣協作：</strong>量化後的 CNN／物件偵測模型於邊緣工控機 <code>&lt; 30ms</code> 完成推論，透過 Modbus TCP / Digital I/O 交給 PLC 執行分揀。</li>
-            <li><strong>負責任 AI 防呆：</strong>信心度低於閾值、通訊逾時或環境異常時，一律 Fail-Safe 導向「待檢複檢槽」，急停與安全光柵維持硬體獨立迴路。</li>
-            <li><strong>生成式維運助理：</strong>透過 RAG 串聯設備 SOP 與當班誤分揀紀錄，自動產生交接報告與異常排查清單，加速現場復機。</li>
+            <li><strong>多模態精準分類：</strong>結合工業相機（視覺）與電感/電容/光電/測高訊號，同時輸出「形狀、材質、瑕疵、角度、是否雙件黏連」。</li>
+            <li><strong>低延遲邊緣協作：</strong>INT8 量化後的 YOLO + 輕量 CNN 模型於邊緣工控機 <code>21.4ms</code> 完成推論，透過 Modbus TCP / Digital I/O 交給 PLC。</li>
+            <li><strong>負責任 AI 防呆：</strong>信心度低於 <code>0.85</code>、感測衝突、通訊逾時或環境異常時，一律 Fail-Safe 導向「待檢複檢槽」，急停維持硬體獨立迴路。</li>
+            <li><strong>生成式維運助理：</strong>透過 RAG 混合檢索串聯設備 SOP 與當班誤分揀紀錄，自動產生附引用來源的交接報告與異常排查清單。</li>
           </ul>
         </div>
+      </div>
+
+      <h3 class="sub-heading">📋 三方案 10 維度深度比較表（Traditional vs Vision-Only vs Multimodal PLC × AI）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>評估維度</th>
+              <th>傳統純感測器 + PLC</th>
+              <th>單純視覺 AI（無感測融合）</th>
+              <th>本案：多模態 PLC × 邊緣 AI 升級</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>金屬 vs 非金屬識別</strong></td>
+              <td><span class="pill-ok">極佳 (100%)</span> 電感原理穩定</td>
+              <td><span class="pill-warn">易誤判</span> 噴銀漆塑膠與鋁外觀相似</td>
+              <td><span class="pill-ok">極佳 (99.9%)</span> 視覺+電感交叉驗證</td>
+            </tr>
+            <tr>
+              <td><strong>細分材質（鋁/鐵/ABS/壓克力）</strong></td>
+              <td><span class="pill-no">無法</span> 僅二元 ON/OFF</td>
+              <td><span class="pill-warn">中等</span> 透明壓克力易受反光干擾</td>
+              <td><span class="pill-ok">優良 (99.4%)</span> RGB + 測高 + 電容</td>
+            </tr>
+            <tr>
+              <td><strong>外觀瑕疵（刮傷/缺角/毛邊）</strong></td>
+              <td><span class="pill-no">無法 (0%)</span> 無像素資訊</td>
+              <td><span class="pill-ok">優良</span> 依賴固定光源品質</td>
+              <td><span class="pill-ok">優良 (96.5% 攔截)</span> 環光+遮光罩+CNN</td>
+            </tr>
+            <tr>
+              <td><strong>雙件黏連／歪斜角度偵測</strong></td>
+              <td><span class="pill-no">易漏抓</span> 誤判為單一長工件</td>
+              <td><span class="pill-ok">優良</span> 物件偵測 Bounding Box</td>
+              <td><span class="pill-ok">優良</span> YOLO 框重疊度 + 寬度雙重驗證</td>
+            </tr>
+            <tr>
+              <td><strong>即時推論延遲 / 確定性</strong></td>
+              <td><span class="pill-ok">&lt; 5ms</span> 絕對確定性</td>
+              <td><span class="pill-warn">25~150ms</span> 視模型大小波動</td>
+              <td><span class="pill-ok">21.4ms (上限 30ms)</span> INT8 量化+超時退回</td>
+            </tr>
+            <tr>
+              <td><strong>急停與機構防撞安全</strong></td>
+              <td><span class="pill-ok">硬體獨立</span> 符合工安規範</td>
+              <td><span class="pill-no">高風險</span> 若交給軟體判斷易延遲</td>
+              <td><span class="pill-ok">硬體安全繼電器獨立</span> AI 不介入急停</td>
+            </tr>
+            <tr>
+              <td><strong>新料號／形狀換線成本</strong></td>
+              <td><span class="pill-no">高 (45 分+)</span> 調機構與改階梯圖</td>
+              <td><span class="pill-warn">中 (15~25 分)</span> 需重新校正光源</td>
+              <td><span class="pill-ok">低 (8 分)</span> 工單 OCR 自動載入對應參數</td>
+            </tr>
+            <tr>
+              <td><strong>光源老化／環境髒污容忍</strong></td>
+              <td><span class="pill-ok">高</span> 電感不受油霧光線影響</td>
+              <td><span class="pill-no">低</span> 亮度一偏準確率靜默下滑</td>
+              <td><span class="pill-ok">高</span> Data Drift 偵測 + 自動保養警示</td>
+            </tr>
+            <tr>
+              <td><strong>誤判原因可追溯與解釋</strong></td>
+              <td><span class="pill-no">無</span> 只有計數與三色燈</td>
+              <td><span class="pill-warn">有限</span> 僅保存原圖，難知依據</td>
+              <td><span class="pill-ok">完整</span> Grad-CAM 熱力圖 + 稽核日誌</td>
+            </tr>
+            <tr>
+              <td><strong>交接與異常排查效率</strong></td>
+              <td><span class="pill-no">慢 (38 分)</span> 依賴老師傅經驗翻表</td>
+              <td><span class="pill-warn">中 (25 分)</span> 需人工逐張檢視圖片</td>
+              <td><span class="pill-ok">快 (9 分)</span> RAG 助理附 SOP 頁碼摘要</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Physical Field Layout SVG 1 -->
+    <section class="section-card" id="field-layout">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🏗️ 場域與硬體配置示意圖（機電整合丙級第二站升級版）</h2>
+          <p class="section-subtitle">結合原始第二站氣壓分揀機構與新增之遮光罩、環形光源、GigE 工業相機、邊緣工控機與獨立硬體安全迴路。</p>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 01 / 08 · 場域硬體配置圖</span>
+          <span class="svg-tag">節拍：60 pcs/min · 輸送帶速度 240 mm/s</span>
+        </div>
+        <svg viewBox="0 0 840 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="機電整合丙級第二站 AI 智慧升級場域與硬體配置示意圖">
+          <defs>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-teal)"/>
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue)"/>
+            </marker>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red)"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber)"/>
+            </marker>
+          </defs>
+
+          <!-- Background Frame -->
+          <rect x="12" y="12" width="816" height="406" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">機電丙級第二站：AI 智慧分揀工作站 俯視與控制分層配置圖</text>
+          <text x="30" y="55" class="svg-sub">上層為實體輸送帶與氣壓機構，下層為邊緣推論節點、PLC 控制層與硬體安全獨立迴路</text>
+
+          <!-- Conveyor Belt -->
+          <rect x="108" y="126" width="600" height="72" rx="10" class="svg-panel-rect" stroke-width="2"/>
+          <!-- Belt Rollers -->
+          <line x1="158" y1="126" x2="158" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="258" y1="126" x2="258" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="358" y1="126" x2="358" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="458" y1="126" x2="458" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="558" y1="126" x2="558" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="658" y1="126" x2="658" y2="198" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="355" y="189" class="svg-muted">輸送帶運行方向 (DC 24V / 240 mm/s) ───────▶</text>
+
+          <!-- Feeder Magazine -->
+          <rect x="30" y="114" width="76" height="96" rx="10" class="svg-teal-box"/>
+          <text x="68" y="146" text-anchor="middle" class="svg-label">供料筒</text>
+          <text x="68" y="163" text-anchor="middle" class="svg-sub">圓柱/方塊</text>
+          <text x="68" y="179" text-anchor="middle" class="svg-sub">氣壓推料</text>
+          <text x="68" y="196" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">Y00 / X01</text>
+
+          <!-- Workpieces on belt -->
+          <circle cx="152" cy="158" r="14" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/>
+          <text x="152" y="162" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">鋁</text>
+          <rect x="275" y="144" width="28" height="28" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
+          <text x="289" y="162" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800">塑</text>
+          <circle cx="515" cy="158" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+          <text x="515" y="162" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="800">疑</text>
+
+          <!-- Light Hood & Vision Station -->
+          <rect x="220" y="74" width="136" height="136" rx="10" fill="none" stroke="var(--svg-blue)" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <rect x="232" y="80" width="112" height="36" rx="8" class="svg-blue-box"/>
+          <text x="288" y="96" text-anchor="middle" class="svg-label">GigE 工業相機</text>
+          <text x="288" y="110" text-anchor="middle" class="svg-sub">環形白光 + 遮光罩</text>
+          <line x1="288" y1="116" x2="288" y2="140" stroke="var(--svg-blue)" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+          <text x="288" y="224" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">ROI 1280×960</text>
+
+          <!-- Photoelectric trigger -->
+          <rect x="190" y="96" width="26" height="26" rx="5" class="svg-amber-box"/>
+          <text x="203" y="113" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">X02</text>
+          <line x1="203" y1="122" x2="203" y2="195" stroke="var(--svg-amber)" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <text x="198" y="88" text-anchor="middle" class="svg-sub">光電觸發</text>
+
+          <!-- Multi-sensor block -->
+          <rect x="372" y="80" width="118" height="36" rx="8" class="svg-purple-box"/>
+          <text x="431" y="96" text-anchor="middle" class="svg-label">多感測陣列</text>
+          <text x="431" y="110" text-anchor="middle" class="svg-sub">電感·電容·雷射測高</text>
+          <line x1="431" y1="116" x2="431" y2="132" stroke="var(--svg-purple)" stroke-width="1.6"/>
+          <text x="431" y="224" text-anchor="middle" class="svg-mono" fill="var(--svg-purple)">X04 / X05 / AI01</text>
+
+          <!-- Chute 1: Metal -->
+          <rect x="502" y="218" width="66" height="58" rx="8" class="svg-green-box"/>
+          <text x="535" y="241" text-anchor="middle" class="svg-label">槽 1</text>
+          <text x="535" y="256" text-anchor="middle" class="svg-sub">金屬良品</text>
+          <text x="535" y="269" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">Y01 推缸</text>
+          <line x1="535" y1="198" x2="535" y2="216" stroke="var(--svg-teal)" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+          <!-- Chute 2: Plastic -->
+          <rect x="580" y="218" width="66" height="58" rx="8" class="svg-cyan-box"/>
+          <text x="613" y="241" text-anchor="middle" class="svg-label">槽 2</text>
+          <text x="613" y="256" text-anchor="middle" class="svg-sub">塑膠良品</text>
+          <text x="613" y="269" text-anchor="middle" class="svg-mono" fill="var(--svg-cyan)">Y02 推缸</text>
+          <line x1="613" y1="198" x2="613" y2="216" stroke="var(--svg-teal)" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+          <!-- Chute 3: Fail-Safe Re-inspect -->
+          <rect x="658" y="218" width="142" height="58" rx="8" class="svg-red-box"/>
+          <text x="729" y="239" text-anchor="middle" class="svg-label">槽 3：待檢複檢槽</text>
+          <text x="729" y="254" text-anchor="middle" class="svg-sub">低信心 / 瑕疵 / 衝突 / 逾時</text>
+          <text x="729" y="269" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">Y03 Fail-Safe</text>
+          <line x1="690" y1="198" x2="690" y2="216" stroke="var(--svg-red)" stroke-width="2" marker-end="url(#arr-red)"/>
+
+          <!-- Stack Light & Pressure Sensor -->
+          <rect x="724" y="106" width="84" height="86" rx="10" class="svg-amber-box"/>
+          <circle cx="766" cy="126" r="7" fill="#ef4444"/>
+          <circle cx="766" cy="144" r="7" fill="#f59e0b"/>
+          <circle cx="766" cy="162" r="7" fill="#22c55e"/>
+          <text x="766" y="183" text-anchor="middle" class="svg-sub">三色燈 + 氣壓表</text>
+          <text x="766" y="99" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">AI02 ≥ 5.0 bar</text>
+
+          <!-- Control Layer Boxes -->
+          <rect x="30" y="302" width="235" height="94" rx="12" class="svg-blue-box"/>
+          <text x="147" y="325" text-anchor="middle" class="svg-label">邊緣 AI 工控機 (Edge IPC)</text>
+          <text x="147" y="343" text-anchor="middle" class="svg-sub">Jetson Orin NX / x86 + TensorRT</text>
+          <text x="147" y="359" text-anchor="middle" class="svg-sub">YOLOv8n + MobileNetV3 (INT8)</text>
+          <text x="147" y="378" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">延遲 21.4ms · 上限 30ms</text>
+
+          <rect x="302" y="302" width="235" height="94" rx="12" class="svg-teal-box"/>
+          <text x="419" y="325" text-anchor="middle" class="svg-label">PLC 主控制器 (確定性層)</text>
+          <text x="419" y="343" text-anchor="middle" class="svg-sub">順序控制 · 推料計時 · 氣壓互鎖</text>
+          <text x="419" y="359" text-anchor="middle" class="svg-sub">心跳監看 (Watchdog 100ms)</text>
+          <text x="419" y="378" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">Modbus TCP + Digital I/O</text>
+
+          <rect x="574" y="302" width="234" height="94" rx="12" class="svg-red-box"/>
+          <text x="691" y="325" text-anchor="middle" class="svg-label">獨立硬體安全迴路</text>
+          <text x="691" y="343" text-anchor="middle" class="svg-sub">急停蘑菇頭 + 安全光柵 + 繼電器</text>
+          <text x="691" y="359" text-anchor="middle" class="svg-sub">斷電即切斷電磁閥氣源</text>
+          <text x="691" y="378" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">100% 不經 AI / 不經網路</text>
+
+          <!-- Connections between control boxes -->
+          <line x1="265" y1="349" x2="300" y2="349" stroke="var(--svg-teal)" stroke-width="2" marker-end="url(#arr-teal)" marker-start="url(#arr-teal)"/>
+          <text x="282" y="339" text-anchor="middle" class="svg-muted">結果碼/心跳</text>
+          <line x1="537" y1="349" x2="572" y2="349" stroke="var(--svg-red)" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arr-red)"/>
+          <text x="554" y="339" text-anchor="middle" class="svg-muted">安全切斷</text>
+
+          <!-- Vertical lines to sensors -->
+          <line x1="147" y1="302" x2="288" y2="232" stroke="var(--svg-blue)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+          <line x1="419" y1="302" x2="431" y2="232" stroke="var(--svg-teal)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </svg>
+        <p class="svg-caption">圖 1：機電丙級第二站升級後之實體硬體配置與控制權責分層。任何網路中斷或 AI 當機，槽 3 Fail-Safe 與硬體急停仍可 100% 獨立運作。</p>
       </div>
     </section>
 
@@ -1051,7 +1679,7 @@ flowchart TD
       <p class="stage-intro">
         升級的第一步不是急著挑最貴的相機或寫模型，而是先用<strong>單元一</strong>的 AI 基礎理論釐清：
         「這個第二站問題中，哪些工作該交給 <strong>PLC 確定性規則</strong>，哪些該交給 <strong>監督式／非監督式／強化學習</strong>？」
-        並以 <strong>大數據 5V</strong> 檢視現場感測器與相機產生的資料特性，規劃不阻塞產線的邊緣／雲端分層架構。
+        並以 <strong>大數據 5V</strong> 檢視現場感測器與相機產生的資料特性，規劃不阻塞產線的邊緣／雲端分層儲存架構（Data Lake vs Data Warehouse）。
       </p>
 
       <div class="ipo-grid">
@@ -1059,32 +1687,136 @@ flowchart TD
           <div class="ipo-label">📥 輸入 (Input)</div>
           <ul>
             <li>機電丙級第二站 I/O 點位與分揀規則（形狀／材質／加工位）。</li>
-            <li>工業相機高解析影像流 + 電感／電容／光電感測器時序讀值。</li>
-            <li>現場節拍需求（每分鐘工件數與單件通過時間窗口）。</li>
+            <li>工業相機高解析影像流 + 電感／電容／光電／雷射測高時序讀值。</li>
+            <li>現場節拍需求（60 件/分鐘、單件窗口 1,000ms、推論預算 ≤ 30ms）。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">⚙️ 處理 (Process)</div>
           <ul>
             <li><strong>任務拆解：</strong>硬體互鎖與氣壓動作歸 PLC；材質／瑕疵識別歸監督式學習；罕見未知異物歸非監督式異常偵測。</li>
-            <li><strong>5V 盤點：</strong>高速度（Velocity）、多樣態（Variety：影像+數值）、高真實性（Veracity：去雜訊與防抖動）。</li>
-            <li><strong>架構設計：</strong>感測器 → 邊緣運算節點即時推論 → 串流匯集 → 雲端／本地資料湖留存供再訓練。</li>
+            <li><strong>5V 盤點：</strong>速度（Velocity）、多樣態（Variety：影像+數值+文件）、真實性（Veracity：去雜訊與防抖動）、數量（Volume）、價值（Value）。</li>
+            <li><strong>儲存分層：</strong>原始影像與文字存 <code>Data Lake</code>，結構化特徵與統計表存 <code>Data Warehouse</code>。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">📤 輸出 (Output)</div>
           <ul>
             <li>AI 升級範疇界定書（明確劃分 PLC 與 AI 的權責邊界）。</li>
-            <li>感測資料分層架構圖與通訊協定清單（Modbus TCP / OPC UA / Digital I/O）。</li>
-            <li>資料採集規範（取像觸發點、光源穩定條件與標籤定義）。</li>
+            <li>感測器規格書、PLC Modbus TCP 暫存器對照表與取像觸發條件。</li>
+            <li>Edge-to-Cloud 資料流架構規範（即時控制與非同步回傳分離）。</li>
           </ul>
         </div>
       </div>
 
+      <h3 class="sub-heading">🔌 第二站感測器與輸入資料規格表（Sensor &amp; Data Specification）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>訊號編號</th>
+              <th>感測器／來源</th>
+              <th>訊號類型 / 規格</th>
+              <th>取樣頻率</th>
+              <th>資料用途</th>
+              <th>異常／溢位防護</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>X02</code></td>
+              <td>對射型光電開關</td>
+              <td>DI 24V NPN</td>
+              <td>硬體中斷</td>
+              <td>觸發 GigE 相機與感測同步鎖存</td>
+              <td>10ms 去彈跳（Debounce）</td>
+            </tr>
+            <tr>
+              <td><code>X04</code></td>
+              <td>電感式近接開關</td>
+              <td>DI 24V（距離 4mm）</td>
+              <td>1 kHz</td>
+              <td>確認金屬存在（鋁/鐵 = 1，塑 = 0）</td>
+              <td>與視覺衝突則強制進槽 3</td>
+            </tr>
+            <tr>
+              <td><code>X05</code></td>
+              <td>電容式近接開關</td>
+              <td>DI 24V（距離 6mm）</td>
+              <td>1 kHz</td>
+              <td>輔助偵測非金屬／透明壓克力</td>
+              <td>濕度漂移定期校正閾值</td>
+            </tr>
+            <tr>
+              <td><code>AI01</code></td>
+              <td>雷射位移測高儀</td>
+              <td>4–20 mA（0.01mm）</td>
+              <td>500 Hz</td>
+              <td>量測工件高度、判別翻倒或疊件</td>
+              <td>超量程（如 999mm）視為錯誤剔除</td>
+            </tr>
+            <tr>
+              <td><code>AI02</code></td>
+              <td>主管路氣壓感測</td>
+              <td>4–20 mA（0–10 bar）</td>
+              <td>50 Hz</td>
+              <td>監控推料缸出力（標準 5.0–6.0 bar）</td>
+              <td>&lt; 4.5 bar 預警停機待修</td>
+            </tr>
+            <tr>
+              <td><code>CAM01</code></td>
+              <td>GigE 工業相機</td>
+              <td>1280×960 RGB8</td>
+              <td>觸發單幀</td>
+              <td>形狀、細分材質、外觀瑕疵與雙件偵測</td>
+              <td>亮度直方圖偏移即時預警</td>
+            </tr>
+            <tr>
+              <td><code>OCR01</code></td>
+              <td>工單掃描鏡頭</td>
+              <td>PDF / JPEG → JSON</td>
+              <td>批次換線</td>
+              <td>自動擷取工單料號與目標分揀配方</td>
+              <td>需經人機介面一次確認放行</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="code-label">📄 真實資料格式範例 1：邊緣端單件推論酬載 JSON（edge_inference_payload.json）</span>
+      <div class="code-snippet">{
+  "timestamp_utc": "2026-12-20T05:12:44.128Z",
+  "work_order": "WO-20261220-A08",
+  "part_seq_id": 1482,
+  "model_version": "mecha2_dual_v1.3_int8",
+  "sensors": {
+    "photo_trigger_x02": 1,
+    "inductive_metal_x04": 1,
+    "capacitive_x05": 1,
+    "height_mm_ai01": 24.98,
+    "air_pressure_bar_ai02": 5.42
+  },
+  "vision": {
+    "bbox_xywh": [412, 268, 198, 196],
+    "iou_self_check": 0.94,
+    "angle_deg": 1.8,
+    "double_part_detected": false,
+    "brightness_mean": 134.2,
+    "predicted_class": "alu_cylinder_ok",
+    "confidence": 0.962
+  },
+  "fusion": {
+    "sensor_vision_conflict": false,
+    "assigned_lane": 1,
+    "fail_safe_triggered": false,
+    "latency_ms": 21.4
+  }
+}</div>
+
       <div class="detail-block">
         <strong class="block-head">🛠️ 技術落地與防呆設計：為什麼不把所有感測資料都直傳雲端？</strong>
-        依據工業物聯網分層原則，氣壓推料缸需要在工件抵達後數十至數百毫秒內準確動作，若將圖片上傳雲端等待回應，網路抖動會導致推料慢半拍甚至撞缸。
-        因此本案採用 <strong>「邊緣推論 + 串流回傳 + 離線再訓練」</strong>：邊緣節點只負責毫秒級判斷與下發分類碼給 PLC，完整原始影像與感測紀錄則非同步寫入資料庫供日後訓練分析。
+        依據工業物聯網分層原則，輸送帶速度為 <code>240 mm/s</code>，工件從取像點到第一推料缸僅 <code>480 mm</code>（約 <code>2.0 秒</code>，扣掉安全餘裕與去抖動，留給 AI 的推論預算只有 <code>30ms</code>）。若將 3.6MB 原始圖片上傳雲端等待回應，網路抖動（50–400ms）會導致推料慢半拍甚至撞缸。
+        因此本案採用 <strong>「感測器 → 邊緣運算節點 → 流式資料處理框架 → 雲端資料湖 → 離線訓練與再部署」</strong>：邊緣端只做毫秒級判斷與下發分類碼給 PLC，完整影像與日誌則非同步批次上傳。
       </div>
 
       <div class="callout-grid">
@@ -1097,6 +1829,14 @@ flowchart TD
           <p>最常見的誤區是「把 AI 當萬能鑰匙」，試圖用神經網路取代 PLC 原本已經 100% 穩定的氣壓互鎖與急停邏輯，這會讓確定性控制變成機率性風險，一旦誤判可能直接造成機構碰撞或工安事故。</p>
         </div>
       </div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 1 隨堂測驗：若工廠網路斷線 15 分鐘，此架構應如何表現？</summary>
+        <div class="details-body">
+          <p><strong>情境：</strong>廠區交換器維護導致 Edge IPC 與雲端資料湖中斷連線 15 分鐘，但 PLC 與本地邊緣節點電源正常。</p>
+          <p><strong>標準解答：</strong>產線<strong>應維持 100% 正常分揀</strong>！因為即時推論模型與安全閘道都在本地 Edge IPC 上運作，不依賴雲端 API。這 15 分鐘內的稽核日誌與異常快照會暫存在本地 SSD 環形緩衝區（Ring Buffer），待網路恢復後再非同步補傳至資料湖（Store-and-Forward 機制）。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Stage 2: Unit 2 -->
@@ -1104,7 +1844,7 @@ flowchart TD
       <div class="stage-top">
         <div>
           <div class="stage-step-num">STAGE 02 / 06</div>
-          <h2 class="stage-title">盤點三大產業 AI 應用功能與線上漂移預警</h2>
+          <h2 class="stage-title">盤點三大產業 AI 應用功能與線上漂移預警（MLOps）</h2>
         </div>
         <a href="ai_course.html?chapter=unit2" class="chapter-badge-link">
           📌 使用章節：單元二 — 2-1 電腦視覺應用 / 2-3 知識挖掘 / 2-4 智慧文件處理
@@ -1114,7 +1854,7 @@ flowchart TD
       <p class="stage-intro">
         從<strong>單元二</strong>常見的產業 AI 功能出發，本工作站並非只有單一「拍照分類」，而是串聯三項製造業經典應用：
         <strong>(1) 電腦視覺外觀檢測與機台三色燈監控</strong>、<strong>(2) 知識挖掘（找出誤分揀與環境參數的隱藏關聯）</strong>、
-        <strong>(3) 智慧文件處理（工單 OCR 自動對齊當批應分揀料號）</strong>，同時建立 MLOps 資料漂移（Data Drift）監測。
+        <strong>(3) 智慧文件處理（工單 OCR 自動對齊當批應分揀料號）</strong>，同時建立 MLOps 的 <strong>Model Registry（模型註冊表）</strong> 與 <strong>資料漂移（Data Drift）監測</strong>，確保模型上線三個月後依然準確。
       </p>
 
       <div class="ipo-grid">
@@ -1130,8 +1870,8 @@ flowchart TD
           <div class="ipo-label">⚙️ 處理 (Process)</div>
           <ul>
             <li><strong>電腦視覺應用：</strong>即時判別外觀瑕疵（刮傷、變色、缺角）並輔助監控三色燈異常閃爍。</li>
-            <li><strong>知識挖掘應用：</strong>分析「當空壓下降至 4.5 bar 以下且為大尺寸金屬塊時，推料延遲率上升」等規律。</li>
-            <li><strong>智慧文件處理：</strong>OCR 擷取工單料號，自動切換該批次的目標分類規則與滑槽配對表。</li>
+            <li><strong>知識挖掘應用：</strong>分析「當空壓下降至 4.5 bar 以下且為大尺寸金屬塊時，推料延遲率上升」等關聯規律。</li>
+            <li><strong>智慧文件處理：</strong>OCR 擷取工單料號，自動切換該批次的目標分類配方與滑槽配對表。</li>
           </ul>
         </div>
         <div class="ipo-box">
@@ -1139,15 +1879,122 @@ flowchart TD
           <ul>
             <li>批次料號比對結果（防止人為放錯原料導致整批誤分揀）。</li>
             <li>分揀良率看板與「高風險誤分揀條件」預警清單。</li>
-            <li>資料漂移警示（例如：環境燈管老化、新批次原料反光率改變）。</li>
+            <li>KL 散度資料漂移警示（光源老化、油霧沾鏡、新批次原料反光率改變）。</li>
           </ul>
         </div>
       </div>
 
-      <div class="detail-block">
-        <strong class="block-head">🛠️ 技術落地與防呆設計：主動偵測 Data Drift（資料漂移）</strong>
-        很多工廠 AI 上線第一週準確率 99%，三個月後卻默默掉到 82%，而且系統完全沒有報錯！原因可能是照明 LED 衰減、鏡頭沾油霧、或供應商換了較亮面的鋁棒。
-        在 MLOps 流程中，我們持續追蹤輸入影像的 <strong>亮度直方圖分布</strong> 與 <strong>模型信心度平均值</strong>；一旦分布明顯偏移或低信心度比例突然升高，立即推送保養清潔或重新標註提醒。
+      <!-- SVG 6: Data Drift Monitoring 12-week Trend -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 02 / 08 · MLOps 資料漂移 12 週監控趨勢圖</span>
+          <span class="svg-tag">警報閾值：KL Divergence &gt; 0.15 · 平均信心度 &lt; 0.88</span>
+        </div>
+        <svg viewBox="0 0 840 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上線後資料漂移與光源老化 12 週監控趨勢圖">
+          <rect x="12" y="12" width="816" height="366" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">模型上線後 12 週：平均信心度、KL 散度（亮度漂移）與複檢率連動監控</text>
+          <text x="30" y="55" class="svg-sub">即使系統沒有報錯，KL 散度仍可提前 1 週偵測光源衰減／油霧沾黏／原料換批帶來的輸入分布偏移</text>
+
+          <!-- Plot area -->
+          <rect x="78" y="84" width="676" height="222" rx="6" class="svg-panel-rect"/>
+
+          <!-- Horizontal grid lines -->
+          <line x1="78" y1="128" x2="754" y2="128" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="78" y1="172" x2="754" y2="172" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="78" y1="216" x2="754" y2="216" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="78" y1="260" x2="754" y2="260" stroke="var(--svg-grid)" stroke-width="1"/>
+
+          <!-- Left Y axis labels (Confidence) -->
+          <text x="68" y="90" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">1.00</text>
+          <text x="68" y="132" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">0.95</text>
+          <text x="68" y="176" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">0.90</text>
+          <text x="68" y="220" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">0.85</text>
+          <text x="68" y="264" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">0.80</text>
+          <text x="68" y="306" text-anchor="end" class="svg-mono" fill="var(--svg-teal)">0.75</text>
+
+          <!-- Right Y axis labels (KL Divergence) -->
+          <text x="764" y="90" class="svg-mono" fill="var(--svg-amber)">0.25</text>
+          <text x="764" y="132" class="svg-mono" fill="var(--svg-amber)">0.20</text>
+          <text x="764" y="176" class="svg-mono" fill="var(--svg-amber)">0.15</text>
+          <text x="764" y="220" class="svg-mono" fill="var(--svg-amber)">0.10</text>
+          <text x="764" y="264" class="svg-mono" fill="var(--svg-amber)">0.05</text>
+          <text x="764" y="306" class="svg-mono" fill="var(--svg-amber)">0.00</text>
+
+          <!-- KL Alert Threshold Line (0.15) -->
+          <line x1="78" y1="172" x2="754" y2="172" stroke="var(--svg-red)" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <text x="86" y="165" class="svg-mono" fill="var(--svg-red)">警戒線：KL = 0.15 / 信心度 = 0.90</text>
+
+          <!-- X Axis week labels (12 points spaced by 58px starting at 98) -->
+          <text x="98" y="324" text-anchor="middle" class="svg-sub">W1</text>
+          <text x="156" y="324" text-anchor="middle" class="svg-sub">W2</text>
+          <text x="214" y="324" text-anchor="middle" class="svg-sub">W3</text>
+          <text x="272" y="324" text-anchor="middle" class="svg-sub">W4</text>
+          <text x="330" y="324" text-anchor="middle" class="svg-sub">W5</text>
+          <text x="388" y="324" text-anchor="middle" class="svg-sub">W6</text>
+          <text x="446" y="324" text-anchor="middle" class="svg-sub">W7</text>
+          <text x="504" y="324" text-anchor="middle" class="svg-sub">W8</text>
+          <text x="562" y="324" text-anchor="middle" class="svg-sub">W9</text>
+          <text x="620" y="324" text-anchor="middle" class="svg-sub">W10</text>
+          <text x="678" y="324" text-anchor="middle" class="svg-sub">W11</text>
+          <text x="736" y="324" text-anchor="middle" class="svg-sub">W12</text>
+
+          <!-- Shaded alert region W6 -->
+          <rect x="359" y="84" width="58" height="222" fill="rgba(239,68,68,0.10)"/>
+          <rect x="591" y="84" width="58" height="222" fill="rgba(245,158,11,0.10)"/>
+
+          <!-- Confidence polyline (Teal) -->
+          <!-- Values: W1=.965, W2=.962, W3=.958, W4=.952, W5=.921, W6=.868, W7=.960, W8=.959, W9=.956, W10=.882, W11=.938, W12=.966 -->
+          <!-- y = 84 + (1.00 - val)/0.25 * 222 -->
+          <polyline fill="none" stroke="var(--svg-teal)" stroke-width="3" points="98,115 156,118 214,121 272,127 330,154 388,201 446,120 504,120 562,123 620,189 678,139 736,114"/>
+
+          <!-- KL Divergence polyline (Amber) -->
+          <!-- Values: W1=.02, W2=.025, W3=.03, W4=.045, W5=.11, W6=.19, W7=.035, W8=.03, W9=.04, W10=.175, W11=.08, W12=.025 -->
+          <!-- y = 306 - (val / 0.25) * 222 -->
+          <polyline fill="none" stroke="var(--svg-amber)" stroke-width="2.8" stroke-dasharray="7 3" points="98,288 156,284 214,279 272,266 330,208 388,137 446,275 504,279 562,270 620,151 678,235 736,284"/>
+
+          <!-- Re-inspect rate bars (Purple translucent) -->
+          <rect x="378" y="254" width="20" height="52" rx="3" fill="var(--svg-purple)" opacity="0.45"/>
+          <rect x="610" y="262" width="20" height="44" rx="3" fill="var(--svg-purple)" opacity="0.45"/>
+
+          <!-- Dots on Confidence -->
+          <circle cx="98" cy="115" r="4" fill="var(--svg-teal)"/>
+          <circle cx="330" cy="154" r="4" fill="var(--svg-teal)"/>
+          <circle cx="388" cy="201" r="5" fill="var(--svg-red)"/>
+          <circle cx="446" cy="120" r="4.5" fill="var(--svg-green)"/>
+          <circle cx="620" cy="189" r="5" fill="var(--svg-amber)"/>
+          <circle cx="736" cy="114" r="4.5" fill="var(--svg-green)"/>
+
+          <!-- Event Callouts -->
+          <rect x="296" y="89" width="128" height="34" rx="6" class="svg-red-box"/>
+          <text x="360" y="103" text-anchor="middle" class="svg-label" font-size="10">W6 觸發漂移警報</text>
+          <text x="360" y="116" text-anchor="middle" class="svg-sub" font-size="9.5">鏡頭油霧 · KL = 0.19</text>
+
+          <rect x="424" y="138" width="114" height="30" rx="6" class="svg-green-box"/>
+          <text x="481" y="157" text-anchor="middle" class="svg-sub" font-size="9.5">W7 清潔鏡頭+光源校正</text>
+
+          <rect x="572" y="92" width="150" height="34" rx="6" class="svg-amber-box"/>
+          <text x="647" y="106" text-anchor="middle" class="svg-label" font-size="10">W10 換批亮面鋁材</text>
+          <text x="647" y="119" text-anchor="middle" class="svg-sub" font-size="9.5">啟動增量微調 v1.3 部署</text>
+
+          <!-- Legend -->
+          <line x1="170" y1="354" x2="202" y2="354" stroke="var(--svg-teal)" stroke-width="3"/>
+          <text x="208" y="358" class="svg-sub">平均推論信心度（左軸）</text>
+          <line x1="365" y1="354" x2="397" y2="354" stroke="var(--svg-amber)" stroke-width="2.8" stroke-dasharray="6 3"/>
+          <text x="403" y="358" class="svg-sub">亮度分布 KL 散度（右軸）</text>
+          <rect x="560" y="347" width="18" height="12" rx="2" fill="var(--svg-purple)" opacity="0.5"/>
+          <text x="584" y="358" class="svg-sub">槽 3 待檢複檢率飆升週次</text>
+        </svg>
+        <p class="svg-caption">圖 2：MLOps 線上漂移監控示意。第 6 週與第 10 週皆在發生嚴重客訴前由 KL 散度與信心度提前攔截並閉環處理。</p>
+      </div>
+
+      <div class="math-box">
+        <div class="math-box-title">🧮 算例推導：KL 散度（Kullback-Leibler Divergence）如何量化光源漂移？</div>
+        <p>比較「訓練基準期亮度分布 P」與「本週現場輸入亮度分布 Q」（簡化為 3 個亮度區間：偏暗 / 正常 / 過曝）：</p>
+        <div class="formula-line">D_KL(P || Q) = Σ P(i) × ln( P(i) / Q(i) )</div>
+        <ul>
+          <li><strong>正常週 (W2)：</strong>P = [0.10, 0.80, 0.10]，Q = [0.12, 0.77, 0.11] → D_KL ≈ <strong>0.004</strong>（&lt; 0.15，安全）。</li>
+          <li><strong>油霧週 (W6)：</strong>P = [0.10, 0.80, 0.10]，Q = [0.38, 0.55, 0.07] → D_KL ≈ <strong>0.19</strong>（&gt; 0.15，立即派單擦拭鏡頭與檢查環形燈！）。</li>
+        </ul>
       </div>
 
       <div class="callout-grid">
@@ -1160,6 +2007,13 @@ flowchart TD
           <p>只關注「模型訓練階段的準確率」，卻忽略上線後的 <strong>資料漂移與環境維護（鏡頭清潔、固定遮光罩與光源校正）</strong>，結果硬體微小的髒污就讓整條 AI 產線變成誤判製造機。</p>
         </div>
       </div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 2 隨堂測驗：當發現輸入亮度偏移導致準確率下降時，該立刻重訓模型嗎？</summary>
+        <div class="details-body">
+          <p><strong>標準解答：不要立刻重訓！</strong>正確排查順序是 <strong>「先硬體、後資料、再模型」</strong>：先檢查遮光罩是否移位、環形燈電源是否衰減、鏡頭是否沾油霧（如 W6→W7，清潔校正後信心度立即恢復）。只有確認硬體正常且屬於「新批次材質反光特性真的改變」（如 W10），才收集樣本增量微調並透過 <strong>Model Registry</strong> 升級版本。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Stage 3: Unit 3 -->
@@ -1167,7 +2021,7 @@ flowchart TD
       <div class="stage-top">
         <div>
           <div class="stage-step-num">STAGE 03 / 06</div>
-          <h2 class="stage-title">負責任 AI 安全閘道、可解釋性熱力圖與稽核留痕</h2>
+          <h2 class="stage-title">負責任 AI 安全閘道、PLC 狀態機、Grad-CAM 與人機協作（HITL）</h2>
         </div>
         <a href="ai_course.html?chapter=unit3" class="chapter-badge-link">
           📌 使用章節：單元三 — 2. 負責任 AI 六大核心原則 / 3. RAI 儀表板與工具
@@ -1176,46 +2030,296 @@ flowchart TD
 
       <p class="stage-intro">
         在實體機電機構上部署 AI，「判錯」不只是數字不準，還可能導致加工撞刀、異材混料出貨或人員風險。
-        依據<strong>單元三</strong>的負責任 AI 原則，我們在 AI 推論結果與 PLC 動作之間，設置一道強制的 <strong>「安全與可解釋性閘道」</strong>，
-        並針對歐盟《人工智慧法案》（EU AI Act）對高風險／工業安全元件的治理精神，落實人類監督與完整問責紀錄。
+        依據<strong>單元三</strong>的負責任 AI 六大原則（公平性、可靠性與安全、隱私與安全、包容性、透明度、問責制），
+        我們在 AI 推論結果與 PLC 動作之間，設置一道強制的 <strong>「確定性安全閘道 + 狀態機（FSM）」</strong>，並搭配 <strong>Grad-CAM 近即時熱力圖（&lt; 200ms）</strong> 與人機協作覆核台。
       </p>
 
       <div class="ipo-grid">
         <div class="ipo-box">
           <div class="ipo-label">📥 輸入 (Input)</div>
           <ul>
-            <li>AI 模型輸出的分類標籤、各類別機率分布（Confidence Score）與推論耗時。</li>
-            <li>系統心跳訊號（Heartbeat）與 PLC 狀態回饋。</li>
-            <li>CNN 中間卷積層的梯度與特徵圖（供可解釋性計算）。</li>
+            <li>AI 模型輸出的分類標籤、信心分數（Confidence）與單幀推論耗時。</li>
+            <li>系統心跳訊號（Heartbeat）與 PLC 氣壓壓力狀態回饋。</li>
+            <li>CNN 最後一層卷積特徵圖與梯度（供 Grad-CAM 計算）。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">⚙️ 處理 (Process)</div>
           <ul>
-            <li><strong>可靠性與安全閘道：</strong>設定信心度閾值（如 <code>≥ 0.85</code>）與逾時門檻（如 <code>≤ 30ms</code>）；未達標即判定為「不確定」。</li>
-            <li><strong>近即時可解釋性：</strong>異常／複檢件觸發 <strong>Grad-CAM</strong>，於 200ms 內疊加顯示模型關注的像素熱力圖。</li>
-            <li><strong>公平性稽核：</strong>定期按顏色、材質、反光率與批次分群檢查誤判率，避免只對亮面金屬準、卻對霧面深色塑膠狂漏抓。</li>
+            <li><strong>可靠性與安全閘道：</strong>信心度 <code>≥ 0.85</code>、無感測衝突、單件、延遲 <code>≤ 30ms</code> 才放行；否則退回槽 3。</li>
+            <li><strong>近即時可解釋性：</strong>異常件觸發 <strong>Grad-CAM</strong>，於 200ms 內疊加像素熱力圖供師傅覆核。</li>
+            <li><strong>公平性稽核：</strong>定期按材質顏色、反光率與班別分群檢查誤判率，防止對深色霧面件漏抓。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">📤 輸出 (Output)</div>
           <ul>
-            <li>放行指令（對應正常滑槽 1/2/3）或 <strong>Fail-Safe 指令（導向待檢複檢槽）</strong>。</li>
-            <li>含 Grad-CAM 熱力圖的異常快照畫面（供技術員目視複核）。</li>
-            <li>可追溯稽核日誌：時間戳、工單、模型版本、信心度、感測讀值與 PLC 執行結果。</li>
+            <li>放行指令（槽 1 / 槽 2）或 <strong>Fail-Safe 指令（槽 3 待檢複檢槽）</strong>。</li>
+            <li>含 Grad-CAM 熱力圖的異常快照畫面（供技術員目視複核與回饋標註）。</li>
+            <li>可追溯稽核日誌：時間戳、工單、模型版本、信心度、感測讀值與 PLC 結果。</li>
           </ul>
         </div>
       </div>
 
-      <div class="code-snippet" aria-label="負責任 AI 安全閘道虛擬碼">// 邊緣端 AI → PLC 安全閘道決策邏輯（虛擬碼範例）
-if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
-  sendToPLC(LANE_REINSPECT, ALARM_AI_TIMEOUT); // 通訊逾時或當機 → 安全退回複檢槽
-} else if (aiResult.isDoublePart || aiResult.confidence &lt; 0.85) {
-  saveGradCamSnapshot(frame, aiResult);        // 低信心或雙件黏連 → 留存熱力圖供人工覆核
-  sendToPLC(LANE_REINSPECT, ALARM_LOW_CONF);
-} else {
-  sendToPLC(mapMaterialToLane(aiResult.label), OK_SIGNAL);
-}</div>
+      <!-- SVG 3: PLC Deterministic FSM & AI Safety Gate -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 03 / 08 · PLC 狀態機與 AI 安全閘道 (FSM)</span>
+          <span class="svg-tag">Fail-Safe 原則：不確定即退回槽 3</span>
+        </div>
+        <svg viewBox="0 0 840 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PLC 確定性順序控制與 AI 安全閘道狀態機">
+          <defs>
+            <marker id="fsm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
+            </marker>
+            <marker id="fsm-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red)"/>
+            </marker>
+            <marker id="fsm-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green)"/>
+            </marker>
+          </defs>
+          <rect x="12" y="12" width="816" height="386" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">PLC 順序控制狀態機（S0～S7）與 AI 安全閘道整合流程</text>
+          <text x="30" y="55" class="svg-sub">所有 AI 判斷結果皆必須通過 S4 閘道驗證；底部獨立硬體急停軌道可在任何狀態下毫秒級強制斷氣</text>
+
+          <!-- S0 -->
+          <rect x="30" y="106" width="112" height="68" rx="10" class="svg-teal-box"/>
+          <text x="86" y="129" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">S0 待命</text>
+          <text x="86" y="146" text-anchor="middle" class="svg-sub">原點復歸確認</text>
+          <text x="86" y="161" text-anchor="middle" class="svg-sub">氣壓 ≥ 5.0 bar</text>
+
+          <!-- S1 -->
+          <rect x="172" y="106" width="116" height="68" rx="10" class="svg-blue-box"/>
+          <text x="230" y="129" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">S1 供料觸發</text>
+          <text x="230" y="146" text-anchor="middle" class="svg-sub">Y00 推出工件</text>
+          <text x="230" y="161" text-anchor="middle" class="svg-sub">X02 光電上升緣</text>
+
+          <!-- S2 -->
+          <rect x="318" y="106" width="126" height="68" rx="10" class="svg-purple-box"/>
+          <text x="381" y="129" text-anchor="middle" class="svg-mono" fill="var(--svg-purple)">S2 同步鎖存</text>
+          <text x="381" y="146" text-anchor="middle" class="svg-sub">相機單幀取像</text>
+          <text x="381" y="161" text-anchor="middle" class="svg-sub">X04/X05/AI01 讀取</text>
+
+          <!-- S3 -->
+          <rect x="474" y="106" width="128" height="68" rx="10" class="svg-cyan-box"/>
+          <text x="538" y="129" text-anchor="middle" class="svg-mono" fill="var(--svg-cyan)">S3 邊緣推論</text>
+          <text x="538" y="146" text-anchor="middle" class="svg-sub">YOLO + CNN 融合</text>
+          <text x="538" y="161" text-anchor="middle" class="svg-sub">Watchdog ≤ 30ms</text>
+
+          <!-- S4 Decision Gate -->
+          <polygon points="712,86 798,140 712,194 626,140" class="svg-amber-box"/>
+          <text x="712" y="129" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">S4 安全閘道</text>
+          <text x="712" y="145" text-anchor="middle" class="svg-sub" font-size="9.5">信心 ≥ 0.85?</text>
+          <text x="712" y="159" text-anchor="middle" class="svg-sub" font-size="9.5">無衝突 · 無逾時?</text>
+
+          <!-- Top arrows S0->S4 -->
+          <line x1="142" y1="140" x2="170" y2="140" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+          <line x1="288" y1="140" x2="316" y2="140" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+          <line x1="444" y1="140" x2="472" y2="140" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+          <line x1="602" y1="140" x2="624" y2="140" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+
+          <!-- S5 Normal Branch -->
+          <rect x="444" y="230" width="166" height="68" rx="10" class="svg-green-box"/>
+          <text x="527" y="253" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">S5 正常分揀執行</text>
+          <text x="527" y="270" text-anchor="middle" class="svg-sub">金屬→Y01 槽 1</text>
+          <text x="527" y="285" text-anchor="middle" class="svg-sub">塑膠→Y02 槽 2</text>
+
+          <!-- S6 Fail-Safe Branch -->
+          <rect x="640" y="230" width="170" height="68" rx="10" class="svg-red-box"/>
+          <text x="725" y="253" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">S6 Fail-Safe 複檢</text>
+          <text x="725" y="270" text-anchor="middle" class="svg-sub">強制導向 Y03 槽 3</text>
+          <text x="725" y="285" text-anchor="middle" class="svg-sub">產出 Grad-CAM 熱力圖</text>
+
+          <!-- S7 Logging -->
+          <rect x="172" y="230" width="218" height="68" rx="10" class="svg-panel-rect" stroke-width="1.6"/>
+          <text x="281" y="253" text-anchor="middle" class="svg-mono" fill="var(--text-main)">S7 計數 · 稽核 · 回原點</text>
+          <text x="281" y="270" text-anchor="middle" class="svg-sub">寫入 SQLite/CSV + 非同步上傳</text>
+          <text x="281" y="285" text-anchor="middle" class="svg-sub">更新 KPI 看板與漂移統計</text>
+
+          <!-- Decision arrows -->
+          <path d="M 672,172 L 672,208 L 527,208 L 527,228" fill="none" stroke="var(--svg-green)" stroke-width="2" marker-end="url(#fsm-green)"/>
+          <text x="598" y="203" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">PASS (通過)</text>
+
+          <line x1="725" y1="190" x2="725" y2="228" stroke="var(--svg-red)" stroke-width="2" marker-end="url(#fsm-red)"/>
+          <text x="765" y="212" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">FAIL / 逾時</text>
+
+          <!-- Merge to S7 -->
+          <line x1="444" y1="264" x2="392" y2="264" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+          <path d="M 725,298 L 725,316 L 281,316 L 281,300" fill="none" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#fsm-arr)"/>
+          <!-- S7 back to S0 -->
+          <path d="M 172,264 L 86,264 L 86,176" fill="none" stroke="var(--svg-teal)" stroke-width="2" marker-end="url(#fsm-arr)"/>
+          <text x="126" y="257" text-anchor="middle" class="svg-sub">下一件</text>
+
+          <!-- Independent Hardwired Safety Rail -->
+          <rect x="30" y="334" width="780" height="44" rx="8" class="svg-red-box" stroke-dasharray="6 4"/>
+          <text x="420" y="354" text-anchor="middle" class="svg-label" fill="var(--svg-red)">🚨 最高優先級獨立硬體迴路（E-Stop 急停按鈕 + 安全光柵 + 安全繼電器）</text>
+          <text x="420" y="370" text-anchor="middle" class="svg-sub">在 S0～S7 任一狀態觸發時，直接切斷電磁閥 24V 主電源與氣源排氣 — 完全不經過 Edge IPC 或軟體判斷</text>
+        </svg>
+        <p class="svg-caption">圖 3：PLC 與 AI 協作的確定性有限狀態機（FSM）。安全繼電器位於最底層硬體軌道，確保 AI 故障時永不危及人員與機構。</p>
+      </div>
+
+      <h3 class="sub-heading">📡 PLC ↔ Edge IPC Modbus TCP 暫存器映射表（含 Fail-Safe 預設值）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>位址</th>
+              <th>訊號名稱</th>
+              <th>方向</th>
+              <th>資料型態</th>
+              <th>說明 / 數值編碼</th>
+              <th>逾時預設行為</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>40001</code></td>
+              <td><code>SEQ_ID_PLC</code></td>
+              <td>PLC → AI</td>
+              <td>UINT16</td>
+              <td>工件流水號（每次光電觸發 +1）</td>
+              <td>序號不符丟棄舊幀</td>
+            </tr>
+            <tr>
+              <td><code>40002</code></td>
+              <td><code>SENSOR_MASK</code></td>
+              <td>PLC → AI</td>
+              <td>UINT16</td>
+              <td>Bit0=電感 X04, Bit1=電容 X05, Bit2=異常旗標</td>
+              <td>斷線視同 Bit2=1</td>
+            </tr>
+            <tr>
+              <td><code>40003</code></td>
+              <td><code>HEARTBEAT_AI</code></td>
+              <td>AI → PLC</td>
+              <td>UINT16</td>
+              <td>每 50ms 遞增一次（Watchdog 100ms）</td>
+              <td>停跳即切 Fail-Safe</td>
+            </tr>
+            <tr>
+              <td><code>40004</code></td>
+              <td><code>RESULT_CODE</code></td>
+              <td>AI → PLC</td>
+              <td>UINT16</td>
+              <td><code>1</code>=金屬槽1, <code>2</code>=塑膠槽2, <code>99</code>=複檢槽3</td>
+              <td>預設強制 <code>99</code></td>
+            </tr>
+            <tr>
+              <td><code>40005</code></td>
+              <td><code>CONFIDENCE_X1000</code></td>
+              <td>AI → PLC</td>
+              <td>UINT16</td>
+              <td>信心分數 × 1000（如 <code>962</code> = 0.962）</td>
+              <td>&lt; 850 一律拒收</td>
+            </tr>
+            <tr>
+              <td><code>40006</code></td>
+              <td><code>ALARM_CODE</code></td>
+              <td>AI → PLC</td>
+              <td>UINT16</td>
+              <td><code>0</code>=正常, <code>10</code>=逾時, <code>20</code>=衝突, <code>30</code>=雙件</td>
+              <td>觸發黃燈閃爍記錄</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="code-label">🛡️ 負責任 AI 安全閘道實戰邏輯（含心跳、延遲、雙件、感測衝突與 Grad-CAM）</span>
+      <div class="code-snippet">// Edge IPC → PLC 安全閘道決策邏輯（Python 虛擬碼）
+def safety_gate_decide(frame, sensor, ai_out, threshold=0.85, max_latency_ms=30):
+    if (not ai_out.heartbeat_ok) or (ai_out.latency_ms > max_latency_ms):
+        return LaneDecision(lane=3, alarm=10, reason="AI_TIMEOUT_OR_DEAD")
+
+    # 多模態感測衝突檢查（例如：噴銀漆塑膠 → 視覺猜金屬但電感為 0）
+    vision_is_metal = ai_out.label.startswith("alu_") or ai_out.label.startswith("steel_")
+    if vision_is_metal != bool(sensor.inductive_x04):
+        save_gradcam_snapshot(frame, ai_out, tag="SENSOR_CONFLICT")
+        return LaneDecision(lane=3, alarm=20, reason="VISION_SENSOR_CONFLICT")
+
+    if ai_out.double_part or ai_out.confidence < threshold:
+        save_gradcam_snapshot(frame, ai_out, tag="LOW_CONF_OR_DOUBLE")
+        return LaneDecision(lane=3, alarm=30, reason="UNCERTAIN_OR_DOUBLE_PART")
+
+    return LaneDecision(lane=map_label_to_lane(ai_out.label), alarm=0, reason="PASS")</div>
+
+      <!-- SVG 8: HITL & Responsible AI Governance -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 04 / 08 · 負責任 AI、HITL 人機協作與 RAG 治理架構</span>
+          <span class="svg-tag">三大防線：即時硬體邊界 · 人工覆核閉環 · 唯讀生成助理</span>
+        </div>
+        <svg viewBox="0 0 840 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="負責任 AI 安全防呆 人機協作與 RAG 維運助理架構圖">
+          <defs>
+            <marker id="gov-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
+            </marker>
+          </defs>
+          <rect x="12" y="12" width="816" height="376" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">負責任 AI（Responsible AI）三區治理架構：安全防呆 · 人機協作（HITL）· 稽核問責</text>
+          <text x="30" y="55" class="svg-sub">落實透明度、可解釋性、人類監督與最小權限原則，確保生成式 AI 與實體機構完全隔離</text>
+
+          <!-- Zone 1 -->
+          <rect x="28" y="76" width="244" height="288" rx="12" class="svg-red-box"/>
+          <text x="150" y="100" text-anchor="middle" class="svg-label" fill="var(--svg-red)">Zone 1：即時安全邊界</text>
+          <text x="150" y="116" text-anchor="middle" class="svg-sub">毫秒級 · 確定性優先</text>
+
+          <rect x="46" y="132" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="150" y="155" text-anchor="middle" class="svg-label">硬體安全與 Fail-Safe</text>
+          <text x="150" y="173" text-anchor="middle" class="svg-sub">急停 / 安全光柵 / 槽 3 退回</text>
+
+          <rect x="46" y="204" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="150" y="227" text-anchor="middle" class="svg-label">閾值與感測衝突閘道</text>
+          <text x="150" y="245" text-anchor="middle" class="svg-sub">τ ≥ 0.85 · 電感交叉驗證</text>
+
+          <rect x="46" y="276" width="208" height="68" rx="8" class="svg-card"/>
+          <text x="150" y="299" text-anchor="middle" class="svg-label">Grad-CAM 熱力圖留存</text>
+          <text x="150" y="317" text-anchor="middle" class="svg-sub">&lt; 200ms 標記模型關注像素</text>
+          <text x="150" y="333" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">僅對異常件觸發省算力</text>
+
+          <!-- Zone 2 -->
+          <rect x="298" y="76" width="244" height="288" rx="12" class="svg-green-box"/>
+          <text x="420" y="100" text-anchor="middle" class="svg-label" fill="var(--svg-green)">Zone 2：人機協作台 (HITL)</text>
+          <text x="420" y="116" text-anchor="middle" class="svg-sub">分鐘～日級 · 人類擁有最終決定權</text>
+
+          <rect x="316" y="132" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="420" y="155" text-anchor="middle" class="svg-label">品管師傅覆核異常快照</text>
+          <text x="420" y="173" text-anchor="middle" class="svg-sub">檢視原圖 + Grad-CAM + 感測值</text>
+
+          <rect x="316" y="204" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="420" y="227" text-anchor="middle" class="svg-label">難例重標與公平性稽核</text>
+          <text x="420" y="245" text-anchor="middle" class="svg-sub">檢視深色/透明/反光分群誤差</text>
+
+          <rect x="316" y="276" width="208" height="68" rx="8" class="svg-card"/>
+          <text x="420" y="299" text-anchor="middle" class="svg-label">版控再訓練審核閘門</text>
+          <text x="420" y="317" text-anchor="middle" class="svg-sub">通過測試集 + 影子部署才上線</text>
+          <text x="420" y="333" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">Model Registry 留痕</text>
+
+          <!-- Zone 3 -->
+          <rect x="568" y="76" width="244" height="288" rx="12" class="svg-amber-box"/>
+          <text x="690" y="100" text-anchor="middle" class="svg-label" fill="var(--svg-amber)">Zone 3：RAG 維運副手</text>
+          <text x="690" y="116" text-anchor="middle" class="svg-sub">唯讀權限 · 嚴禁直接控硬體</text>
+
+          <rect x="586" y="132" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="690" y="155" text-anchor="middle" class="svg-label">混合檢索知識庫</text>
+          <text x="690" y="173" text-anchor="middle" class="svg-sub">Vector + BM25 + RRF 融合排序</text>
+
+          <rect x="586" y="204" width="208" height="58" rx="8" class="svg-card"/>
+          <text x="690" y="227" text-anchor="middle" class="svg-label">Prompt 防護與引用強制</text>
+          <text x="690" y="245" text-anchor="middle" class="svg-sub">附 SOP 頁碼 / 無證據拒答</text>
+
+          <rect x="586" y="276" width="208" height="68" rx="8" class="svg-card"/>
+          <text x="690" y="299" text-anchor="middle" class="svg-label">交接報告與排查建議</text>
+          <text x="690" y="317" text-anchor="middle" class="svg-sub">工程師簽核後才執行現場保養</text>
+          <text x="690" y="333" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">Read-Only API 隔離</text>
+
+          <!-- Connecting Arrows -->
+          <line x1="254" y1="308" x2="314" y2="164" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#gov-arr)"/>
+          <line x1="524" y1="164" x2="584" y2="164" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#gov-arr)"/>
+          <path d="M 420,344 L 420,360 L 150,360 L 150,346" fill="none" stroke="var(--svg-green)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#gov-arr)"/>
+        </svg>
+        <p class="svg-caption">圖 4：將負責任 AI 具體化為系統邊界。Zone 1 保護即時安全，Zone 2 保留人類最終決策與模型更新核准權，Zone 3 只提供可追溯的文字建議。</p>
+      </div>
 
       <div class="callout-grid">
         <div class="callout analogy">
@@ -1227,6 +2331,65 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
           <p>誤以為「有裝 AI 就可以省掉硬體安全裝置」，或使用需要大量重複採樣的慢速解釋法（如 LIME / KernelSHAP）硬塞進毫秒級產線，導致延遲暴增；CNN 影像近即時視覺化應優先選用 <strong>Grad-CAM</strong>。</p>
         </div>
       </div>
+
+      <h3 class="sub-heading">⚖️ 負責任 AI 六大核心原則與工業現場落地檢核對照表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>負責任 AI 原則</th>
+              <th>本分揀站面臨的風險</th>
+              <th>工程落地控制措施</th>
+              <th>可量化驗收指標</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>公平性（Fairness）</strong></td>
+              <td>模型偏好亮面金屬，對深色霧面塑膠或特定批次反光工件誤判率偏高</td>
+              <td>定期依顏色、材質表面粗糙度與早晚班別做分群誤差稽核與補樣</td>
+              <td>各材質群組 F1-score 差異 &lt; 3%</td>
+            </tr>
+            <tr>
+              <td><strong>可靠性與安全（Safety）</strong></td>
+              <td>網路斷線、推論超時或感測衝突導致誤推撞缸或混料出貨</td>
+              <td>獨立硬體急停繼電器、PLC Watchdog 100ms 與槽 3 Fail-Safe</td>
+              <td>逾時或衝突 100% 導向複檢槽</td>
+            </tr>
+            <tr>
+              <td><strong>隱私與資安（Privacy &amp; Security）</strong></td>
+              <td>工單 OCR 可能包含客戶名稱或合約單價，現場鏡頭可能拍到作業員臉部</td>
+              <td>ROI 嚴格裁切僅保留輸送帶區域；工單去識別化後才寫入 RAG 庫</td>
+              <td>0 筆個資外流、獨立工業 VLAN</td>
+            </tr>
+            <tr>
+              <td><strong>包容性（Inclusiveness）</strong></td>
+              <td>資深師傅看得懂英文警報碼，但新進技術員與外籍作業員容易誤操作</td>
+              <td>HITL 覆核介面提供繁體中文／圖示燈號與白話排查指引</td>
+              <td>新進人員獨立覆核誤操作率 &lt; 1%</td>
+            </tr>
+            <tr>
+              <td><strong>透明度（Transparency）</strong></td>
+              <td>現場師傅不信任「黑盒子」，誤以為系統亂踢工件而直接關閉 AI</td>
+              <td>於螢幕即時顯示信心分數、電感讀值與異常件 Grad-CAM 熱力圖</td>
+              <td>100% 異常件皆可查閱判斷依據</td>
+            </tr>
+            <tr>
+              <td><strong>問責制（Accountability）</strong></td>
+              <td>客訴發生異材混料時，無法釐清是原料錯放、模型誤判或氣壓異常</td>
+              <td>每筆工件完整留存時間戳、工單、模型版本、感測值與 PLC 結果</td>
+              <td>日誌保留 ≥ 180 天、可回放稽核</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 3 隨堂測驗：為什麼本案只在「異常／複檢件」觸發 Grad-CAM，而不是每一件都畫？</summary>
+        <div class="details-body">
+          <p><strong>標準解答：</strong>Grad-CAM 需要額外執行一次反向傳播計算梯度（耗時約 120–180ms），若每件良品都同步執行，會讓整體延遲遠超 <code>30ms</code> 推論預算。因此我們將 Grad-CAM 設計為<strong>非同步背景任務</strong>，僅針對進入槽 3 的異常或低信心度工件產生熱力圖，兼顧「即時分揀不拖慢」與「異常件可解釋」。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Stage 4: Unit 4 -->
@@ -1234,7 +2397,7 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
       <div class="stage-top">
         <div>
           <div class="stage-step-num">STAGE 04 / 06</div>
-          <h2 class="stage-title">多模態資料集建置、黃金分割與不平衡指標評估</h2>
+          <h2 class="stage-title">多模態資料集建置、防洩漏黃金分割與不平衡指標評估</h2>
         </div>
         <a href="ai_course.html?chapter=unit4" class="chapter-badge-link">
           📌 使用章節：單元四 — 第二篇：資料集特徵標籤 / 訓練與驗證資料分割
@@ -1243,54 +2406,226 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
 
       <p class="stage-intro">
         再厲害的演算法，遇到「髒資料」或「錯誤的切分方式」都會失效。依據<strong>單元四</strong>的機器學習標準流程，
-        我們將第二站的影像與感測數值整理為高品質資料集，透過 <strong>特徵工程、資料增強、防洩漏分層切分</strong>，
-        並針對產線「良品遠多於瑕疵品」的類別不平衡現象，挑選真正能保護出貨品質的評估指標。
+        我們將第二站的影像與感測數值整理為高品質資料集，透過 <strong>離群值清洗、合理資料增強、防洩漏分層切分（依 Part/Batch ID）</strong>，
+        並針對產線「良品遠多於瑕疵品」的類別不平衡現象，用 <strong>混淆矩陣、Precision、Recall 與 F1-score</strong> 嚴格驗收。
       </p>
 
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入 (Input)</div>
-          <ul>
-            <li>跨時段、跨批次採集之工件影像（圓柱/方塊 × 金屬/塑膠 × 正常/刮傷/缺角）。</li>
-            <li>同步對齊之感測器數值特徵（電感值、電容值、高度訊號、通過寬度）。</li>
-            <li>由資深品管／機電老師依檢定標準標註的真實標籤（Ground Truth）。</li>
-          </ul>
+      <!-- SVG 2: Multimodal Data Pipeline -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 05 / 08 · 多模態資料清洗、同步與防洩漏切分流程</span>
+          <span class="svg-tag">資料集版本：mecha2_v1.3（12,400 張影像 + 同步感測表）</span>
         </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理 (Process)</div>
-          <ul>
-            <li><strong>資料清洗：</strong>剔除觸發失敗的空拍圖、模糊拖影圖與感測斷線紀錄。</li>
-            <li><strong>分層切分（防資料洩漏）：</strong>依「批次／工件 ID」進行 <strong>70% 訓練 / 15% 驗證 / 15% 測試</strong> 分割，同一顆工件的多角度圖只能進同一個集合。</li>
-            <li><strong>合理資料增強：</strong>僅模擬現場可能發生的亮度微調、輕微旋轉、高斯雜訊，避免過度變形破壞形狀與材質特徵。</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出 (Output)</div>
-          <ul>
-            <li>版本化的標準資料集（例如 <code>mecha2_v1.2</code>）與標註規範書。</li>
-            <li>混淆矩陣（Confusion Matrix）與各類別評估報告。</li>
-            <li><strong>Precision、Recall、F1-score</strong> 綜合指標（而非單看 Accuracy）。</li>
-          </ul>
-        </div>
+        <svg viewBox="0 0 840 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多模態資料欄位與前處理流程圖">
+          <defs>
+            <marker id="dp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
+            </marker>
+          </defs>
+          <rect x="12" y="12" width="816" height="366" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">多模態資料前處理管線：時間對齊 → 清洗 → 增強 → 防洩漏分層切分</text>
+          <text x="30" y="55" class="svg-sub">原始影像存入 Data Lake；清洗後的結構化感測特徵與統計欄位存入 Data Warehouse</text>
+
+          <!-- Column 1: Raw Sources -->
+          <rect x="28" y="84" width="150" height="66" rx="10" class="svg-blue-box"/>
+          <text x="103" y="109" text-anchor="middle" class="svg-label">GigE RGB 影像</text>
+          <text x="103" y="126" text-anchor="middle" class="svg-sub">1280×960 / 3.6MB</text>
+          <text x="103" y="141" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">→ Data Lake</text>
+
+          <rect x="28" y="166" width="150" height="66" rx="10" class="svg-purple-box"/>
+          <text x="103" y="191" text-anchor="middle" class="svg-label">PLC 感測時序</text>
+          <text x="103" y="208" text-anchor="middle" class="svg-sub">電感/電容/測高/氣壓</text>
+          <text x="103" y="223" text-anchor="middle" class="svg-mono" fill="var(--svg-purple)">→ Data Warehouse</text>
+
+          <rect x="28" y="248" width="150" height="66" rx="10" class="svg-amber-box"/>
+          <text x="103" y="273" text-anchor="middle" class="svg-label">工單 OCR JSON</text>
+          <text x="103" y="290" text-anchor="middle" class="svg-sub">料號/批次/標準規格</text>
+          <text x="103" y="305" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">→ Metadata</text>
+
+          <!-- Column 2: Sync & Clean -->
+          <rect x="218" y="114" width="160" height="170" rx="12" class="svg-teal-box"/>
+          <text x="298" y="140" text-anchor="middle" class="svg-label">① 同步與清洗</text>
+          <text x="298" y="163" text-anchor="middle" class="svg-sub">• 時間戳對齊 ±2ms</text>
+          <text x="298" y="182" text-anchor="middle" class="svg-sub">• 剔除空拍與拖影圖</text>
+          <text x="298" y="201" text-anchor="middle" class="svg-sub">• 刪除 999mm 溢位值</text>
+          <text x="298" y="220" text-anchor="middle" class="svg-sub">  或以中位數合理填補</text>
+          <text x="298" y="239" text-anchor="middle" class="svg-sub">• 專家雙盲標註驗證</text>
+          <text x="298" y="266" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">剔除率 ~3.8%</text>
+
+          <!-- Column 3: Feature & Augment -->
+          <rect x="418" y="114" width="168" height="170" rx="12" class="svg-cyan-box"/>
+          <text x="502" y="140" text-anchor="middle" class="svg-label">② 增強與標準化</text>
+          <text x="502" y="163" text-anchor="middle" class="svg-sub">✓ 亮度 ±15% 微調</text>
+          <text x="502" y="182" text-anchor="middle" class="svg-sub">✓ 小角度旋轉 ±8°</text>
+          <text x="502" y="201" text-anchor="middle" class="svg-sub">✓ 輕微高斯雜訊</text>
+          <text x="502" y="220" text-anchor="middle" class="svg-sub">✓ 數值 Z-score 正規化</text>
+          <text x="502" y="246" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">✗ 禁大幅裁切掉缺角!</text>
+          <text x="502" y="266" text-anchor="middle" class="svg-sub">僅套用於訓練集</text>
+
+          <!-- Column 4: Anti-Leakage Split -->
+          <rect x="626" y="84" width="184" height="230" rx="12" class="svg-panel-rect" stroke-width="1.8"/>
+          <text x="718" y="108" text-anchor="middle" class="svg-label">③ 防洩漏分層切分</text>
+          <text x="718" y="124" text-anchor="middle" class="svg-sub" font-size="9.5">依「工件 Part ID」分組</text>
+
+          <rect x="644" y="138" width="148" height="48" rx="8" class="svg-blue-box"/>
+          <text x="718" y="159" text-anchor="middle" class="svg-label">訓練集 70%</text>
+          <text x="718" y="175" text-anchor="middle" class="svg-sub">8,680 張（含增強）</text>
+
+          <rect x="644" y="196" width="148" height="48" rx="8" class="svg-amber-box"/>
+          <text x="718" y="217" text-anchor="middle" class="svg-label">驗證集 15%</text>
+          <text x="718" y="233" text-anchor="middle" class="svg-sub">1,860 張（調閾值 τ）</text>
+
+          <rect x="644" y="254" width="148" height="48" rx="8" class="svg-green-box"/>
+          <text x="718" y="275" text-anchor="middle" class="svg-label">測試集 15% (封存)</text>
+          <text x="718" y="291" text-anchor="middle" class="svg-sub">1,860 張（最終驗收）</text>
+
+          <!-- Arrows -->
+          <line x1="178" y1="117" x2="216" y2="160" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dp-arr)"/>
+          <line x1="178" y1="199" x2="216" y2="199" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dp-arr)"/>
+          <line x1="178" y1="281" x2="216" y2="238" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#dp-arr)"/>
+          <line x1="378" y1="199" x2="416" y2="199" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#dp-arr)"/>
+          <line x1="586" y1="199" x2="624" y2="199" stroke="var(--svg-line)" stroke-width="2" marker-end="url(#dp-arr)"/>
+
+          <!-- Bottom note -->
+          <rect x="28" y="330" width="782" height="32" rx="7" class="svg-amber-box"/>
+          <text x="419" y="350" text-anchor="middle" class="svg-sub">⚠️ 鐵則：同一顆工件連拍的多角度影像只能同時進「訓練」或「測試」，嚴禁隨機打散導致 Data Leakage（資料洩漏）！</text>
+        </svg>
+        <p class="svg-caption">圖 5：端到端多模態資料前處理與防洩漏切分流程。將異常溢位值（如 999mm）清洗並封存測試集，是模型穩健上線的基礎。</p>
       </div>
 
-      <div class="detail-block">
-        <strong class="block-head">📊 為什麼不能只看 Accuracy（準確率）？</strong>
-        假設第二站產線有 <strong>97% 良品、3% 瑕疵品</strong>，一個偷懶的「盲目模型」把所有工件都預測為良品，它的準確率竟然高達 <strong>97%</strong>，
-        但瑕疵檢出率（Recall）卻是 <strong>0%</strong>！因此必須同時監看：
-        <strong>精確率（Precision）</strong>避免良品被誤踢浪費工時、<strong>召回率（Recall）</strong>確保瑕疵品不流出、以及兩者的調和平均 <strong>F1 分數（F1-score）</strong>。
+      <span class="code-label">📊 真實資料格式範例 2：產線分揀稽核日誌 CSV（audit_log_20261220.csv）</span>
+      <div class="code-snippet">timestamp,seq_id,work_order,x04_metal,x05_cap,height_mm,air_bar,pred_class,conf,latency_ms,lane,alarm
+2026-12-20T05:12:41.012Z,1480,WO-A08,1,1,25.01,5.44,alu_cylinder_ok,0.971,20.8,1,0
+2026-12-20T05:12:42.025Z,1481,WO-A08,0,1,24.89,5.43,abs_block_ok,0.954,21.1,2,0
+2026-12-20T05:12:43.040Z,1482,WO-A08,0,1,24.92,5.41,alu_cylinder_ok,0.912,22.3,3,20
+2026-12-20T05:12:44.051Z,1483,WO-A08,1,1,25.04,5.40,alu_scratch_ng,0.896,21.6,3,30
+2026-12-20T05:12:45.063Z,1484,WO-A08,0,1,24.95,4.42,abs_block_ok,0.961,21.4,2,0</div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:-0.5rem;margin-bottom:1rem;">
+        💡 注意第 1482 筆：<code>pred_class=alu_cylinder_ok</code>（視覺猜鋁金屬），但 <code>x04_metal=0</code>（電感說不是金屬）→ 觸發 <code>alarm=20</code>（感測衝突），成功攔截一顆「噴銀漆塑膠」！第 1484 筆氣壓降至 <code>4.42 bar</code>，觸發保養預警。
+      </p>
+
+      <!-- SVG 5: Confusion Matrix & Precision/Recall/F1 Trade-off -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 06 / 08 · 混淆矩陣與 Precision / Recall / F1 權衡曲線</span>
+          <span class="svg-tag">測試集 N = 1,000 件（良品 964 · 瑕疵 36）</span>
+        </div>
+        <svg viewBox="0 0 840 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="混淆矩陣與精確率召回率權衡圖">
+          <rect x="12" y="12" width="816" height="366" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">不平衡分揀產線評估：為什麼 Accuracy 98.4% 不夠看，必須看 Recall 與 F1？</text>
+          <text x="30" y="55" class="svg-sub">左圖：測試集 1,000 件混淆矩陣（正類 = 瑕疵需攔截）；右圖：安全閘道閾值 τ 調整對 P / R / F1 的影響</text>
+
+          <!-- LEFT: Confusion Matrix -->
+          <text x="206" y="88" text-anchor="middle" class="svg-label">實際類別 ↓  /  預測類別 →</text>
+          <text x="155" y="112" text-anchor="middle" class="svg-sub">預測：良品</text>
+          <text x="275" y="112" text-anchor="middle" class="svg-sub">預測：瑕疵 (槽3)</text>
+
+          <text x="86" y="168" text-anchor="end" class="svg-sub">實際：良品</text>
+          <text x="86" y="182" text-anchor="end" class="svg-muted">(964)</text>
+          <text x="86" y="258" text-anchor="end" class="svg-sub">實際：瑕疵</text>
+          <text x="86" y="272" text-anchor="end" class="svg-muted">(36)</text>
+
+          <!-- TN -->
+          <rect x="96" y="124" width="118" height="86" rx="10" class="svg-green-box"/>
+          <text x="155" y="156" text-anchor="middle" class="svg-mono" fill="var(--svg-green)" font-size="14">TN = 952</text>
+          <text x="155" y="176" text-anchor="middle" class="svg-sub">良品正確放行</text>
+          <text x="155" y="193" text-anchor="middle" class="svg-muted">98.8% 通過率</text>
+
+          <!-- FP -->
+          <rect x="220" y="124" width="118" height="86" rx="10" class="svg-amber-box"/>
+          <text x="279" y="156" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)" font-size="14">FP = 12</text>
+          <text x="279" y="176" text-anchor="middle" class="svg-sub">誤踢複檢槽</text>
+          <text x="279" y="193" text-anchor="middle" class="svg-muted">僅增加人工覆核</text>
+
+          <!-- FN -->
+          <rect x="96" y="216" width="118" height="86" rx="10" class="svg-red-box"/>
+          <text x="155" y="248" text-anchor="middle" class="svg-mono" fill="var(--svg-red)" font-size="14">FN = 4</text>
+          <text x="155" y="268" text-anchor="middle" class="svg-sub">瑕疵漏檢流出!</text>
+          <text x="155" y="285" text-anchor="middle" class="svg-muted">客訴/撞機高風險</text>
+
+          <!-- TP -->
+          <rect x="220" y="216" width="118" height="86" rx="10" class="svg-teal-box"/>
+          <text x="279" y="248" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)" font-size="14">TP = 32</text>
+          <text x="279" y="268" text-anchor="middle" class="svg-sub">瑕疵成功攔截</text>
+          <text x="279" y="285" text-anchor="middle" class="svg-muted">守護出貨品質</text>
+
+          <!-- Summary Pills under CM -->
+          <rect x="52" y="318" width="102" height="40" rx="8" class="svg-blue-box"/>
+          <text x="103" y="335" text-anchor="middle" class="svg-sub">Precision</text>
+          <text x="103" y="350" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">72.7%</text>
+
+          <rect x="164" y="318" width="102" height="40" rx="8" class="svg-teal-box"/>
+          <text x="215" y="335" text-anchor="middle" class="svg-sub">Recall</text>
+          <text x="215" y="350" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">88.9%</text>
+
+          <rect x="276" y="318" width="102" height="40" rx="8" class="svg-purple-box"/>
+          <text x="327" y="335" text-anchor="middle" class="svg-sub">F1-Score</text>
+          <text x="327" y="350" text-anchor="middle" class="svg-mono" fill="var(--svg-purple)">80.0%</text>
+
+          <!-- RIGHT: Threshold Trade-off Curve -->
+          <text x="605" y="88" text-anchor="middle" class="svg-label">閾值 τ vs 精確率 / 召回率 / F1 權衡曲線</text>
+          <rect x="424" y="106" width="372" height="202" rx="8" class="svg-panel-rect"/>
+
+          <!-- Grid -->
+          <line x1="424" y1="146" x2="796" y2="146" stroke="var(--svg-grid)"/>
+          <line x1="424" y1="186" x2="796" y2="186" stroke="var(--svg-grid)"/>
+          <line x1="424" y1="226" x2="796" y2="226" stroke="var(--svg-grid)"/>
+          <line x1="424" y1="266" x2="796" y2="266" stroke="var(--svg-grid)"/>
+
+          <!-- Y labels -->
+          <text x="418" y="112" text-anchor="end" class="svg-muted">1.0</text>
+          <text x="418" y="150" text-anchor="end" class="svg-muted">0.8</text>
+          <text x="418" y="190" text-anchor="end" class="svg-muted">0.6</text>
+          <text x="418" y="230" text-anchor="end" class="svg-muted">0.4</text>
+          <text x="418" y="270" text-anchor="end" class="svg-muted">0.2</text>
+
+          <!-- X labels (threshold 0.50 -> 0.95) -->
+          <text x="444" y="324" text-anchor="middle" class="svg-muted">0.50</text>
+          <text x="518" y="324" text-anchor="middle" class="svg-muted">0.65</text>
+          <text x="592" y="324" text-anchor="middle" class="svg-muted">0.75</text>
+          <text x="676" y="324" text-anchor="middle" class="svg-mono" fill="var(--svg-amber)">0.85</text>
+          <text x="760" y="324" text-anchor="middle" class="svg-muted">0.95</text>
+
+          <!-- Curves -->
+          <!-- Precision rises with higher threshold -->
+          <polyline fill="none" stroke="var(--svg-blue)" stroke-width="2.6" points="444,218 518,196 592,174 676,161 760,126"/>
+          <!-- Recall drops at very high threshold -->
+          <polyline fill="none" stroke="var(--svg-teal)" stroke-width="2.6" points="444,116 518,120 592,126 676,129 760,188"/>
+          <!-- F1 peaks around 0.85 -->
+          <polyline fill="none" stroke="var(--svg-purple)" stroke-width="2.8" stroke-dasharray="6 3" points="444,180 518,166 592,154 676,146 760,162"/>
+
+          <!-- Selected Threshold Vertical Line (0.85) -->
+          <line x1="676" y1="106" x2="676" y2="308" stroke="var(--svg-amber)" stroke-width="2" stroke-dasharray="5 3"/>
+          <circle cx="676" cy="146" r="5" fill="var(--svg-purple)"/>
+          <text x="684" y="122" class="svg-mono" fill="var(--svg-amber)">最佳操作點</text>
+
+          <!-- Legend -->
+          <line x1="436" y1="346" x2="462" y2="346" stroke="var(--svg-blue)" stroke-width="2.6"/>
+          <text x="467" y="350" class="svg-sub">Precision</text>
+          <line x1="538" y1="346" x2="564" y2="346" stroke="var(--svg-teal)" stroke-width="2.6"/>
+          <text x="569" y="350" class="svg-sub">Recall</text>
+          <line x1="628" y1="346" x2="654" y2="346" stroke="var(--svg-purple)" stroke-width="2.6" stroke-dasharray="5 3"/>
+          <text x="659" y="350" class="svg-sub">F1-Score</text>
+        </svg>
+        <p class="svg-caption">圖 6：將安全閘道閾值設在 τ = 0.85，能在極少誤踢複檢槽的前提下維持高瑕疵召回率（Recall = 88.9%，搭配電感融合更達 96.5% 攔截）。</p>
       </div>
 
-      <div class="callout-grid">
-        <div class="callout analogy">
-          <div class="callout-title">💡 生活／實務小比喻</div>
-          <p><strong>訓練／驗證／測試集</strong>就像備考三階段：訓練集是「課本習題」、驗證集是「用來調策略的模擬考」、測試集則是「封存到最後一天才打開的正式檢定考卷」。如果事先偷看測試集（資料洩漏），分數再漂亮上現場照樣翻車。</p>
-        </div>
-        <div class="callout warning">
-          <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          <p>1. 把同一顆工件連拍的 10 張圖隨機打散分到訓練集與測試集（嚴重資料洩漏）。<br />2. 不加思索地使用垂直翻轉／大幅裁切做資料增強，結果把工件上的「邊緣缺角瑕疵」直接裁掉，導致標籤與圖片矛盾、效能反而下降。</p>
-        </div>
+      <div class="math-box">
+        <div class="math-box-title">🧮 算例推導：盲目模型 vs 本案模型指標比較（搭配考古題 114_2_3 #16）</div>
+        <div class="formula-line">Precision = TP / (TP + FP) = 32 / (32 + 12) = 0.727 (72.7%)
+Recall    = TP / (TP + FN) = 32 / (32 + 4)  = 0.889 (88.9%)
+F1-Score  = 2 × (P × R) / (P + R) = 2 × (0.727 × 0.889) / (0.727 + 0.889) = 0.800 (80.0%)</div>
+        <p style="margin-top:0.45rem;"><strong>對照盲目模型（全部猜良品）：</strong>雖然 Accuracy 高達 <code>964 / 1000 = 96.4%</code>，但 TP=0，導致 Recall = <strong>0%</strong>、F1 = <strong>0%</strong>！
+        這就是為何在瑕疵品稀少的智慧分揀產線，絕對不能只看 Accuracy。<br/>
+        <strong>考古題實算練習：</strong>若 Precision = 0.8、Recall = 0.6，則 <code>F1 = 2 × (0.8 × 0.6) / (0.8 + 0.6) = 0.96 / 1.4 = 0.686</code>（對應 <code>114_2_3 #16</code>）。</p>
       </div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 4 隨堂測驗：若某顆圓柱鋁塊連拍了 10 張圖，可以隨機抽出 7 張訓練、3 張測試嗎？</summary>
+        <div class="details-body">
+          <p><strong>標準解答：絕對不行！</strong>這會發生嚴重的<strong>資料洩漏（Data Leakage）</strong>。模型可能只是背住了該顆鋁塊上的一條獨特反光或背景刮痕，導致測試集分數虛高（例如 99.8%），但一上產線遇到沒見過的新批次工件立刻翻車。正確作法是<strong>依「工件 ID / 生產批次」分組切分</strong>。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Stage 5: Unit 5 -->
@@ -1298,7 +2633,7 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
       <div class="stage-top">
         <div>
           <div class="stage-step-num">STAGE 05 / 06</div>
-          <h2 class="stage-title">鑑別式視覺雙引擎：物件偵測定位 + 輕量 CNN 材質／瑕疵分類</h2>
+          <h2 class="stage-title">鑑別式視覺雙引擎：YOLO 定位 + 輕量 CNN 材質／瑕疵 + 電感融合</h2>
         </div>
         <a href="ai_course.html?chapter=unit5" class="chapter-badge-link">
           📌 使用章節：單元五 — 4. 影像分類 / 5. 物件偵測與進階影像分析功能
@@ -1307,53 +2642,194 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
 
       <p class="stage-intro">
         這是整套系統的「鷹眼大腦」，直接對應<strong>單元五</strong>鑑別式 AI 的核心電腦視覺技術。
-        我們結合 <strong>物件偵測（定位 + 邊界框 + 雙件重疊檢查）</strong> 與 <strong>輕量級 CNN 影像分類（材質與細微瑕疵辨識）</strong>，
-        再透過 <strong>遷移學習</strong>（少量樣本即可收斂）與 <strong>模型量化</strong> 部署於邊緣工控機，穩定銜接 PLC 的分揀節拍。
+        我們選用單階段高速的 <strong>YOLO（相較 Faster R-CNN 兩階段更快）</strong> 負責定位、歪斜角與雙件重疊偵測，
+        搭配 <strong>輕量級 CNN（MobileNetV3，具區域感知與參數共享特性）</strong> 透過 <strong>遷移學習（凍結骨幹網路）</strong> 辨識細微材質與刮傷瑕疵，
+        再經 <strong>INT8 量化（TensorRT）</strong> 與電感讀值交叉驗證，壓進 <code>21.4ms &lt; 30ms</code> 的物理時間窗口。
       </p>
 
-      <div class="ipo-grid">
-        <div class="ipo-box">
-          <div class="ipo-label">📥 輸入 (Input)</div>
-          <ul>
-            <li>經固定環形光源與工業相機拍攝之 ROIs（感興趣區域）RGB 影像。</li>
-            <li>同步擷取之電感式／電容式感測器數值（補強透明或深色材質盲區）。</li>
-            <li>階段四產出且通過測試集門檻的模型權重檔。</li>
-          </ul>
+      <!-- SVG 4: Dual Engine Architecture -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 07 / 08 · 雙引擎多模態視覺推論架構圖</span>
+          <span class="svg-tag">YOLO 定位 + MobileNetV3 分類 + 電感融合 · INT8 21.4ms</span>
         </div>
-        <div class="ipo-box">
-          <div class="ipo-label">⚙️ 處理 (Process)</div>
-          <ul>
-            <li><strong>物件偵測（如 YOLO 系列）：</strong>輸出邊界框（Bounding Box），以 <strong>IoU 與 mAP</strong> 評估定位精度；偵測是否偏位、翻倒或雙件黏連。</li>
-            <li><strong>卷積神經網路（CNN）分類：</strong>第一層卷積層自動提取邊緣、紋理等局部特徵，深層網路區分「鋁/鐵/黑塑/白塑/壓克力/刮傷」。</li>
-            <li><strong>多模態決策融合 &amp; 邊緣量化：</strong>視覺預測結果與電感讀值（金屬確認）交叉驗證；經 INT8 / ONNX / TensorRT 量化壓縮延遲至 <code>&lt; 30ms</code>。</li>
-          </ul>
-        </div>
-        <div class="ipo-box">
-          <div class="ipo-label">📤 輸出 (Output)</div>
-          <ul>
-            <li>結構化分類碼（例如 <code>01=圓柱金屬良品</code>、<code>02=方塊塑膠良品</code>、<code>99=瑕疵/雙件拒收</code>）。</li>
-            <li>物件偏移角度與中心座標（供進階版機械手臂或導正機構使用）。</li>
-            <li>視覺化監控畫面疊加框線、類別標籤、信心度與單幀推論耗時（ms）。</li>
-          </ul>
-        </div>
+        <svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雙引擎視覺推論與電感多模態融合示意圖">
+          <defs>
+            <marker id="de-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-line)"/>
+            </marker>
+          </defs>
+          <rect x="12" y="12" width="816" height="396" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">鑑別式雙引擎架構：物件偵測（找位置／抓雙件）× 輕量 CNN（判材質／瑕疵）× 感測融合</text>
+          <text x="30" y="55" class="svg-sub">以真實「銀漆塑膠偽裝鋁合金」案例展示多模態交叉驗證如何堵死純視覺 AI 的致命盲區</text>
+
+          <!-- Left: ROI Input Visual -->
+          <rect x="28" y="84" width="206" height="296" rx="12" class="svg-panel-rect" stroke-width="1.6"/>
+          <text x="131" y="106" text-anchor="middle" class="svg-label">ROI 觸發影像範例</text>
+
+          <!-- Sample 1: Normal Alu -->
+          <rect x="44" y="120" width="174" height="74" rx="8" fill="#1e293b"/>
+          <circle cx="90" cy="157" r="21" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <rect x="65" y="132" width="50" height="50" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="128" y="149" fill="#86efac" font-size="10" font-weight="700">alu_ok (0.96)</text>
+          <text x="128" y="165" fill="#cbd5e1" font-size="9.5">IoU = 0.94 · 單件</text>
+          <text x="128" y="180" fill="#94a3b8" font-size="9">X04=1 (金屬一致)</text>
+
+          <!-- Sample 2: Double Part -->
+          <rect x="44" y="206" width="174" height="74" rx="8" fill="#1e293b"/>
+          <circle cx="80" cy="243" r="18" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="104" cy="243" r="18" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <rect x="59" y="222" width="66" height="42" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="132" y="236" fill="#fcd34d" font-size="10" font-weight="700">double_part!</text>
+          <text x="132" y="252" fill="#cbd5e1" font-size="9.5">寬度異常 · 重疊</text>
+          <text x="132" y="267" fill="#fca5a5" font-size="9">→ 退回槽 3</text>
+
+          <!-- Sample 3: Silver-painted plastic -->
+          <rect x="44" y="292" width="174" height="74" rx="8" fill="#1e293b"/>
+          <rect x="68" y="309" width="42" height="42" rx="4" fill="#cbd5e1" stroke="#f87171" stroke-width="2"/>
+          <line x1="75" y1="316" x2="103" y2="344" stroke="#ef4444" stroke-width="2"/>
+          <text x="122" y="321" fill="#fca5a5" font-size="10" font-weight="700">銀漆塑膠陷阱!</text>
+          <text x="122" y="337" fill="#cbd5e1" font-size="9.5">視覺誤像鋁塊</text>
+          <text x="122" y="352" fill="#fbbf24" font-size="9">X04=0 → 攔截!</text>
+
+          <!-- Middle Top: YOLO Branch -->
+          <rect x="276" y="84" width="266" height="94" rx="12" class="svg-blue-box"/>
+          <text x="409" y="108" text-anchor="middle" class="svg-label">引擎 A：YOLOv8n（單階段偵測）</text>
+          <text x="409" y="128" text-anchor="middle" class="svg-sub">• 輸出 Bounding Box 與中心座標 (x, y, w, h)</text>
+          <text x="409" y="146" text-anchor="middle" class="svg-sub">• 檢測偏位角 / 雙件黏連 / IoU 定位精度</text>
+          <text x="409" y="166" text-anchor="middle" class="svg-mono" fill="var(--svg-blue)">INT8 推論耗時：8.6 ms</text>
+
+          <!-- Middle Center: CNN Branch -->
+          <rect x="276" y="192" width="266" height="104" rx="12" class="svg-teal-box"/>
+          <text x="409" y="216" text-anchor="middle" class="svg-label">引擎 B：MobileNetV3（輕量 CNN）</text>
+          <text x="409" y="236" text-anchor="middle" class="svg-sub">• Conv1 提取邊緣、刮痕與紋理局部特徵</text>
+          <text x="409" y="254" text-anchor="middle" class="svg-sub">• 遷移學習：凍結 backbone，微調分類頭</text>
+          <text x="409" y="272" text-anchor="middle" class="svg-sub">• 參數共享 + 區域感知，大幅省算力</text>
+          <text x="409" y="288" text-anchor="middle" class="svg-mono" fill="var(--svg-teal)">INT8 推論耗時：5.9 ms</text>
+
+          <!-- Middle Bottom: Sensor Branch -->
+          <rect x="276" y="310" width="266" height="70" rx="12" class="svg-purple-box"/>
+          <text x="409" y="334" text-anchor="middle" class="svg-label">實體感測分支（無光線盲區）</text>
+          <text x="409" y="352" text-anchor="middle" class="svg-sub">電感 X04 · 電容 X05 · 雷射測高 AI01</text>
+          <text x="409" y="369" text-anchor="middle" class="svg-mono" fill="var(--svg-purple)">硬體讀取：&lt; 1.0 ms</text>
+
+          <!-- Right: Fusion & Decision Output -->
+          <rect x="586" y="114" width="224" height="236" rx="12" class="svg-green-box"/>
+          <text x="698" y="142" text-anchor="middle" class="svg-label">多模態決策融合層</text>
+          <text x="698" y="162" text-anchor="middle" class="svg-sub">交叉驗證 + 信心度加權</text>
+
+          <rect x="606" y="178" width="184" height="36" rx="6" class="svg-card"/>
+          <text x="698" y="200" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">01 → 金屬良品槽 1</text>
+
+          <rect x="606" y="222" width="184" height="36" rx="6" class="svg-card"/>
+          <text x="698" y="244" text-anchor="middle" class="svg-mono" fill="var(--svg-cyan)">02 → 塑膠良品槽 2</text>
+
+          <rect x="606" y="266" width="184" height="36" rx="6" class="svg-red-box"/>
+          <text x="698" y="288" text-anchor="middle" class="svg-mono" fill="var(--svg-red)">99 → 複檢/拒收槽 3</text>
+
+          <text x="698" y="330" text-anchor="middle" class="svg-mono" fill="var(--svg-green)">端到端總延遲：21.4 ms</text>
+
+          <!-- Arrows -->
+          <line x1="234" y1="157" x2="274" y2="131" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#de-arr)"/>
+          <line x1="234" y1="243" x2="274" y2="243" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#de-arr)"/>
+          <line x1="542" y1="131" x2="584" y2="185" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#de-arr)"/>
+          <line x1="542" y1="243" x2="584" y2="232" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#de-arr)"/>
+          <line x1="542" y1="345" x2="584" y2="282" stroke="var(--svg-line)" stroke-width="1.8" marker-end="url(#de-arr)"/>
+        </svg>
+        <p class="svg-caption">圖 7：視覺雙引擎搭配電感/電容/測高感測交叉驗證，能同時解決位置偏斜、雙件黏連、表面刮傷與「噴銀漆塑膠」偽裝問題。</p>
       </div>
 
-      <div class="detail-block">
-        <strong class="block-head">🤝 為什麼「視覺 AI + 傳統電感感測」比單獨用視覺更強？</strong>
-        舉例來說：<strong>噴銀漆的塑膠工件</strong> 在單純 RGB 相機下長得幾乎跟鋁合金一模一樣，但電感式近接開關一靠近就知道它「不是金屬」！
-        這正是機電整合的強項——透過 <strong>多模態交叉驗證</strong>，當視覺判定「金屬」但電感讀值為 <code>0</code>（非金屬）時，立刻標記衝突並導向複檢槽，大幅壓低誤混料機率。
+      <div class="math-box">
+        <div class="math-box-title">🧮 算例推導：IoU（Intersection over Union，交併比）定位精度計算</div>
+        <p>假設真實工件框 GT 為 <code>(x1=100, y1=100, x2=200, y2=200)</code>（面積 10,000 px²），模型預測框 Pred 為 <code>(110, 100, 210, 200)</code>（面積 10,000 px²）：</p>
+        <div class="formula-line">交集面積 Intersection = (200 - 110) × (200 - 100) = 90 × 100 = 9,000 px²
+聯集面積 Union        = 10,000 + 10,000 - 9,000 = 11,000 px²
+IoU = 9,000 / 11,000  = 0.818  （高於 mAP@0.5 / mAP@0.75 標準，定位優良）</div>
       </div>
 
-      <div class="callout-grid">
-        <div class="callout analogy">
-          <div class="callout-title">💡 生活／實務小比喻</div>
-          <p><strong>物件偵測</strong>像是體育轉播的追蹤方框：先精準框出「球在哪裡、場上有沒有兩顆球混在一起」；<strong>CNN 影像分類</strong>像是特寫鏡頭鑑定員，仔細看表層紋理判斷「這是真皮還是塑膠、上面有沒有破皮」。</p>
-        </div>
-        <div class="callout warning">
-          <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          <p>忽略 <strong>IoU（交併比）</strong> 評估標準而只看框到沒有：若邊界框偏掉一大半，後續判斷工件是否歪斜或手臂抓取座標就會出錯；另外，未量化就直接部署超大參數模型，會讓邊緣工控機延遲飆升而錯過推料缸動作時機。</p>
-        </div>
+      <h3 class="sub-heading">⏱️ 邊緣工控機推論延遲預算拆解表（Target ≤ 30.0 ms）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>處理階段</th>
+              <th>FP32 原始耗時</th>
+              <th>INT8 量化後耗時</th>
+              <th>加速比</th>
+              <th>優化手段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GigE 取像傳輸 + ROI 裁切</td>
+              <td>3.8 ms</td>
+              <td><strong>3.2 ms</strong></td>
+              <td>1.2×</td>
+              <td>硬體觸發 + Zero-Copy DMA</td>
+            </tr>
+            <tr>
+              <td>YOLOv8n 物件偵測</td>
+              <td>26.4 ms</td>
+              <td><strong>8.6 ms</strong></td>
+              <td>3.1×</td>
+              <td>TensorRT INT8 校準量化</td>
+            </tr>
+            <tr>
+              <td>MobileNetV3 材質/瑕疵分類</td>
+              <td>17.5 ms</td>
+              <td><strong>5.9 ms</strong></td>
+              <td>3.0×</td>
+              <td>TensorRT + 半精度融合層</td>
+            </tr>
+            <tr>
+              <td>感測器讀取 + 多模態融合</td>
+              <td>1.6 ms</td>
+              <td><strong>1.4 ms</strong></td>
+              <td>1.1×</td>
+              <td>共享記憶體 + C++ 後處理</td>
+            </tr>
+            <tr>
+              <td>Modbus TCP 回傳 PLC</td>
+              <td>2.3 ms</td>
+              <td><strong>2.3 ms</strong></td>
+              <td>1.0×</td>
+              <td>獨立工業乙太網 VLAN</td>
+            </tr>
+            <tr>
+              <td><strong>合計端到端延遲</strong></td>
+              <td><span class="pill-no">51.6 ms（超標！）</span></td>
+              <td><span class="pill-ok">21.4 ms（餘裕 8.6ms）</span></td>
+              <td><strong>2.4×</strong></td>
+              <td><strong>穩定趕上 30ms 門檻</strong></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <span class="code-label">💻 PyTorch 遷移學習實戰：凍結預訓練骨幹網路，僅微調分類頭（對應考古題 114_2_3 #45）</span>
+      <div class="code-snippet">import torch
+import torch.nn as nn
+from torchvision import models
+
+# 載入預訓練模型（例如 VGG16 或 MobileNetV3）
+model = models.vgg16(weights=models.VGG16_Weights.DEFAULT)
+
+# 關鍵：凍結卷積特徵提取層，保留邊緣/紋理通用知識，大幅節省訓練時間與避免過擬合
+for param in model.features.parameters():
+    param.requires_grad = False
+
+# 僅替換並訓練最後全連接分類層（輸出 6 類：鋁/鐵/ABS/壓克力/刮傷/缺角）
+model.classifier[6] = nn.Linear(in_features=4096, out_features=6)
+
+optimizer = torch.optim.Adam(model.classifier.parameters(), lr=1e-4)
+# 部署前匯出 ONNX → TensorRT INT8 量化以壓低延遲至 &lt; 30ms</div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 5 隨堂測驗：為何本案採用 YOLO 而非 Faster R-CNN 進行即時定位？</summary>
+        <div class="details-body">
+          <p><strong>標準解答：</strong><strong>YOLO 屬於單階段（One-Stage）偵測器</strong>，直接從整張影像一次預測邊界框座標與類別機率，推論速度快非常多（非常適合產線高頻影像流）。而 Faster R-CNN 屬於兩階段（Two-Stage）架構，需先透過 RPN 產生候選區域再分類，雖在小物件精度上略具優勢，但延遲較高不易壓進 30ms 預算（對應考古題 <code>115_1_1 #10</code>）。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Stage 6: Unit 6 -->
@@ -1361,7 +2837,7 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
       <div class="stage-top">
         <div>
           <div class="stage-step-num">STAGE 06 / 06</div>
-          <h2 class="stage-title">生成式 AI 維運助理：RAG 知識檢索、交接摘要與換線輔助</h2>
+          <h2 class="stage-title">生成式 AI 維運助理：RAG 混合檢索、交接摘要與換線輔助</h2>
         </div>
         <a href="ai_course.html?chapter=unit6" class="chapter-badge-link">
           📌 使用章節：單元六 — 四、LLM 衍生應用 / 六、企業級導入與負責任的生成式 AI
@@ -1371,39 +2847,54 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
       <p class="stage-intro">
         最後一塊拼圖，是用<strong>單元六</strong>的生成式 AI（LLM + RAG）賦能「現場工程師與技術員」。
         最重要原則是：<strong>LLM 絕對不直接介入毫秒級 PLC 動作控制！</strong>
-        它扮演的是「24 小時在線的資深機電顧問 Copilot」，透過 <strong>RAG（檢索增強生成）</strong> 查閱最新 SOP、氣壓迴路與當班異常日誌，自動產出可追溯的排查指引與交接報告。
+        它扮演的是「24 小時在線的資深機電顧問 Copilot」，透過 <strong>混合搜尋（Hybrid Search：語意向量 + BM25 關鍵字 + RRF 融合排序）</strong> 精準查閱最新 SOP、氣壓迴路與當班異常日誌，
+        自動產出附引用出處的排查指引與交接報告，並透過嚴格的 Prompt Guardrails 防堵幻覺。
       </p>
 
       <div class="ipo-grid">
         <div class="ipo-box">
           <div class="ipo-label">📥 輸入 (Input)</div>
           <ul>
-            <li>自然語言提問（例：「今天下午鋁塊誤入複檢槽變多，該先查什麼？」）。</li>
-            <li>結構化日誌（階段三留存的信心度曲線、警報代碼與時間戳）。</li>
-            <li>內部知識庫（第二站 SOP、氣壓缸壓力規格、PLC I/O 對照表、過往維修單）。</li>
+            <li>自然語言提問（例：「今天下午鋁塊觸發 alarm=20 變多，該先查什麼？」）。</li>
+            <li>結構化日誌（階段三留存的信心度曲線、警報代碼、氣壓趨勢與時間戳）。</li>
+            <li>版本控管知識庫（第二站 SOP v2.4、氣壓規格、PLC I/O 對照表、過往維修單）。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">⚙️ 處理 (Process)</div>
           <ul>
-            <li><strong>RAG 向量檢索 + 關鍵字混合搜尋：</strong>先精準撈取相關 SOP 條目與當班異常數據（避免語意相似但與查詢意圖無關的錯誤段落）。</li>
-            <li><strong>Prompt Engineering 三要素：</strong>明確指定「角色（機電維護工程師）」、「背景限制（僅依據檢索資料回答、無證據請回覆查無資料）」、「輸出格式（排查步驟表格）」。</li>
-            <li><strong>負責任生成把關：</strong>每項建議均附來源章節編號與日誌連結，強制由工程師審核後才執行現場調整。</li>
+            <li><strong>Hybrid RAG 檢索：</strong>結合 Dense Vector 語意檢索與 BM25 關鍵字檢索（精準命中 <code>X04</code>、<code>40004</code>、<code>alarm=20</code> 等工控代碼），再以 <strong>RRF</strong> 融合排序。</li>
+            <li><strong>Prompt Engineering 三要素：</strong>明確指定「角色」、「邊界限制（僅依據檢索證據回答，不足即拒答）」與「結構化輸出格式」。</li>
+            <li><strong>成本與效能優化：</strong>靜態 System Prompt 啟用 Prefix Caching；長對話歷史採摘要壓縮。</li>
           </ul>
         </div>
         <div class="ipo-box">
           <div class="ipo-label">📤 輸出 (Output)</div>
           <ul>
-            <li>附引用來源的 <strong>異常排查檢核清單</strong>（如：1. 擦拭環形光源鏡頭 2. 確認空壓壓力 3. 核對 X04 電感感測器間距）。</li>
+            <li>附文件編號與頁碼的 <strong>異常排查檢核清單</strong>（工程師簽核後執行）。</li>
             <li>每班自動產出的 <strong>分揀品質與良率交接摘要報告</strong>。</li>
             <li>新料號導入輔助：產生影像標註檢查表與測試集驗證腳本草稿。</li>
           </ul>
         </div>
       </div>
 
-      <div class="code-snippet" aria-label="RAG 維運助理提示詞範例">【系統角色】你是熟悉機電整合丙級第二站的資深自動化維運工程師。
-【任務限制】僅能根據下方 &lt;檢索文件&gt; 與 &lt;當班日誌&gt; 回答；若資料不足請明確標註「需現場實測確認」，禁止自行編造 PLC 點位或氣壓參數。
-【輸出格式】請輸出：(1) 異常摘要 (2) 依機率排序的前 3 項排查步驟（附來源文件編號）(3) 是否建議重新採樣微調模型。</div>
+      <span class="code-label">🔍 RAG 混合搜尋 + 嚴謹系統提示詞範例（Hybrid Search + Prompt Guardrails）</span>
+      <div class="code-snippet"># 1. Hybrid Search（對應考古題 115_1_3 #22）
+def retrieve_sop_context(query, k=5):
+    vec_hits = vector_db.similarity_search(query, top_k=10)   # 語意匹配（如「推不動」）
+    bm25_hits = bm25_index.search(query, top_k=10)            # 精準代碼（如「X04」「alarm=20」）
+    return reciprocal_rank_fusion(vec_hits, bm25_hits, k=60)[:k]
+
+# 2. System Prompt 三要素模板（嚴禁幻覺與越權控制）
+"""
+【系統角色】你是熟悉機電整合丙級第二站的資深自動化維運工程師。
+【任務限制】
+  1. 僅能根據下方 &lt;檢索文件&gt; 與 &lt;當班日誌&gt; 回答；若資料不足請明確標註「查無足夠證據，需現場實測確認」。
+  2. 嚴禁自行編造 PLC 點位編號、Modbus 位址或氣壓參數，亦不得輸出未驗證之可直接寫入階梯圖。
+  3. 僅檢索 status="ACTIVE" 的最新版 SOP，排除已廢止之舊版文件。
+【輸出格式】請以 Markdown 表格輸出：
+  (1) 當班異常摘要 (2) 依機率排序的前 3 項排查步驟（必附文件編號與頁碼）(3) 是否建議重新採樣微調。
+"""</div>
 
       <div class="callout-grid">
         <div class="callout analogy">
@@ -1412,9 +2903,27 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
         </div>
         <div class="callout warning">
           <div class="callout-title">⚠️ 常見錯誤／風險警示</div>
-          <p>1. 直接讓 LLM 產出「未經模擬驗證的 PLC 階梯圖」就灌進現場機台。<br />2. 未做好 RAG 檢索品質控管（撈到舊版 SOP 或無關型號的參數表），導致 LLM 一本正經胡說八道（幻覺）。</p>
+          <p>1. 直接讓 LLM 產出「未經模擬驗證的 PLC 階梯圖」就灌進現場機台。<br />2. 只用純向量檢索卻漏掉 <code>X04</code> 或 <code>alarm=20</code> 等精準工控代碼，或撈到舊版 SOP，導致 LLM 一本正經胡說八道（幻覺）。</p>
         </div>
       </div>
+
+      <div class="detail-block cyan">
+        <strong class="block-head">📝 RAG 維運助理實際輸出範例：當班交接異常摘要報告</strong>
+        <strong>【班別與工單】</strong>早班（08:00–16:00）｜工單 <code>WO-20261220-A08</code>｜總分揀數 4,120 件（良品率 97.6%、複檢率 2.4%）<br />
+        <strong>【異常摘要】</strong>13:40–14:20 期間共觸發 <strong>14 次 <code>alarm=20</code>（感測衝突）</strong>，經比對日誌皆為「視覺預測 <code>alu_cylinder_ok</code> 但電感 <code>X04=0</code>」；同時 14:15 起平均亮度下降 12%，KL 散度升至 0.16（超出警戒值 0.15）。<br />
+        <strong>【建議排查順序（附 SOP 出處）】</strong><br />
+        1. 優先抽檢槽 3 中 14 顆衝突件，確認是否混入供應商誤送之「噴銀漆 ABS 塑膠件」（參考 <em>SOP-M2-v2.4 第 18 頁</em>）。<br />
+        2. 以無塵布清潔 <code>CAM01</code> 保護鏡片並檢查遮光罩卡榫是否鬆動，完成後重測亮度基準（參考 <em>SOP-M2-v2.4 第 27 頁</em>）。<br />
+        3. 若清潔後仍連續出現低信心度，請匯出本班異常快照至 HITL 覆核台標註，<strong>切勿直接調低安全閘道閾值 0.85</strong>（參考 <em>RAI 治理規範 第 6 頁</em>）。<br />
+        <strong>【權限聲明】</strong>本報告僅供維運工程師審核參考，所有現場停機、清潔與參數調整均需人員簽核執行。
+      </div>
+
+      <details class="quiz-box">
+        <summary>🧠 階段 6 隨堂測驗：為何純向量搜尋在機電維修 SOP 上容易失靈，需要加上 BM25？</summary>
+        <div class="details-body">
+          <p><strong>標準解答：</strong>純向量搜尋擅長理解自然語言同義詞（例如「推桿沒力」≈「氣壓缸出力不足」），但對<strong>精準代碼與縮寫</strong>（如 <code>X04</code>、<code>Y03</code>、<code>alarm=20</code>、<code>40005</code>、<code>SOP-v2.4</code>）不敏感，容易撈回「語意看起來很像、但其實是別站或別點位」的段落。加入關鍵字搜尋 <strong>BM25</strong> 並用 <strong>RRF</strong> 融合，能同時兼顧語意理解與代碼精準命中（對應考古題 <code>114_2_1 #17</code>、<code>115_1_3 #22</code>）。</p>
+        </div>
+      </details>
     </article>
 
     <!-- Chapter Mapping Matrix -->
@@ -1441,156 +2950,591 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
             <tr>
               <td><strong>階段 1</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit1">單元一：2-2 AI 應用概論</a></td>
-              <td>劃分 PLC 與 AI 邊界，規劃邊緣／雲端分層資料流</td>
-              <td>四大範式、大數據 5V、Edge-to-Cloud</td>
-              <td>系統權責分工表、資料採集規範</td>
+              <td>劃分 PLC 與 AI 邊界，規劃 Edge-to-Cloud 與儲存分層</td>
+              <td>四大範式、大數據 5V、Data Lake / Warehouse</td>
+              <td>系統權責分工表、感測器規格書、JSON 酬載</td>
             </tr>
             <tr>
               <td><strong>階段 2</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit2">單元二：2-1 / 2-3 / 2-4 產業應用</a></td>
               <td>落地視覺檢測、知識挖掘、工單 OCR 與漂移預警</td>
-              <td>CV、Data Mining、OCR、Data Drift 監控</td>
-              <td>批次料號比對、良率與漂移警報</td>
+              <td>CV、Data Mining、OCR、KL 散度、Model Registry</td>
+              <td>批次料號比對、良率看板、KL &lt; 0.15</td>
             </tr>
             <tr>
               <td><strong>階段 3</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit3">單元三：2. 六大原則 / 3. RAI 工具</a></td>
-              <td>建置安全閘道、近即時熱力圖解釋與稽核紀錄</td>
-              <td>Fail-Safe 複檢槽、Grad-CAM、稽核日誌</td>
-              <td>低信心攔截率、&lt; 200ms 熱力圖、可追溯紀錄</td>
+              <td>建置安全閘道、PLC 狀態機、近即時熱力圖與 HITL</td>
+              <td>Fail-Safe 複檢槽、Grad-CAM、Modbus Watchdog</td>
+              <td>低信心攔截率、&lt; 200ms 熱力圖、可追溯日誌</td>
             </tr>
             <tr>
               <td><strong>階段 4</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit4">單元四：第二篇 資料集與分割</a></td>
-              <td>多模態資料清洗、防洩漏分割與不平衡指標評估</td>
-              <td>特徵工程、70/15/15 分層切分、資料增強</td>
+              <td>多模態清洗、防洩漏分割與不平衡指標評估</td>
+              <td>異常值清洗、70/15/15 Part-ID 分層、資料增強</td>
               <td>Precision、Recall、F1-score、混淆矩陣</td>
             </tr>
             <tr>
               <td><strong>階段 5</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit5">單元五：4. 影像分類 / 5. 物件偵測</a></td>
-              <td>雙引擎即時定位與材質／瑕疵判斷，交由 PLC 分揀</td>
-              <td>YOLO、輕量 CNN、遷移學習、INT8 量化</td>
-              <td>mAP / IoU、推論延遲 &lt; 30ms、多模態一致性</td>
+              <td>雙引擎即時定位與材質／瑕疵判斷，電感交叉驗證</td>
+              <td>YOLOv8n、MobileNetV3、遷移學習、INT8 量化</td>
+              <td>mAP / IoU、總延遲 21.4ms &lt; 30ms</td>
             </tr>
             <tr>
               <td><strong>階段 6</strong></td>
               <td><a class="tbl-link" href="ai_course.html?chapter=unit6">單元六：四、LLM / 六、企業導入</a></td>
               <td>以 RAG 助理協助交接報告、異常排查與換線準備</td>
-              <td>RAG 向量檢索、LLM、Prompt 三要素</td>
-              <td>引用正確率、異常排查時間縮短、無幻覺覆核</td>
+              <td>Hybrid RAG (Vector+BM25+RRF)、Prompt Guardrails</td>
+              <td>引用正確率、排查耗時 -76%、零硬體誤控</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Summary & Exam Questions -->
-    <section class="section-card" id="summary-exam">
+    <!-- KPI Comparison SVG 8 & ROI -->
+    <section class="section-card" id="kpi-roi">
       <div class="section-header">
         <div>
-          <h2 class="section-title">🎯 實例總結與相關考古題直達（已核實真實題幹）</h2>
-          <p class="section-subtitle">把剛學到的實戰架構直接對照 AI 應用規劃師（中級）真實考題，點擊按鈕即可跳轉作答與看詳解。</p>
+          <h2 class="section-title">💰 導入前 vs 導入後 KPI 效益對比與 ROI 投資報酬率試算</h2>
+          <p class="section-subtitle">以單一示範分揀工作站（日班+夜班、年產 180 萬件）實務數據進行量化評估。</p>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">架構最高原則</div>
-          <div class="kpi-value">PLC × AI 分工</div>
-          <div class="kpi-note">硬體安全與確定性動作由 PLC 掌管，語意辨識與預測由 AI 負責。</div>
+          <div class="kpi-label">異材混料逃逸率</div>
+          <div class="kpi-value">4.2% → 0.18%</div>
+          <div class="kpi-note">視覺 + 電感交叉驗證，降低 95.7% 混料風險。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">邊緣即時目標</div>
-          <div class="kpi-value">&lt; 30 ms</div>
-          <div class="kpi-note">透過量化與本地推論趕上推料缸物理時間窗口，絕不卡在雲端延遲。</div>
+          <div class="kpi-label">外觀瑕疵攔截率</div>
+          <div class="kpi-value">0% → 96.5%</div>
+          <div class="kpi-note">補齊傳統二元感測完全看不見刮傷缺角的盲區。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">安全底線設計</div>
-          <div class="kpi-value">Fail-Safe 複檢</div>
-          <div class="kpi-note">信心度不足、雙件黏連、感測衝突或通訊逾時一律導向待檢槽。</div>
+          <div class="kpi-label">平均邊緣推論延遲</div>
+          <div class="kpi-value">21.4 ms</div>
+          <div class="kpi-note">INT8 量化後穩居 30ms 安全預算內，零塞車。</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">生成式定位</div>
-          <div class="kpi-value">RAG 維運副手</div>
-          <div class="kpi-note">只輔助查 SOP 與寫交接報告，嚴禁直接對機構下達控制指令。</div>
+          <div class="kpi-label">預估回本週期</div>
+          <div class="kpi-value">約 8.6 個月</div>
+          <div class="kpi-note">初期投入 NT$ 38 萬，年省重工與客訴約 53 萬。</div>
         </div>
       </div>
 
-      <div class="exam-grid">
-        <div class="exam-card">
+      <!-- SVG 7: Before vs After KPI Horizontal Grouped Bar Chart -->
+      <div class="svg-wrap">
+        <div class="svg-badge-row">
+          <span class="svg-tag">SVG 08 / 08 · 導入前 vs 導入後 5 大 KPI 效益對比圖</span>
+          <span class="svg-tag">灰色 = 傳統純 PLC 站 · 青綠色 = AI 智慧升級站</span>
+        </div>
+        <svg viewBox="0 0 840 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="導入前 vs 導入後 KPI 對比視覺化圖表">
+          <rect x="12" y="12" width="816" height="361" rx="14" class="svg-card"/>
+          <text x="30" y="38" class="svg-title">AI 智慧升級前後：五大核心營運指標（KPI）量化對比</text>
+          <text x="30" y="55" class="svg-sub">以百分比或分鐘標註；右側標記每一項指標的實際改善幅度（Δ）</text>
+
+          <!-- Metric 1: Overall sorting accuracy (93.8% -> 99.4%) -->
+          <text x="200" y="96" text-anchor="end" class="svg-label">整體分揀正確率</text>
+          <rect x="218" y="79" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="79" width="412" height="14" rx="5" fill="#94a3b8"/>
+          <text x="636" y="90" class="svg-sub">93.8%</text>
+          <rect x="218" y="97" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="97" width="437" height="14" rx="5" fill="var(--svg-teal)"/>
+          <text x="661" y="108" class="svg-mono" fill="var(--svg-teal)">99.4%</text>
+          <text x="744" y="99" class="svg-mono" fill="var(--svg-green)">+5.6 pt</text>
+
+          <!-- Metric 2: Defect detection rate (0% -> 96.5%) -->
+          <text x="200" y="152" text-anchor="end" class="svg-label">外觀瑕疵攔截率</text>
+          <rect x="218" y="135" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="135" width="4" height="14" rx="2" fill="#94a3b8"/>
+          <text x="230" y="146" class="svg-sub">0.0%（傳統感測無視覺）</text>
+          <rect x="218" y="153" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="153" width="424" height="14" rx="5" fill="var(--svg-teal)"/>
+          <text x="648" y="164" class="svg-mono" fill="var(--svg-teal)">96.5%</text>
+          <text x="744" y="155" class="svg-mono" fill="var(--svg-green)">+96.5 pt</text>
+
+          <!-- Metric 3: Mixed material escape rate (4.2% -> 0.18%, scaled out of 5%) -->
+          <text x="200" y="208" text-anchor="end" class="svg-label">異材混料逃逸率 (越低越好)</text>
+          <rect x="218" y="191" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="191" width="370" height="14" rx="5" fill="var(--svg-red)" opacity="0.72"/>
+          <text x="594" y="202" class="svg-sub">4.20%</text>
+          <rect x="218" y="209" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="209" width="16" height="14" rx="5" fill="var(--svg-green)"/>
+          <text x="241" y="220" class="svg-mono" fill="var(--svg-green)">0.18%</text>
+          <text x="744" y="211" class="svg-mono" fill="var(--svg-green)">-95.7%</text>
+
+          <!-- Metric 4: Changeover time (45 min -> 8 min, scaled out of 50 min) -->
+          <text x="200" y="264" text-anchor="end" class="svg-label">新料號換線時間 (越短越好)</text>
+          <rect x="218" y="247" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="247" width="396" height="14" rx="5" fill="#94a3b8"/>
+          <text x="620" y="258" class="svg-sub">45 分鐘</text>
+          <rect x="218" y="265" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="265" width="70" height="14" rx="5" fill="var(--svg-blue)"/>
+          <text x="295" y="276" class="svg-mono" fill="var(--svg-blue)">8 分鐘</text>
+          <text x="744" y="267" class="svg-mono" fill="var(--svg-green)">-82.2%</text>
+
+          <!-- Metric 5: Troubleshooting time per shift (38 min -> 9 min, scaled out of 50 min) -->
+          <text x="200" y="320" text-anchor="end" class="svg-label">單班異常排查耗時 (越短越好)</text>
+          <rect x="218" y="303" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="303" width="334" height="14" rx="5" fill="#94a3b8"/>
+          <text x="558" y="314" class="svg-sub">38 分鐘</text>
+          <rect x="218" y="321" width="440" height="14" rx="5" fill="var(--svg-grid)"/>
+          <rect x="218" y="321" width="79" height="14" rx="5" fill="var(--svg-amber)"/>
+          <text x="304" y="332" class="svg-mono" fill="var(--svg-amber)">9 分鐘</text>
+          <text x="744" y="323" class="svg-mono" fill="var(--svg-green)">-76.3%</text>
+
+          <!-- Legend -->
+          <rect x="218" y="349" width="16" height="10" rx="2" fill="#94a3b8"/>
+          <text x="240" y="358" class="svg-sub">導入前：傳統純 PLC + 二元感測</text>
+          <rect x="444" y="349" width="16" height="10" rx="2" fill="var(--svg-teal)"/>
+          <text x="466" y="358" class="svg-sub">導入後：多模態 PLC × 邊緣 AI + RAG</text>
+        </svg>
+        <p class="svg-caption">圖 8：示範站導入前後 KPI 變化。混料逃逸率、換線與排查耗時皆大幅下降，外觀瑕疵檢測更從「0% 盲區」躍升至 96.5%。</p>
+      </div>
+
+      <div class="math-box">
+        <div class="math-box-title">💵 ROI（投資報酬率）與回本週期估算（示範單站）</div>
+        <ul>
+          <li><strong>一次性建置成本（CAPEX）：</strong>GigE 工業相機 + 鏡頭 + 環形燈與遮光罩（NT$ 6.5 萬）+ Edge IPC（NT$ 9.5 萬）+ 雷射測高與 Modbus 模組（NT$ 4.0 萬）+ 資料標註、模型開發與 RAG 建置（NT$ 18.0 萬）= <strong>合計 NT$ 38.0 萬</strong>。</li>
+          <li><strong>年度預期效益（扣除年維運費 NT$ 5 萬後淨效益）：</strong>減少異材混料客訴與報廢（省 24 萬）+ 減少人工全檢抽驗工時（省 18 萬）+ 換線與異常排查停機縮短（省 16 萬）− 年維護費（5 萬）= <strong>淨省 NT$ 53.0 萬 / 年</strong>。</li>
+        </ul>
+        <div class="formula-line">ROI (首年) = (53 - 38) / 38 × 100% ≈ +39.5%  ｜  回本週期 Payback = 38 / (53 / 12) ≈ 8.6 個月</div>
+      </div>
+    </section>
+
+    <!-- Debugging FAQ -->
+    <section class="section-card" id="faq">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🩺 常見導入陷阱與現場除錯 FAQ（8 大實戰問答）</h2>
+          <p class="section-subtitle">點擊問題展開「症狀 → 根因 → 逐步修復SOP」，避開工廠導入 AI 最容易踩的坑。</p>
+        </div>
+      </div>
+
+      <details class="faq-item">
+        <summary>Q1. 上線第 6 週模型準確率默默下降，但系統完全沒有報錯怎麼辦？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>典型的資料漂移（Data Drift），最常見原因是環形燈 LED 衰減、鏡頭沾油霧或遮光罩鬆動造成反光改變。</p>
+          <p><strong>排查步驟：</strong>1. 檢查 MLOps 看板的亮度直方圖與 KL 散度（是否 &gt; 0.15）→ 2. 以無塵布清潔鏡頭並鎖緊遮光罩 → 3. 驗證平均信心度是否恢復至 &gt; 0.94；若確認硬體無誤且為新料批反光改變，才啟動增量標註微調。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q2. 噴銀漆的塑膠工件一直被視覺 AI 誤判成鋁合金？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>單純 RGB 視覺無法穿透塗層得知內部導電／導磁特性。</p>
+          <p><strong>修復方式：</strong>必須強制啟用「多模態交叉驗證」：視覺判定金屬但電感開關 <code>X04 = 0</code> 時，安全閘道立即觸發 <code>alarm = 20</code>（感測衝突）導向槽 3 複檢槽，杜絕混料出貨。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q3. 推料氣壓缸偶爾推慢半拍甚至撞到工件，但模型準確率明明 99%？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>推論延遲抖動超過 30ms 物理窗口，或主管路空壓不足（&lt; 4.5 bar）。</p>
+          <p><strong>修復方式：</strong>1. 檢查 Modbus 日誌 <code>latency_ms</code> 與 <code>air_bar</code> → 2. 確認模型已轉換為 TensorRT INT8 量化且未誤開同步 Grad-CAM → 3. 檢查 PLC Watchdog 逾時退回邏輯是否正常動作。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q4. 離線測試集 F1 高達 98%，但現場一運作就被大量誤踢進複檢槽？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>離線切分發生 <strong>資料洩漏（Data Leakage）</strong>（例如同一顆工件連拍圖片同時出現在訓練集與測試集），或者測試集是在單一完美照明下拍攝。</p>
+          <p><strong>修復方式：</strong>改採依 <code>Part ID / Batch</code> 分組切分，並確保採集跨早/中/晚班與不同新舊批次工件重新驗證。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q5. 資料增強後，模型反而抓不到工件邊緣的「小缺角」瑕疵？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>使用了不當的隨機裁切（Random Crop）或過度縮放，直接把缺角區域裁掉，造成影像無瑕疵但標籤仍寫瑕疵（標籤污染）。</p>
+          <p><strong>修復方式：</strong>缺陷檢測僅允許亮度 ±15% 微調、小角度旋轉 ±8° 與極輕微雜訊，<strong>禁止會破壞瑕疵語意的裁切</strong>。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q6. 透明壓克力工件在輸送帶上常常漏觸發光電或看不到輪廓？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>一般漫反射光電與白光正面打光會直接穿透透明材質。</p>
+          <p><strong>修復方式：</strong>改用偏光濾鏡（Polarizer）+ 低角度背光／暗場環形光，並搭配電容式開關 <code>X05</code> 與雷射測高 <code>AI01</code> 做雙重確認。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q7. 雙件黏連靠在一起滑過時，被誤判為一顆大工件推進良品槽？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>僅使用單純影像分類（CNN）而沒有先做物件偵測定位與尺寸檢查。</p>
+          <p><strong>修復方式：</strong>在分類前串接 YOLOv8n 邊界框檢查：當單框寬高比異常或偵測到兩個高重疊框時，立刻標記 <code>double_part=true</code> 退回槽 3。</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q8. RAG 維運助理回答的 PLC 點位與現場實際配線對不起來？</summary>
+        <div class="details-body">
+          <p><strong>根因：</strong>知識庫混入已廢止的舊版 SOP 文件，或純向量檢索忽略了精準的點位編號。</p>
+          <p><strong>修復方式：</strong>1. 為知識庫加上 Metadata 過濾（只檢索 <code>status="ACTIVE"</code> 的現行版本）→ 2. 改採 <strong>Vector + BM25 + RRF 混合檢索</strong> → 3. 強制回答附帶文件版本與頁碼供工程師核對。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Interactive Go-Live Checklist -->
+    <section class="section-card" id="roadmap">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🗓️ 從檢定教學台到工廠產線：6 週分階段導入里程碑規劃表</h2>
+          <p class="section-subtitle">建議先採「影子模式（Shadow Mode）」旁聽比對而不介入真實推料，確認指標與延遲穩定後再正式切換自動分揀。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>週次</th>
+              <th>階段主題</th>
+              <th>關鍵工作項目</th>
+              <th>負責角色</th>
+              <th>退場／晉級驗收門檻</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第 1 週</strong></td>
+              <td>場域盤點與硬體鎖固</td>
+              <td>架設遮光罩、環形燈、GigE 相機與光電觸發；確認急停獨立迴路</td>
+              <td>機電工程師</td>
+              <td>連續觸發 500 次無漏拍、亮度穩定 ±3%</td>
+            </tr>
+            <tr>
+              <td><strong>第 2 週</strong></td>
+              <td>多模態採樣與雙盲標註</td>
+              <td>跨早晚班採集正常、刮傷、缺角、雙件與銀漆偽裝件，建立標籤規範</td>
+              <td>品管師傅 + 資料團隊</td>
+              <td>有效影像 ≥ 10,000 張、標註一致率 ≥ 98%</td>
+            </tr>
+            <tr>
+              <td><strong>第 3 週</strong></td>
+              <td>模型訓練與 INT8 量化</td>
+              <td>依 Part ID 切分資料，訓練 YOLOv8n + MobileNetV3 並轉 TensorRT</td>
+              <td>AI 演算法工程師</td>
+              <td>Recall ≥ 88%、F1 ≥ 80%、延遲 ≤ 25ms</td>
+            </tr>
+            <tr>
+              <td><strong>第 4 週</strong></td>
+              <td>安全閘道與 Modbus 聯調</td>
+              <td>實作 Watchdog、感測衝突檢查、槽 3 Fail-Safe 與異常 Grad-CAM</td>
+              <td>PLC + 後端工程師</td>
+              <td>拔網路線 100ms 內自動轉槽 3、無誤撞</td>
+            </tr>
+            <tr>
+              <td><strong>第 5 週</strong></td>
+              <td>影子模式（Shadow Mode）</td>
+              <td>AI 在背景同步記錄預測與實際人工結果，並測試 RAG 交接報告</td>
+              <td>現場領班 + 專案經理</td>
+              <td>連續 5 天混料逃逸率 &lt; 0.3%、RAG 無幻覺</td>
+            </tr>
+            <tr>
+              <td><strong>第 6 週</strong></td>
+              <td>正式切線與漂移監控上線</td>
+              <td>切換自動分揀模式、啟用 KL 散度警報、移交 Model Registry 與 SOP</td>
+              <td>全員簽核上線</td>
+              <td>12 項上線檢核清單 100% 通過並完成教育訓練</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="checklist">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">✅ 專案上線檢核清單（互動可勾選 · 自動儲存進度）</h2>
+          <p class="section-subtitle">正式切換自動模式前，請逐項確認硬體安全、模型品質、邊緣延遲與 RAG 治理條件。</p>
+        </div>
+        <button type="button" class="icon-btn" id="reset-checklist-btn">↺ 重設清單</button>
+      </div>
+
+      <div class="checklist-stats">
+        <span id="checklist-count-label">已完成 0 / 12 項</span>
+        <span id="checklist-pct-label">0%</span>
+      </div>
+      <div class="checklist-progress-bar" aria-hidden="true">
+        <div class="checklist-progress-fill" id="checklist-progress-fill"></div>
+      </div>
+
+      <div class="checklist-grid" id="checklist-grid">
+        <label class="check-item"><input type="checkbox" data-id="c1" /><span><strong>[安全]</strong> 急停按鈕與安全光柵確認走獨立硬體繼電器，斷電即切斷電磁閥氣源。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c2" /><span><strong>[安全]</strong> 拔除 Edge IPC 網路線測試，PLC Watchdog 100ms 內確實強制轉槽 3 Fail-Safe。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c3" /><span><strong>[光學]</strong> 遮光罩固定完成、環形燈亮度鎖定並記錄基準亮度直方圖。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c4" /><span><strong>[感測]</strong> 確認 <code>X04</code> 電感、<code>X05</code> 電容與 <code>AI01</code> 雷射測高與相機硬體觸發誤差 &lt; 2ms。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c5" /><span><strong>[資料]</strong> 資料集依工件 ID/批次分層切分，確認無資料洩漏與 999 溢位值殘留。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c6" /><span><strong>[模型]</strong> 封存測試集驗證通過：瑕疵 Recall ≥ 88%、F1-score ≥ 80%、mAP@0.5 達標。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c7" /><span><strong>[多模態]</strong> 以噴銀漆塑膠進行壓力測試，確認 100% 觸發 <code>alarm=20</code> 導向槽 3。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c8" /><span><strong>[延遲]</strong> INT8 量化後連續運行 500 件，99% 分位延遲 ≤ 28ms（低於 30ms 門檻）。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c9" /><span><strong>[可解釋]</strong> 異常件非同步觸發 Grad-CAM，確認 200ms 內可於 HITL 覆核台檢視熱力圖。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c10" /><span><strong>[監控]</strong> 已設定 KL 散度 &gt; 0.15 與平均信心度 &lt; 0.88 自動推播保養提醒。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c11" /><span><strong>[RAG]</strong> 知識庫排除舊版 SOP，Hybrid Search (Vector+BM25+RRF) 實測代碼命中率達標。</span></label>
+        <label class="check-item"><input type="checkbox" data-id="c12" /><span><strong>[治理]</strong> 確認 LLM API 僅具備「唯讀」日誌權限，完全無法下達任何 PLC 控制指令。</span></label>
+      </div>
+    </section>
+
+    <!-- Summary & 18 Verified Exam Questions -->
+    <section class="section-card" id="summary-exam">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🎯 實例總結與相關歷屆考古題直達（18 題已核實真實題幹）</h2>
+          <p class="section-subtitle">涵蓋單元一～六全部核心考點，可點擊下方單元篩選器快速演練，點擊按鈕直達 <code>index.html</code> 作答與詳解。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="依單元篩選考古題">
+        <button type="button" class="filter-btn active" data-filter="all">全部 (18)</button>
+        <button type="button" class="filter-btn" data-filter="unit1">單元一 (3)</button>
+        <button type="button" class="filter-btn" data-filter="unit2">單元二 (4)</button>
+        <button type="button" class="filter-btn" data-filter="unit3">單元三 (2)</button>
+        <button type="button" class="filter-btn" data-filter="unit4">單元四 (2)</button>
+        <button type="button" class="filter-btn" data-filter="unit5">單元五 (5)</button>
+        <button type="button" class="filter-btn" data-filter="unit6">單元六 (2)</button>
+      </div>
+
+      <div class="exam-grid" id="exam-grid">
+        <!-- Unit 1 (3) -->
+        <div class="exam-card" data-unit="unit1">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_2 #19</span>
             <span class="exam-unit-tag">對應：單元一</span>
           </div>
           <div class="exam-q-text">製造業導入上萬台 IoT 感測器需毫秒級回應異常並保留完整資料供訓練，應採何種資料流程？</div>
-          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>「感測器 → 邊緣運算節點 → 流式資料處理框架 → 雲端資料湖 → 模型推論」，正是本案例階段 1 的核心架構。</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>「感測器 → 邊緣運算節點 → 流式資料處理框架 → 雲端資料湖 → 模型推論」，正是本案階段 1 核心架構。</div>
           <a href="index.html?subj=114_2_2&qid=19" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit1">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_1 #39</span>
+            <span class="exam-unit-tag">對應：單元一</span>
+          </div>
+          <div class="exam-q-text">多模態模型訓練系統需同時處理原始影像、非結構化文本與結構化特徵，應如何選擇 Data Lake 與 Data Warehouse？</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>將原始影像與工單文本存入 <strong>Data Lake</strong>，整理後的感測特徵表存入 <strong>Data Warehouse</strong>。</div>
+          <a href="index.html?subj=115_1_1&qid=39" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit1">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_1 #38</span>
+            <span class="exam-unit-tag">對應：單元一 / 四</span>
+          </div>
+          <div class="exam-q-text">工廠 IoT 感測器因封包溢位出現數筆不可能發生的「999°C」極端值，訓練前資料清洗應如何處理？</div>
+          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>刪除異常的 999 溢位記錄，或以<strong>中位數（Median）</strong>填補；本案雷射測高 999mm 同理處理。</div>
+          <a href="index.html?subj=115_1_1&qid=38" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <!-- Unit 2 (4) -->
+        <div class="exam-card" data-unit="unit2">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_1 #46</span>
             <span class="exam-unit-tag">對應：單元二</span>
           </div>
           <div class="exam-q-text">線上部署模型準確率下降但系統未報錯，輸入分布顯著偏移時，MLOps 最應採取什麼措施？</div>
-          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>建立即時的「資料漂移（Data Drift）與概念漂移（Concept Drift）監測機制」，預防光源老化或換料造成誤判。</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>建立即時的「資料漂移（Data Drift）與概念漂移監測機制」，預防光源老化或換料誤判。</div>
           <a href="index.html?subj=114_2_1&qid=46" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit2">
+          <div class="exam-card-head">
+            <span class="exam-tag">114_2_1 #22</span>
+            <span class="exam-unit-tag">對應：單元二</span>
+          </div>
+          <div class="exam-q-text">模型上線後懷疑輸入特徵分布與原始訓練資料不同（Data Drift），哪一種方法最適合偵測分布變化？</div>
+          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>計算輸入特徵分布間的 <strong>KL 散度（KL Divergence）</strong>，正是圖 2 亮度漂移警報的計算核心。</div>
+          <a href="index.html?subj=114_2_1&qid=22" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit2">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_1 #22</span>
+            <span class="exam-unit-tag">對應：單元二</span>
+          </div>
+          <div class="exam-q-text">企業希望實現「訓練→測試→部署→監控→再訓練」自動化串接並可追溯版本，MLOps 的核心角色為何？</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>建立機器學習流程的自動化與版本管理機制，支援模型部署、監控與持續更新。</div>
+          <a href="index.html?subj=115_1_1&qid=22" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit2">
+          <div class="exam-card-head">
+            <span class="exam-tag">114_2_1 #15</span>
+            <span class="exam-unit-tag">對應：單元二 / 四</span>
+          </div>
+          <div class="exam-q-text">在企業導入的 MLOps 流程中，Model Registry 最常用於哪一個階段？</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>集中管理模型版本（如 <code>v1.2 → v1.3</code>）、訓練紀錄與部署狀態，支撐安全回滾與稽核。</div>
+          <a href="index.html?subj=114_2_1&qid=15" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <!-- Unit 3 (2) -->
+        <div class="exam-card" data-unit="unit3">
           <div class="exam-card-head">
             <span class="exam-tag">115_1_1 #29</span>
             <span class="exam-unit-tag">對應：單元三</span>
           </div>
           <div class="exam-q-text">CNN 影像系統需於 200ms 內完成近即時解釋，且以視覺化像素區域呈現判定異常原因，最適合哪種方法？</div>
-          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>Grad-CAM 透過梯度反向傳播生成類別關注熱力圖，免去大量重複採樣計算，最適合近即時產線覆核。</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong><strong>Grad-CAM</strong> 透過梯度反向傳播生成熱力圖，免大量重複採樣，最適合產線異常複核。</div>
           <a href="index.html?subj=115_1_1&qid=29" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit3">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_1 #26</span>
+            <span class="exam-unit-tag">對應：單元三</span>
+          </div>
+          <div class="exam-q-text">自動化決策系統依負責任 AI 原則需對異常／拒絕結果提供具體理由說明，其核心技術能力需求為何？</div>
+          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>系統必須具備<strong>可解釋性（Explainability）</strong>能力，提供特徵貢獻或像素關注說明。</div>
+          <a href="index.html?subj=115_1_1&qid=26" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <!-- Unit 4 (2) -->
+        <div class="exam-card" data-unit="unit4">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_1 #10</span>
             <span class="exam-unit-tag">對應：單元四</span>
           </div>
           <div class="exam-q-text">若希望同時兼顧「精確率（Precision）」和「召回率（Recall）」，哪一個指標可作為綜合評估標準？</div>
-          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>F1 分數（F1 Score）。在瑕疵件稀少的分揀產線上，能避免只看 Accuracy 掩蓋漏檢問題。</div>
+          <div class="exam-reason"><strong>切題重點（正解 D）：</strong><strong>F1 分數（F1 Score）</strong>。在瑕疵件稀少的分揀產線上，避免只看 Accuracy 掩蓋漏檢問題。</div>
           <a href="index.html?subj=114_2_1&qid=10" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit4">
+          <div class="exam-card-head">
+            <span class="exam-tag">114_2_3 #16</span>
+            <span class="exam-unit-tag">對應：單元四</span>
+          </div>
+          <div class="exam-q-text">二元分類問題中，若精確率（Precision）為 0.8，召回率（Recall）為 0.6，則 F1 分數為何？</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong><code>2 × (0.8 × 0.6) / (0.8 + 0.6) = 0.686</code>（必考調和平均計算公式）。</div>
+          <a href="index.html?subj=114_2_3&qid=16" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <!-- Unit 5 (5) -->
+        <div class="exam-card" data-unit="unit5">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_3 #5</span>
             <span class="exam-unit-tag">對應：單元五</span>
           </div>
           <div class="exam-q-text">智慧製造產線瑕疵檢測採用 CNN 架構時，第一層卷積層（Convolutional Layer）主要負責的功能為何？</div>
-          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>自動提取輸入影像中的局部特徵（如邊緣、刮痕紋理與輪廓線條），奠定材質與瑕疵辨識基礎。</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>自動提取輸入影像的局部特徵（邊緣、刮痕紋理、輪廓線條），奠定材質與瑕疵辨識基礎。</div>
           <a href="index.html?subj=114_2_3&qid=5" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit5">
+          <div class="exam-card-head">
+            <span class="exam-tag">114_2_3 #6</span>
+            <span class="exam-unit-tag">對應：單元五</span>
+          </div>
+          <div class="exam-q-text">為何卷積神經網路（CNN）在即時影像辨識的訓練與推論效率上，明顯優於傳統全連接神經網路（FCNN）？</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>透過<strong>區域感知（Local Receptive Field）</strong>與<strong>參數共享（Parameter Sharing）</strong>大幅降低參數量與運算量。</div>
+          <a href="index.html?subj=114_2_3&qid=6" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit5">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_1 #7</span>
             <span class="exam-unit-tag">對應：單元五</span>
           </div>
           <div class="exam-q-text">物件偵測評估採用平均精確率（mAP）時，將 IoU（Intersection over Union）閾值設定較高代表什麼意義？</div>
-          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>要求預測邊界框與真實邊界框的重疊程度越高，模型定位偵測結果越精準，直接影響歪斜與夾取判斷。</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong>要求預測框與真實框重疊程度越高，模型定位越精準，直接影響偏位角與雙件判斷。</div>
           <a href="index.html?subj=114_2_1&qid=7" class="exam-link-btn">前往作答與解析 →</a>
         </div>
 
-        <div class="exam-card">
+        <div class="exam-card" data-unit="unit5">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_1 #10</span>
+            <span class="exam-unit-tag">對應：單元五</span>
+          </div>
+          <div class="exam-q-text">工廠即時影像瑕疵偵測需高頻推論，YOLO 與 Faster R-CNN 在偵測流程設計上的核心差異為何？</div>
+          <div class="exam-reason"><strong>切題重點（正解 A）：</strong><strong>YOLO 採單階段偵測</strong>一次預測位置與類別；Faster R-CNN 先產生候選區域再分類（較慢）。</div>
+          <a href="index.html?subj=115_1_1&qid=10" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit5">
+          <div class="exam-card-head">
+            <span class="exam-tag">114_2_3 #45</span>
+            <span class="exam-unit-tag">對應：單元五</span>
+          </div>
+          <div class="exam-q-text">對 VGG16 進行遷移學習時，希望凍結卷積層參數只訓練最後全連接分類層，PyTorch 程式碼應如何撰寫？</div>
+          <div class="exam-reason"><strong>切題重點（正解 B）：</strong>對 <code>model.features</code> 設定 <code>requires_grad = False</code>，僅維持分類層可訓練（見階段 5 程式碼）。</div>
+          <a href="index.html?subj=114_2_3&qid=45" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <!-- Unit 6 (2) -->
+        <div class="exam-card" data-unit="unit6">
           <div class="exam-card-head">
             <span class="exam-tag">114_2_1 #17</span>
             <span class="exam-unit-tag">對應：單元六</span>
           </div>
           <div class="exam-q-text">建立高效能 RAG 系統以減少 LLM 知識過時與幻覺問題，在「檢索階段」最關鍵的挑戰為何？</div>
-          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>避免向量檢索結果「僅具語意相似但與查詢意圖無實質關聯」，確保不會把錯誤機型或舊版 SOP 餵給 LLM。</div>
+          <div class="exam-reason"><strong>切題重點（正解 D）：</strong>避免向量檢索結果「僅具語意相似但與查詢意圖無實質關聯」，防止誤撈舊版 SOP。</div>
           <a href="index.html?subj=114_2_1&qid=17" class="exam-link-btn">前往作答與解析 →</a>
+        </div>
+
+        <div class="exam-card" data-unit="unit6">
+          <div class="exam-card-head">
+            <span class="exam-tag">115_1_3 #22</span>
+            <span class="exam-unit-tag">對應：單元六</span>
+          </div>
+          <div class="exam-q-text">RAG 系統向量搜尋語意匹配不準確時，在檢索階段採取下列何種方法最能直接改善？</div>
+          <div class="exam-reason"><strong>切題重點（正解 C）：</strong>採用<strong>混合搜尋（Hybrid Search）</strong>：語意向量 + 關鍵字 <strong>BM25</strong>，並以 <strong>RRF</strong> 融合排序。</div>
+          <a href="index.html?subj=115_1_3&qid=22" class="exam-link-btn">前往作答與解析 →</a>
         </div>
       </div>
 
+      <h3 class="sub-heading">📌 考前必背：第二站 AI 智慧升級 6 大核心金句總結</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>對應單元</th>
+              <th>一句話核心原則</th>
+              <th>最常考關鍵詞</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>單元一</strong></td>
+              <td>確定性安全交給 PLC，語意判斷交給 AI，原始影像存資料湖、特徵存倉儲</td>
+              <td>Edge-to-Cloud、大數據 5V、Data Lake / Warehouse、離群值清洗</td>
+            </tr>
+            <tr>
+              <td><strong>單元二</strong></td>
+              <td>模型上線不是結束，靠 KL 散度提前偵測光源老化與資料漂移才是關鍵</td>
+              <td>Data Drift、KL Divergence、MLOps、Model Registry、OCR</td>
+            </tr>
+            <tr>
+              <td><strong>單元三</strong></td>
+              <td>信心不足、感測衝突或逾時一律 Fail-Safe 導向槽 3，異常件用 Grad-CAM 解釋</td>
+              <td>負責任 AI 六大原則、Grad-CAM（&lt;200ms）、HITL、可追溯稽核</td>
+            </tr>
+            <tr>
+              <td><strong>單元四</strong></td>
+              <td>防資料洩漏必依工件 ID 分層切分；類別不平衡不能只看 Accuracy，必算 F1</td>
+              <td>Data Leakage、Precision、Recall、F1-Score、混淆矩陣、資料增強</td>
+            </tr>
+            <tr>
+              <td><strong>單元五</strong></td>
+              <td>單階段 YOLO 抓位置與雙件，輕量 CNN 判材質與瑕疵，INT8 量化壓進 30ms</td>
+              <td>YOLO vs Faster R-CNN、IoU / mAP、局部特徵、遷移學習凍結、量化</td>
+            </tr>
+            <tr>
+              <td><strong>單元六</strong></td>
+              <td>LLM 嚴禁直接控硬體，改當唯讀維運副手，用混合搜尋與引用杜絕幻覺</td>
+              <td>Hybrid RAG、BM25 + 向量 + RRF、Prompt 三要素、幻覺防護</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <footer class="page-footer">
-        🤖 機電丙級 2：第二站形狀／材質分類加工與分揀系統 AI 智慧升級 ｜ 與 <code>ai_course.html</code> 主題設定連動 ｜ AI 應用規劃師（中級）實戰教材
+        🤖 機電丙級 2：第二站形狀／材質分類加工與分揀系統 AI 智慧升級（深度圖解擴充版） ｜ 與 <code>ai_course.html</code> 主題設定連動 ｜ AI 應用規劃師（中級）實戰教材
       </footer>
     </section>
   </main>
@@ -1600,6 +3544,7 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
   <script>
     (function () {
       const THEME_KEY = "ai_course_theme";
+      const CHECK_KEY = "mecha2_checklist_v1";
       const html = document.documentElement;
       const themeBtn = document.getElementById("theme-toggle-btn");
       const backTopBtn = document.getElementById("back-top-btn");
@@ -1681,6 +3626,83 @@ if (!aiResult.heartbeatOk || aiResult.latencyMs &gt; 30) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       }
+
+      // Interactive Go-Live Checklist with localStorage persistence
+      const checkboxes = Array.from(document.querySelectorAll("#checklist-grid input[type='checkbox']"));
+      const countLabel = document.getElementById("checklist-count-label");
+      const pctLabel = document.getElementById("checklist-pct-label");
+      const progressFill = document.getElementById("checklist-progress-fill");
+      const resetBtn = document.getElementById("reset-checklist-btn");
+
+      function loadChecklistState() {
+        try {
+          return JSON.parse(localStorage.getItem(CHECK_KEY) || "{}") || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveChecklistState(state) {
+        try {
+          localStorage.setItem(CHECK_KEY, JSON.stringify(state));
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      function updateChecklistUI() {
+        const total = checkboxes.length;
+        let done = 0;
+        const state = {};
+        checkboxes.forEach((cb) => {
+          const parent = cb.closest(".check-item");
+          if (cb.checked) {
+            done += 1;
+            if (parent) parent.classList.add("done");
+          } else {
+            if (parent) parent.classList.remove("done");
+          }
+          if (cb.dataset.id) state[cb.dataset.id] = cb.checked;
+        });
+        saveChecklistState(state);
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (countLabel) countLabel.textContent = "已完成 " + done + " / " + total + " 項";
+        if (pctLabel) pctLabel.textContent = pct + "%";
+        if (progressFill) progressFill.style.width = pct + "%";
+      }
+
+      const initialChecks = loadChecklistState();
+      checkboxes.forEach((cb) => {
+        if (cb.dataset.id && initialChecks[cb.dataset.id]) {
+          cb.checked = true;
+        }
+        cb.addEventListener("change", updateChecklistUI);
+      });
+      updateChecklistUI();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+          });
+          updateChecklistUI();
+        });
+      }
+
+      // Exam Question Unit Filter
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const examCards = Array.from(document.querySelectorAll("#exam-grid .exam-card"));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.filter || "all";
+          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          examCards.forEach((card) => {
+            const match = target === "all" || card.dataset.unit === target;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
     })();
   </script>
 </body>

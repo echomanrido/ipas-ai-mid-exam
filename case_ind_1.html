@@ -46,6 +46,29 @@
       --u4: #db2777;
       --u5: #d97706;
       --u6: #059669;
+      /* SVG Theme Tokens */
+      --svg-bg: #f8fafc;
+      --svg-panel: #ffffff;
+      --svg-panel-alt: #f1f5f9;
+      --svg-stroke: #cbd5e1;
+      --svg-stroke-strong: #64748b;
+      --svg-text: #0f172a;
+      --svg-muted: #475569;
+      --svg-blue-bg: #e0f2fe;
+      --svg-blue: #0284c7;
+      --svg-teal-bg: #ccfbf1;
+      --svg-teal: #0d9488;
+      --svg-purple-bg: #ede9fe;
+      --svg-purple: #7c3aed;
+      --svg-pink-bg: #fce7f3;
+      --svg-pink: #db2777;
+      --svg-amber-bg: #fef3c7;
+      --svg-amber: #d97706;
+      --svg-green-bg: #dcfce7;
+      --svg-green: #16a34a;
+      --svg-red-bg: #fee2e2;
+      --svg-red: #dc2626;
+      --svg-grid: #e2e8f0;
     }
 
     html[data-theme="dark"] {
@@ -84,6 +107,29 @@
       --u4: #f472b6;
       --u5: #fbbf24;
       --u6: #34d399;
+      /* SVG Theme Tokens (Dark) */
+      --svg-bg: #0f172a;
+      --svg-panel: #1e293b;
+      --svg-panel-alt: #263348;
+      --svg-stroke: #475569;
+      --svg-stroke-strong: #94a3b8;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-blue-bg: rgba(56, 189, 248, 0.18);
+      --svg-blue: #38bdf8;
+      --svg-teal-bg: rgba(45, 212, 191, 0.18);
+      --svg-teal: #2dd4bf;
+      --svg-purple-bg: rgba(167, 139, 250, 0.18);
+      --svg-purple: #a78bfa;
+      --svg-pink-bg: rgba(244, 114, 182, 0.18);
+      --svg-pink: #f472b6;
+      --svg-amber-bg: rgba(251, 191, 36, 0.18);
+      --svg-amber: #fbbf24;
+      --svg-green-bg: rgba(52, 211, 153, 0.18);
+      --svg-green: #34d399;
+      --svg-red-bg: rgba(248, 113, 113, 0.18);
+      --svg-red: #f87171;
+      --svg-grid: #334155;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -248,7 +294,7 @@
 
     /* Page Container */
     .page-wrap {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 1.5rem 1.15rem 4rem;
     }
@@ -280,7 +326,7 @@
     }
 
     .hero-card h1 {
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 0.75rem;
@@ -290,7 +336,7 @@
     .hero-lead {
       font-size: 1rem;
       color: var(--text-muted);
-      max-width: 880px;
+      max-width: 960px;
       margin-bottom: 1.35rem;
     }
 
@@ -383,6 +429,34 @@
       margin-top: 0.25rem;
     }
 
+    /* SVG Illustration Figure */
+    .svg-figure {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.95rem 1rem 0.8rem;
+      margin: 1rem 0 1.15rem;
+      overflow-x: auto;
+    }
+
+    .svg-figure svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    .svg-caption {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 0.65rem;
+      line-height: 1.5;
+    }
+
     /* Mermaid Wrapper with Zoom Controls */
     .mermaid-toolbar {
       display: flex;
@@ -433,7 +507,7 @@
       border-radius: 16px;
       padding: 1.55rem;
       box-shadow: var(--shadow-card);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.45rem;
       scroll-margin-top: 125px;
     }
 
@@ -471,7 +545,7 @@
     }
 
     .stage-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 800;
     }
 
@@ -544,23 +618,62 @@
     }
 
     .detail-box h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--industrial-text);
       margin-bottom: 0.45rem;
     }
 
-    .detail-box ul {
-      padding-left: 1.2rem;
+    .detail-box ul, .detail-box ol {
+      padding-left: 1.25rem;
       font-size: 0.89rem;
     }
 
-    .detail-box li { margin-bottom: 0.3rem; }
+    .detail-box li { margin-bottom: 0.32rem; }
+
+    .calc-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin: 0.95rem 0;
+    }
+
+    .calc-box h4 {
+      font-size: 0.91rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .calc-box p, .calc-box li {
+      font-size: 0.87rem;
+      line-height: 1.65;
+    }
+
+    .calc-box ul {
+      padding-left: 1.2rem;
+      margin-top: 0.35rem;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin: 0.15rem 0;
+    }
 
     .callout-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
+      margin-top: 0.95rem;
     }
 
     .analogy-card {
@@ -588,18 +701,87 @@
     }
 
     /* Code snippet */
+    .code-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 0.95rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
     .mini-code {
       background: var(--code-bg);
       color: var(--code-text);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.79rem;
-      line-height: 1.6;
-      padding: 0.85rem 1rem;
+      font-size: 0.78rem;
+      line-height: 1.62;
+      padding: 0.9rem 1.05rem;
       border-radius: 10px;
       overflow-x: auto;
-      margin-top: 0.9rem;
+      margin-top: 0.25rem;
       margin-bottom: 0.95rem;
       border: 1px solid var(--border-color);
+      white-space: pre;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0 0.95rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.62rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background: rgba(148, 163, 184, 0.05); }
+
+    .table-link {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .table-link:hover { text-decoration: underline; }
+
+    .badge-ok {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--svg-green-bg);
+      color: var(--svg-green);
+    }
+
+    .badge-warn {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--svg-amber-bg);
+      color: var(--svg-amber);
+    }
+
+    .badge-ng {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--svg-red-bg);
+      color: var(--svg-red);
     }
 
     /* Interactive Simulator */
@@ -681,32 +863,181 @@
       color: var(--text-muted);
     }
 
-    /* Comparison Table */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
+    /* FAQ & Quiz Details */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
-    th, td {
-      border: 1px solid var(--border-color);
-      padding: 0.68rem 0.78rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: var(--bg-subtle);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    tr:nth-child(even) td { background: rgba(148, 163, 184, 0.05); }
 
-    .table-link {
-      color: var(--accent);
-      font-weight: 800;
-      text-decoration: none;
+    details.faq-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      overflow: hidden;
     }
-    .table-link:hover { text-decoration: underline; }
+
+    details.faq-item summary {
+      padding: 0.85rem 1.05rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "＋";
+      font-family: "JetBrains Mono", monospace;
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "－"; }
+    details.faq-item[open] summary {
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    .faq-body {
+      padding: 0.9rem 1.05rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .quiz-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .quiz-q {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .quiz-opts {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding-left: 1.15rem;
+    }
+
+    .quiz-opts li { margin-bottom: 0.18rem; }
+
+    details.quiz-ans {
+      margin-top: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    details.quiz-ans summary {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      cursor: pointer;
+    }
+
+    details.quiz-ans .ans-body {
+      padding: 0.55rem 0.75rem 0.7rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Checklist */
+    .checklist-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 200px;
+      height: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .cl-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .cl-group h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .cl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+    }
+
+    .cl-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cl-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
 
     /* Exam Questions Grid */
     .exam-grid {
@@ -806,7 +1137,7 @@
     }
 
     @media (max-width: 860px) {
-      .ipo-grid, .callout-grid, .exam-grid, .sim-controls {
+      .ipo-grid, .callout-grid, .exam-grid, .sim-controls, .quiz-grid, .checklist-grid {
         grid-template-columns: 1fr;
       }
       .sim-metrics {
@@ -824,7 +1155,7 @@
       <div class="header-left">
         <a class="btn-home-link" href="index.html">← 考古題首頁</a>
         <a class="btn-home-link" href="ai_course.html">📚 課程總覽</a>
-        <span class="brand-title">🏭 工業實例 1：AOI 瑕疵檢測與良率改善 <span class="brand-badge">串聯單元一～六</span></span>
+        <span class="brand-title">🏭 工業實例 1：AOI 瑕疵檢測與良率改善 <span class="brand-badge">串聯單元一～六・深度實戰版</span></span>
       </div>
       <div class="header-right">
         <button class="icon-btn" id="btn-theme" type="button" title="切換淺色／深色主題">🌓 深色模式</button>
@@ -844,15 +1175,15 @@
   <main class="page-wrap">
     <!-- Hero -->
     <section class="hero-card">
-      <div class="hero-kicker">⚙️ 端到端智慧製造實戰 ｜ PCB 焊點 &amp; CNC 金屬表面檢測</div>
+      <div class="hero-kicker">⚙️ 端到端智慧製造深度實戰 ｜ PCB 焊點 &amp; CNC 金屬表面光學檢測 ｜ 含 8 張向量圖解 &amp; 18 題考古題</div>
       <h1>智慧工廠 PCB／金屬表面 AOI 瑕疵檢測與良率改善</h1>
       <p class="hero-lead">
-        傳統 AOI（自動光學檢測）高度仰賴規則式閾值，遇到金屬反光、焊錫光澤微變或新批次板材時，常爆發大量「過殺（假瑕疵）」造成產線複檢人力爆量。本頁將以<strong>單一完整產線情境</strong>為主軸，從頭到尾串聯<strong>單元一至單元六</strong>的核心知識，帶你看懂如何從「需求盤點 → 邊緣架構 → 負責任 AI 治理 → 類別不平衡與漂移監控 → CNN/YOLO/INT8 即時偵測 → 生成式 AI 良率改善報告」打造真正可落地的智慧品檢閉環。
+        傳統 AOI（自動光學檢測）高度仰賴規則式灰階與面積閾值，一旦遇到金屬鏡面反光、焊錫光澤微變或新批次銅箔色差時，往往爆發大量「過殺（假瑕疵）」，造成產線目檢人員疲勞、直通率（FPY）驟降且報廢成本居高不下。本教材以<strong>台灣電子製造 SMT 產線與精密 CNC 加工廠</strong>的單一完整情境為主軸，從頭到尾深度貫通<strong>單元一至單元六</strong>，涵蓋硬體光學選型、真實 JSON/CSV 資料規格、演算法算例、混淆矩陣與 IoU 計算、PLC 分流狀態機、INT8 邊緣加速、RAG 混合檢索根因報告、ROI 投資回收估算、除錯 FAQ 與上線檢核清單。
       </p>
       <div class="kpi-grid">
         <div class="kpi-item">
           <div class="kpi-val">&lt; 100 ms</div>
-          <div class="kpi-label">單片 PCB／金屬件推論節拍目標</div>
+          <div class="kpi-label">單片 PCB／金屬件推論節拍（實測 48 ms）</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-val">99% : 1%</div>
@@ -860,24 +1191,33 @@
         </div>
         <div class="kpi-item">
           <div class="kpi-val">FN &lt; 0.1%</div>
-          <div class="kpi-label">嚴控漏檢率（絕不讓瑕疵品流出）</div>
+          <div class="kpi-label">嚴控漏檢率（零客訴出貨紅線）</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-val">INT8 + RAG</div>
-          <div class="kpi-label">邊緣即時推論 × 知識庫根因報告</div>
+          <div class="kpi-label">邊緣即時推論 × 混合檢索 8D 根因報告</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">7.4 個月</div>
+          <div class="kpi-label">預估軟硬體導入 ROI 回收週期</div>
         </div>
       </div>
       <div class="quick-jumps">
-        <a class="jump-chip" href="#arch">🗺️ 全域架構圖</a>
+        <a class="jump-chip" href="#arch">🗺️ 全域架構</a>
         <a class="jump-chip" href="#stage-1">① 基礎定義 (U1)</a>
-        <a class="jump-chip" href="#stage-2">② 應用選型 (U2)</a>
+        <a class="jump-chip" href="#stage-2">② 系統選型 (U2)</a>
         <a class="jump-chip" href="#stage-3">③ 負責任 AI (U3)</a>
         <a class="jump-chip" href="#stage-4">④ ML 治理 (U4)</a>
-        <a class="jump-chip" href="#stage-5">⑤ 鑑別視覺 (U5)</a>
+        <a class="jump-chip" href="#stage-5">⑤ 視覺偵測 (U5)</a>
         <a class="jump-chip" href="#stage-6">⑥ 生成報告 (U6)</a>
+        <a class="jump-chip" href="#comparison">⚖️ 方案比較</a>
+        <a class="jump-chip" href="#roi-kpi">📈 ROI 效益圖</a>
         <a class="jump-chip" href="#simulator">🎛️ 閾值模擬器</a>
+        <a class="jump-chip" href="#faq">🧩 除錯 FAQ</a>
+        <a class="jump-chip" href="#checklist">✅ 上線檢核</a>
+        <a class="jump-chip" href="#quiz">🎓 隨堂測驗</a>
         <a class="jump-chip" href="#summary-table">📊 章節總表</a>
-        <a class="jump-chip" href="#exam-links">📝 相關考古題</a>
+        <a class="jump-chip" href="#exam-links">📝 18 題考古題</a>
       </div>
     </section>
 
@@ -886,7 +1226,7 @@
       <div class="section-head">
         <div>
           <h2>🗺️ 端到端全域實戰架構圖（單元一～單元六完整閉環）</h2>
-          <p class="section-sub">由左至右串起產線取像、邊緣推論、人機複檢與良率改善報告，形成持續進化的 MLOps 品管飛輪。</p>
+          <p class="section-sub">由左至右串起產線取像、邊緣推論、雙閾值人機複檢、漂移監控與 RAG 良率改善報告，形成持續進化的 MLOps 品管飛輪。</p>
         </div>
         <div class="mermaid-toolbar">
           <button class="tool-btn" type="button" onclick="zoomDiagram(0.12)">＋ 放大</button>
@@ -908,8 +1248,8 @@ flowchart LR
   end
 
   subgraph U4["單元四：ML 訓練與治理"]
-    D["資料不平衡處理\n(SMOTE / 資料增強)"]
-    E["遷移學習微調\n(Pretrained + Fine-tune)"]
+    D["資料不平衡處理\n(SMOTE / 物理合理增強)"]
+    E["遷移學習微調\n(ResNet/YOLO + Fine-tune)"]
     K["資料漂移監控\n(KL 散度與混淆矩陣)"]
   end
 
@@ -923,7 +1263,7 @@ flowchart LR
   end
 
   subgraph U6["單元六：生成式 AI 賦能"]
-    I["RAG 知識庫檢索\n(8D 報告與 SOP)"]
+    I["RAG 混合檢索\n(BM25 + 向量 + Metadata)"]
     J["良率改善日報\n(引用來源防幻覺)"]
   end
 
@@ -935,7 +1275,7 @@ flowchart LR
   F --> G
   G -->|"高信心良品"| M["MES 入庫放行"]
   G -->|"灰區疑似瑕疵"| H
-  G -->|"高信心瑕疵"| N["自動剔除與停機預警"]
+  G -->|"高信心瑕疵"| N["PLC 氣缸剔除與停機預警"]
   H -->|"複檢標註回流"| D
   H --> K
   K -->|"漂移觸發再訓練"| E
@@ -958,37 +1298,127 @@ flowchart LR
         <a class="chapter-badge" href="ai_course.html?chapter=unit1">📌 使用章節：單元一 — 2-1. AI 基礎概論與演進 / 2-2. AI 應用概論</a>
       </div>
       <p class="stage-intro">
-        在砸錢買 GPU 之前，必須先釐清這是<strong>弱 AI（ANI，窄域人工智慧）</strong>任務：系統不負責全廠自動經營，而是專注把「PCB 焊點空焊/橋接/缺件」與「金屬外殼刮傷/凹痕/氧化」判斷得又快又準。透過單元一的「五大核心價值（提升效率、增強決策、穩定品質、解決複雜問題）」，我們將模糊的「想變智慧」收斂成可驗收的工程指標。
+        在投入預算購買 GPU 或視覺設備前，規劃師必須先釐清這是<strong>弱 AI（ANI，窄域人工智慧）</strong>任務：系統不負責全廠自動經營，而是專注把「PCB 焊點空焊／橋接／缺件／立碑」與「CNC 金屬外殼刮傷／凹痕／氧化」判斷得又快又穩。透過單元一的「五大核心價值（提升效率、增強決策、穩定品質、解決複雜問題、降低成本）」，我們將模糊的「想變智慧工廠」收斂為可簽核驗收的量化工程規格。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>現有 AOI 過殺率紀錄、人工複檢工時、客戶客訴退貨成本、產線節拍（每片 &lt; 100ms）、現有硬體預算（地端無大型 GPU）。</p>
+          <p>現有規則式 AOI 過殺率（18%）、人工複檢 2 班共 16 小時/日、客戶退貨客訴成本、產線節拍（每片 &lt; 100ms）、廠內無大型雲端 GPU 授權。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>區分 AI 適用邊界（規則式已能抓準的尺寸量測保留給傳統視覺；紋理複雜的刮傷與焊點瑕疵交給深度學習 AI），並訂定階段性 KPI。</p>
+          <p>區分 AI 適用邊界（孔徑、座標、偏移量保留給傳統規則量測；紋理多變的刮傷、反光與焊錫瑕疵交給深度學習 AI），規劃四階段驗收閘門。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>專案規格書：單片推論延遲 &lt; 100ms、漏檢率 FN &lt; 0.1%、過殺率 FP 降至 3% 以下，並明確定義「AI 輔助初篩 + 人工最終判定」責任邊界。</p>
+          <p>專案規格書（SRS）：推論延遲 &lt; 100ms、漏檢率 FN &lt; 0.1%、過殺率 FP &lt; 3%、明確劃分「AI 初篩＋人工終審」的法律與品保責任邊界。</p>
         </div>
       </div>
+
+      <!-- SVG 1: Dual-track and Phased Rollout -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AOI 智慧升級雙軌分工與四階段導入路徑圖">
+          <rect x="0" y="0" width="820" height="330" rx="12" fill="var(--svg-bg)"/>
+          <!-- Title -->
+          <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 1：AOI 雙軌分工策略（規則式 × AI）與四階段導入閘門</text>
+
+          <!-- Top Track Box -->
+          <rect x="28" y="48" width="372" height="118" rx="10" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="2"/>
+          <rect x="28" y="48" width="372" height="30" rx="10" fill="var(--svg-blue-bg)"/>
+          <rect x="28" y="68" width="372" height="10" fill="var(--svg-blue-bg)"/>
+          <text x="214" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-blue)">軌道 A：傳統規則演算法（確定性幾何任務）</text>
+          <text x="46" y="100" font-size="12" font-weight="700" fill="var(--svg-text)">• PCB 外型長寬、安裝孔徑圓度與間距量測</text>
+          <text x="46" y="122" font-size="12" font-weight="700" fill="var(--svg-text)">• 零件位置偏移量（Δx, Δy, θ 旋轉角）</text>
+          <text x="46" y="144" font-size="12" fill="var(--svg-muted)">優勢：零訓練資料、次像素精度、數學公式可證明</text>
+
+          <!-- Right Track Box -->
+          <rect x="420" y="48" width="372" height="118" rx="10" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="2"/>
+          <rect x="420" y="48" width="372" height="30" rx="10" fill="var(--svg-amber-bg)"/>
+          <rect x="420" y="68" width="372" height="10" fill="var(--svg-amber-bg)"/>
+          <text x="606" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-amber)">軌道 B：深度學習 AI（高變異紋理與外觀瑕疵）</text>
+          <text x="438" y="100" font-size="12" font-weight="700" fill="var(--svg-text)">• 焊點空焊、冷焊、錫球、橋接短路、立碑</text>
+          <text x="438" y="122" font-size="12" font-weight="700" fill="var(--svg-text)">• 金屬拉絲背景上的細微刮傷、凹痕與氧化</text>
+          <text x="438" y="144" font-size="12" fill="var(--svg-muted)">優勢：抗光澤微變與反光干擾，大幅壓低假瑕疵過殺</text>
+
+          <!-- Phase Arrow Divider -->
+          <text x="410" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-muted)">▼ 四階段漸進式上線驗收閘門（Stage-Gate Rollout） ▼</text>
+
+          <!-- Phase 1 -->
+          <rect x="28" y="210" width="174" height="98" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.8"/>
+          <text x="115" y="233" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue)">Phase 1｜離線 PoC</text>
+          <text x="115" y="253" text-anchor="middle" font-size="11" fill="var(--svg-text)">第 1～4 週</text>
+          <text x="115" y="273" text-anchor="middle" font-size="11" fill="var(--svg-text)">先做 Top 3 高報廢瑕疵</text>
+          <text x="115" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-blue)">閘門：Recall ≥ 99.0%</text>
+
+          <!-- Arrow 1-2 -->
+          <polygon points="205,259 218,252 218,266" fill="var(--svg-stroke-strong)" transform="rotate(180 211.5 259)"/>
+          <line x1="202" y1="259" x2="215" y2="259" stroke="var(--svg-stroke-strong)" stroke-width="2"/>
+
+          <!-- Phase 2 -->
+          <rect x="224" y="210" width="174" height="98" rx="10" fill="var(--svg-purple-bg)" stroke="var(--svg-purple)" stroke-width="1.8"/>
+          <text x="311" y="233" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-purple)">Phase 2｜影子模式</text>
+          <text x="311" y="253" text-anchor="middle" font-size="11" fill="var(--svg-text)">第 5～6 週（Shadow Mode）</text>
+          <text x="311" y="273" text-anchor="middle" font-size="11" fill="var(--svg-text)">與舊 AOI 併跑但不觸發剔除</text>
+          <text x="311" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-purple)">閘門：延遲 &lt; 100ms</text>
+
+          <!-- Arrow 2-3 -->
+          <polygon points="401,259 414,252 414,266" fill="var(--svg-stroke-strong)" transform="rotate(180 407.5 259)"/>
+          <line x1="398" y1="259" x2="411" y2="259" stroke="var(--svg-stroke-strong)" stroke-width="2"/>
+
+          <!-- Phase 3 -->
+          <rect x="420" y="210" width="174" height="98" rx="10" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.8"/>
+          <text x="507" y="233" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-amber)">Phase 3｜人機協作上線</text>
+          <text x="507" y="253" text-anchor="middle" font-size="11" fill="var(--svg-text)">第 7～10 週（HITL）</text>
+          <text x="507" y="273" text-anchor="middle" font-size="11" fill="var(--svg-text)">開啟雙閾值灰區＋Grad-CAM</text>
+          <text x="507" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-amber)">閘門：過殺 FP &lt; 3%</text>
+
+          <!-- Arrow 3-4 -->
+          <polygon points="597,259 610,252 610,266" fill="var(--svg-stroke-strong)" transform="rotate(180 603.5 259)"/>
+          <line x1="594" y1="259" x2="607" y2="259" stroke="var(--svg-stroke-strong)" stroke-width="2"/>
+
+          <!-- Phase 4 -->
+          <rect x="616" y="210" width="176" height="98" rx="10" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="1.8"/>
+          <text x="704" y="233" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-green)">Phase 4｜MLOps 飛輪</text>
+          <text x="704" y="253" text-anchor="middle" font-size="11" fill="var(--svg-text)">第 11 週起長期運維</text>
+          <text x="704" y="273" text-anchor="middle" font-size="11" fill="var(--svg-text)">KL 漂移監控＋RAG 8D 日報</text>
+          <text x="704" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-green)">閘門：FN 穩控 &lt; 0.1%</text>
+        </svg>
+        <figcaption class="svg-caption">圖 1：務實的雙軌分工避免用深度學習硬解簡單幾何問題，四階段閘門則確保每次放大範圍都有客觀量化指標把關。</figcaption>
+      </figure>
+
       <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
+        <h4>🛠️ 具體技術與專案範疇定義</h4>
         <ul>
-          <li><strong>務實的雙軌分工</strong>：不是所有檢測都必須換成 AI。幾何尺寸、孔徑圓度等有明確數學公式的項目繼續用傳統規則演算法，把 AI 算力集中在「背景紋理干擾強、形態多變」的瑕疵類型。</li>
-          <li><strong>階段性 PoC 驗收閘門</strong>：先挑「報廢成本最高的前 3 種瑕疵」做小規模離線驗證（Phase 1），確認 recall 達標後再進產線影子模式（Shadow Mode）併行跑 2 週。</li>
+          <li><strong>為什麼界定為「弱 AI（ANI）」？</strong>本系統專注於光學影像瑕疵辨識與良率報表輔助，不具備跨領域自我規劃能力，所有製程參數修改仍需工程師核准。</li>
+          <li><strong>先做「成本加權」的瑕疵優先序（Pareto 80/20 法則）</strong>：從過去 6 個月客訴與報廢統計中，優先挑出造成 80% 損失的前 3 類瑕疵（例如 BGA 空焊、IC 橋接、金屬正面長刮傷），而非一開始就強求辨識 30 種罕見外觀瑕疵。</li>
+          <li><strong>定義明確的「不做的事（Out-of-Scope）」</strong>：本階段不直接修改回焊爐溫曲線、不自動停掉整條 SMT 主線（僅觸發單板剔除與警報），也不取代最終出貨抽檢（OQC）簽核。</li>
         </ul>
       </div>
+
+      <div class="calc-box">
+        <h4>🧮 算例 1：產線 ROI 導入投資報酬率快速試算（單條 SMT／CNC 線）</h4>
+        <p>假設該產線日產 <strong>8,000 片</strong>，每月運作 25 天（月產 20 萬片），基準條件如下：</p>
+        <ul>
+          <li><strong>專案一次性投入（CAPEX）</strong>：工業相機與同軸/環形光源 18 萬＋邊緣工控機（含工業 GPU）14 萬＋標註與建模導入服務 42 萬＋PLC/MES 介面整合 12 萬＝<strong>NT$ 86 萬元</strong>。</li>
+          <li><strong>月度可節省成本（OPEX 節省）</strong>：
+            <br/>① 人工複檢工時由 16h/日降至 3.2h/日（節省 12.8h/日 × 25 天 × 300 元/時）＝ <strong>NT$ 96,000 / 月</strong>
+            <br/>② 減少假報廢／重工損耗（過殺由 18% 降至 2.3%，每月減少約 120 片誤報廢或重複過爐，以每片邊際成本 250 元計）＝ <strong>NT$ 30,000 / 月</strong>
+            <br/>③ 降低客訴與退貨風險（預估平均月減 15,000 元賠償準備）＝ <strong>NT$ 15,000 / 月</strong>
+            <br/>→ 扣除每月邊緣設備電費與維運攤提 NT$ 25,000，淨月效益 ＝ <strong>NT$ 116,000 / 月</strong>。
+          </li>
+          <li><strong>靜態投資回收期（Payback Period）</strong>：<span class="formula-pill">860,000 ÷ 116,000 ≈ 7.41 個月</span>；首年淨 ROI ＝ <span class="formula-pill">(116,000 × 12 - 860,000) ÷ 860,000 ≈ +61.9%</span>。</li>
+        </ul>
+      </div>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          就像請一位「眼科專科醫師（ANI）」來專看視網膜照片：你不會期待他同時幫你修車或算財務報表，但在這個單一任務上，他的速度與穩定度遠勝疲勞的值班人員。
+          就像請一位「眼科專科醫師（ANI）」專看視網膜照片：你不會期待他同時幫你修車或算財報，但在這個單一高重複任務上，他的速度、眼力與穩定度遠勝連續值夜班的疲勞人力。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          一開始就喊「零瑕疵、100% 無人全自動、一次解決 30 種瑕疵」，導致專案無限期延宕。未設定漏檢率（FN）與推論延遲（ms）硬性門檻，最後模型準確率雖高卻拖垮產線節拍。
+          一開始就喊「零瑕疵、100% 無人全自動、一次解決 30 種瑕疵」，導致標註成本爆量、專案無限期延宕。未設定漏檢率（FN）與推論延遲（ms）硬性門檻，最後模型準確率看似很高，卻拖垮產線節拍被現場主管退貨。
         </div>
       </div>
     </article>
@@ -998,42 +1428,208 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-row">
           <span class="stage-num">STAGE 02</span>
-          <h3>盤點智慧工廠 AI 應用版圖與混合邊緣選型</h3>
+          <h3>盤點智慧工廠 AI 應用版圖、光學取像與混合邊緣選型</h3>
         </div>
         <a class="chapter-badge" href="ai_course.html?chapter=unit2">📌 使用章節：單元二 — 2-1. 電腦視覺應用 / 4. 跨產業實戰案例集</a>
       </div>
       <p class="stage-intro">
-        單元二總覽了產業常見 AI 應用功能。在 AOI 產線中，單一影像畫面其實同時結合了<strong>物件偵測</strong>（框出瑕疵座標）、<strong>影像分類</strong>（判斷是空焊/橋接/刮傷/正常反光）以及<strong>光學字元辨識（OCR）</strong>（讀取 PCB 板邊 QR/批號），並將結果串接進 MES（製造執行系統）與知識挖掘分析。
+        單元二總覽了產業常見的 AI 應用版圖。在 AOI 智慧檢測站中，單一工作畫面其實同時融合了三種電腦視覺任務：<strong>物件偵測</strong>（精準框出瑕疵座標）、<strong>影像分類</strong>（判斷是空焊／橋接／刮傷／正常反光）以及<strong>光學字元辨識（OCR）</strong>（讀取 PCB 板邊 DataMatrix／批號條碼），再透過 <strong>Edge（邊緣端）＋ On-Prem（地端內網）</strong>混合架構無縫寫入 MES 製造執行系統。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>工業相機高解析度彩色/灰度影像（配合同軸光、環形光或低角度條光抑制金屬鏡面反光）及板邊條碼。</p>
+          <p>全域快門工業相機高解析度影像（配合同軸光、多角度環形光或低角度條光抑制金屬鏡面反光）、光電感測器觸發脈波與板邊條碼。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p><strong>邊緣端（Edge）</strong>負責即時取像、瑕疵推論與剔除機構觸發；<strong>地端伺服器</strong>負責收集複檢影像、看板監控與批次日報彙整。</p>
+          <p><strong>邊緣端（Edge IPC）</strong>負責毫秒級取像、ROI 裁切、YOLO 瑕疵推論與 PLC 氣缸剔除觸發；<strong>地端伺服器</strong>負責複檢影像歸檔、看板與批次日報。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>結構化檢測事件 JSON（含機台 ID、批號、瑕疵類別、座標框、信心分數、時間戳記）即時寫入 MES 資料庫。</p>
+          <p>標準化 JSON 檢測事件（含機台 ID、批號、瑕疵類別、座標框、信心分數、Model 版本、時間戳記）即時寫入 MES 與品保資料庫。</p>
         </div>
       </div>
-      <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>為什麼不把影像全傳雲端推論？</strong>產線網路偶發延遲與抖動會讓推論超過 100~200ms 節拍限制，且客戶 PCB 佈線圖屬高度機密。改採<strong>邊緣地端推論</strong>兼具低延遲、離線可運作與資安合規。</li>
-          <li><strong>取像光學先決條件（Garbage In, Garbage Out）</strong>：在金屬拉絲表面若未先調整光源角度，任何最強 AI 都難以區分「反光亮條」與「細微刮傷」。先做好打光與治具定位，能直接省下 50% 的演算法苦工。</li>
-        </ul>
+
+      <!-- SVG 2: Field Hardware & Optical Setup -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="智慧工廠 AOI 光學取像與邊緣硬體系統配置示意圖">
+          <rect x="0" y="0" width="820" height="390" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 2：AOI 產線光學取像工站、Edge 推論與地端內網硬體配置圖</text>
+
+          <!-- Zone 1: Production Line -->
+          <rect x="22" y="48" width="380" height="270" rx="12" fill="var(--svg-panel)" stroke="var(--svg-teal)" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="38" y="70" font-size="12.5" font-weight="800" fill="var(--svg-teal)">① 產線現場（OT 端・封閉工業區網）</text>
+
+          <!-- Camera Housing -->
+          <rect x="148" y="88" width="118" height="44" rx="7" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="2"/>
+          <text x="207" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-blue)">工業相機 (5MP/12MP)</text>
+          <text x="207" y="123" text-anchor="middle" font-size="10" fill="var(--svg-text)">Global Shutter + 遠心鏡頭</text>
+
+          <!-- Coaxial & Ring Lights -->
+          <rect x="108" y="142" width="198" height="24" rx="6" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.6"/>
+          <text x="207" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-amber)">同軸光 ＋ 三色環形 LED（抑制反光）</text>
+
+          <!-- Light beams -->
+          <polygon points="150,166 264,166 292,230 122,230" fill="var(--svg-amber-bg)" opacity="0.5"/>
+          <line x1="207" y1="132" x2="207" y2="230" stroke="var(--svg-blue)" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+          <!-- Conveyor belt -->
+          <rect x="44" y="246" width="332" height="24" rx="12" fill="var(--svg-panel-alt)" stroke="var(--svg-stroke-strong)" stroke-width="2"/>
+          <circle cx="62" cy="258" r="7" fill="var(--svg-stroke-strong)"/>
+          <circle cx="358" cy="258" r="7" fill="var(--svg-stroke-strong)"/>
+          <text x="207" y="287" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-muted)">輸送帶方向 ━━━▶（速度 150 mm/s）</text>
+
+          <!-- PCB Board -->
+          <rect x="150" y="228" width="114" height="18" rx="3" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="207" y="241" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-green)">PCB / 金屬件</text>
+
+          <!-- Photoelectric sensor -->
+          <rect x="52" y="206" width="58" height="28" rx="5" fill="var(--svg-purple-bg)" stroke="var(--svg-purple)" stroke-width="1.6"/>
+          <text x="81" y="218" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-purple)">光電觸發</text>
+          <text x="81" y="230" text-anchor="middle" font-size="9" fill="var(--svg-text)">DI 感測</text>
+          <line x1="110" y1="220" x2="148" y2="233" stroke="var(--svg-purple)" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+          <!-- Reject Cylinder -->
+          <rect x="298" y="190" width="84" height="38" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="1.8"/>
+          <text x="340" y="207" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-red)">PLC 氣缸</text>
+          <text x="340" y="221" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">NG 剔除推桿</text>
+          <line x1="340" y1="228" x2="340" y2="246" stroke="var(--svg-red)" stroke-width="2.5"/>
+
+          <!-- Edge IPC -->
+          <rect x="434" y="48" width="176" height="170" rx="12" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="2"/>
+          <rect x="434" y="48" width="176" height="29" rx="12" fill="var(--svg-amber-bg)"/>
+          <rect x="434" y="66" width="176" height="11" fill="var(--svg-amber-bg)"/>
+          <text x="522" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-amber)">② Edge 邊緣工控機</text>
+          <text x="448" y="96" font-size="11" font-weight="700" fill="var(--svg-text)">• 10GbE / GigE 取像卡</text>
+          <text x="448" y="117" font-size="11" font-weight="700" fill="var(--svg-text)">• OCR 條碼＋ROI 裁切</text>
+          <text x="448" y="138" font-size="11" font-weight="700" fill="var(--svg-text)">• YOLO + INT8 推論</text>
+          <text x="448" y="159" font-size="11" font-weight="700" fill="var(--svg-text)">• Grad-CAM 異常快照</text>
+          <rect x="448" y="173" width="148" height="32" rx="6" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="522" y="193" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-green)">延遲目標：48ms &lt; 100ms</text>
+
+          <!-- PLC Controller box -->
+          <rect x="434" y="234" width="176" height="84" rx="10" fill="var(--svg-panel)" stroke="var(--svg-red)" stroke-width="1.8"/>
+          <text x="522" y="256" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-red)">即時 PLC 控制器</text>
+          <text x="522" y="276" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Modbus TCP / EtherNet/IP</text>
+          <text x="522" y="295" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">逾時看門狗 (Watchdog &gt;80ms)</text>
+          <text x="522" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-red)">→ 自動切換人工複檢線</text>
+
+          <!-- Firewall Bar -->
+          <rect x="626" y="48" width="16" height="270" rx="6" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="1.5"/>
+          <text x="634" y="185" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-red)" transform="rotate(-90 634 185)">資安隔離牆 (DMZ / 禁直連外網)</text>
+
+          <!-- On-Prem Server -->
+          <rect x="658" y="48" width="142" height="270" rx="12" fill="var(--svg-panel)" stroke="var(--svg-purple)" stroke-width="2"/>
+          <rect x="658" y="48" width="142" height="29" rx="12" fill="var(--svg-purple-bg)"/>
+          <rect x="658" y="66" width="142" height="11" fill="var(--svg-purple-bg)"/>
+          <text x="729" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-purple)">③ 地端伺服器</text>
+          <rect x="670" y="90" width="118" height="44" rx="7" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="729" y="109" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-blue)">MES 資料庫</text>
+          <text x="729" y="125" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">批號／良率追溯</text>
+
+          <rect x="670" y="146" width="118" height="44" rx="7" fill="var(--svg-pink-bg)" stroke="var(--svg-pink)" stroke-width="1.2"/>
+          <text x="729" y="165" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-pink)">MLOps / 標註池</text>
+          <text x="729" y="181" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">KL 漂移＋再訓練</text>
+
+          <rect x="670" y="202" width="118" height="44" rx="7" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="729" y="221" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-green)">RAG 知識庫</text>
+          <text x="729" y="237" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">8D 報告＋SOP</text>
+
+          <rect x="670" y="258" width="118" height="44" rx="7" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="729" y="277" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-amber)">品保複檢看板</text>
+          <text x="729" y="293" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">HITL 灰區簽核</text>
+
+          <!-- Connections -->
+          <line x1="266" y1="110" x2="434" y2="110" stroke="var(--svg-blue)" stroke-width="2.2"/>
+          <text x="350" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-blue)">GigE Vision</text>
+          <line x1="522" y1="218" x2="522" y2="234" stroke="var(--svg-red)" stroke-width="2.2"/>
+          <path d="M 434 276 L 340 276 L 340 228" fill="none" stroke="var(--svg-red)" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <line x1="610" y1="130" x2="658" y2="130" stroke="var(--svg-purple)" stroke-width="2.2"/>
+          <text x="398" y="346" text-anchor="start" font-size="11" font-weight="700" fill="var(--svg-muted)">說明：即時推論與氣缸剔除完全在「產線現場 + Edge 工控機」封閉完成，即使外網或 MES 伺服器短暫斷線，產線仍可安全運作（本機暫存）。</text>
+          <text x="410" y="368" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">關鍵原則：Garbage In, Garbage Out — 先用對的光源與遠心鏡頭穩定影像，比盲目加大模型更省錢有效。</text>
+        </svg>
+        <figcaption class="svg-caption">圖 2：結合 OT 現場光學取像、Edge 即時推論、PLC 看門狗防呆與 IT 端 MES／RAG／MLOps 的混合邊緣部署架構。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>感測器／硬體元件</th>
+              <th>建議規格範例</th>
+              <th>主要任務與光學物理作用</th>
+              <th>常見誤配風險</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>工業相機</strong></td>
+              <td>5MP～12MP Global Shutter（全域快門）、GigE Vision</td>
+              <td>消除輸送帶移動產生的果凍效應（Rolling Shutter 扭曲）</td>
+              <td>誤用一般捲簾快門監視器，高速板面影像斜拉模糊</td>
+            </tr>
+            <tr>
+              <td><strong>鏡頭選型</strong></td>
+              <td>雙側遠心鏡頭（Telecentric Lens）或低畸變定焦鏡</td>
+              <td>降低元件高度差造成的視差與透視縮放誤差</td>
+              <td>高電容遮擋旁邊小電阻焊點，導致誤判缺件</td>
+            </tr>
+            <tr>
+              <td><strong>照明光源</strong></td>
+              <td>同軸光（平面反光）、三色環形光（焊點坡度）、低角度條光（刮傷）</td>
+              <td>拉高「瑕疵 vs 正常背景」的對比度，抑制鏡面炫光</td>
+              <td>僅用單一白光頂燈，金屬拉絲與刮傷混成一片白芒</td>
+            </tr>
+            <tr>
+              <td><strong>觸發感測器</strong></td>
+              <td>光電開關（Photoelectric）＋ 編碼器（Encoder）</td>
+              <td>精準定點同步拍照並計算 NG 板到達剔除氣缸的延遲脈波</td>
+              <td>用軟體定時輪詢拍照，板子跑偏造成 ROI 裁切失敗</td>
+            </tr>
+            <tr>
+              <td><strong>邊緣工控機</strong></td>
+              <td>無風扇防塵機殼、支援 TensorRT INT8 推論之工業 GPU / NPU</td>
+              <td>在 48ms 內完成前處理、YOLO 推論與通訊，耐受 0～50°C</td>
+              <td>將高解析原始影像全傳公有雲推論，網路抖動超過 200ms</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <div class="code-label">📄 實際資料格式範例：AOI 邊緣端寫入 MES 的檢測事件 JSON（含批次追溯與模型版本）</div>
+      <pre class="mini-code">{
+  "event_id": "AOI-L3-20261220-084215-0094",
+  "timestamp": "2026-12-20T08:42:15.318+08:00",
+  "line_id": "SMT-LINE-03",
+  "station_id": "POST-REFLOW-AOI-01",
+  "pcb_serial_ocr": "PCB-2612-A88412",
+  "lot_no": "LOT-202612-CU04",
+  "model_meta": { "name": "yolo11s-pcb-int8", "version": "v2.4.1", "engine": "TensorRT-10" },
+  "timing_ms": { "capture": 12.4, "preprocess": 6.1, "infer": 24.8, "postprocess": 4.9, "total": 48.2 },
+  "brightness_mean": 128.6,
+  "decision": "REVIEW",
+  "defects": [
+    {
+      "class": "solder_bridge",
+      "component_ref": "U12_PIN_7_8",
+      "bbox_xywh": [412, 268, 34, 22],
+      "confidence": 0.64,
+      "iou_nms": 0.45,
+      "gradcam_uri": "minio://aoi-snapshots/20261220/084215_0094_cam.png"
+    }
+  ],
+  "plc_action": "DIVERT_TO_MANUAL_STATION"
+}</pre>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          邊緣推論就像汽車的「氣囊感測器」：撞擊瞬間必須在車內毫秒級決定要不要彈開，絕不可能先把行車影片上傳雲端等伺服器回覆才反應。
+          邊緣推論就像汽車的「安全氣囊感測器」：撞擊瞬間必須在車內毫秒級決定要不要彈開，絕不可能先把行車影片上傳雲端等伺服器回覆才反應；而地端 MES 則像車載黑盒子，負責事後檢討與長期統計。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          只專注買更貴的 GPU 或換更大模型，卻忽略光源衰減、鏡頭灰塵與相機對焦偏移；結果影像品質每天都在變，演算法越調越亂。
+          只專注買更貴的 GPU 或換更大的模型，卻忽略 LED 光源半年後亮度衰減、鏡頭沾附助焊劑油霧、以及治具磨損造成的對焦偏移；結果影像品質每週都在變，演算法越調越亂。
         </div>
       </div>
     </article>
@@ -1048,38 +1644,161 @@ flowchart LR
         <a class="chapter-badge" href="ai_course.html?chapter=unit3">📌 使用章節：單元三 — 2. 負責任 AI 六大核心原則 / 3. 核心技術工具</a>
       </div>
       <p class="stage-intro">
-        製造業一旦把 AI 當作「黑盒子裁判」，品保工程師既不敢信任它，客戶稽核也不會放行。因此本階段導入單元三的<strong>負責任 AI 六大原則</strong>（可靠性與安全、隱私與資安、透明與可解釋、公平性、包容性、當責性），確保每一筆 AI 判定都「看得懂理由、查得到紀錄、出事有退路」。
+        製造業一旦把 AI 當成「黑盒子裁判」，品保工程師不敢信任它，車用與醫療客戶稽核也不會放行。因此本階段將單元三的<strong>負責任 AI 六大核心原則</strong>（可靠性與安全、隱私與資安、透明與可解釋、公平性、包容性、當責性）轉化為具體可落地的工程機制，讓每一筆 AI 判定都<strong>「看得懂理由、查得到版本、出事有退路」</strong>。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>模型輸出的瑕疵機率分數、邊界框、特徵層梯度（用於計算視覺解釋圖），以及不同班別／機台／供應商批號資訊。</p>
+          <p>模型輸出之瑕疵機率分數、邊界框座標、最後一層卷積特徵梯度（供計算熱力圖），以及機台／班別／銅箔供應商批號等稽核中繼資料。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>套用<strong>雙閾值灰區分流</strong>（Pass / 人工複檢 / NG）、產生 <strong>Grad-CAM 熱力圖</strong>標示模型關注區域，並記錄操作員覆核紀錄。</p>
+          <p>套用<strong>雙閾值灰區分流</strong>（Pass／人工複檢／NG）、近即時生成 <strong>Grad-CAM 熱力圖</strong>標示模型關注區域，並記錄操作員覆核原因代碼。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>可追溯稽核日誌（Model Version、熱力圖快照、複檢人員與原因代碼）與跨機台／批次公平性監控看板。</p>
+          <p>不可竄改之稽核日誌（Model Version、熱力圖快照、複檢人員與時間戳）以及跨機台／批次／供應商的公平性監控儀表板。</p>
         </div>
       </div>
-      <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>可解釋性（Grad-CAM 視覺化）</strong>：在品檢螢幕上疊加半透明熱力圖，讓技術員一眼確認 AI 真的是在看「空焊裂縫」而不是誤看旁邊的「絲印文字」或「治具邊框」。</li>
-          <li><strong>可靠性回退機制（Fail-Safe）</strong>：當推論超時、信心分數落入灰區、或影像亮度異常偏暗時，系統<strong>寧可保守送入人工複檢，絕不靜默放行</strong>。</li>
-          <li><strong>隱私與資安（地端隔離）</strong>：產線攝影機與客戶設計圖影像只在工廠內網封閉流通，防止機敏製造參數外洩。</li>
-        </ul>
+
+      <!-- SVG 3: Grad-CAM & HITL Architecture -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grad-CAM 可解釋性與人機協作雙閾值分流架構圖">
+          <rect x="0" y="0" width="820" height="350" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 3：Grad-CAM 視覺解釋熱力圖與 HITL 人機協作安全防呆架構</text>
+
+          <!-- Left: PCB with Grad-CAM heatmap -->
+          <rect x="24" y="54" width="228" height="222" rx="12" fill="var(--svg-panel)" stroke="var(--svg-purple)" stroke-width="2"/>
+          <text x="138" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-purple)">① Grad-CAM 疊圖示意</text>
+          <!-- PCB substrate -->
+          <rect x="44" y="92" width="188" height="132" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+          <!-- IC Chip -->
+          <rect x="98" y="128" width="80" height="58" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="138" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">IC U12</text>
+          <!-- Pins left/right -->
+          <line x1="84" y1="138" x2="98" y2="138" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="84" y1="150" x2="98" y2="150" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="84" y1="162" x2="98" y2="162" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="84" y1="174" x2="98" y2="174" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="178" y1="138" x2="192" y2="138" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="178" y1="150" x2="192" y2="150" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="178" y1="162" x2="192" y2="162" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="178" y1="174" x2="192" y2="174" stroke="#cbd5e1" stroke-width="3"/>
+          <!-- Solder bridge blob -->
+          <rect x="180" y="148" width="12" height="16" rx="3" fill="#e2e8f0"/>
+          <!-- Grad-CAM concentric circles -->
+          <defs>
+            <radialGradient id="gradcamSpot" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.92"/>
+              <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.68"/>
+              <stop offset="78%" stop-color="#eab308" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="186" cy="156" r="32" fill="url(#gradcamSpot)"/>
+          <rect x="169" y="140" width="32" height="32" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="138" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-red)">偵測：橋接 (conf = 0.64)</text>
+          <text x="138" y="262" text-anchor="middle" font-size="10" fill="var(--svg-muted)">確認 AI 看的是焊腳而非文字絲印</text>
+
+          <!-- Middle: Dual-Threshold Router -->
+          <rect x="282" y="54" width="234" height="222" rx="12" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="2"/>
+          <text x="399" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-amber)">② 雙閾值灰區分流器</text>
+
+          <!-- Confidence Gauge Bar -->
+          <rect x="302" y="98" width="66" height="32" rx="5" fill="#16a34a"/>
+          <text x="335" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Pass</text>
+          <rect x="370" y="98" width="76" height="32" rx="5" fill="#d97706"/>
+          <text x="408" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">灰區 Review</text>
+          <rect x="448" y="98" width="48" height="32" rx="5" fill="#dc2626"/>
+          <text x="472" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">NG</text>
+          <text x="369" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">T_LOW=0.35</text>
+          <text x="448" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">T_HIGH=0.80</text>
+
+          <!-- Fail-safe box -->
+          <rect x="300" y="166" width="198" height="90" rx="8" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="1.5"/>
+          <text x="399" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-red)">Fail-Safe 保守回退條件</text>
+          <text x="312" y="206" font-size="10.5" fill="var(--svg-text)">• 推論逾時 &gt; 80 ms</text>
+          <text x="312" y="224" font-size="10.5" fill="var(--svg-text)">• 亮度異常（光源衰減／遮蔽）</text>
+          <text x="312" y="242" font-size="10.5" fill="var(--svg-text)">• OCR 條碼讀取失敗</text>
+
+          <!-- Right: HITL Review & Audit Log -->
+          <rect x="546" y="54" width="250" height="106" rx="12" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="2"/>
+          <text x="671" y="77" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-blue)">③ 品保人員複檢站 (HITL)</text>
+          <text x="562" y="100" font-size="11" fill="var(--svg-text)">• 並排顯示原圖＋熱力圖＋建議類別</text>
+          <text x="562" y="120" font-size="11" fill="var(--svg-text)">• 一鍵確認：[放行] / [真瑕疵] / [重拍]</text>
+          <text x="562" y="140" font-size="11" font-weight="700" fill="var(--svg-blue)">→ 難例自動回流標註池（Active Learning）</text>
+
+          <rect x="546" y="172" width="250" height="104" rx="12" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="671" y="195" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-green)">④ 稽核追溯與公平性看板</text>
+          <text x="562" y="218" font-size="11" fill="var(--svg-text)">• 鎖定 Model Hash＋版本＋簽核工號</text>
+          <text x="562" y="238" font-size="11" fill="var(--svg-text)">• 監控不同供應商板材誤殺率差異</text>
+          <text x="562" y="258" font-size="11" font-weight="700" fill="var(--svg-green)">→ 滿足 ISO / 客戶退貨 100% 追查</text>
+
+          <!-- Arrows -->
+          <line x1="252" y1="165" x2="282" y2="165" stroke="var(--svg-purple)" stroke-width="2.2"/>
+          <line x1="516" y1="112" x2="546" y2="112" stroke="var(--svg-blue)" stroke-width="2.2"/>
+          <line x1="516" y1="224" x2="546" y2="224" stroke="var(--svg-green)" stroke-width="2.2"/>
+
+          <!-- Bottom Principle Strip -->
+          <rect x="24" y="294" width="772" height="38" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+          <text x="410" y="317" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">負責任 AI 六大原則落地：可靠安全（Fail-Safe）｜隱私資安（內網隔離）｜透明解釋（Grad-CAM）｜公平性（跨批監控）｜包容性（人性化UI）｜當責性（簽核追溯）</text>
+        </svg>
+        <figcaption class="svg-caption">圖 3：Grad-CAM 讓品檢員看得懂 AI 的判斷依據，雙閾值灰區與 Fail-Safe 回退機制則徹底杜絕靜默漏檢。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>負責任 AI 原則</th>
+              <th>在 AOI 工廠情境下的具體風險</th>
+              <th>本案例採用的工程控制與稽核指標</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 可靠性與安全</strong></td>
+              <td>推論超時或燈光異常導致靜默放行瑕疵板</td>
+              <td>Watchdog 逾時 80ms 自動送人工複檢；影像亮度不在 [85, 175] 區間觸發警示</td>
+            </tr>
+            <tr>
+              <td><strong>2. 隱私與資安</strong></td>
+              <td>客戶機密 PCB 佈線圖外洩至公有雲</td>
+              <td>產線相機與模型全地端封閉區網運行，影像上傳前加密並設定 90 天輪替銷毀</td>
+            </tr>
+            <tr>
+              <td><strong>3. 透明與可解釋</strong></td>
+              <td>黑盒子報警，品保員不敢採信或無法抓錯</td>
+              <td>疊加 Grad-CAM 熱力圖（&lt; 20ms 近即時），標明信心分數與模型關注區域</td>
+            </tr>
+            <tr>
+              <td><strong>4. 公平性</strong></td>
+              <td>模型偏好特定供應商亮面銅箔，對霧面批號過度誤殺</td>
+              <td>看板依「機台／班別／銅箔供應商」分層追蹤 FP/FN 差異，差距 &gt; 2% 告警</td>
+            </tr>
+            <tr>
+              <td><strong>5. 包容性</strong></td>
+              <td>色弱作業員難以辨識紅綠燈號或熱力圖</td>
+              <td>UI 採用色盲友善配色＋文字狀態標籤（PASS / REVIEW / NG）＋圖示形狀區分</td>
+            </tr>
+            <tr>
+              <td><strong>6. 當責性</strong></td>
+              <td>客戶退貨時說不清上個月是哪版模型放行的</td>
+              <td>每筆判定綁定 <code>model_version</code>、SHA256 權重雜湊與複檢人員工號，保留 3 年</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          就像 X 光片上醫師會用紅圈把可疑陰影圈出來給病人看（Grad-CAM）；如果只丟出一句「有問題，機率 78%」，沒人敢直接安排手術或停產整條產線。
+          就像醫院 X 光片上，醫師會用紅圈把可疑陰影圈出來給病人看（Grad-CAM）；如果 AI 只丟出一句「有問題，機率 78%」，沒有任何人敢直接安排手術或讓整條億元產線停工。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          把模型更新當成無痕覆蓋：舊版跟新版的判定差異沒留稽核紀錄，一旦客戶退貨追查上個月的批次，完全說不清當時是哪版模型放行的。
+          直接把新版模型檔案覆蓋掉舊版 <code>best.pt</code>，沒有做模型註冊表（Model Registry）版本控管與灰度發布（Canary Release），一旦客訴追查歷史批次完全死無對證，也無法在異常時一鍵回滾。
         </div>
       </div>
     </article>
@@ -1089,43 +1808,139 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-row">
           <span class="stage-num">STAGE 04</span>
-          <h3>類別不平衡處理、遷移學習與資料漂移監控</h3>
+          <h3>類別不平衡處理、遷移學習、評估指標與資料漂移監控</h3>
         </div>
         <a class="chapter-badge" href="ai_course.html?chapter=unit4">📌 使用章節：單元四 — 第一篇：3. 機器學習運作模式 / 4. 深度學習運作架構</a>
       </div>
       <p class="stage-intro">
-        真實產線最棘手的資料問題永遠是<strong>「良品 99% vs 瑕疵品 1%」</strong>與<strong>「新產品初期標註樣本極少」</strong>。若直接用準確率（Accuracy）當指標，一個永遠猜「良品」的笨模型也能拿 99 分！因此我們在單元四落實「資料前處理 + 遷移學習 + 混淆矩陣評估 + 線上漂移監控」。
+        真實產線最棘手的資料挑戰永遠是<strong>「良品 99% vs 瑕疵品 1%」的極端類別不平衡</strong>，以及<strong>「新機種導入初期每類僅有 50 張標註影像」</strong>。若盲目追逐整體準確率（Accuracy），一個永遠閉眼猜「良品」的笨模型也能考 99 分！因此單元四落實「SMOTE／物理合理增強＋預訓練遷移學習微調＋F1/Recall 混淆矩陣評估＋KL 散度漂移監控」。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>少量人工標註瑕疵影像（例如每類僅 50~800 張）、大量良品影像（15,000 張+），以及線上持續累積的推論特徵分佈。</p>
+          <p>少量人工標註瑕疵影像（如 10 類各 50～800 張）、海量良品影像（15,000 張+），以及線上推論持續累積的特徵向量分佈。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>採 <strong>SMOTE／過採樣／幾何與光照資料增強</strong> 平衡樣本，以 <strong>Pretrained CNN 遷移學習 + 微調（Fine-tuning）</strong> 克服少樣本，避免從零訓練導致過擬合。</p>
+          <p><strong>資料層</strong>：SMOTE 過採樣／幾何與光照資料增強；<strong>模型層</strong>：Pretrained CNN/ResNet 遷移學習＋微調（Fine-tuning）＋K-fold 交叉驗證防止過擬合。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>經交叉驗證的權重檔、<strong>混淆矩陣（Precision / Recall / F1）</strong>評估報告，以及以 <strong>KL 散度</strong> 偵測的資料漂移（Data Drift）告警。</p>
+          <p>驗證達標的模型權重檔、<strong>混淆矩陣（Precision / Recall / F1）</strong>評估報告，以及基於 <strong>KL 散度</strong>的資料漂移（Data Drift）自動化預警。</p>
         </div>
       </div>
+
+      <!-- SVG 4: Class Imbalance + KL Drift -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="類別不平衡處理與 KL 散度資料漂移監控圖">
+          <rect x="0" y="0" width="820" height="355" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 4：99:1 類別不平衡平衡策略 × 線上 KL 散度資料漂移監控</text>
+
+          <!-- Left Panel: Imbalance Bar Chart -->
+          <rect x="24" y="48" width="380" height="284" rx="12" fill="var(--svg-panel)" stroke="var(--svg-pink)" stroke-width="2"/>
+          <text x="214" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-pink)">① 訓練樣本平衡前後對比</text>
+
+          <!-- Raw Data -->
+          <text x="44" y="102" font-size="11.5" font-weight="800" fill="var(--svg-text)">原始產線資料（15,800 張）</text>
+          <text x="44" y="124" font-size="11" fill="var(--svg-muted)">良品 (OK)</text>
+          <rect x="122" y="111" width="232" height="18" rx="4" fill="var(--svg-green)"/>
+          <text x="360" y="124" font-size="10.5" font-weight="700" fill="var(--svg-text)">95%</text>
+          <text x="44" y="150" font-size="11" fill="var(--svg-muted)">瑕疵 (NG)</text>
+          <rect x="122" y="137" width="12" height="18" rx="3" fill="var(--svg-red)"/>
+          <text x="140" y="150" font-size="10.5" font-weight="700" fill="var(--svg-red)">5%（極端不平衡）</text>
+
+          <!-- Balanced Strategy -->
+          <text x="44" y="190" font-size="11.5" font-weight="800" fill="var(--svg-text)">SMOTE / 過採樣＋物理合理增強後</text>
+          <text x="44" y="212" font-size="11" fill="var(--svg-muted)">良品 (OK)</text>
+          <rect x="122" y="199" width="160" height="18" rx="4" fill="var(--svg-green)"/>
+          <text x="288" y="212" font-size="10.5" font-weight="700" fill="var(--svg-text)">50%（分層抽樣）</text>
+          <text x="44" y="238" font-size="11" fill="var(--svg-muted)">瑕疵 (NG)</text>
+          <rect x="122" y="225" width="160" height="18" rx="4" fill="var(--svg-amber)"/>
+          <text x="288" y="238" font-size="10.5" font-weight="700" fill="var(--svg-amber)">50%（擴增後）</text>
+
+          <!-- Physics caution note -->
+          <rect x="42" y="262" width="344" height="54" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="54" y="282" font-size="10.5" font-weight="800" fill="var(--svg-amber)">⚠️ 資料增強「語意一致性」檢查：</text>
+          <text x="54" y="300" font-size="10" fill="var(--svg-text)">✓ 可做：微旋轉(±5°)、亮度擾動、高斯雜訊  ✗ 禁做：過度拉伸、破壞 OCR 翻轉</text>
+
+          <!-- Right Panel: KL Divergence Drift Chart -->
+          <rect x="422" y="48" width="374" height="284" rx="12" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="2"/>
+          <text x="609" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-blue)">② 資料漂移監控：P(x) 基準 vs Q(x) 線上</text>
+
+          <!-- Axes -->
+          <line x1="454" y1="226" x2="774" y2="226" stroke="var(--svg-stroke-strong)" stroke-width="1.6"/>
+          <line x1="454" y1="98" x2="454" y2="226" stroke="var(--svg-stroke-strong)" stroke-width="1.6"/>
+          <text x="614" y="244" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">影像特徵分佈（如平均亮度／紋理反射強度）</text>
+
+          <!-- Baseline Distribution P(x) -->
+          <path d="M 464 225 Q 520 220 545 148 Q 565 92 585 148 Q 610 220 664 225 Z" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="2.4" opacity="0.88"/>
+          <text x="556" y="110" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-blue)">基準 P(x)</text>
+
+          <!-- Drifted Distribution Q(x) -->
+          <path d="M 556 225 Q 612 220 638 156 Q 658 104 678 156 Q 704 220 758 225 Z" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="2.4" stroke-dasharray="6,3" opacity="0.82"/>
+          <text x="668" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-red)">漂移 Q(x)</text>
+
+          <!-- Shift arrow -->
+          <line x1="566" y1="168" x2="650" y2="168" stroke="var(--svg-amber)" stroke-width="2.2"/>
+          <polygon points="650,163 660,168 650,173" fill="var(--svg-amber)"/>
+          <text x="608" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-amber)">燈源老化/換料</text>
+
+          <!-- KL Threshold Box -->
+          <rect x="444" y="262" width="332" height="54" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="456" y="282" font-size="10.5" font-weight="800" fill="var(--svg-blue)">KL 散度監控閾值（D_KL(P ‖ Q)）：</text>
+          <text x="456" y="300" font-size="10" fill="var(--svg-text)">&lt; 0.1 正常穩定 ｜ 0.1～0.2 黃燈觀察 ｜ &gt; 0.2 紅燈觸發再訓練</text>
+        </svg>
+        <figcaption class="svg-caption">圖 4：訓練階段用過採樣與遷移學習解決少樣本不平衡；上線後靠 KL 散度在客訴爆發前偵測資料分佈偏移。</figcaption>
+      </figure>
+
       <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
+        <h4>🛠️ 關鍵模型治理與除錯要點（直擊中級必考題）</h4>
         <ul>
-          <li><strong>評估指標選對才不會被騙</strong>：在品檢任務中，<strong>漏檢（FN）的代價遠高於過殺（FP）</strong>，因此優先盯緊 <strong>召回率（Recall）</strong> 與 F1-score，而不是整體 Accuracy；同時留意混淆矩陣無法直接算出 ROC-AUC，需保留連續機率分數曲線來調整閾值。</li>
-          <li><strong>資料增強也要有物理常識</strong>：PCB 板做水平/垂直翻轉與細微亮度擾動很合理，但若把正常焊點拉長變形，反而會把「良品增強成假的橋接瑕疵」。</li>
-          <li><strong>MLOps 漂移監控</strong>：當更換供應商銅箔、CNC 刀具磨損或 LED 光源老化時，輸入影像分佈會偏移（Data Drift）。透過定期計算特徵分佈的 <strong>KL 散度</strong>，在客戶客訴前就提早觸發再訓練。</li>
+          <li><strong>少樣本遷移學習（Transfer Learning）</strong>：當 10 類瑕疵每類僅約 50 張時，從零訓練（Train from Scratch）必定嚴重過擬合；應載入大型資料集預訓練的 CNN/ResNet 骨幹網路（底層已學會邊緣與紋理特徵），凍結淺層並微調高層分類頭。</li>
+          <li><strong>深層網路為什麼要用 ResNet 殘差連接與 ReLU？</strong>線性激活函數無法擬合非線性瑕疵邊界，導致訓練準確率停滯，改用 <strong>ReLU</strong> 引入非線性；深層網路若出現梯度消失難以收斂，則需採用 <strong>ResNet 的 Skip Connection（殘差連接）</strong>。</li>
+          <li><strong>資料增強切忌破壞語意一致性</strong>：正如 OCR 任務若套用 <code>RandomHorizontalFlip</code> 會把字母左右翻轉成錯誤標籤，PCB 焊點也不應過度拉長變形（否則良品會被增強成假的「橋接短路」）。</li>
+          <li><strong>防止過擬合的完整工具箱</strong>：交叉驗證（Cross-Validation）、L2 權重衰減（Weight Decay）、Dropout、資料增強、早停法（Early Stopping）。</li>
         </ul>
       </div>
+
+      <div class="code-label">📄 實際資料格式範例：每週 MLOps 資料漂移監控紀錄（CSV）</div>
+      <pre class="mini-code">week,lot_supplier,brightness_mean,kl_divergence,fp_rate_pct,fn_rate_pct,action_status
+2026-W47,SUPPLIER_A,129.4,0.041,2.1,0.06,NORMAL
+2026-W48,SUPPLIER_A,127.8,0.058,2.3,0.06,NORMAL
+2026-W49,SUPPLIER_B_NEW,146.2,0.147,4.8,0.09,YELLOW_WATCH_LIGHTING
+2026-W50,SUPPLIER_B_NEW,152.9,0.238,7.9,0.14,RED_TRIGGER_RETRAIN</pre>
+
+      <div class="code-label">💻 Python / PyTorch 實戰片段：AOI 物理合理資料增強與遷移學習微調設定</div>
+      <pre class="mini-code">import torch.nn as nn
+from torchvision import transforms, models
+
+# 1. 符合 PCB 物理常識的資料增強（禁止破壞文字與幾何語意）
+train_tf = transforms.Compose([
+    transforms.Resize((640, 640)),
+    transforms.RandomRotation(degrees=5),                 # 容許治具微小角度偏差
+    transforms.ColorJitter(brightness=0.15, contrast=0.15), # 模擬 LED 光源微幅波動
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225]),
+])
+
+# 2. 載入預訓練 ResNet 並凍結淺層特徵（克服每類僅 50 張少樣本）
+backbone = models.resnet50(weights="IMAGENET1K_V2")
+for param in list(backbone.parameters())[:-20]:
+    param.requires_grad = False
+backbone.fc = nn.Sequential(nn.Dropout(0.3), nn.Linear(2048, 5)) # 5類瑕疵+良品
+
+# 3. 搭配類別權重交叉熵損失（抑制 99:1 漏檢代價）
+criterion = nn.CrossEntropyLoss(weight=torch.tensor([1.0, 12.0, 15.0, 10.0, 8.0]))</pre>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          訓練一位新進品檢員，如果 100 片裡有 99 片完美品，他閉著眼睛全部蓋「合格」也有 99 分！正確教法是把那 1 片罕見瑕疵多複習（過採樣），並借用他過去辨識物品的經驗（遷移學習）。
+          訓練新進品檢員時，如果 100 片裡有 99 片完美品，他閉著眼全部蓋「合格」也有 99 分！正確教法是把那 1 片罕見瑕疵拿出來多複習（SMOTE 過採樣），並借用他過去辨識物品形狀的經驗（遷移學習）。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          只看整體 Accuracy 報喜不報憂；或是訓練集 F1=0.98、驗證集 F1=0.71（嚴重過擬合），卻直接部署上線，結果換個班別或燈光就全線失準。
+          只看整體 Accuracy 報喜不報憂；或是訓練集 F1 = 0.98、驗證集 F1 = 0.71（高變異／嚴重過擬合）卻急著部署上線，結果換班或更換銅箔供應商後全線失準。另請記住：<strong>混淆矩陣無法直接算出 ROC-AUC</strong>！
         </div>
       </div>
     </article>
@@ -1140,49 +1955,250 @@ flowchart LR
         <a class="chapter-badge" href="ai_course.html?chapter=unit5">📌 使用章節：單元五 — 2. 影像處理與深度學習視覺架構 / 5. 物件偵測功能</a>
       </div>
       <p class="stage-intro">
-        進入核心演算法層，單元五帶我們看懂電腦如何「看見」一張圖：數位影像是 <strong>RGB 三通道張量</strong>，透過 <strong>3×3 卷積核（Filter/Kernel）</strong> 滑動掃描提取邊緣、紋理與局部幾何異常；接著在產線即時性考量下，選擇<strong>單階段偵測架構（YOLO）</strong>搭配 <strong>INT8 模型量化</strong>，在不換硬體的前提下跑進 &lt;100ms 節拍。
+        進入核心電腦視覺演算法層，單元五帶我們看懂電腦如何「看見」一張 PCB 影像：數位圖像是 <strong>RGB 三通道張量</strong>，透過 <strong>3×3 卷積核（Kernel/Filter）</strong>滑動進行區域感知與參數共享，自動提取邊緣、紋理與裂縫特徵；接著搭配<strong>單階段偵測器（YOLO）</strong>與 <strong>INT8 量化加速</strong>，在不更換高價硬體的前提下跑進 &lt; 100ms 產線節拍。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>經 ROI 裁切與標準化縮放後的 RGB 影像張量（例如 640×640×3）。</p>
+          <p>經 ROI 裁切與標準化縮放的 RGB 影像張量（<code>640 × 640 × 3</code>，數值正規化至 <code>[0, 1]</code>）。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>CNN 骨幹網路提取多尺度特徵 → YOLO 單階段預測瑕疵框與類別 → 透過 <strong>mAP 與 IoU 門檻</strong> 校正定位精準度 → <strong>FP32 量化為 INT8</strong> 邊緣加速。</p>
+          <p>CNN 骨幹提取多尺度特徵 → 池化層壓縮空間維度 → YOLO 單階段輸出框與類別 → NMS 去重與 IoU 校調 → <strong>FP32 量化為 INT8</strong>。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>多組瑕疵邊界框 <code>[x, y, w, h, class, conf]</code>，即時驅動 PLC 氣缸剔除不良品並同步記錄至 MES。</p>
+          <p>多組瑕疵邊界框 <code>[x, y, w, h, class, conf]</code>，透過狀態機即時驅動 PLC 氣缸剔除並同步記錄至 MES。</p>
         </div>
       </div>
-      <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
+
+      <!-- SVG 5: CNN + YOLO + INT8 -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNN 3x3 卷積與 YOLO 單階段即時偵測及 INT8 量化架構圖">
+          <rect x="0" y="0" width="820" height="330" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 5：CNN 特徵提取 → YOLO 單階段偵測 → INT8 邊緣量化加速流程</text>
+
+          <!-- Input Tensor -->
+          <rect x="26" y="72" width="110" height="122" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="2"/>
+          <rect x="34" y="64" width="110" height="122" rx="8" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="1.5" opacity="0.65"/>
+          <text x="89" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue)">RGB 輸入張量</text>
+          <text x="89" y="135" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--svg-text)">640×640×3</text>
+          <text x="89" y="156" text-anchor="middle" font-size="10" fill="var(--svg-muted)">ROI 裁切標準化</text>
+
+          <!-- 3x3 Conv Kernel -->
+          <rect x="176" y="84" width="116" height="98" rx="8" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="2"/>
+          <text x="234" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-teal)">3×3 卷積層</text>
+          <!-- Mini 3x3 grid -->
+          <g stroke="var(--svg-teal)" stroke-width="1.2" fill="var(--svg-panel)">
+            <rect x="206" y="114" width="18" height="16"/>
+            <rect x="224" y="114" width="18" height="16"/>
+            <rect x="242" y="114" width="18" height="16"/>
+            <rect x="206" y="130" width="18" height="16"/>
+            <rect x="224" y="130" width="18" height="16"/>
+            <rect x="242" y="130" width="18" height="16"/>
+            <rect x="206" y="146" width="18" height="16"/>
+            <rect x="224" y="146" width="18" height="16"/>
+            <rect x="242" y="146" width="18" height="16"/>
+          </g>
+          <text x="234" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">參數共享・局部邊緣</text>
+
+          <!-- Pooling + Backbone -->
+          <rect x="330" y="76" width="128" height="114" rx="8" fill="var(--svg-purple-bg)" stroke="var(--svg-purple)" stroke-width="2"/>
+          <text x="394" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-purple)">骨幹與多尺度特徵</text>
+          <text x="394" y="123" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">ReLU 非線性激活</text>
+          <text x="394" y="142" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Pooling 降維省參</text>
+          <text x="394" y="161" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">ResNet 殘差防消失</text>
+          <text x="394" y="179" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--svg-purple)">P3 / P4 / P5</text>
+
+          <!-- YOLO Head -->
+          <rect x="496" y="76" width="136" height="114" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="2"/>
+          <text x="564" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-amber)">YOLO 單階段頭</text>
+          <text x="564" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">一次前向同時預測：</text>
+          <text x="564" y="144" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--svg-text)">[x, y, w, h]</text>
+          <text x="564" y="162" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--svg-text)">[class, conf]</text>
+          <text x="564" y="179" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">免 RPN 候選框階段</text>
+
+          <!-- Output / NMS -->
+          <rect x="668" y="84" width="126" height="98" rx="8" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="731" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-green)">NMS 後處理輸出</text>
+          <text x="731" y="130" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">依 IoU 剔除重疊框</text>
+          <text x="731" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-green)">送雙閾值分流器</text>
+          <text x="731" y="170" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">→ PLC / MES</text>
+
+          <!-- Arrows -->
+          <line x1="144" y1="133" x2="176" y2="133" stroke="var(--svg-stroke-strong)" stroke-width="2.2"/>
+          <polygon points="170,128 178,133 170,138" fill="var(--svg-stroke-strong)"/>
+          <line x1="292" y1="133" x2="330" y2="133" stroke="var(--svg-stroke-strong)" stroke-width="2.2"/>
+          <polygon points="324,128 332,133 324,138" fill="var(--svg-stroke-strong)"/>
+          <line x1="458" y1="133" x2="496" y2="133" stroke="var(--svg-stroke-strong)" stroke-width="2.2"/>
+          <polygon points="490,128 498,133 490,138" fill="var(--svg-stroke-strong)"/>
+          <line x1="632" y1="133" x2="668" y2="133" stroke="var(--svg-stroke-strong)" stroke-width="2.2"/>
+          <polygon points="662,128 670,133 662,138" fill="var(--svg-stroke-strong)"/>
+
+          <!-- Bottom Quantization Comparison Strip -->
+          <rect x="26" y="218" width="768" height="90" rx="10" fill="var(--svg-panel)" stroke="var(--svg-border, var(--svg-stroke))" stroke-width="1.6"/>
+          <text x="410" y="241" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">邊緣部署加速：FP32 浮點模型 vs INT8 量化壓縮對比（TensorRT 實測概念）</text>
+
+          <!-- FP32 bar -->
+          <text x="48" y="268" font-size="11" font-weight="700" fill="var(--svg-muted)">FP32（原版）</text>
+          <rect x="148" y="255" width="430" height="17" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="588" y="268" font-size="11" font-weight="700" fill="var(--svg-text)">模型 92 MB ｜ 推論 210 ms（超標 ❌）</text>
+
+          <!-- INT8 bar -->
+          <text x="48" y="294" font-size="11" font-weight="700" fill="var(--svg-muted)">INT8（量化）</text>
+          <rect x="148" y="281" width="118" height="17" rx="4" fill="var(--svg-green)"/>
+          <text x="276" y="294" font-size="11" font-weight="800" fill="var(--svg-green)">模型 24 MB（縮減 74%）｜ 推論 48 ms（達標 ✅）｜ mAP 僅跌 0.3%</text>
+        </svg>
+        <figcaption class="svg-caption">圖 5：YOLO 透過單階段預測達成高頻產線即時性，搭配 INT8 量化後不需升級昂貴硬體即可順利突破 100ms 節拍門檻。</figcaption>
+      </figure>
+
+      <!-- SVG 6: Confusion Matrix & IoU -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="混淆矩陣與 IoU 邊界框重疊計算視覺圖解">
+          <rect x="0" y="0" width="820" height="340" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 6：評估指標實戰圖解 — 瑕疵混淆矩陣與 IoU 定位門檻</text>
+
+          <!-- Left: Confusion Matrix -->
+          <rect x="24" y="48" width="386" height="270" rx="12" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+          <text x="217" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">① 10,000 片驗證集混淆矩陣（含 200 片真瑕疵）</text>
+
+          <!-- Labels -->
+          <text x="200" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-muted)">預測：瑕疵 (NG)</text>
+          <text x="322" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-muted)">預測：良品 (OK)</text>
+          <text x="86" y="148" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-muted)">實際瑕疵</text>
+          <text x="86" y="164" text-anchor="end" font-size="10" fill="var(--svg-muted)">(200)</text>
+          <text x="86" y="228" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-muted)">實際良品</text>
+          <text x="86" y="244" text-anchor="end" font-size="10" fill="var(--svg-muted)">(9,800)</text>
+
+          <!-- Matrix Cells -->
+          <rect x="102" y="110" width="136" height="72" rx="8" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="1.8"/>
+          <text x="170" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-green)">TP = 194</text>
+          <text x="170" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">成功抓到瑕疵</text>
+
+          <rect x="248" y="110" width="136" height="72" rx="8" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="2"/>
+          <text x="316" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-red)">FN = 6（漏檢）</text>
+          <text x="316" y="159" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">客訴高風險紅線</text>
+
+          <rect x="102" y="192" width="136" height="72" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.8"/>
+          <text x="170" y="220" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-amber)">FP = 48（過殺）</text>
+          <text x="170" y="241" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">反光誤殺耗人力</text>
+
+          <rect x="248" y="192" width="136" height="72" rx="8" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.5"/>
+          <text x="316" y="220" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svg-blue)">TN = 9,752</text>
+          <text x="316" y="241" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">良品順利放行</text>
+
+          <text x="217" y="290" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">Precision = 80.2% ｜ Recall = 97.0% ｜ F1 = 87.8%</text>
+          <text x="217" y="307" text-anchor="middle" font-size="10" fill="var(--svg-muted)">註：混淆矩陣無法直接算出 ROC-AUC（需連續機率門檻曲線）</text>
+
+          <!-- Right: IoU Diagram -->
+          <rect x="426" y="48" width="370" height="270" rx="12" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+          <text x="611" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">② IoU（交集聯集比）決定定位精準度</text>
+
+          <!-- IoU Low -->
+          <rect x="454" y="96" width="76" height="62" rx="4" fill="none" stroke="var(--svg-green)" stroke-width="2.2"/>
+          <rect x="494" y="118" width="76" height="62" rx="4" fill="var(--svg-red-bg)" opacity="0.55" stroke="var(--svg-red)" stroke-width="2.2" stroke-dasharray="4,2"/>
+          <text x="510" y="202" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-red)">IoU ≈ 0.25（太偏 ❌）</text>
+
+          <!-- IoU High -->
+          <rect x="634" y="98" width="84" height="72" rx="4" fill="none" stroke="var(--svg-green)" stroke-width="2.4"/>
+          <rect x="644" y="106" width="84" height="72" rx="4" fill="var(--svg-green-bg)" opacity="0.58" stroke="var(--svg-blue)" stroke-width="2.2" stroke-dasharray="4,2"/>
+          <text x="684" y="202" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-green)">IoU ≈ 0.78（貼合 ✅）</text>
+
+          <!-- Legend -->
+          <rect x="462" y="218" width="12" height="12" fill="none" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="480" y="229" font-size="10.5" fill="var(--svg-text)">真實標註框 (Ground Truth)</text>
+          <rect x="628" y="218" width="12" height="12" fill="none" stroke="var(--svg-blue)" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="646" y="229" font-size="10.5" fill="var(--svg-text)">模型預測框</text>
+
+          <rect x="450" y="246" width="322" height="58" rx="8" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="611" y="268" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-amber)">IoU = (預測框 ∩ 真實框) ÷ (預測框 ∪ 真實框)</text>
+          <text x="611" y="289" text-anchor="middle" font-size="10" fill="var(--svg-text)">門檻拉高（0.5→0.75）要求更嚴格；但極細長刮傷易受像素誤差懲罰</text>
+        </svg>
+        <figcaption class="svg-caption">圖 6：品檢場景必須同時看「類別對不對（Precision/Recall/F1）」與「框得準不準（mAP@IoU）」。</figcaption>
+      </figure>
+
+      <div class="calc-box">
+        <h4>🧮 算例 2：混淆矩陣 F1 分數手算（中級考試超高頻！）</h4>
+        <p>延續圖 6 的 10,000 片驗證集結果（<code>TP=194, FN=6, FP=48, TN=9,752</code>）：</p>
         <ul>
-          <li><strong>為什麼選 YOLO 而不是 Faster R-CNN？</strong>Faster R-CNN 屬於「先產生候選區域（RPN）再分類」的雙階段架構，精度高但速度較慢；<strong>YOLO 採單階段偵測</strong>，一次前向傳播就同步預測物件位置與類別，更適合高頻產線即時串流。</li>
-          <li><strong>IoU 閾值怎麼調？</strong>IoU（交集聯集比）越嚴格（例如從 0.5 拉高至 0.75），代表預測框必須更緊密貼合真實瑕疵位置；但對於極細微的長條刮傷，IoU 過高可能反而懲罰合理偵測框，需依產品公差校調。</li>
-          <li><strong>邊緣壓縮（Quantization / Distillation）</strong>：將權重從 FP32 量化為 INT8，搭配 TensorRT／ONNX Runtime 推論優化，通常能縮減約 2~4 倍延遲並降低記憶體佔用，同時以校準集確認 mAP 跌幅在可接受範圍內（如 &lt; 0.5%）。</li>
+          <li><span class="formula-pill">Precision = TP / (TP + FP) = 194 / (194 + 48) = 80.17%</span>（AI 喊 NG 時，有 80.17% 真的是瑕疵）</li>
+          <li><span class="formula-pill">Recall = TP / (TP + FN) = 194 / (194 + 6) = 97.00%</span>（真實瑕疵中成功抓出 97%，漏檢率 3.0% 仍偏高，需搭配灰區分流再壓至 &lt; 0.1%）</li>
+          <li><span class="formula-pill">F1 = 2 × (P × R) / (P + R) = 2 × (0.8017 × 0.97) / (0.8017 + 0.97) = 87.78%</span>（調和平均同時懲罰極端低值；例如 P=0.8、R=0.6 時 F1=<strong>0.686</strong>）</li>
         </ul>
       </div>
-      <pre class="mini-code">// 邊緣端 AOI 推論防呆虛擬碼（低延遲 + 雙閾值分流 + 逾時保護）
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PLC 分流狀態機（State）</th>
+              <th>觸發條件</th>
+              <th>硬體動作（DO / 訊號）</th>
+              <th>例外安全保護</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>S0_IDLE</code></td>
+              <td>輸送帶待命</td>
+              <td>綠燈恆亮、氣缸縮回</td>
+              <td>急停按鈕（E-Stop）硬體切斷氣壓</td>
+            </tr>
+            <tr>
+              <td><code>S1_TRIGGER_CAM</code></td>
+              <td>光電感測器上升緣</td>
+              <td>閃頻光源點亮＋觸發工業相機拍照</td>
+              <td>同步記錄 Encoder 脈波座標</td>
+            </tr>
+            <tr>
+              <td><code>S2_INFER_WAIT</code></td>
+              <td>等候 Edge IPC 回傳 JSON</td>
+              <td>輸送帶等速移動</td>
+              <td>Watchdog 超過 <strong>80 ms</strong> → 強制跳 <code>S4_REVIEW</code></td>
+            </tr>
+            <tr>
+              <td><code>S3_PASS</code></td>
+              <td><code>conf &lt; T_LOW (0.35)</code> 且亮度正常</td>
+              <td>不動作，直接流入下站／包裝線</td>
+              <td>寫入 MES 入庫放行旗標</td>
+            </tr>
+            <tr>
+              <td><code>S4_REVIEW</code></td>
+              <td><code>0.35 ≤ conf &lt; 0.80</code> 或逾時／異常</td>
+              <td>黃燈閃爍，導向人工複檢支線</td>
+              <td>推送 Grad-CAM 熱力圖至複檢螢幕</td>
+            </tr>
+            <tr>
+              <td><code>S5_REJECT_NG</code></td>
+              <td><code>conf ≥ 0.80</code></td>
+              <td>紅燈＋蜂鳴，依脈波延遲推出氣缸</td>
+              <td>連續 3 片同類 NG → 警報通知停機檢修</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre class="mini-code">// 邊緣端 AOI 推論與雙閾值防呆核心邏輯（C++/Python 虛擬碼）
 result = yolo_int8_infer(roi_frame, timeout_ms=80)
-if result.timeout or roi_frame.brightness_out_of_spec():
-    route_to_manual_review(reason="取像異常或推論逾時")
-elif result.max_conf &gt;= T_HIGH:
-    trigger_plc_reject(defect=result.top_class, bbox=result.bbox)
+if result.timeout or not (85 <= roi_frame.brightness_mean <= 175):
+    send_plc_state("S4_REVIEW", reason="TIMEOUT_OR_LIGHT_SPEC")
+elif result.max_conf >= T_HIGH:
+    send_plc_state("S5_REJECT_NG", defect=result.top_class, bbox=result.bbox)
     save_snapshot_with_gradcam(roi_frame, result)
-elif result.max_conf &gt;= T_LOW:
-    route_to_manual_review(reason="灰區信心分數", heatmap=gradcam(result))
+elif result.max_conf >= T_LOW:
+    send_plc_state("S4_REVIEW", reason="GRAY_ZONE", heatmap=gradcam(result))
 else:
-    pass_to_next_station()</pre>
+    send_plc_state("S3_PASS")</pre>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          第一層卷積核就像「放大鏡掃描器」，專找邊緣亮暗變化與小裂痕；而 <strong>INT8 量化</strong> 就像把高清藍光影片壓縮成適合手機順暢播放的格式——體積小、速度飛快，關鍵瑕疵依然看得一清二楚。
+          第一層卷積核就像「放大鏡掃描器」，專找邊緣亮暗變化與微小裂痕；池化層則是「濃縮重點筆記」；而 <strong>INT8 量化</strong> 就像把藍光高畫質影片壓縮成手機順暢播放的格式——體積變小 74%、速度快 4 倍，關鍵瑕疵依然看得一清二楚。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          盲目套用「量化後」的模型直接上線，沒先跑量化後驗證（PTQ Calibration），導致極小焊點或淡色刮傷的特徵在截斷誤差中消失，漏檢率瞬間暴增。
+          量化（PTQ）後沒用<strong>具代表性的產線校準集（Calibration Set）</strong>驗證，直接把 INT8 模型丟上線，結果極小焊點或淡色刮傷的特徵在截斷誤差中消失，漏檢率瞬間飆高！
         </div>
       </div>
     </article>
@@ -1192,46 +2208,257 @@ else:
       <div class="stage-top">
         <div class="stage-title-row">
           <span class="stage-num">STAGE 06</span>
-          <h3>生成式 AI 賦能：RAG 根因檢索、良率改善日報與提示工程</h3>
+          <h3>生成式 AI 賦能：RAG 混合檢索、8D 根因日報與防幻覺提示工程</h3>
         </div>
         <a class="chapter-badge" href="ai_course.html?chapter=unit6">📌 使用章節：單元六 — 4. LLM 基礎運作與生成式工具 / 6. 提示工程與風險治理</a>
       </div>
       <p class="stage-intro">
-        抓到瑕疵只是前半場，真正讓工廠「少做壞一片」靠的是<strong>根因分析與持續改善</strong>。單元六將結構化的 AOI/MES 統計數據與過去累積的 8D 異常報告、維修 SOP 結合，透過 <strong>RAG（檢索增強生成）</strong> 與結構化提示工程，自動產出有憑有據的良率改善日報，徹底消除工程師每天翻 Excel 寫報告的負擔。
+        抓到瑕疵只是品管的「前半場」，真正讓工廠少做壞一片靠的是<strong>根因分析與製程閉環改善</strong>。單元六將結構化的 AOI/MES 良率統計與廠內累積多年的 <strong>8D 異常報告、FMEA 與 SOP 作業標準書</strong>結合，採用<strong>混合檢索（Hybrid Search：向量語意＋BM25 關鍵字＋Metadata 過濾）RAG</strong> 與嚴格引用護欄，自動產出有憑有據的晨會良率改善日報。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>當班 AOI 瑕疵分佈統計 JSON（如某機台橋接率上升 2.3%）、設備參數快照、以及企業內部 8D 歷史改善報告與作業標準書（SOP）。</p>
+          <p>當班 AOI 瑕疵分佈統計 JSON（如 L3 線 U12 橋接率驟升 2.3%）、印刷機鋼網張力參數快照、以及內部 8D 歷史報告與維修 SOP。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>先以<strong>向量檢索（RAG）</strong>撈出最相關的歷史異常案例與標準處置步驟，再透過<strong>結構化 Prompt</strong> 引導 LLM 彙整成重點摘要與查核建議。</p>
+          <p>先以 <strong>Metadata 過濾</strong>（機台型號＋瑕疵代碼），再跑 <strong>BM25＋向量混合檢索與 RRF 重排序</strong>，最後透過結構化 Prompt 彙整摘要。</p>
         </div>
         <div class="ipo-box">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>標準化「良率異常改善簡報與派工建議」，每項根因推測皆強制附上<strong>引用文件編號與發生時間</strong>，交由品保主管簽核。</p>
+          <p>標準化「良率異常根因摘要＋建議查核工單」，每項建議強制附上<strong>文件編號與年份頁數</strong>，絕不憑空杜撰製程參數。</p>
         </div>
       </div>
-      <div class="detail-box">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>克服 RAG 檢索痛點（語意相似 ≠ 真正相關）</strong>：單靠語意向量有時會抓到「字面很像但完全不同機台/鋼網型號」的舊報告。導入<strong>元資料過濾（Metadata Filtering：限定機台型號＋瑕疵代碼）</strong>與重排序（Reranker），能大幅降低幻覺與張冠李戴。</li>
-          <li><strong>防幻覺護欄（Citation &amp; Grounding）</strong>：在 System Prompt 嚴格規定「若檢索結果找不到明確 SOP 依據，必須回答『知識庫查無對應紀錄，請轉交資深製程工程師判讀』，禁止自行編造參數」。</li>
-          <li><strong>Human-in-the-Loop</strong>：LLM 只產出「建議調參清單與工單草稿」，<strong>絕不直接下指令改寫 PLC 或錫膏印刷機參數</strong>。</li>
-        </ul>
-      </div>
+
+      <!-- SVG 7: Hybrid RAG Architecture -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="混合檢索 RAG 根因分析與防幻覺護欄架構圖">
+          <rect x="0" y="0" width="820" height="325" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 7：AOI 良率改善 RAG 混合檢索（Hybrid Search）與防幻覺護欄架構</text>
+
+          <!-- Inputs -->
+          <rect x="24" y="56" width="166" height="104" rx="10" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.8"/>
+          <text x="107" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue)">① 當班異常查詢</text>
+          <text x="36" y="102" font-size="10.5" fill="var(--svg-text)">• 機台：SMT-L3</text>
+          <text x="36" y="120" font-size="10.5" fill="var(--svg-text)">• 瑕疵：solder_bridge</text>
+          <text x="36" y="138" font-size="10.5" fill="var(--svg-text)">• 趨勢：↑ 2.3% (U12)</text>
+
+          <rect x="24" y="176" width="166" height="114" rx="10" fill="var(--svg-teal-bg)" stroke="var(--svg-teal)" stroke-width="1.8"/>
+          <text x="107" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-teal)">內部知識庫 (Offline)</text>
+          <text x="36" y="222" font-size="10.5" fill="var(--svg-text)">• 歷年 8D 異常報告</text>
+          <text x="36" y="241" font-size="10.5" fill="var(--svg-text)">• 鋼網／回焊爐 SOP</text>
+          <text x="36" y="260" font-size="10.5" fill="var(--svg-text)">• FMEA 失效模式表</text>
+          <text x="36" y="278" font-size="9.5" font-weight="700" fill="var(--svg-teal)">附 Metadata 標籤切片</text>
+
+          <!-- Hybrid Search -->
+          <rect x="226" y="56" width="218" height="234" rx="12" fill="var(--svg-panel)" stroke="var(--svg-purple)" stroke-width="2"/>
+          <text x="335" y="79" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-purple)">② 混合檢索 + 過濾層</text>
+
+          <rect x="242" y="94" width="186" height="44" rx="7" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.4"/>
+          <text x="335" y="113" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-amber)">Metadata 硬過濾</text>
+          <text x="335" y="129" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">限定相同機台型號＋瑕疵代碼</text>
+
+          <rect x="242" y="148" width="88" height="58" rx="7" fill="var(--svg-blue-bg)" stroke="var(--svg-blue)" stroke-width="1.3"/>
+          <text x="286" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-blue)">BM25</text>
+          <text x="286" y="189" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">料號／代碼</text>
+
+          <rect x="340" y="148" width="88" height="58" rx="7" fill="var(--svg-pink-bg)" stroke="var(--svg-pink)" stroke-width="1.3"/>
+          <text x="384" y="172" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-pink)">向量搜尋</text>
+          <text x="384" y="189" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">語意相似</text>
+
+          <rect x="242" y="218" width="186" height="54" rx="7" fill="var(--svg-purple-bg)" stroke="var(--svg-purple)" stroke-width="1.4"/>
+          <text x="335" y="241" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-purple)">RRF 融合重排序</text>
+          <text x="335" y="259" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">防「語意相似但無實質關聯」</text>
+
+          <!-- LLM + Guardrails -->
+          <rect x="480" y="56" width="166" height="234" rx="12" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="563" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-green)">③ 地端 LLM 生成</text>
+          <rect x="494" y="96" width="138" height="54" rx="7" fill="var(--svg-green-bg)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="563" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-green)">引用護欄 (Grounding)</text>
+          <text x="563" y="135" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">強制標註 [8D-編號]</text>
+
+          <rect x="494" y="162" width="138" height="54" rx="7" fill="var(--svg-red-bg)" stroke="var(--svg-red)" stroke-width="1.2"/>
+          <text x="563" y="184" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-red)">拒答機制</text>
+          <text x="563" y="201" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">查無 SOP 禁瞎編參數</text>
+
+          <rect x="494" y="228" width="138" height="44" rx="7" fill="var(--svg-amber-bg)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="563" y="254" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-amber)">僅產建議・禁改 PLC</text>
+
+          <!-- Output -->
+          <rect x="680" y="92" width="116" height="162" rx="12" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="2"/>
+          <text x="738" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-amber)">④ 改善日報</text>
+          <text x="738" y="144" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• 異常摘要表</text>
+          <text x="738" y="165" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• Top 3 根因</text>
+          <text x="738" y="186" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• 來源文件連結</text>
+          <text x="738" y="212" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-green)">品保主管簽核派工</text>
+
+          <!-- Arrows -->
+          <line x1="190" y1="108" x2="226" y2="116" stroke="var(--svg-blue)" stroke-width="2"/>
+          <line x1="190" y1="233" x2="226" y2="233" stroke="var(--svg-teal)" stroke-width="2"/>
+          <line x1="444" y1="173" x2="480" y2="173" stroke="var(--svg-purple)" stroke-width="2.2"/>
+          <line x1="646" y1="173" x2="680" y2="173" stroke="var(--svg-green)" stroke-width="2.2"/>
+        </svg>
+        <figcaption class="svg-caption">圖 7：地端 RAG 透過 Metadata 過濾＋BM25/向量混合檢索＋RRF 重排序，大幅降低跨機台誤引與參數幻覺。</figcaption>
+      </figure>
+
+      <div class="code-label">📄 結構化 System Prompt 範例（可直接用於企業地端 LLM / RAG 管線）</div>
+      <pre class="mini-code">[SYSTEM ROLE]
+你是「智慧工廠 SMT 品保根因分析助理」。你的任務是根據檢索出的廠內 8D 報告與 SOP，產出供品保主管審閱的改善日報。
+
+[GROUNDING & SAFETY RULES]
+1. 每一項推測的根因與查核建議，必須在句尾附上檢索來源編號（例如：[8D-2025-041, P.3]）。
+2. 若檢索文件無法支持某項結論，必須明確寫出：「知識庫查無對應紀錄，請轉交資深製程工程師判讀」，嚴禁自行推測或編造回焊爐溫曲線、刮刀壓力等數值。
+3. 你僅能產出「建議查核項目與工單草稿」，不得輸出可直接寫入 PLC 或機台的自動控制指令。
+
+[OUTPUT FORMAT (JSON / Markdown)]
+- 本班異常指標摘要（機台 / 瑕疵碼 / 增減幅度）
+- 可能根因排序與引用依據（Top 3）
+- 現場查核清單（Checklist，供維護課執行）</pre>
+
       <div class="callout-grid">
         <div class="analogy-card">
           <span class="callout-title">💡 生活／實務小比喻</span>
-          沒有 RAG 的 LLM 像「只憑記憶背書的實習生」，容易講得頭頭是道卻瞎掰數據；加上 RAG 後，就像讓這位實習生「帶著廠內維修手冊與歷年病歷」來開晨會，每句建議都能翻出頁數對證。
+          沒有 RAG 的 LLM 像「只憑記憶背書的實習生」，容易講得頭頭是道卻瞎掰數據；加上混合檢索 RAG 後，就像讓這位實習生「帶著分類好的維修手冊與歷年病歷」來開晨會，每句建議都能翻出頁數對證。
         </div>
         <div class="warn-card">
           <span class="callout-title">⚠️ 常見錯誤／風險警示</span>
-          直接把「公司未去識別化的客戶良率報表」貼到公開外部雲端聊天機器人，造成營業機密外洩；或未設引用驗證，讓幻覺生成的錯誤回焊爐溫曲線流到產線。
+          直接把「未去識別化的客戶良率報表」貼到公開外部雲端聊天機器人，造成營業機密與客戶合約外洩；或未設引用護欄，讓幻覺生成的錯誤回焊爐溫建議流入產線造成整批 PCB 報廢。
         </div>
       </div>
     </article>
+
+    <!-- Comparison Table -->
+    <section class="section-card" id="comparison">
+      <div class="section-head">
+        <div>
+          <h2>⚖️ 深度比較表：傳統規則式 AOI vs 純雲端 AI vs 本案混合雙軌 Edge AI</h2>
+          <p class="section-sub">協助技術規劃師向高階主管說明「為什麼本案選擇雙軌邊緣部署＋RAG」而非全面砸錢換裝純雲端 AI。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>傳統規則式 AOI</th>
+              <th>純雲端深度學習 AI</th>
+              <th>本案：雙軌 Edge AI + HITL + RAG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>抗反光／紋理變化</strong></td>
+              <td><span class="badge-ng">弱</span> 金屬反光易引發大量假瑕疵</td>
+              <td><span class="badge-ok">強</span> 可學習複雜紋理特徵</td>
+              <td><span class="badge-ok">強</span> 光學打光＋AI 互補最穩定</td>
+            </tr>
+            <tr>
+              <td><strong>單片推論延遲</strong></td>
+              <td><span class="badge-ok">極快</span> 20～60 ms</td>
+              <td><span class="badge-ng">不穩</span> 250～1,200 ms（網路抖動）</td>
+              <td><span class="badge-ok">達標</span> 實測 48 ms（INT8 地端）</td>
+            </tr>
+            <tr>
+              <td><strong>客戶設計圖資安</strong></td>
+              <td><span class="badge-ok">安全</span> 地端離線</td>
+              <td><span class="badge-ng">高風險</span> 影像需上傳外部雲端</td>
+              <td><span class="badge-ok">最高</span> 封閉區網 DMZ 零外流</td>
+            </tr>
+            <tr>
+              <td><strong>過殺率 (FP) 表現</strong></td>
+              <td>15%～25%（複檢爆量）</td>
+              <td>2%～5%</td>
+              <td><strong>2.3%</strong>（灰區＋難例回流持續降）</td>
+            </tr>
+            <tr>
+              <td><strong>幾何尺寸精密量測</strong></td>
+              <td><span class="badge-ok">極佳</span> 次像素數學公式</td>
+              <td><span class="badge-warn">普通</span> 易受像素預測抖動影響</td>
+              <td><span class="badge-ok">極佳</span> 軌道 A 保留傳統規則量測</td>
+            </tr>
+            <tr>
+              <td><strong>換線／新批號適應力</strong></td>
+              <td><span class="badge-ng">繁瑣</span> 工程師逐項重調灰階參數</td>
+              <td>需蒐集資料並重新雲端訓練</td>
+              <td><span class="badge-ok">快速</span> 遷移學習 50 張＋KL 監控</td>
+            </tr>
+            <tr>
+              <td><strong>可解釋性與稽核</strong></td>
+              <td>規則透明但無法應付多變型態</td>
+              <td>多為黑盒子，難以向客戶說明</td>
+              <td><span class="badge-ok">完善</span> Grad-CAM＋簽核追溯雜湊</td>
+            </tr>
+            <tr>
+              <td><strong>根因分析與日報效率</strong></td>
+              <td>人工翻 Excel，耗時 90 分鐘/日</td>
+              <td>無整合歷史 8D／SOP 知識</td>
+              <td><span class="badge-ok">自動化</span> 混合檢索 RAG，8 分鐘產出</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROI & KPI Before vs After Chart -->
+    <section class="section-card" id="roi-kpi">
+      <div class="section-head">
+        <div>
+          <h2>📈 導入前 vs 導入後 KPI 效益視覺化對比</h2>
+          <p class="section-sub">呈現單條示範產線完成 Phase 4 穩定運轉 3 個月後的核心指標改善幅度（教學示範數據）。</p>
+        </div>
+      </div>
+
+      <!-- SVG 8: Before vs After KPI Chart -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AOI 導入前 vs 導入後 KPI 效益對比長條圖">
+          <rect x="0" y="0" width="820" height="330" rx="12" fill="var(--svg-bg)"/>
+          <text x="410" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="var(--svg-text)">圖 8：導入前（規則式 AOI）vs 導入後（Edge AI + HITL + RAG）關鍵 KPI 對比</text>
+
+          <!-- Legend -->
+          <rect x="275" y="42" width="14" height="12" rx="3" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="295" y="52" font-size="11" font-weight="700" fill="var(--svg-text)">導入前（基準線）</text>
+          <rect x="425" y="42" width="14" height="12" rx="3" fill="var(--svg-green)"/>
+          <text x="445" y="52" font-size="11" font-weight="700" fill="var(--svg-text)">導入後（AI 混合方案）</text>
+
+          <!-- Row 1: FP Rate -->
+          <text x="170" y="88" text-anchor="end" font-size="12" font-weight="800" fill="var(--svg-text)">過殺率 (FP)</text>
+          <rect x="186" y="70" width="380" height="14" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="574" y="82" font-size="11" font-weight="700" fill="var(--svg-red)">18.0%</text>
+          <rect x="186" y="87" width="48" height="14" rx="4" fill="var(--svg-green)"/>
+          <text x="242" y="99" font-size="11" font-weight="800" fill="var(--svg-green)">2.3%（下降 87%）</text>
+
+          <!-- Row 2: FN Rate -->
+          <text x="170" y="138" text-anchor="end" font-size="12" font-weight="800" fill="var(--svg-text)">漏檢率 (FN)</text>
+          <rect x="186" y="120" width="260" height="14" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="454" y="132" font-size="11" font-weight="700" fill="var(--svg-red)">0.65%</text>
+          <rect x="186" y="137" width="24" height="14" rx="4" fill="var(--svg-green)"/>
+          <text x="218" y="149" font-size="11" font-weight="800" fill="var(--svg-green)">0.06%（壓進 &lt;0.1% 紅線）</text>
+
+          <!-- Row 3: Manual Review Hours -->
+          <text x="170" y="188" text-anchor="end" font-size="12" font-weight="800" fill="var(--svg-text)">人工複檢工時／日</text>
+          <rect x="186" y="170" width="360" height="14" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="554" y="182" font-size="11" font-weight="700" fill="var(--svg-red)">16.0 小時</text>
+          <rect x="186" y="187" width="72" height="14" rx="4" fill="var(--svg-green)"/>
+          <text x="266" y="199" font-size="11" font-weight="800" fill="var(--svg-green)">3.2 小時（釋放 80% 人力）</text>
+
+          <!-- Row 4: Inference Latency -->
+          <text x="170" y="238" text-anchor="end" font-size="12" font-weight="800" fill="var(--svg-text)">單片推論耗時</text>
+          <rect x="186" y="220" width="320" height="14" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="514" y="232" font-size="11" font-weight="700" fill="var(--svg-red)">240 ms（FP32 未優化）</text>
+          <rect x="186" y="237" width="64" height="14" rx="4" fill="var(--svg-green)"/>
+          <text x="258" y="249" font-size="11" font-weight="800" fill="var(--svg-green)">48 ms（INT8 提速 5 倍）</text>
+
+          <!-- Row 5: Daily Report Time -->
+          <text x="170" y="288" text-anchor="end" font-size="12" font-weight="800" fill="var(--svg-text)">8D 改善日報耗時</text>
+          <rect x="186" y="270" width="300" height="14" rx="4" fill="var(--svg-red)" opacity="0.82"/>
+          <text x="494" y="282" font-size="11" font-weight="700" fill="var(--svg-red)">90 分鐘／班</text>
+          <rect x="186" y="287" width="28" height="14" rx="4" fill="var(--svg-green)"/>
+          <text x="222" y="299" font-size="11" font-weight="800" fill="var(--svg-green)">8 分鐘／班（RAG 自動摘要）</text>
+        </svg>
+        <figcaption class="svg-caption">圖 8：透過端到端閉環設計，不僅改善單點模型指標，更同步釋放複檢與報表撰寫工時；直通率（FPY）從 81.2% 提升至 95.8%。</figcaption>
+      </figure>
+    </section>
 
     <!-- Interactive Simulator -->
     <section class="section-card" id="simulator">
@@ -1281,12 +2508,191 @@ else:
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="section-card" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>🧩 常見導入陷阱與除錯 FAQ（點擊展開實戰解法）</h2>
+          <p class="section-sub">集結 AOI 專案在 PoC 與量產切換期最容易卡關的 8 個關鍵問題與標準排除步驟。</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Q1：金屬拉絲外殼每次反光都不一樣，換了更貴的模型還是狂誤殺怎麼辦？</summary>
+          <div class="faq-body">優先檢查<strong>光學物理條件</strong>而非演算法！嘗試改用「低角度條形光」凸顯刮傷邊緣、或在鏡頭前加裝<strong>偏光片（Polarizer）</strong>濾除鏡面反射。若必須同時抓表面氧化與凹痕，可採多角度光源分時連拍（Multi-Angle Lighting），將多張圖作為多通道輸入模型，準確度常勝過單純放大模型參數 10 倍。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q2：訓練集準確率 99.5%、F1 = 0.98，但上線到產線卻跌到 0.72，發生什麼事？</summary>
+          <div class="faq-body">這是典型的<strong>過擬合（Overfitting / 高變異）或資料洩漏（Data Leakage）</strong>。檢查切分資料時是否把「同一批號、同一片板子的連續裁切圖」同時丟進訓練集與驗證集！正確做法必須採 <strong>GroupKFold（依批號／日期／機台分組切分）</strong>，確保驗證集代表「真正沒看過的新生產批次」。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q3：新產品每類瑕疵只有 30～50 張，用 SMOTE 合成圖像真的有效嗎？</summary>
+          <div class="faq-body">要注意區分：<strong>傳統特徵向量 SMOTE</strong> 適合表格型數值特徵，但在高維原始 RGB 像素上直接線性插值常產生模糊鬼影！影像任務實務上更建議搭配 <strong>預訓練遷移學習＋物理合理資料增強＋Copy-Paste 瑕疵貼圖增強＋Focal Loss／類別加權</strong>，並把早期灰區人工複檢的真實瑕疵持續回流微調。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q4：把模型從 FP32 轉成 INT8 量化後，整體 mAP 幾乎沒掉，但「極小錫球」漏檢暴增？</summary>
+          <div class="faq-body">這是因為量化校準集（Calibration Dataset）裡「極小錫球」出現比例太低，導致量化尺度（Scale/Zero-point）被大面積良品背景主導，微弱激活值被截斷為 0。解法：① 提高校準集中稀有小瑕疵的比例；② 對關鍵偵測頭保留 <strong>混合精度（FP16/INT8 Mixed Precision）</strong>；③ 改用量化感知訓練（QAT）微調 5～10 個 epoch。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q5：上線三個月後模型沒壞、程式沒當機，但過殺率每週慢慢爬升，該怎麼查？</summary>
+          <div class="faq-body">立即啟動 <strong>KL 散度資料漂移（Data Drift）監控</strong>！實務最常見三大元兇：① LED 環形光亮度老化下降；② 鏡頭玻璃沾附助焊劑霧氣；③ 採購更換了銅箔或焊錫膏供應商。將本週影像亮度直方圖與上線首月基準比對，往往 10 分鐘就能鎖定根因。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q6：RAG 產出的改善建議看起來很專業，卻叫我們去調另一條機台的參數？</summary>
+          <div class="faq-body">這是單純向量搜尋造成的<strong>「語意相似但無實質關聯」</strong>。因為不同型號印刷機的 8D 報告描述文字高度重疊，向量相似度很高。解法：在檢索前強制加上 <strong>Metadata 硬過濾（<code>line_model</code>、<code>defect_code</code>、<code>stencil_type</code>）</strong>，並結合 <strong>BM25 關鍵字＋RRF 重排序</strong>。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q7：產線需要 24 小時不停機，未來更新模型時如何不影響生產節拍？</summary>
+          <div class="faq-body">採用 <strong>雙緩衝＋影子部署（Shadow / Canary Deployment）</strong>：新模型先以非同步執行緒在旁路背景推論並寫入日誌（不控制氣缸剔除），與現行正式模型比對 1～2 週。確認無退化且 F1 優於舊版後，再於換線保養空檔切換，並保留一鍵秒級回滾舊版權重的能力。</div>
+        </details>
+        <details class="faq-item">
+          <summary>Q8：如果客戶提出「AI 誤放行」索賠，我們該拿出什麼證據釐清責任？</summary>
+          <div class="faq-body">依據本案單元三的<strong>當責性（Accountability）設計</strong>，直接以板邊條碼 <code>pcb_serial_ocr</code> 查詢稽核日誌，可一次調出：① 當時拍攝的原圖與 Grad-CAM 熱力圖；② 當時運行的 <code>model_version</code> 與 SHA256 雜湊；③ 亮度與推論耗時紀錄；④ 是否有人工複檢人員簽核覆判與原因代碼。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="section-card" id="checklist">
+      <div class="section-head">
+        <div>
+          <h2>✅ 專案上線檢核清單（互動可勾選，自動記憶進度）</h2>
+          <p class="section-sub">在正式切換為「自動剔除／人機協作模式」前，請與品保、製程、OT 與 IT 團隊逐項簽核確認。</p>
+        </div>
+        <button class="tool-btn" type="button" id="btn-reset-cl">↺ 重置勾選</button>
+      </div>
+      <div class="checklist-progress">
+        <div class="progress-track"><div class="progress-fill" id="cl-fill"></div></div>
+        <span class="progress-text" id="cl-text">0 / 16（0%）</span>
+      </div>
+      <div class="checklist-grid" id="checklist-grid">
+        <div class="cl-group">
+          <h4>階段 A｜目標定義與光學環境</h4>
+          <label class="cl-item"><input type="checkbox" data-cl="a1"/><span>已明確界定軌道 A（規則量測）與軌道 B（AI 瑕疵）邊界。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="a2"/><span>已簽核 FN 漏檢率 &lt; 0.1%、FP 過殺率 &lt; 3%、延遲 &lt; 100ms 驗收標準。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="a3"/><span>已透過同軸／低角度打光或偏光片壓制金屬反光，亮度穩定在 [85, 175]。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="a4"/><span>已確認 PLC 光電觸發與編碼器脈波延遲測試零漏拍。</span></label>
+        </div>
+        <div class="cl-group">
+          <h4>階段 B｜資料治理與模型驗證</h4>
+          <label class="cl-item"><input type="checkbox" data-cl="b1"/><span>驗證集已採 GroupKFold（依批號／日期分組）避免資料洩漏。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="b2"/><span>已針對 99:1 不平衡設定類別權重／過採樣與物理合理資料增強。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="b3"/><span>已以代表性校準集完成 INT8 量化後驗證，mAP 跌幅 &lt; 0.5%。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="b4"/><span>已完成混淆矩陣與 mAP@IoU 測試，特別確認小瑕疵無嚴重漏檢。</span></label>
+        </div>
+        <div class="cl-group">
+          <h4>階段 C｜負責任 AI 與現場防呆</h4>
+          <label class="cl-item"><input type="checkbox" data-cl="c1"/><span>Watchdog 逾時 80ms 與亮度異常時，確實會強制導向人工複檢。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="c2"/><span>複檢工作站已可近即時顯示 Grad-CAM 熱力圖與色盲友善標籤。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="c3"/><span>產線推論與圖資已隔離於封閉內網 DMZ，禁止未授權直連外網。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="c4"/><span>已設定跨機台／班別／供應商公平性監控看板與版本雜湊稽核日誌。</span></label>
+        </div>
+        <div class="cl-group">
+          <h4>階段 D｜影子模式與 RAG 運維</h4>
+          <label class="cl-item"><input type="checkbox" data-cl="d1"/><span>已完成至少 2 週影子模式（Shadow Mode）併跑比對且無退化。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="d2"/><span>KL 散度漂移告警已接入值班通知，並明確定義再訓練 SOP。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="d3"/><span>RAG 知識庫已導入 Metadata 過濾與 BM25＋向量混合檢索。</span></label>
+          <label class="cl-item"><input type="checkbox" data-cl="d4"/><span>LLM System Prompt 已強制附上文件編號引用，且禁止直接寫入 PLC。</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="section-card" id="quiz">
+      <div class="section-head">
+        <div>
+          <h2>🎓 階段隨堂測驗（6 題精選情境題・含折疊詳解）</h2>
+          <p class="section-sub">讀完 6 大單元實戰後，立即自我檢測是否掌握 AI 應用規劃師（中級）最愛考的關鍵判斷。</p>
+        </div>
+      </div>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div class="quiz-q">1.（單元一）規劃 SMT 產線智慧升級時，下列哪一項最「不」適合優先改用深度學習 AI 模型取代？</div>
+          <ol class="quiz-opts" type="A">
+            <li>金屬外殼拉絲背景上的不規則刮傷</li>
+            <li>PCB 焊點冷焊與錫橋異常紋理</li>
+            <li>安裝孔的圓度與外框長寬公差量測</li>
+            <li>複雜光澤變化下的氧化斑點辨識</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：C</strong>。具有明確數學幾何公式的孔徑與長寬尺寸量測，用傳統規則式視覺即可達次像素精度、免標註資料且可數學驗證，應保留於軌道 A。</div>
+          </details>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-q">2.（單元二）產線要求單片檢測延遲必須小於 100ms 且客戶 PCB 設計圖屬高度機密，最適合哪種架構？</div>
+          <ol class="quiz-opts" type="A">
+            <li>全數影像即時串流至公開公有雲 GPU 推論</li>
+            <li>邊緣工控機地端推論＋封閉內網 MES 記錄</li>
+            <li>每日下班後打包影像寄送外包人工目檢</li>
+            <li>改用瀏覽器前端執行大型視覺語言模型</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：B</strong>。邊緣端（Edge）兼具低延遲、離線可用與機敏影像不外流優勢，最符合智慧製造 OT/IT 混合架構原則。</div>
+          </details>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-q">3.（單元三）當品保員懷疑模型只是誤看「板邊絲印文字」而非「空焊裂縫」，最適合導入哪項技術？</div>
+          <ol class="quiz-opts" type="A">
+            <li>提高學習率（Learning Rate）</li>
+            <li>Grad-CAM 梯度類別活化熱力圖</li>
+            <li>擴大資料集保存年限至 10 年</li>
+            <li>改用更大的 Batch Size 重新訓練</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：B</strong>。Grad-CAM 可近即時透過梯度回傳產生視覺化像素關注區域，讓工程師一眼檢驗模型決策是否合理。</div>
+          </details>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-q">4.（單元四）某驗證集有 Precision = 0.80、Recall = 0.60，若想綜合兩者評估，其 F1 分數約為何？</div>
+          <ol class="quiz-opts" type="A">
+            <li>0.700（算術平均）</li>
+            <li>0.686（調和平均）</li>
+            <li>0.480（乘積）</li>
+            <li>0.800（取最大值）</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：B</strong>。F1 = 2 × (0.8 × 0.6) / (0.8 + 0.6) = 0.96 / 1.4 ≈ <strong>0.686</strong>。調和平均會對任一偏低指標施加更強懲罰。</div>
+          </details>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-q">5.（單元五）工業相機推論改部署邊緣裝置仍達 210ms 超過節拍，在不更換硬體下最有效的加速手段為？</div>
+          <ol class="quiz-opts" type="A">
+            <li>將權重從 FP32 量化為 INT8 並做推論加速優化</li>
+            <li>將 3 層 CNN 擴充為 50 層深層網路</li>
+            <li>把影像解析度放大一倍以增加細節</li>
+            <li>移除所有池化層（Pooling Layer）</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：A</strong>。FP32→INT8 量化搭配 TensorRT / ONNX Runtime 可大幅減少記憶體頻寬與運算量，延遲常縮減 2～4 倍。</div>
+          </details>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-q">6.（單元六）RAG 系統檢索廠內 8D 報告時常誤抓到「不同型號機台」的相似文字，最適合的改善作法為？</div>
+          <ol class="quiz-opts" type="A">
+            <li>調高 LLM Temperature 增加創意性</li>
+            <li>直接關閉 RAG 改讓 LLM 憑印象回答</li>
+            <li>加入 Metadata 過濾與 BM25＋向量混合搜尋重排序</li>
+            <li>將所有 PDF 檔案合併成單一超大文字檔</li>
+          </ol>
+          <details class="quiz-ans">
+            <summary>點我看詳解</summary>
+            <div class="ans-body"><strong>正解：C</strong>。透過機台與瑕疵代碼 Metadata 硬過濾，再結合 BM25（精準代碼）與向量（語意）混合檢索＋RRF 重排序，能顯著抑制誤引。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Summary Comparison Table -->
     <section class="section-card" id="summary-table">
       <div class="section-head">
         <div>
           <h2>📊 章節對照總表（從頭到尾一表看懂 6 大單元落地）</h2>
-          <p class="section-sub">點擊「對應課程單元」可直接跳轉回 `ai_course.html` 複習完整簡報投影片。</p>
+          <p class="section-sub">點擊「對應課程單元」可直接跳轉回 <code>ai_course.html</code> 複習完整簡報投影片。</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -1305,55 +2711,55 @@ else:
               <td><strong>階段 1</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit1">單元一</a><br/>2-1 / 2-2 AI 概論與應用</td>
               <td>界定 ANI 邊界、盤點 ROI 與驗收門檻</td>
-              <td>弱 AI 任務拆解、雙軌分工（規則 vs AI）</td>
-              <td>KPI 規格書（FN&lt;0.1%、&lt;100ms、FP&lt;3%）</td>
+              <td>弱 AI 任務拆解、雙軌分工（規則 vs AI）、Pareto 優先序</td>
+              <td>KPI 規格書（FN&lt;0.1%、&lt;100ms、FP&lt;3%、ROI 7.4 月）</td>
             </tr>
             <tr>
               <td><strong>階段 2</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit2">單元二</a><br/>2-1 電腦視覺 / 4 案例集</td>
               <td>整合視覺辨識功能並規劃邊緣部署架構</td>
-              <td>工業打光、物件偵測 + 分類 + OCR、Edge 推論</td>
-              <td>結構化瑕疵事件 JSON 寫入 MES</td>
+              <td>同軸／環形光、遠心鏡頭、偵測+分類+OCR、Edge 推論</td>
+              <td>結構化瑕疵事件 JSON 即時寫入 MES</td>
             </tr>
             <tr>
               <td><strong>階段 3</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit3">單元三</a><br/>2 六大原則 / 3 核心工具</td>
               <td>建立透明可信、可追溯的人機複檢閉環</td>
-              <td>Grad-CAM 熱力圖、雙閾值灰區、地端隔離</td>
-              <td>稽核紀錄、複檢日誌、跨機台公平性看板</td>
+              <td>Grad-CAM 熱力圖、雙閾值灰區、Fail-Safe、DMZ 隔離</td>
+              <td>稽核日誌、SHA256 版本追溯、跨供應商公平性看板</td>
             </tr>
             <tr>
               <td><strong>階段 4</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit4">單元四</a><br/>3 運作模式 / 4 深度架構</td>
               <td>解決不平衡與少樣本並監控線上衰退</td>
-              <td>SMOTE/增強、遷移學習、混淆矩陣、KL 散度</td>
-              <td>Recall/F1 達標模型、Data Drift 告警</td>
+              <td>SMOTE/物理合理增強、遷移學習、混淆矩陣、KL 散度</td>
+              <td>Recall/F1 達標模型、GroupKFold 驗證、漂移告警</td>
             </tr>
             <tr>
               <td><strong>階段 5</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit5">單元五</a><br/>2 視覺架構 / 5 物件偵測</td>
               <td>執行即時瑕疵定位與邊緣硬體推論加速</td>
-              <td>RGB 張量、3×3 卷積、YOLO、mAP/IoU、INT8 量化</td>
-              <td>即時瑕疵框 <code>[x,y,w,h,cls,conf]</code> 與剔除訊號</td>
+              <td>RGB 張量、3×3 卷積、ReLU/ResNet、YOLO、mAP/IoU、INT8</td>
+              <td>即時框 <code>[x,y,w,h,cls,conf]</code> 與 PLC 氣缸剔除</td>
             </tr>
             <tr>
               <td><strong>階段 6</strong></td>
               <td><a class="table-link" href="ai_course.html?chapter=unit6">單元六</a><br/>4 LLM / 6 提示工程與治理</td>
               <td>自動化產出有憑有據的良率改善日報</td>
-              <td>RAG（Metadata 過濾）、引用護欄、結構化 Prompt</td>
-              <td>含來源依據的 8D 根因摘要與派工建議</td>
+              <td>混合檢索 RAG（BM25+向量+Metadata+RRF）、引用護欄</td>
+              <td>含來源編號的 8D 根因摘要與現場查核工單</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Verified Exam Links -->
+    <!-- Verified Exam Links (18 verified questions) -->
     <section class="section-card" id="exam-links">
       <div class="section-head">
         <div>
-          <h2>📝 實例總結與相關考古題直達（已實查驗證）</h2>
-          <p class="section-sub">以下 12 道考古題皆已從題庫 <code>questions_data.js</code> 驗證真實存在且與本案例 100% 切題，點擊膠囊直達原題與詳解。</p>
+          <h2>📝 實例總結與相關歷屆考古題直達（已實查驗證共 18 題）</h2>
+          <p class="section-sub">以下 18 道考古題皆已從題庫 <code>questions_data.js</code> 驗證真實存在且與本案例 100% 切題，點擊膠囊直達原題與詳解。</p>
         </div>
       </div>
       <div class="exam-grid">
@@ -1407,6 +2813,14 @@ else:
         </div>
         <div class="exam-item">
           <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=16">114-2-3 Q16 ↗</a>
+            <span class="exam-unit-tag">階段 4｜F1 計算</span>
+          </div>
+          <p>在二元分類問題中，若精確率（Precision）為 0.8，召回率（Recall）為 0.6，則 F1 分數為何？</p>
+          <span class="exam-point">核心正解：0.686（調和平均 2×0.8×0.6 / 1.4）。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
             <a class="exam-pill" href="index.html?subj=114_2_1&qid=22">114-2-1 Q22 ↗</a>
             <span class="exam-unit-tag">階段 4｜資料漂移</span>
           </div>
@@ -1420,6 +2834,38 @@ else:
           </div>
           <p>智慧製造自動瑕疵檢測採用 CNN，其中第一層卷積層（Convolutional Layer）主要負責的功能為何？</p>
           <span class="exam-point">核心正解：自動提取輸入影像中的局部特徵。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=6">114-2-3 Q6 ↗</a>
+            <span class="exam-unit-tag">階段 5｜參數共享</span>
+          </div>
+          <p>即時監視影像偵測中，為何卷積神經網路（CNN）比傳統全連接網路更適合影像任務？</p>
+          <span class="exam-point">核心正解：透過區域感知（Local Receptive Field）與參數共享降低參數量。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=114_2_3&qid=27">114-2-3 Q27 ↗</a>
+            <span class="exam-unit-tag">階段 5｜激活函數</span>
+          </div>
+          <p>智慧製造瑕疵影像檢測模型使用線性激活函數後訓練準確率長期停滯，該如何改善？</p>
+          <span class="exam-point">核心正解：改用 ReLU 激活函數引入非線性並提升模型表達能力。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=17">115-1-3 Q17 ↗</a>
+            <span class="exam-unit-tag">階段 5｜ResNet</span>
+          </div>
+          <p>將 3 層 CNN 升級為 16 層深層網路後訓練損失反而升高、收斂困難，最可能的原因與對策為何？</p>
+          <span class="exam-point">核心正解：梯度消失問題；改用 ResNet 的殘差連接（Skip Connection）。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=18">115-1-3 Q18 ↗</a>
+            <span class="exam-unit-tag">階段 5｜池化層</span>
+          </div>
+          <p>CNN 卷積層直接接全連接層導致參數量爆量，加入池化層（Pooling Layer）的主要作用為何？</p>
+          <span class="exam-point">核心正解：降低特徵圖空間維度，減少參數與計算量。</span>
         </div>
         <div class="exam-item">
           <div class="exam-item-head">
@@ -1447,6 +2893,14 @@ else:
         </div>
         <div class="exam-item">
           <div class="exam-item-head">
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=22">115-1-3 Q22 ↗</a>
+            <span class="exam-unit-tag">階段 6｜混合搜尋</span>
+          </div>
+          <p>企業內部知識問答 RAG 出現向量搜尋匹配不準確時，檢索階段最推薦採取的優化方法為何？</p>
+          <span class="exam-point">核心正解：採用混合搜尋（結合語意向量＋BM25 關鍵字，並以 RRF 重排序）。</span>
+        </div>
+        <div class="exam-item">
+          <div class="exam-item-head">
             <a class="exam-pill" href="index.html?subj=115_1_1&qid=22">115-1-1 Q22 ↗</a>
             <span class="exam-unit-tag">全流程｜MLOps</span>
           </div>
@@ -1466,6 +2920,7 @@ else:
   <script>
     (function () {
       const THEME_KEY = 'ai_course_theme';
+      const CL_KEY = 'aoi_case_ind_1_checklist_v1';
       const htmlEl = document.documentElement;
       const btnTheme = document.getElementById('btn-theme');
       const archNode = document.getElementById('arch-mermaid');
@@ -1583,6 +3038,59 @@ else:
         updateSim();
       }
 
+      // Interactive Checklist with localStorage
+      const checkboxes = Array.from(document.querySelectorAll('#checklist-grid input[type="checkbox"]'));
+      const clFill = document.getElementById('cl-fill');
+      const clText = document.getElementById('cl-text');
+      const btnResetCl = document.getElementById('btn-reset-cl');
+
+      function loadChecklist() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(CL_KEY) || '{}'); } catch (e) {}
+        checkboxes.forEach(function (cb) {
+          const id = cb.getAttribute('data-cl');
+          cb.checked = !!saved[id];
+          cb.closest('.cl-item').classList.toggle('checked', cb.checked);
+        });
+        updateChecklistProgress();
+      }
+
+      function saveChecklist() {
+        const state = {};
+        checkboxes.forEach(function (cb) {
+          state[cb.getAttribute('data-cl')] = cb.checked;
+        });
+        try { localStorage.setItem(CL_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function updateChecklistProgress() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter(function (cb) { return cb.checked; }).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (clFill) clFill.style.width = pct + '%';
+        if (clText) clText.textContent = done + ' / ' + total + '（' + pct + '%）';
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          cb.closest('.cl-item').classList.toggle('checked', cb.checked);
+          saveChecklist();
+          updateChecklistProgress();
+        });
+      });
+
+      if (btnResetCl) {
+        btnResetCl.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) {
+            cb.checked = false;
+            cb.closest('.cl-item').classList.remove('checked');
+          });
+          saveChecklist();
+          updateChecklistProgress();
+        });
+      }
+
+      loadChecklist();
       applyTheme(getSavedTheme());
     })();
   </script>

@@ -31,6 +31,9 @@
       --industrial-bg: #eff6ff;
       --industrial-border: #93c5fd;
       --industrial-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #c4b5fd;
+      --purple-text: #5b21b6;
       --exam-bg: #fffbeb;
       --exam-border: #fcd34d;
       --exam-text: #92400e;
@@ -52,6 +55,28 @@
       --u4: #d97706;
       --u5: #db2777;
       --u6: #16a34a;
+      /* Inline SVG theme variables */
+      --svg-bg: #f8fafc;
+      --svg-card: #ffffff;
+      --svg-card-alt: #f1f5f9;
+      --svg-stroke: #cbd5e1;
+      --svg-text: #0f172a;
+      --svg-muted: #475569;
+      --svg-blue: #0284c7;
+      --svg-blue-soft: #e0f2fe;
+      --svg-teal: #0d9488;
+      --svg-teal-soft: #ccfbf1;
+      --svg-amber: #d97706;
+      --svg-amber-soft: #fef3c7;
+      --svg-red: #dc2626;
+      --svg-red-soft: #fee2e2;
+      --svg-green: #16a34a;
+      --svg-green-soft: #dcfce7;
+      --svg-purple: #7c3aed;
+      --svg-purple-soft: #ede9fe;
+      --svg-pink: #db2777;
+      --svg-pink-soft: #fce7f3;
+      --svg-grid: #e2e8f0;
     }
 
     html[data-theme="dark"] {
@@ -76,6 +101,9 @@
       --industrial-bg: rgba(30, 64, 175, 0.25);
       --industrial-border: rgba(96, 165, 250, 0.42);
       --industrial-text: #93c5fd;
+      --purple-bg: rgba(91, 33, 182, 0.25);
+      --purple-border: rgba(167, 139, 250, 0.42);
+      --purple-text: #c4b5fd;
       --exam-bg: rgba(217, 119, 6, 0.14);
       --exam-border: rgba(251, 191, 36, 0.42);
       --exam-text: #fcd34d;
@@ -90,6 +118,28 @@
       --hero-grad-a: #020617;
       --hero-grad-b: #1e293b;
       --hero-accent: #fbbf24;
+      /* Inline SVG dark theme variables */
+      --svg-bg: #0f172a;
+      --svg-card: #1e293b;
+      --svg-card-alt: #263348;
+      --svg-stroke: #475569;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-blue: #38bdf8;
+      --svg-blue-soft: rgba(56, 189, 248, 0.16);
+      --svg-teal: #2dd4bf;
+      --svg-teal-soft: rgba(45, 212, 191, 0.16);
+      --svg-amber: #fbbf24;
+      --svg-amber-soft: rgba(251, 191, 36, 0.16);
+      --svg-red: #f87171;
+      --svg-red-soft: rgba(248, 113, 113, 0.18);
+      --svg-green: #4ade80;
+      --svg-green-soft: rgba(74, 222, 128, 0.16);
+      --svg-purple: #a78bfa;
+      --svg-purple-soft: rgba(167, 139, 250, 0.16);
+      --svg-pink: #f472b6;
+      --svg-pink-soft: rgba(244, 114, 182, 0.16);
+      --svg-grid: #334155;
     }
 
     * {
@@ -106,7 +156,7 @@
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.72;
+      line-height: 1.74;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -260,7 +310,7 @@
 
     /* Container */
     .page-wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 1.5rem 1.15rem 3.5rem;
     }
@@ -303,7 +353,7 @@
     }
 
     .hero-card h1 {
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
       font-weight: 800;
       line-height: 1.3;
       margin-bottom: 0.75rem;
@@ -317,13 +367,13 @@
     .hero-desc {
       color: #e2e8f0;
       font-size: 0.98rem;
-      max-width: 920px;
+      max-width: 960px;
       margin-bottom: 1.25rem;
     }
 
     .hero-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 0.75rem;
     }
 
@@ -342,7 +392,7 @@
     }
 
     .metric-value {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #ffffff;
       margin-top: 0.15rem;
@@ -352,7 +402,7 @@
     /* Quick Jump Bar */
     .stage-jump-bar {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
       margin-bottom: 1.4rem;
       padding: 0.75rem 0.95rem;
@@ -372,9 +422,9 @@
 
     .jump-pill {
       text-decoration: none;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.28rem 0.7rem;
+      padding: 0.26rem 0.68rem;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
       background: var(--bg-subtle);
@@ -396,6 +446,7 @@
       padding: 1.45rem 1.55rem;
       margin-bottom: 1.35rem;
       box-shadow: var(--shadow-card);
+      scroll-margin-top: 84px;
     }
 
     .section-heading {
@@ -415,6 +466,62 @@
       display: flex;
       align-items: center;
       gap: 0.45rem;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* SVG Diagram Figure Box */
+    .svg-figure {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.95rem 0.95rem 0.75rem;
+      margin: 1rem 0 1.05rem;
+      overflow-x: auto;
+    }
+
+    .svg-figure-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .svg-tag {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .svg-figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 620px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .svg-caption {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-soft);
+      line-height: 1.55;
     }
 
     /* Before/After Compare Grid */
@@ -453,8 +560,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
-      font-size: 0.9rem;
+      gap: 0.44rem;
+      font-size: 0.89rem;
     }
 
     .clean-list li {
@@ -470,6 +577,42 @@
       font-weight: 800;
     }
 
+    /* KPI Stat Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--kpi-color, var(--accent));
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      margin: 0.2rem 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--analogy-text);
+      font-weight: 700;
+    }
+
     /* Mermaid Wrapper */
     .mermaid-box {
       background: var(--bg-subtle);
@@ -481,7 +624,7 @@
     }
 
     .mermaid-hint {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
       margin-top: 0.55rem;
     }
@@ -492,8 +635,8 @@
       border: 1px solid var(--border-soft);
       border-left: 6px solid var(--stage-color, var(--accent));
       border-radius: 16px;
-      padding: 1.5rem 1.55rem;
-      margin-bottom: 1.35rem;
+      padding: 1.55rem 1.6rem;
+      margin-bottom: 1.45rem;
       box-shadow: var(--shadow-card);
       scroll-margin-top: 84px;
     }
@@ -523,7 +666,7 @@
     }
 
     .stage-title {
-      font-size: 1.24rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -603,21 +746,47 @@
       background: var(--industrial-bg);
       border: 1px solid var(--industrial-border);
       border-radius: 12px;
-      padding: 0.9rem 1.05rem;
+      padding: 0.95rem 1.08rem;
       margin-bottom: 0.95rem;
     }
 
+    .tech-block.is-purple {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+    }
+
+    .tech-block.is-purple h4 {
+      color: var(--purple-text);
+    }
+
+    .tech-block.is-neutral {
+      background: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .tech-block.is-neutral h4 {
+      color: var(--text-main);
+    }
+
     .tech-block h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--industrial-text);
-      margin-bottom: 0.42rem;
+      margin-bottom: 0.45rem;
     }
 
     .tech-block p,
     .tech-block li {
       font-size: 0.88rem;
       color: var(--text-main);
+    }
+
+    /* Two-column code / formula split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
     }
 
     .inline-code {
@@ -634,14 +803,39 @@
 
     .code-snippet {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      line-height: 1.55;
+      font-size: 0.785rem;
+      line-height: 1.56;
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
       border-radius: 10px;
       overflow-x: auto;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
+    }
+
+    .code-label {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.25rem;
+    }
+
+    .formula-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.78rem 1rem;
+      margin: 0.65rem 0;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      overflow-x: auto;
     }
 
     /* Callouts: Analogy & Warning */
@@ -649,6 +843,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 0.85rem;
+      margin-top: 0.85rem;
     }
 
     .callout-analogy {
@@ -676,18 +871,70 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Matrix Table */
+    /* Quiz / FAQ Collapsible Details */
+    details.qa-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.72rem 0.98rem;
+      margin-top: 0.85rem;
+      transition: background-color 0.15s ease;
+    }
+
+    details.qa-box[open] {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.qa-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.89rem;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    details.qa-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.qa-box summary::after {
+      content: "展開詳解 ▾";
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    details.qa-box[open] summary::after {
+      content: "收合 ▴";
+    }
+
+    details.qa-box .qa-body {
+      margin-top: 0.65rem;
+      padding-top: 0.62rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    /* Matrix / Spec Table */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
+      margin: 0.75rem 0 0.95rem;
     }
 
     table.map-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
-      font-size: 0.86rem;
+      min-width: 720px;
+      font-size: 0.84rem;
     }
 
     table.map-table th {
@@ -695,12 +942,13 @@
       color: var(--text-main);
       font-weight: 800;
       text-align: left;
-      padding: 0.72rem 0.8rem;
+      padding: 0.68rem 0.78rem;
       border-bottom: 2px solid var(--border-color);
+      white-space: nowrap;
     }
 
     table.map-table td {
-      padding: 0.72rem 0.8rem;
+      padding: 0.66rem 0.78rem;
       border-bottom: 1px solid var(--border-soft);
       vertical-align: top;
     }
@@ -721,6 +969,109 @@
 
     .table-unit-link:hover {
       text-decoration: underline;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-blue { background: var(--svg-blue-soft); color: var(--svg-blue); }
+    .badge-green { background: var(--svg-green-soft); color: var(--svg-green); }
+    .badge-amber { background: var(--svg-amber-soft); color: var(--svg-amber); }
+    .badge-red { background: var(--svg-red-soft); color: var(--svg-red); }
+    .badge-purple { background: var(--svg-purple-soft); color: var(--svg-purple); }
+
+    /* Interactive Checklist */
+    .checklist-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--u2), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.58rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .check-item.is-done {
+      background: var(--analogy-bg);
+      border-color: var(--analogy-border);
+    }
+
+    .check-item.is-done .check-title {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .check-title {
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .check-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
     /* Exam Links Card */
@@ -813,16 +1164,9 @@
     }
 
     @media (max-width: 720px) {
-      .hero-card {
-        padding: 1.4rem 1.25rem;
-      }
-      .stage-card,
-      .section-card {
-        padding: 1.15rem 1.1rem;
-      }
-      .brand-title {
-        font-size: 0.9rem;
-      }
+      .hero-card { padding: 1.4rem 1.25rem; }
+      .stage-card, .section-card { padding: 1.15rem 1.05rem; }
+      .brand-title { font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -861,10 +1205,10 @@
 
     <!-- Hero -->
     <section class="hero-card">
-      <div class="hero-kicker">MECHATRONICS LEVEL-C · STATION 1 + AI</div>
+      <div class="hero-kicker">MECHATRONICS LEVEL-C · STATION 1 + AI SIDE-CAR</div>
       <h1>機電整合丙級 1：<span>氣壓缸／電動機順序控制</span> 與 AI 異常診斷</h1>
       <p class="hero-desc">
-        機電整合丙級「第一站」是學習 PLC 順序控制、氣壓迴路與感測器互鎖的經典起點。傳統做法靠磁簧開關與計時器「壞了才停機」；本實例示範如何在<strong>不取代硬體急停與 PLC 安全互鎖</strong>的前提下，完整串聯課程<strong>單元一～單元六</strong>，打造一套「能看懂氣缸行程退化、會提前預警、且能秒查檢修手冊」的智慧診斷輔助系統！
+        機電整合丙級「第一站（氣壓缸送料／壓入＋傳送帶電動機）」是進入工業自動化的經典起點。傳統做法只靠磁簧開關與計時器「壞了才跳逾時紅燈停機」；本完整擴充版以<strong> 9 張純向量 SVG 圖解、真實資料格式、Python/RAG 程式碼範本、評估指標手算算例、安全治理矩陣與 ROI 估算</strong>，示範如何在<strong>絕不取代硬體急停（EMG）與 PLC 安全互鎖</strong>的前提下，完整貫通課程<strong>單元一～單元六</strong>，打造一套「能提前 10～30 循環預警、能辨識 5 類異常根因、且會引述 SOP 手冊秒答」的智慧監診輔助系統！
       </p>
       <div class="hero-metrics">
         <div class="metric-box">
@@ -873,15 +1217,15 @@
         </div>
         <div class="metric-box">
           <div class="metric-label">核心診斷訊號</div>
-          <div class="metric-value">PLC I/O 時序 + 電流/氣壓</div>
+          <div class="metric-value">PLC I/O (10ms) + 氣壓 + CT 電流</div>
         </div>
         <div class="metric-box">
           <div class="metric-label">安全架構原則</div>
-          <div class="metric-value">PLC 硬控優先 / AI 旁路監診</div>
+          <div class="metric-value">PLC 硬控優先 / AI 唯讀旁路</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label">貫通課程單元</div>
-          <div class="metric-value">Unit 1 → Unit 6 全串聯</div>
+          <div class="metric-label">視覺與考題資源</div>
+          <div class="metric-value">9 張 SVG 圖解 · 18 題考古題</div>
         </div>
       </div>
     </section>
@@ -889,48 +1233,115 @@
     <!-- Quick Jump -->
     <div class="stage-jump-bar" aria-label="快速跳轉至各階段">
       <span class="jump-label">⚡ 快速導覽：</span>
+      <a class="jump-pill" href="#compare-deep">傳統 vs AI 深度比較</a>
       <a class="jump-pill" href="#arch">全域架構圖</a>
       <a class="jump-pill" href="#stage-1">① 單元一：問題定義</a>
-      <a class="jump-pill" href="#stage-2">② 單元二：感測與異常功能</a>
-      <a class="jump-pill" href="#stage-3">③ 單元三：負責任與安全</a>
-      <a class="jump-pill" href="#stage-4">④ 單元四：特徵與驗證</a>
-      <a class="jump-pill" href="#stage-5">⑤ 單元五：LSTM 鑑別診斷</a>
-      <a class="jump-pill" href="#stage-6">⑥ 單元六：RAG 檢修助理</a>
+      <a class="jump-pill" href="#stage-2">② 單元二：感測採集</a>
+      <a class="jump-pill" href="#stage-3">③ 單元三：安全治理</a>
+      <a class="jump-pill" href="#stage-4">④ 單元四：特徵驗證</a>
+      <a class="jump-pill" href="#stage-5">⑤ 單元五：LSTM 診斷</a>
+      <a class="jump-pill" href="#stage-6">⑥ 單元六：RAG 助理</a>
       <a class="jump-pill" href="#matrix">章節對照總表</a>
-      <a class="jump-pill" href="#exam-links">考古題直達</a>
+      <a class="jump-pill" href="#roi">效益與 ROI</a>
+      <a class="jump-pill" href="#faq">除錯 FAQ</a>
+      <a class="jump-pill" href="#checklist">上線檢核表</a>
+      <a class="jump-pill" href="#exam-links">考古題直達 (18)</a>
     </div>
 
-    <!-- Traditional vs AI Upgrade -->
-    <section class="section-card">
+    <!-- Traditional vs AI Upgrade (Expanded Deep Table) -->
+    <section class="section-card" id="compare-deep">
       <div class="section-heading">
-        <h2>🔄 為什麼第一站需要 AI 異常診斷？（傳統 PLC vs 智慧升級）</h2>
+        <h2>🔄 為什麼第一站需要 AI 異常診斷？（傳統 PLC vs AI 旁路升級深度比較）</h2>
       </div>
-      <div class="compare-grid">
+      <div class="compare-grid" style="margin-bottom:1rem;">
         <div class="compare-box">
           <h3>🧱 傳統機電丙級第一站（純邏輯互鎖）</h3>
           <ul class="clean-list">
-            <li>順序流程：<span class="inline-code">A+（送料）→ B+（夾緊/壓入）→ B- → A- → M（傳送帶啟動）</span>，靠磁簧開關判斷到位。</li>
-            <li>偵錯方式：僅有<strong>單一逾時警示</strong>（例如超過 5 秒沒觸發磁簧開關才跳 <span class="inline-code">T0 Timeout</span>）。</li>
-            <li>隱性痛點：氣壓調壓閥壓力偏低、節流閥鬆脫、電磁閥卡滯或馬達軸承輕微卡阻時，往往<strong>停機前毫無預兆</strong>。</li>
-            <li>查修門檻：新手學員或夜班技師面對紅燈，得人工對照梯形圖、氣壓迴路圖與紙本故障表。</li>
+            <li>順序流程：<span class="inline-code">A+（送料）→ B+（夾緊/壓入）→ B- → A- → M（傳送帶啟動）</span>，完全仰賴磁簧開關判斷到位。</li>
+            <li>偵錯方式：僅有<strong>單一逾時警示</strong>（例如超過 5.0 秒沒觸發磁簧開關才跳 <span class="inline-code">T0 Timeout</span>）。</li>
+            <li>隱性痛點：調壓閥壓力偏低、節流閥鬆脫、電磁閥卡滯或馬達軸承輕微卡阻時，往往<strong>停機前毫無預兆</strong>。</li>
+            <li>查修門檻：新手學員或夜班技師面對紅燈，得人工拿電表對照梯形圖、氣壓迴路圖與紙本故障表。</li>
           </ul>
         </div>
         <div class="compare-box is-after">
-          <h3>🚀 AI 旁路賦能升級（順序控制 + 預警 + 檢修助理）</h3>
+          <h3>🚀 AI 旁路賦能升級（順序控制 + 預警 + RAG 檢修助理）</h3>
           <ul class="clean-list">
-            <li><strong>保留安全底線</strong>：PLC 仍負責所有動作輸出、雙手啟動與硬體急停（EMG），AI 只透過讀取端（唯讀）收集資料。</li>
-            <li><strong>早期微異常預警</strong>：偵測「A+ 伸出時間從 0.82s 緩慢拉長到 1.18s」或「馬達啟動峰值電流偏移」等前兆。</li>
-            <li><strong>異常根因自動分類</strong>：區分是「氣壓不足」、「磁簧開關抖動」、「電磁閥響應延遲」還是「馬達過載」。</li>
-            <li><strong>一鍵白話檢修指引</strong>：結合 RAG 檢索第一站 SOP 與歷史維修日誌，直接回覆學員/技師檢查點與處置步驟。</li>
+            <li><strong>保留安全底線</strong>：PLC 仍負責所有動作輸出、雙手啟動與硬體急停（EMG），AI 只透過唯讀通道收集資料。</li>
+            <li><strong>早期微異常預警</strong>：偵測「A+ 伸出時間從 0.82s 緩慢拉長到 1.18s」或「馬達啟動峰值電流偏移」等退化前兆。</li>
+            <li><strong>異常根因自動分類</strong>：區分「氣壓不足」、「磁簧開關抖動」、「節流閥/氣缸遲滯」還是「馬達過載」。</li>
+            <li><strong>一鍵白話檢修指引</strong>：結合 RAG 混合搜尋第一站 SOP 與維修日誌，直接回覆置頂斷氣提醒、檢查點與工單草稿。</li>
           </ul>
         </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>傳統 PLC 純邏輯控制</th>
+              <th>單純加上固定閾值 Alarm</th>
+              <th>本實例：PLC 硬控 + AI 旁路監診 + RAG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>控制與急停安全</strong></td>
+              <td><span class="badge-pill badge-green">極高</span> 硬體急停 + 確定性掃描</td>
+              <td><span class="badge-pill badge-green">極高</span> 邏輯不變</td>
+              <td><span class="badge-pill badge-green">極高</span> 唯讀 RS-485 隔離，AI 斷電不影響產線</td>
+            </tr>
+            <tr>
+              <td><strong>異常偵測時機</strong></td>
+              <td>故障<strong>發生後</strong>（逾時 5s 停機）</td>
+              <td>單點超標時（容易受環境雜訊誤報）</td>
+              <td>故障前 <strong>10～30 循環</strong>捕捉多變量緩慢漂移</td>
+            </tr>
+            <tr>
+              <td><strong>複合工況辨識力</strong></td>
+              <td>無（只知道哪一步卡住）</td>
+              <td>低（氣壓微降+微卡易互相干擾）</td>
+              <td>高（LSTM 同時判讀 10 維時序特徵與趨勢斜率）</td>
+            </tr>
+            <tr>
+              <td><strong>根因歸類與解釋</strong></td>
+              <td>需資深老師傅人工交叉排查</td>
+              <td>僅顯示「數值超標」代碼</td>
+              <td>自動分類 5 類故障 + <strong>列出偏差特徴證據</strong></td>
+            </tr>
+            <tr>
+              <td><strong>平均故障排查時間</strong></td>
+              <td>約 25～45 分鐘／次</td>
+              <td>約 18～30 分鐘／次</td>
+              <td>約 <strong>5～10 分鐘／次</strong>（RAG 秒查 SOP 與工單）</td>
+            </tr>
+            <tr>
+              <td><strong>誤報疲勞控制</strong></td>
+              <td>低（但漏掉全部早期徵兆）</td>
+              <td>高（氣溫變化易頻繁亂跳警報）</td>
+              <td>低（連續確認視窗 + 冷卻期 + 黃/紅燈分級）</td>
+            </tr>
+            <tr>
+              <td><strong>改造硬體成本</strong></td>
+              <td>既有設備（$0）</td>
+              <td>新增類比錶頭（約 $3k～$6k）</td>
+              <td>低成本邊緣盒 + CT + 數位氣壓錶（約 <strong>$12k～$18k</strong>）</td>
+            </tr>
+            <tr>
+              <td><strong>稽核與知識傳承</strong></td>
+              <td>紙本紀錄，人員離職經驗流失</td>
+              <td>僅存警報時間點</td>
+              <td>完整黑盒子日誌 + 歷史工單持續回饋 RAG 知識庫</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <!-- Mermaid Global Architecture -->
     <section class="section-card" id="arch">
       <div class="section-heading">
-        <h2>🗺️ 端到端全域實戰架構圖（單元一～單元六）</h2>
+        <h2>🗺️ 端到端全域實戰架構圖（單元一～單元六完整閉環）</h2>
       </div>
       <div class="mermaid-box">
         <pre class="mermaid" id="main-mermaid">
@@ -945,8 +1356,9 @@ flowchart LR
 
   S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> FB
   FB -.-> S4
+  FB -.-> S6
         </pre>
-        <p class="mermaid-hint">💡 提示：本架構為「<strong>唯讀旁路（Sidecar）監診</strong>」設計——任何 AI 預測或 RAG 建議都不直接寫入 PLC 輸出線圈（Y 接點），確保實作與考場安全 100%。</p>
+        <p class="mermaid-hint">💡 提示：本架構為「<strong>唯讀旁路（Sidecar）監診</strong>」設計——任何 AI 預測或 RAG 建議都不直接寫入 PLC 輸出線圈（Y 接點），且現場技師的覆核結果同時回饋給「單元四/五的模型重訓」與「單元六的知識庫」。</p>
       </div>
     </section>
 
@@ -960,8 +1372,146 @@ flowchart LR
         <a class="unit-badge" href="ai_course.html?chapter=unit1">📌 使用章節：單元一 — AI 基礎理論（AI 定義、機器學習三大範式與資料清洗）</a>
       </div>
       <p class="stage-summary">
-        導入 AI 的第一步不是挑最炫的深度學習模型，而是先用單元一的基礎思維判斷<strong>「是否真的適合用 AI？」</strong>以及<strong>「該選監督式還是非監督式學習？」</strong>。在第一站，氣壓缸動作先後順序已有明確規則，應交給 PLC；而「行程時間慢慢變慢是否代表快故障？」沒有固定單一門檻，才交給 AI 學習正常分佈與異常樣式。
+        導入 AI 的第一步不是挑最炫的深度學習模型，而是先用單元一的基礎思維判斷<strong>「這個問題適不適合交給 AI？」</strong>以及<strong>「該選監督式還是非監督式學習？」</strong>。在機電整合丙級第一站，氣壓缸先後順序已有 100% 明確的規則，應交給確定性的 PLC 梯形圖；而「行程時間慢慢拉長、搭配氣壓與電流微小變化，是否代表快故障？」沒有固定單一門檻，這才是 AI 最擅長發揮的領域。
       </p>
+
+      <!-- SVG 1: Field Hardware & Sidecar Topology -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 1：機電整合丙級第一站「PLC 硬控 × AI 唯讀旁路」場域硬體配置圖</span>
+          <span class="svg-tag">SVG-01 · 系統拓樸</span>
+        </div>
+        <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="機電整合丙級第一站硬體配置與唯讀旁路架構圖">
+          <defs>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue)" />
+            </marker>
+            <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber)" />
+            </marker>
+            <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green)" />
+            </marker>
+          </defs>
+          <!-- Background -->
+          <rect x="0" y="0" width="860" height="390" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Left Zone: Physical Station (Hard Control) -->
+          <rect x="18" y="18" width="446" height="354" rx="12" fill="var(--svg-card)" stroke="var(--svg-blue)" stroke-width="2" />
+          <rect x="30" y="28" width="248" height="26" rx="6" fill="var(--svg-blue-soft)" />
+          <text x="42" y="46" font-size="12.5" font-weight="800" fill="var(--svg-blue)">控制與安全區（硬體優先・100% 確定性）</text>
+
+          <!-- Compressed Air & Digital Pressure Sensor -->
+          <rect x="36" y="70" width="138" height="58" rx="8" fill="var(--svg-teal-soft)" stroke="var(--svg-teal)" stroke-width="1.6" />
+          <text x="105" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">空壓源與三點組合</text>
+          <text x="105" y="110" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">標準 5.0～5.5 bar</text>
+          <text x="105" y="123" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-teal)">加裝數位氣壓錶 (4-20mA)</text>
+
+          <!-- Cylinder A -->
+          <rect x="200" y="70" width="118" height="58" rx="8" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="1.6" />
+          <text x="259" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">氣壓缸 A（送料）</text>
+          <text x="259" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">磁簧 X1(縮) / X2(伸)</text>
+          <text x="259" y="120" text-anchor="middle" font-size="10" fill="var(--svg-blue)">電磁閥 Y0(+) / Y1(-)</text>
+
+          <!-- Cylinder B -->
+          <rect x="330" y="70" width="118" height="58" rx="8" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="1.6" />
+          <text x="389" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">氣壓缸 B（壓入）</text>
+          <text x="389" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">磁簧 X3(縮) / X4(伸)</text>
+          <text x="389" y="120" text-anchor="middle" font-size="10" fill="var(--svg-blue)">電磁閥 Y2(+) / Y3(-)</text>
+
+          <!-- Air arrows -->
+          <line x1="174" y1="99" x2="196" y2="99" stroke="var(--svg-teal)" stroke-width="2" />
+          <line x1="318" y1="99" x2="328" y2="99" stroke="var(--svg-teal)" stroke-width="2" />
+
+          <!-- Conveyor Motor + CT -->
+          <rect x="36" y="148" width="212" height="58" rx="8" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" stroke-width="1.6" />
+          <text x="142" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">傳送帶電動機 M（Y4）</text>
+          <text x="142" y="185" text-anchor="middle" font-size="10" fill="var(--svg-muted)">光電感測 X5（工件到位確認）</text>
+          <text x="142" y="199" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">比流器 CT 量測電流 (0～5A)</text>
+
+          <!-- Emergency Stop (EMG) -->
+          <rect x="266" y="148" width="182" height="58" rx="8" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="2" />
+          <text x="357" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-red)">🛑 硬體急停迴路 (EMG)</text>
+          <text x="357" y="186" text-anchor="middle" font-size="10" fill="var(--svg-text)">直接切斷電磁閥/馬達電源</text>
+          <text x="357" y="199" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">不經過 AI，毫秒級獨立保護</text>
+
+          <!-- PLC Controller -->
+          <rect x="36" y="232" width="412" height="82" rx="10" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="2" />
+          <text x="242" y="255" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--svg-blue)">PLC 主控制器（如三菱 FX3U / FX5U）</text>
+          <text x="242" y="274" text-anchor="middle" font-size="10.8" fill="var(--svg-text)">掃描週期：2～5 ms ｜ 負責 A+ → B+ → B- → A- → M 順序互鎖</text>
+          <rect x="52" y="285" width="118" height="21" rx="4" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="111" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">輸入：X0～X7 接點</text>
+          <rect x="182" y="285" width="118" height="21" rx="4" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="241" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">輸出：Y0～Y5 線圈</text>
+          <rect x="312" y="285" width="120" height="21" rx="4" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="372" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">逾時保護 T0 = 5.0s</text>
+
+          <!-- Vertical arrows to PLC -->
+          <line x1="259" y1="128" x2="259" y2="144" stroke="var(--svg-blue)" stroke-width="1.5" stroke-dasharray="3,2" />
+          <line x1="142" y1="206" x2="142" y2="229" stroke="var(--svg-blue)" stroke-width="1.8" marker-end="url(#arrBlue)" />
+          <line x1="357" y1="206" x2="357" y2="229" stroke="var(--svg-red)" stroke-width="1.8" />
+
+          <!-- Fail-safe note -->
+          <rect x="36" y="328" width="412" height="32" rx="6" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" />
+          <text x="242" y="348" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">✓ 即使右側 AI 邊緣盒斷電、重啟或當機，左側機台仍可正常安全運轉</text>
+
+          <!-- Isolation Firewall Wall -->
+          <rect x="477" y="18" width="24" height="354" rx="6" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" stroke-dasharray="5,3" />
+          <text x="489" y="195" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-amber)" transform="rotate(-90 489 195)">RS-485 唯讀隔離（Read-Only）嚴禁回寫 Y 點</text>
+
+          <!-- One-way Arrow crossing isolation wall -->
+          <line x1="448" y1="272" x2="518" y2="272" stroke="var(--svg-amber)" stroke-width="2.6" marker-end="url(#arrAmber)" />
+          <text x="489" y="261" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-amber)">單向讀取</text>
+
+          <!-- Right Zone: AI Sidecar Monitoring -->
+          <rect x="514" y="18" width="328" height="354" rx="12" fill="var(--svg-card)" stroke="var(--svg-green)" stroke-width="2" />
+          <rect x="526" y="28" width="242" height="26" rx="6" fill="var(--svg-green-soft)" />
+          <text x="538" y="46" font-size="12.5" font-weight="800" fill="var(--svg-green)">AI 智慧旁路監診區（只監控・不控制）</text>
+
+          <!-- Edge Gateway -->
+          <rect x="532" y="232" width="292" height="82" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <text x="678" y="255" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-text)">邊緣採集閘道器（工業樹莓派 / IPC）</text>
+          <text x="678" y="274" text-anchor="middle" font-size="10.2" fill="var(--svg-muted)">Modbus RTU 唯讀輪詢：每 10～20 ms 採樣一次</text>
+          <text x="678" y="292" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">週期切分 → JSON 封裝 → 特徵萃取 → ONNX 推論</text>
+
+          <!-- Arrow from Edge to Models / HMI -->
+          <line x1="678" y1="232" x2="678" y2="208" stroke="var(--svg-green)" stroke-width="2" marker-end="url(#arrGreen)" />
+
+          <!-- LSTM + Classifier -->
+          <rect x="532" y="146" width="142" height="60" rx="8" fill="var(--svg-pink-soft)" stroke="var(--svg-pink)" stroke-width="1.6" />
+          <text x="603" y="169" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-pink)">LSTM 異常診斷</text>
+          <text x="603" y="185" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">5 類根因機率 + 偏差值</text>
+          <text x="603" y="198" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">推論延遲 &lt; 20 ms</text>
+
+          <!-- RAG Engine -->
+          <rect x="684" y="146" width="140" height="60" rx="8" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.6" />
+          <text x="754" y="169" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-purple)">RAG 檢修助理</text>
+          <text x="754" y="185" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">SOP + 維修日誌檢索</text>
+          <text x="754" y="198" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">強制引用章節出處</text>
+
+          <!-- Arrow LSTM to RAG -->
+          <line x1="674" y1="176" x2="682" y2="176" stroke="var(--svg-purple)" stroke-width="1.8" />
+
+          <!-- Arrow to Operator Dashboard -->
+          <line x1="678" y1="146" x2="678" y2="128" stroke="var(--svg-green)" stroke-width="2" marker-end="url(#arrGreen)" />
+
+          <!-- Dashboard & 3-Color Lamp -->
+          <rect x="532" y="68" width="292" height="58" rx="8" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.6" />
+          <text x="678" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-text)">看板與三色預警燈（人機協作介面）</text>
+          <circle cx="570" cy="108" r="7" fill="var(--svg-green)" />
+          <text x="582" y="112" font-size="10" fill="var(--svg-text)">綠：正常</text>
+          <circle cx="645" cy="108" r="7" fill="var(--svg-amber)" />
+          <text x="657" y="112" font-size="10" fill="var(--svg-text)">黃：漂移預警</text>
+          <circle cx="735" cy="108" r="7" fill="var(--svg-red)" />
+          <text x="747" y="112" font-size="10" fill="var(--svg-text)">紅：嚴重異常</text>
+
+          <!-- Audit Log DB -->
+          <rect x="532" y="328" width="292" height="32" rx="6" fill="var(--svg-card-alt)" stroke="var(--svg-stroke)" />
+          <text x="678" y="348" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">🗄️ 時序資料庫 (InfluxDB/SQLite) + 不可竄改稽核紀錄</text>
+        </svg>
+        <p class="svg-caption">圖解重點：透過中間的 <strong>RS-485 唯讀隔離牆（Modbus Function Code 0x01/0x03，禁用 0x05/0x06 寫入指令）</strong>，徹底確保 AI 系統「看得見、算得準、給建議，但碰不到任何馬達與氣缸輸出」。</p>
+      </figure>
+
       <div class="ipo-grid">
         <div class="ipo-item">
           <span class="ipo-tag in">INPUT 輸入</span>
@@ -973,17 +1523,95 @@ flowchart LR
         </div>
         <div class="ipo-item">
           <span class="ipo-tag out">OUTPUT 輸出</span>
-          <p>《第一站 AI 導入規格書》：明確界定 AI 負責「提前預警與故障歸類」，成功標準為「在逾時停機前 10~30 循環發出黃燈預警」。</p>
+          <p>《第一站 AI 導入規格書》：明確界定 AI 負責「提前預警與故障歸類」，成功標準為「在逾時停機前 10～30 循環發出黃燈預警」。</p>
         </div>
       </div>
+
+      <!-- I/O Spec & Responsibility Table -->
+      <div class="tech-block is-neutral">
+        <h4>📋 第一站 I/O 點位與「PLC vs AI」任務分工規格表</h4>
+        <div class="table-wrap" style="margin:0.5rem 0 0;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>點位／通道</th>
+                <th>元件名稱</th>
+                <th>訊號型態</th>
+                <th>PLC 職責（硬體控制）</th>
+                <th>AI 旁路職責（監診分析）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="inline-code">EMG</span></td>
+                <td>硬體急停按鈕</td>
+                <td>常閉 (NC) 硬接線</td>
+                <td>直接切斷氣壓總閥與馬達主電源</td>
+                <td>僅讀取停機狀態旗標，<strong>絕不介入</strong></td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">X0</span></td>
+                <td>啟動／單循環按鈕</td>
+                <td>數位輸入 (24VDC)</td>
+                <td>觸發順序循環開始與互鎖檢查</td>
+                <td>標記循環起點 <span class="inline-code">t_start</span></td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">X1 / X2</span></td>
+                <td>氣缸 A 縮回／伸出磁簧</td>
+                <td>數位輸入 (24VDC)</td>
+                <td>確認 A+ / A- 到位，允許下一步</td>
+                <td>計算 <span class="inline-code">A+ / A-</span> 行程時間與接點抖動次數</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">X3 / X4</span></td>
+                <td>氣缸 B 縮回／伸出磁簧</td>
+                <td>數位輸入 (24VDC)</td>
+                <td>確認 B+ / B- 到位，防止撞件</td>
+                <td>計算 <span class="inline-code">B+ / B-</span> 行程時間與退化斜率</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">X5</span></td>
+                <td>傳送帶光電感測器</td>
+                <td>數位輸入 (NPN/PNP)</td>
+                <td>確認工件送達終點停止馬達</td>
+                <td>統計輸送延遲、偵測打滑或工件卡料</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">Y0～Y3</span></td>
+                <td>雙動電磁閥線圈 A/B</td>
+                <td>數位輸出 (24VDC)</td>
+                <td>依階梯圖狀態機通斷切換氣路</td>
+                <td>量測「閥通電 → 氣缸啟動」響應延遲</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">Y4</span></td>
+                <td>傳送帶電動機繼電器</td>
+                <td>數位輸出 (繼電器)</td>
+                <td>控制傳送帶啟停</td>
+                <td>對齊 CT 電流波形分析啟動湧浪峰值</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">AI0 / AI1</span></td>
+                <td>數位氣壓錶 / CT 比流器</td>
+                <td>類比 4-20mA / 0-5A</td>
+                <td>選配（一般丙級第一站無此通道）</td>
+                <td>監測氣源壓降與馬達軸承/皮帶負載異常</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
+        <h4>🛠️ 機器學習三大範式選型指南（對應單元一核心考點）</h4>
         <ul class="clean-list">
-          <li><strong>弱 AI（ANI）務實定位</strong>：不追求通用型全自動修機機器人，只聚焦「偵測第一站循環異常」這個明確單一任務。</li>
-          <li><strong>資料品質優先（5V 中的 Veracity）</strong>：先排除通訊斷線造成的 <span class="inline-code">999°C</span> 或 <span class="inline-code">-1 ms</span> 假數值，避免「垃圾進、垃圾出」。</li>
-          <li><strong>硬體安全隔離</strong>：PLC 輸出迴路與 AI 邊緣盒之間採<strong>單向讀取（RS-485 唯讀暫存器 / Modbus Read-Only）</strong>，徹底阻絕誤寫風險。</li>
+          <li><strong>弱 AI（ANI）務實定位</strong>：不追求通用型全自動修機機器人，只聚焦「偵測第一站循環異常並提供查修建議」的明確窄領域任務。</li>
+          <li><strong>資料稀缺下的混合策略</strong>：第一站剛裝機時，99% 都是正常運轉資料、故障樣本極少！因此第一階段先用<strong>非監督式學習</strong>（如 Isolation Forest / Autoencoder）學習「正常基準分佈」偵測未知異常；累積 100+ 筆模擬與實務故障後，再啟用<strong>監督式學習</strong>（LSTM 多分類器）區分 5 種具體根因。</li>
+          <li><strong>資料品質優先（5V 中的 Veracity 真實性）</strong>：先排除通訊斷線造成的 <span class="inline-code">999°C</span>、<span class="inline-code">-1 ms</span> 或封包時間亂序等假數值，避免「垃圾進、垃圾出（GIGO）」。</li>
         </ul>
       </div>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
@@ -994,6 +1622,13 @@ flowchart LR
           切勿把「A+ 到位才能執行 B+」這種明確互鎖邏輯拿去訓練神經網路！用機率型 AI 取代確定性邏輯，只會把 100% 穩定的順序控制變成「99.2% 準確」的危險設備。
         </div>
       </div>
+
+      <details class="qa-box">
+        <summary>💡 階段一思考題：若實習工廠只有「大量正常運轉紀錄」而完全沒有故障資料，應該選哪一種學習範式？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong>應優先採用<strong>非監督式異常偵測（Unsupervised Anomaly Detection）</strong>（如孤立森林 Isolation Forest、One-Class SVM 或自編碼器 Autoencoder），讓模型只學習「正常循環」的緊密分佈；一旦氣壓掉落或行程變慢導致偏差超過閾值，就會被標記為異常。這也是考古題 <span class="inline-code">115-1-3 Q29</span> 與 <span class="inline-code">初級 115-1-1 Q22</span> 的經典考點！
+        </div>
+      </details>
     </article>
 
     <!-- Stage 2 -->
@@ -1001,17 +1636,103 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 02 · INDUSTRIAL AI APPLICATION CAPABILITY</span>
-          <h3 class="stage-title">② 打造現場「感官」：時序監控與異常偵測應用落地</h3>
+          <h3 class="stage-title">② 打造現場「感官」：時序監控、感測規格與異常偵測落地</h3>
         </div>
         <a class="unit-badge" href="ai_course.html?chapter=unit2">📌 使用章節：單元二 — 產業常見的 AI 應用功能（異常偵測、設備監控與智慧製造場景）</a>
       </div>
       <p class="stage-summary">
-        對應單元二的產業應用視角，我們替第一站裝上低成本、好教學的「數位聽診器」：除了讀取 PLC 既有的數位 I/O 狀態切換時間戳，還可選配一組<strong>數位氣壓錶訊號</strong>與<strong>比流器（CT）量測馬達電流</strong>，形成多模態的「智慧製造異常偵測」資料源。
+        對應單元二的產業應用視角，我們替第一站裝上低成本、好教學的「數位聽診器」：除了透過 RS-485 讀取 PLC 既有的數位 I/O 狀態切換時間戳，還選配<strong>數位氣壓錶（4-20mA）</strong>與<strong>開口式比流器（CT）</strong>量測馬達電流，構成多模態的「智慧製造異常偵測」資料源。
       </p>
+
+      <!-- SVG 2: Normal vs Fault Timing Waveform Diagram -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 2：順序控制時序波形對比 — 正常循環 vs 4 種常見微異常前兆</span>
+          <span class="svg-tag">SVG-02 · 時序波形</span>
+        </div>
+        <svg viewBox="0 0 860 395" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="氣壓缸與電動機順序控制正常與異常波形對比圖">
+          <rect x="0" y="0" width="860" height="395" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Time axis grid -->
+          <g stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="150" y1="42" x2="150" y2="345" />
+            <line x1="270" y1="42" x2="270" y2="345" />
+            <line x1="390" y1="42" x2="390" y2="345" />
+            <line x1="510" y1="42" x2="510" y2="345" />
+            <line x1="630" y1="42" x2="630" y2="345" />
+            <line x1="750" y1="42" x2="750" y2="345" />
+          </g>
+
+          <!-- Top Legend -->
+          <text x="150" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">0.0 s</text>
+          <text x="270" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">1.0 s</text>
+          <text x="390" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">2.0 s</text>
+          <text x="510" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">3.0 s</text>
+          <text x="630" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">4.0 s</text>
+          <text x="750" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">5.0 s (T0逾時)</text>
+
+          <line x1="750" y1="36" x2="750" y2="348" stroke="var(--svg-red)" stroke-width="1.5" stroke-dasharray="5,4" />
+
+          <!-- Row 1: Cylinder A Normal vs Delayed -->
+          <text x="20" y="72" font-size="11.5" font-weight="800" fill="var(--svg-text)">氣缸 A (A+ / A-)</text>
+          <text x="20" y="88" font-size="9.5" fill="var(--svg-muted)">基準 0.82s 伸出</text>
+          <!-- Normal waveform (green) -->
+          <polyline points="150,92 162,92 248,54 456,54 548,92 630,92" fill="none" stroke="var(--svg-green)" stroke-width="2.6" />
+          <!-- Fault delayed waveform (amber dashed) -->
+          <polyline points="150,92 162,92 316,54 530,54 646,92 700,92" fill="none" stroke="var(--svg-amber)" stroke-width="2.4" stroke-dasharray="6,3" />
+          <text x="255" y="49" font-size="9.5" font-weight="700" fill="var(--svg-green)">正常 A+ = 0.82s</text>
+          <text x="330" y="70" font-size="9.5" font-weight="800" fill="var(--svg-amber)">遲滯 A+ = 1.28s (+56%)</text>
+
+          <!-- Row 2: Cylinder B Normal -->
+          <text x="20" y="138" font-size="11.5" font-weight="800" fill="var(--svg-text)">氣缸 B (B+ / B-)</text>
+          <text x="20" y="154" font-size="9.5" fill="var(--svg-muted)">基準 0.94s 壓入</text>
+          <polyline points="150,158 248,158 358,120 402,120 508,158 750,158" fill="none" stroke="var(--svg-blue)" stroke-width="2.6" />
+          <rect x="358" y="114" width="44" height="12" rx="3" fill="var(--svg-blue-soft)" />
+          <text x="380" y="110" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-blue)">保壓 0.35s</text>
+
+          <!-- Row 3: Reed Switch X2 Bounce -->
+          <text x="20" y="202" font-size="11.5" font-weight="800" fill="var(--svg-text)">磁簧開關 X2</text>
+          <text x="20" y="218" font-size="9.5" fill="var(--svg-muted)">10～20ms 抖動偵測</text>
+          <polyline points="150,222 246,222 246,188 256,188 256,222 264,222 264,188 272,188 272,222 280,222 280,188 456,188 456,222 750,222" fill="none" stroke="var(--svg-purple)" stroke-width="2.2" />
+          <rect x="242" y="182" width="43" height="45" rx="4" fill="var(--svg-purple-soft)" opacity="0.45" stroke="var(--svg-purple)" stroke-dasharray="3,2" />
+          <text x="264" y="240" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--svg-purple)">抖動 3 次（感測座鬆動）</text>
+
+          <!-- Row 4: Air Pressure -->
+          <text x="20" y="268" font-size="11.5" font-weight="800" fill="var(--svg-text)">氣源壓力 (bar)</text>
+          <text x="20" y="284" font-size="9.5" fill="var(--svg-muted)">正常 5.2 bar</text>
+          <polyline points="150,256 260,256 340,264 470,262 630,258 750,258" fill="none" stroke="var(--svg-teal)" stroke-width="2.4" />
+          <polyline points="150,276 260,278 360,290 500,287 630,283 750,283" fill="none" stroke="var(--svg-red)" stroke-width="2.2" stroke-dasharray="5,3" />
+          <text x="645" y="253" font-size="9.2" font-weight="700" fill="var(--svg-teal)">正常 5.1～5.3 bar</text>
+          <text x="645" y="295" font-size="9.2" font-weight="800" fill="var(--svg-red)">壓降異常 4.2 bar</text>
+
+          <!-- Row 5: Motor Current CT -->
+          <text x="20" y="328" font-size="11.5" font-weight="800" fill="var(--svg-text)">馬達電流 CT (A)</text>
+          <text x="20" y="344" font-size="9.5" fill="var(--svg-muted)">湧浪峰值對比</text>
+          <!-- Normal current pulse -->
+          <polyline points="150,342 548,342 558,312 582,326 670,326 680,342 750,342" fill="none" stroke="var(--svg-green)" stroke-width="2.2" />
+          <!-- Overload spike -->
+          <polyline points="548,342 558,296 588,312 670,312 680,342" fill="none" stroke="var(--svg-red)" stroke-width="2.1" stroke-dasharray="4,2" />
+          <text x="580" y="294" font-size="9.2" font-weight="800" fill="var(--svg-red)">峰值 2.15A（軸承卡阻前兆）</text>
+
+          <!-- Bottom Legend Bar -->
+          <rect x="20" y="358" width="820" height="26" rx="6" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <line x1="38" y1="371" x2="64" y2="371" stroke="var(--svg-green)" stroke-width="2.6" />
+          <text x="72" y="375" font-size="10" fill="var(--svg-text)">正常基準曲線</text>
+          <line x1="170" y1="371" x2="196" y2="371" stroke="var(--svg-amber)" stroke-width="2.4" stroke-dasharray="6,3" />
+          <text x="204" y="375" font-size="10" fill="var(--svg-text)">氣缸／節流閥遲滯</text>
+          <line x1="330" y1="371" x2="356" y2="371" stroke="var(--svg-purple)" stroke-width="2.2" />
+          <text x="364" y="375" font-size="10" fill="var(--svg-text)">接點抖動（需 10-20ms 採樣）</text>
+          <line x1="538" y1="371" x2="564" y2="371" stroke="var(--svg-red)" stroke-width="2.2" stroke-dasharray="4,2" />
+          <text x="572" y="375" font-size="10" fill="var(--svg-text)">氣壓不足 / 馬達過載前兆</text>
+          <text x="752" y="375" font-size="9.5" font-weight="800" fill="var(--svg-red)">AI 提前預警區間</text>
+        </svg>
+        <p class="svg-caption">關鍵觀察：<strong>在觸發 PLC 的 T0=5.0s 紅燈停機之前</strong>，其實已經有四種非常清楚的波形指紋出現！採樣週期若能控制在 10～20 ms，就能完整捕捉氣缸加速斜率、磁簧開關抖動與馬達啟動湧浪峰值。</p>
+      </figure>
+
       <div class="ipo-grid">
         <div class="ipo-item">
           <span class="ipo-tag in">INPUT 輸入</span>
-          <p>PLC 狀態快照（每 10~20 ms 採樣一次 <span class="inline-code">X/Y</span> 位元）、氣源壓力（bar）及傳送帶馬達運轉電流（A）。</p>
+          <p>PLC 狀態快照（每 10～20 ms 採樣一次 <span class="inline-code">X/Y</span> 位元）、氣源壓力（bar）及傳送帶馬達運轉電流（A）。</p>
         </div>
         <div class="ipo-item">
           <span class="ipo-tag proc">PROCESS 處理</span>
@@ -1022,19 +1743,105 @@ flowchart LR
           <p>即時三色燈看板（綠：正常／黃：效能漂移預警／紅：逾時或嚴重異常），以及可供後續建模與追溯的歷史時序資料庫。</p>
         </div>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計（單一循環 JSON 日誌範例）</h4>
-        <p>利用「邊緣採集閘道器」把每個工作循環封裝成標準日誌，並對遺漏時間戳或封包延遲加上 <span class="inline-code">valid_flag</span> 標記，避免網路瞬斷被誤判成氣缸卡住：</p>
-        <pre class="code-snippet">{
+
+      <!-- Sensor Spec Table -->
+      <div class="tech-block is-neutral">
+        <h4>🔩 低成本感測與採集硬體規格建議表（教學／小型產線皆適用）</h4>
+        <div class="table-wrap" style="margin:0.5rem 0 0;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>感測器 / 模組</th>
+                <th>量測目標</th>
+                <th>建議採樣頻率</th>
+                <th>量測範圍 / 精度</th>
+                <th>接線方式</th>
+                <th>預估成本 (TWD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PLC RS-485 轉 USB/LAN</strong></td>
+                <td>X0-X5 / Y0-Y4 狀態時間戳</td>
+                <td>50～100 Hz (10-20ms)</td>
+                <td>數位 0/1 位元快照</td>
+                <td>Modbus RTU 唯讀</td>
+                <td>$800～$1,500</td>
+              </tr>
+              <tr>
+                <td><strong>數位氣壓錶（類比輸出型）</strong></td>
+                <td>主管路供氣壓力</td>
+                <td>20 Hz (50ms)</td>
+                <td>0～10 bar（±1% F.S.）</td>
+                <td>4-20 mA → ADC</td>
+                <td>$2,200～$3,500</td>
+              </tr>
+              <tr>
+                <td><strong>開口式比流器 (CT)</strong></td>
+                <td>傳送帶馬達 RMS / 峰值電流</td>
+                <td>100 Hz (10ms)</td>
+                <td>0～5 A（不需剪線）</td>
+                <td>夾式感應 → ADC</td>
+                <td>$1,200～$2,000</td>
+              </tr>
+              <tr>
+                <td><strong>邊緣採集盒（IPC / 樹莓派）</strong></td>
+                <td>資料封裝、推論與本地看板</td>
+                <td>即時排程常駐</td>
+                <td>4GB RAM + 64GB 工業 SD</td>
+                <td>Ethernet 內網隔離</td>
+                <td>$5,500～$9,000</td>
+              </tr>
+              <tr>
+                <td><strong>選配：壓電式振動貼片</strong></td>
+                <td>馬達軸承高頻摩擦雜訊</td>
+                <td>1～2 kHz（視需求）</td>
+                <td>±16g 三軸加速度</td>
+                <td>I2C / SPI 邊緣讀取</td>
+                <td>$1,800～$3,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="tech-block" style="margin-bottom:0;">
+          <span class="code-label">正常循環 JSON 日誌範例</span>
+          <pre class="code-snippet">{
   "cycle_id": "ST1-20261220-0412",
-  "pressure_bar": 5.2,
-  "steps_ms": { "A_extend": 840, "B_extend": 960, "B_retract": 910, "A_retract": 790 },
-  "motor_peak_amp": 1.48,
-  "sensor_bounce_cnt": { "X1": 0, "X2": 2, "X3": 0, "X4": 0 },
+  "ts": "2026-12-20T09:14:22.180+08:00",
+  "pressure_bar": 5.22,
+  "steps_ms": {
+    "A_extend": 820, "B_extend": 945,
+    "B_retract": 902, "A_retract": 786
+  },
+  "motor_peak_amp": 1.46,
+  "motor_steady_amp": 0.92,
+  "bounce_cnt": { "X1": 0, "X2": 0, "X3": 0, "X4": 0 },
   "plc_alarm": null,
   "valid_flag": true
 }</pre>
+        </div>
+        <div class="tech-block" style="margin-bottom:0;background:var(--warn-bg);border-color:var(--warn-border);">
+          <span class="code-label" style="background:rgba(220,38,38,0.16);color:var(--warn-text);">微異常前兆 JSON 日誌範例（A+ 遲滯 + X2 抖動）</span>
+          <pre class="code-snippet">{
+  "cycle_id": "ST1-20261220-0589",
+  "ts": "2026-12-20T10:02:11.640+08:00",
+  "pressure_bar": 5.18,
+  "steps_ms": {
+    "A_extend": 1280, "B_extend": 962,
+    "B_retract": 915, "A_retract": 1140
+  },
+  "motor_peak_amp": 1.49,
+  "motor_steady_amp": 0.94,
+  "bounce_cnt": { "X1": 0, "X2": 3, "X3": 0, "X4": 0 },
+  "plc_alarm": null,   // PLC 尚未停機！AI 已可預警
+  "valid_flag": true
+}</pre>
+        </div>
       </div>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
@@ -1042,9 +1849,44 @@ flowchart LR
         </div>
         <div class="callout-warning">
           <strong>⚠️ 常見錯誤／風險警示</strong>
-          若採樣頻率設得太慢（例如每 1 秒才讀一次 PLC），就會漏抓僅持續數十毫秒的「磁簧開關接點抖動」或馬達啟動湧浪電流，導致 AI 完全失明。
+          若採樣頻率設得太慢（例如每 1 秒才讀一次 PLC），就會漏抓僅持續數十毫秒的「磁簧開關接點抖動」或馬達啟動湧浪電流；另外若忘了加 <span class="inline-code">valid_flag</span> 過濾通訊瞬斷，網路抖動會被誤判成氣缸卡死！
         </div>
       </div>
+
+      <!-- PLC State Machine Table -->
+      <div class="tech-block is-neutral" style="margin-top:0.95rem;">
+        <h4>🪜 補充：第一站 PLC 順序控制狀態機（S0～S5）與異常觀察點對照</h4>
+        <div class="table-wrap" style="margin:0.45rem 0 0;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>狀態碼</th>
+                <th>動作指令</th>
+                <th>完成觸發接點</th>
+                <th>正常耗時範圍</th>
+                <th>常見退化或故障表徵</th>
+                <th>AI 對應監診指標</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="inline-code">S0</span></td><td>原點待機與互鎖檢查</td><td>X0=ON 且 X1/X3=ON</td><td>等待啟動</td><td>原點磁簧開關偏移導致無法啟動</td><td>開機自檢旗標與壓力基線</td></tr>
+              <tr><td><span class="inline-code">S1</span></td><td>氣缸 A 伸出送料 (A+)</td><td>Y0=ON → X2=ON</td><td>0.78～0.86 s</td><td>節流閥鬆動、管路漏氣、X2 抖動</td><td><span class="inline-code">t_A_ext</span>、<span class="inline-code">bounce_cnt.X2</span></td></tr>
+              <tr><td><span class="inline-code">S2</span></td><td>氣缸 B 伸出壓入 (B+)</td><td>Y2=ON → X4=ON</td><td>0.89～0.99 s</td><td>空壓不足、工件尺寸偏厚卡阻</td><td><span class="inline-code">t_B_ext</span>、<span class="inline-code">p_drop_slope</span></td></tr>
+              <tr><td><span class="inline-code">S3</span></td><td>氣缸 B 退回原位 (B-)</td><td>Y3=ON → X3=ON</td><td>0.86～0.95 s</td><td>電磁閥換向延遲、導桿潤滑不足</td><td><span class="inline-code">t_B_ret</span> 與 10 循環斜率</td></tr>
+              <tr><td><span class="inline-code">S4</span></td><td>氣缸 A 縮回原位 (A-)</td><td>Y1=ON → X1=ON</td><td>0.74～0.83 s</td><td>排氣消音器堵塞導致回程緩慢</td><td><span class="inline-code">t_A_ret</span>、單步殘差</td></tr>
+              <tr><td><span class="inline-code">S5</span></td><td>傳送帶電動機輸送 (M)</td><td>Y4=ON → X5=ON</td><td>1.10～1.35 s</td><td>皮帶打滑、軸承阻力上升過載</td><td><span class="inline-code">i_motor_peak</span>、穩態電流</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;">💡 <strong>教學補充</strong>：把 PLC 狀態碼 <span class="inline-code">S0～S5</span> 同步匯入時序資料庫，也能讓 CSV 匯出報表一目了然，方便學員在實習課用 Excel 或 Pandas 快速驗證每一動的速度分佈與異常趨勢！</p>
+      </div>
+
+      <details class="qa-box">
+        <summary>💡 階段二思考題：為什麼本方案不把 PLC 原始訊號即時上傳「雲端」再跑 AI 診斷，而是放在「邊緣端（Edge）」？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong>因為產線／實習設備需要<strong>低延遲（&lt; 200ms 甚至 &lt; 20ms）與高離線穩定度</strong>，若上傳雲端可能受網路延遲、斷線與頻寬限制影響（參考考古題 <span class="inline-code">115-1-1 Q40</span>），且機台資料留在工廠內網也更符合資安與機密保護要求。雲端僅適合做非即時的離線訓練或跨廠報表彙整。
+        </div>
+      </details>
     </article>
 
     <!-- Stage 3 -->
@@ -1052,46 +1894,160 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 03 · RESPONSIBLE AI &amp; SAFETY GOVERNANCE</span>
-          <h3 class="stage-title">③ 先設安全護欄：負責任 AI 的五大原則落地</h3>
+          <h3 class="stage-title">③ 先設安全護欄：負責任 AI 五大原則與 HITL 人機協作</h3>
         </div>
         <a class="unit-badge" href="ai_course.html?chapter=unit3">📌 使用章節：單元三 — 負責任的 AI 應用（可靠與安全、透明性、公平性與問責）</a>
       </div>
       <p class="stage-summary">
-        在實體氣壓缸與馬達面前，「安全與可靠性」遠比準確率多 1% 更重要。導入模型訓練前，必須先落實單元三的<strong>負責任 AI 治理規範</strong>：釐清錯誤代價（漏檢 vs 誤報）、要求告警必須附帶可解釋的證據，並保留人類最終決策權（Human-in-the-loop）。
+        在實體氣壓缸與馬達面前，「安全與可靠性」遠比準確率多 1% 更重要。導入模型訓練前，必須先落實單元三的<strong>負責任 AI 治理規範</strong>：透過風險矩陣區分錯誤代價（漏檢 FN vs 誤報 FP）、要求告警必須附帶可解釋的證據，並建立 <strong>Human-in-the-loop（HITL）人機協作</strong>流程與不可竄改的稽核紀錄。
       </p>
+
+      <!-- SVG 4: Responsible AI / Fail-Safe / HITL Architecture -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 3：負責任 AI 雙層防線與 Human-in-the-loop (HITL) 告警覆核架構圖</span>
+          <span class="svg-tag">SVG-03 · 安全治理</span>
+        </div>
+        <svg viewBox="0 0 860 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="負責任AI與人機協作安全防呆架構圖">
+          <defs>
+            <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-purple)" />
+            </marker>
+            <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="860" height="355" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Layer 1: AI Prediction -->
+          <rect x="24" y="34" width="165" height="92" rx="10" fill="var(--svg-pink-soft)" stroke="var(--svg-pink)" stroke-width="1.8" />
+          <text x="106" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-pink)">AI 異常分數輸出</text>
+          <text x="106" y="80" text-anchor="middle" font-size="10" fill="var(--svg-text)">異常機率 p ∈ [0, 1]</text>
+          <text x="106" y="96" text-anchor="middle" font-size="10" fill="var(--svg-text)">+ 特徵貢獻證據</text>
+          <text x="106" y="112" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">例：A+ +56% / X2抖動</text>
+
+          <line x1="189" y1="80" x2="225" y2="80" stroke="var(--svg-purple)" stroke-width="2" marker-end="url(#arrP)" />
+
+          <!-- Anti-fatigue Filter -->
+          <rect x="228" y="34" width="175" height="92" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <text x="315" y="59" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--svg-amber)">防誤報疲勞過濾器</text>
+          <text x="315" y="79" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">• 連續 3 循環超標才觸發</text>
+          <text x="315" y="95" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">• 同類告警冷卻期 10 分鐘</text>
+          <text x="315" y="111" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">• 低溫冷機啟動補償</text>
+
+          <line x1="403" y1="80" x2="439" y2="80" stroke="var(--svg-purple)" stroke-width="2" marker-end="url(#arrP)" />
+
+          <!-- Decision Gate -->
+          <rect x="442" y="24" width="175" height="112" rx="10" fill="var(--svg-card)" stroke="var(--svg-purple)" stroke-width="2" />
+          <text x="529" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-purple)">風險分級閘門</text>
+          <rect x="454" y="56" width="151" height="21" rx="5" fill="var(--svg-green-soft)" />
+          <text x="529" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-green)">p &lt; 0.35 → 綠燈（持續監控）</text>
+          <rect x="454" y="81" width="151" height="21" rx="5" fill="var(--svg-amber-soft)" />
+          <text x="529" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">0.35～0.75 → 黃燈（巡檢提醒）</text>
+          <rect x="454" y="106" width="151" height="21" rx="5" fill="var(--svg-red-soft)" />
+          <text x="529" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">p ≥ 0.75 → 紅燈（優先人工覆核）</text>
+
+          <line x1="617" y1="80" x2="652" y2="80" stroke="var(--svg-purple)" stroke-width="2" marker-end="url(#arrP)" />
+
+          <!-- Human in the Loop -->
+          <rect x="655" y="24" width="181" height="112" rx="10" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="2" />
+          <text x="745" y="49" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue)">👨‍🔧 人類最終決策 (HITL)</text>
+          <text x="745" y="69" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">1. 檢視 RAG 附出處步驟</text>
+          <text x="745" y="86" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">2. 執行斷氣洩壓後檢查</text>
+          <text x="745" y="103" text-anchor="middle" font-size="9.8" fill="var(--svg-text)">3. 點選「真異常 / 誤報」</text>
+          <text x="745" y="120" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-blue)">※ AI 無權自動停機或復歸</text>
+
+          <!-- Vertical Audit arrow -->
+          <line x1="745" y1="136" x2="745" y2="174" stroke="var(--svg-purple)" stroke-width="2" marker-end="url(#arrP)" />
+
+          <!-- Audit Log & Accountability Box -->
+          <rect x="24" y="176" width="812" height="62" rx="10" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.6" />
+          <text x="430" y="199" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-purple)">📋 不可竄改問責稽核黑盒子（Accountability &amp; Traceability）</text>
+          <text x="430" y="219" text-anchor="middle" font-size="10.2" fill="var(--svg-text)">記錄欄位：告警 ID ｜ 時間戳 ｜ 模型版本 v1.2 ｜ 特徵快照 ｜ 推論機率 ｜ RAG 引用章節 ｜ 確認技師帳號 ｜ 最終處置與標籤（回流訓練）</text>
+
+          <!-- Bottom Hard Safety Floor -->
+          <rect x="24" y="262" width="812" height="72" rx="10" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="2" />
+          <text x="430" y="287" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--svg-red)">🛡️ 不可逾越的硬體安全底線（Fail-Safe / Independence）</text>
+          <text x="430" y="307" text-anchor="middle" font-size="10.4" fill="var(--svg-text)">硬體急停按鈕 (EMG) ＋ 光柵／安全門互鎖 ＋ 過載熱繼電器 ＋ PLC 逾時保護 (T0 = 5.0s) → 獨立運作於 AI 之外</text>
+          <text x="430" y="323" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--svg-red)">當 AI 邊緣盒發生當機、高延遲或預測信心不確定時，系統自動降級回「純 PLC 獨立保護模式」</text>
+
+          <line x1="106" y1="262" x2="106" y2="241" stroke="var(--svg-red)" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrR)" />
+        </svg>
+        <p class="svg-caption">治理重點：把「<strong>防誤報疲勞過濾器</strong>」與「<strong>低溫冷機補償</strong>」放在風險閘門之前，並將每次人工覆核的結果寫入稽核紀錄，同時兼顧職安、公平性（多季節工況）與可追溯性。</p>
+      </figure>
+
       <div class="ipo-grid">
         <div class="ipo-item">
           <span class="ipo-tag in">INPUT 輸入</span>
-          <p>風險評估矩陣（夾傷/撞機風險、停機代價）、各班別與機台的操作差異，以及法規／職安稽核要求。</p>
+          <p>風險評估矩陣（夾傷/撞機風險、停機代價）、各班別與季節環境差異，以及法規／職安稽核要求。</p>
         </div>
         <div class="ipo-item">
           <span class="ipo-tag proc">PROCESS 處理</span>
-          <p>建立<strong>漏檢優先防線</strong>（寧可黃燈多提醒，不可漏掉氣缸異常卡滯）、可解釋特徵貢獻（如「因 A+ 變慢 +38% 觸發告警」）及完整稽核紀錄。</p>
+          <p>建立<strong>漏檢優先防線</strong>（寧可黃燈多提醒，不可漏掉氣缸卡滯）、可解釋特徵貢獻（如「因 A+ 變慢 +56% 觸發告警」）及完整稽核紀錄。</p>
         </div>
         <div class="ipo-item">
           <span class="ipo-tag out">OUTPUT 輸出</span>
-          <p>《人機協作與安全防呆規範》：明訂 AI 僅能亮黃燈與推播通知；所有復歸、停機與重新啟動皆由操作員確認執行。</p>
+          <p>《人機協作與安全防呆規範》：明訂 AI 僅能亮黃/紅燈與推播通知；所有洩壓、復歸與重新啟動皆由操作員確認執行。</p>
         </div>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 負責任 AI 在第一站的 4 個落地檢查點</h4>
-        <ul class="clean-list">
-          <li><strong>可靠與安全（Reliability &amp; Safety）</strong>：當 AI 邊緣盒斷電或當機時，第一站 PLC 仍可照常獨立運作，符合「失效安全（Fail-Safe）」。</li>
-          <li><strong>透明與可解釋（Transparency &amp; Explainability）</strong>：介面不准只顯示「異常機率 0.87」，必須列出「<span class="inline-code">A+ 行程 1.18s（基準 0.82s ± 0.08s）</span>」讓技師一眼驗證。</li>
-          <li><strong>公平性／避免環境偏誤（Inclusiveness）</strong>：若訓練資料只收夏天白天（氣溫 30°C）的數據，冬天早晨氣溫低導致氣體黏度與阻力變化時，可能造成系統性誤報，需涵蓋多時段工況。</li>
-          <li><strong>問責性（Accountability）</strong>：每次告警、技師確認結果（真實故障／誤報）與處置時間都寫入不可竄改的日誌，清楚追蹤責任。</li>
-        </ul>
+
+      <div class="tech-block is-purple">
+        <h4>⚖️ 錯誤代價權衡矩陣（為什麼漏檢 FN 比誤報 FP 更危險？）</h4>
+        <div class="table-wrap" style="margin:0.45rem 0 0;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>判斷情境</th>
+                <th>統計名稱</th>
+                <th>現場實際後果</th>
+                <th>嚴重度</th>
+                <th>對策與設計目標</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>異常被誤判為正常</td>
+                <td><span class="badge-pill badge-red">FN（漏檢）</span></td>
+                <td>錯過預警導致無預警停線、壓壞工件或氣缸密封圈磨損擴大</td>
+                <td><strong>極高</strong></td>
+                <td>調低告警門檻（τ = 0.35），要求 <strong>Recall ≥ 0.90</strong></td>
+              </tr>
+              <tr>
+                <td>正常被誤判為異常</td>
+                <td><span class="badge-pill badge-amber">FP（誤報）</span></td>
+                <td>技師多走一趟巡檢（約 2 分鐘）；但太頻繁會產生誤報疲勞</td>
+                <td>中～低</td>
+                <td>要求連續 3 循環超標 + 10 分鐘冷卻期，<strong>Precision ≥ 0.80</strong></td>
+              </tr>
+              <tr>
+                <td>環境季節變化誤判</td>
+                <td><span class="badge-pill badge-purple">偏誤 / 漂移</span></td>
+                <td>冬季早晨氣溫 12°C 氣體黏度高，動作自然變慢被全數誤報</td>
+                <td>中</td>
+                <td>訓練集需含多時段/季節工況，並記錄環境溫度做基準補償</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
-          就像飛機的副駕駛告警系統：系統可以大喊「Pull Up（拉高）」並亮紅燈指出高度過低的原因，但它必須聽從機長判斷，且黑盒子會把每一次警報與操作都完整記錄下來。
+          就像飛機的副駕駛告警系統：系統可以大喊「Pull Up（拉高）」並清楚指出高度過低的原因，但它必須聽從機長判斷，且黑盒子會把每一次警報與操作都完整記錄下來。
         </div>
         <div class="callout-warning">
           <strong>⚠️ 常見錯誤／風險警示</strong>
           若忽略「誤報疲勞（Alert Fatigue）」——一天亂跳 50 次假警報——現場技師很快就會直接把 AI 警示喇叭貼膠帶關掉，導致真正故障時反而沒人理會！
         </div>
       </div>
+
+      <details class="qa-box">
+        <summary>💡 階段三思考題：如果 AI 模型只顯示「異常機率 87%」卻沒列出是哪個感測器或步驟異常，違反了負責任 AI 的哪一項原則？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong>違反了<strong>透明性與可解釋性（Transparency &amp; Explainability）</strong>原則。高風險工業診斷絕不能當「黑箱」（參考考古題 <span class="inline-code">114-2-3 Q14</span>），必須明確展示關鍵證據（例如：<span class="inline-code">A+ 行程 1.28s，偏離基準 0.82s ± 0.08s，達 +5.75σ</span>），技師才敢信任系統並快速定位故障點。
+        </div>
+      </details>
     </article>
 
     <!-- Stage 4 -->
@@ -1099,46 +2055,268 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 04 · MACHINE LEARNING &amp; FEATURE ENGINEERING</span>
-          <h3 class="stage-title">④ 整理好資料再建模：特徵工程與時間序列驗證</h3>
+          <h3 class="stage-title">④ 整理好資料再建模：前處理管線、特徵工程與時序驗證</h3>
         </div>
         <a class="unit-badge" href="ai_course.html?chapter=unit4">📌 使用章節：單元四 — 機器學習技術理論與案例（特徵工程、資料正規化、交叉驗證與防過擬合）</a>
       </div>
       <p class="stage-summary">
-        原始 PLC 訊號是連續跳動的 0 與 1，直接丟進模型效果通常很差。本階段運用單元四的<strong>機器學習資料科學流程</strong>：先做異常極端值清洗與標準化，再透過時間窗口（Time Window）萃取出「氣缸伸出耗時、氣壓斜率、磁簧抖動次數」等關鍵特徵，並用正確的<strong>時間序列滑動視窗驗證</strong>防止資料洩漏！
+        原始 PLC 訊號是每秒跳動 50～100 次的 0 與 1，直接丟進模型效果通常很差。本階段運用單元四的<strong>資料科學標準流程</strong>：先排除極端離群值與通訊錯誤，再透過時間窗口（Time Window）萃取出具物理意義的特徵（行程耗時、移動平均、斜率、抖動次數），最後使用正確的<strong>時間序列滑動視窗驗證</strong>杜絕資料洩漏（Data Leakage）！
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-item">
-          <span class="ipo-tag in">INPUT 輸入</span>
-          <p>連續收集的 3,000 筆正常循環日誌 + 模擬注入的 120 筆異常循環（調低氣壓、微調鬆節流閥、遮蔽感測器）。</p>
+
+      <!-- SVG 3: Data Pipeline & Preprocessing Flow -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 4：資料清洗、時間窗特徵萃取與防洩漏前處理管線圖</span>
+          <span class="svg-tag">SVG-04 · 資料管線</span>
         </div>
-        <div class="ipo-item">
-          <span class="ipo-tag proc">PROCESS 處理</span>
-          <p>① 巢狀 JSON 展開與時間窗聚合；② 連續特徵（行程時間、壓力、電流）做<strong>標準化（Z-score）</strong>；③ 類別特徵（工站模式/產品批次）編碼；④ <strong>時間序列滑動視窗驗證</strong>。</p>
-        </div>
-        <div class="ipo-item">
-          <span class="ipo-tag out">OUTPUT 輸出</span>
-          <p>乾淨的特徵矩陣 <span class="inline-code">X_train / X_val / X_test</span>，以及可解釋的基線模型（如孤立森林 Isolation Forest 或隨機森林），作為深度學習的比較基準。</p>
+        <svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="資料清洗與特徵工程管線流程圖">
+          <defs>
+            <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="860" height="225" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Step 1 -->
+          <rect x="16" y="42" width="124" height="118" rx="10" fill="var(--svg-card)" stroke="var(--svg-blue)" stroke-width="1.8" />
+          <rect x="26" y="52" width="46" height="18" rx="4" fill="var(--svg-blue-soft)" />
+          <text x="49" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-blue)">STEP 1</text>
+          <text x="78" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-text)">原始串流</text>
+          <text x="78" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">PLC I/O (10ms)</text>
+          <text x="78" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">氣壓 4-20mA</text>
+          <text x="78" y="136" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">馬達 CT 電流</text>
+
+          <line x1="140" y1="101" x2="156" y2="101" stroke="var(--svg-amber)" stroke-width="2" marker-end="url(#arrD)" />
+
+          <!-- Step 2 -->
+          <rect x="159" y="42" width="124" height="118" rx="10" fill="var(--svg-card)" stroke="var(--svg-red)" stroke-width="1.8" />
+          <rect x="169" y="52" width="46" height="18" rx="4" fill="var(--svg-red-soft)" />
+          <text x="192" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-red)">STEP 2</text>
+          <text x="221" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-text)">品質清洗</text>
+          <text x="221" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">剔除 valid=false</text>
+          <text x="221" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">濾除 999 / -1ms</text>
+          <text x="221" y="136" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">補值：前值填補</text>
+
+          <line x1="283" y1="101" x2="299" y2="101" stroke="var(--svg-amber)" stroke-width="2" marker-end="url(#arrD)" />
+
+          <!-- Step 3 -->
+          <rect x="302" y="42" width="128" height="118" rx="10" fill="var(--svg-card)" stroke="var(--svg-teal)" stroke-width="1.8" />
+          <rect x="312" y="52" width="46" height="18" rx="4" fill="var(--svg-teal-soft)" />
+          <text x="335" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-teal)">STEP 3</text>
+          <text x="366" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-text)">週期與特徵</text>
+          <text x="366" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">展開巢狀 JSON</text>
+          <text x="366" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">10 循環移動平均</text>
+          <text x="366" y="136" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">抖動數與壓力斜率</text>
+
+          <line x1="430" y1="101" x2="446" y2="101" stroke="var(--svg-amber)" stroke-width="2" marker-end="url(#arrD)" />
+
+          <!-- Step 4 -->
+          <rect x="449" y="42" width="128" height="118" rx="10" fill="var(--svg-card)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <rect x="459" y="52" width="46" height="18" rx="4" fill="var(--svg-amber-soft)" />
+          <text x="482" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-amber)">STEP 4</text>
+          <text x="513" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-text)">編碼與縮放</text>
+          <text x="513" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">連續：Z-score</text>
+          <text x="513" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">類別：One-Hot</text>
+          <text x="513" y="136" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--svg-amber)">※ 只 fit 訓練集</text>
+
+          <line x1="577" y1="101" x2="593" y2="101" stroke="var(--svg-amber)" stroke-width="2" marker-end="url(#arrD)" />
+
+          <!-- Step 5 -->
+          <rect x="596" y="42" width="124" height="118" rx="10" fill="var(--svg-card)" stroke="var(--svg-purple)" stroke-width="1.8" />
+          <rect x="606" y="52" width="46" height="18" rx="4" fill="var(--svg-purple-soft)" />
+          <text x="629" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-purple)">STEP 5</text>
+          <text x="658" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-text)">張量封裝</text>
+          <text x="658" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">滑動視窗 L = 20</text>
+          <text x="658" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">形狀 (N, 20, 10)</text>
+          <text x="658" y="136" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">嚴禁隨機洗牌</text>
+
+          <line x1="720" y1="101" x2="736" y2="101" stroke="var(--svg-amber)" stroke-width="2" marker-end="url(#arrD)" />
+
+          <!-- Step 6 -->
+          <rect x="739" y="42" width="105" height="118" rx="10" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.8" />
+          <rect x="749" y="52" width="46" height="18" rx="4" fill="var(--svg-card)" />
+          <text x="772" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="var(--svg-green)">STEP 6</text>
+          <text x="791" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-green)">模型訓練</text>
+          <text x="791" y="106" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">基線：IF / RF</text>
+          <text x="791" y="121" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">進階：LSTM</text>
+          <text x="791" y="136" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">時序滑動驗證</text>
+
+          <!-- Bottom Warning Strip -->
+          <rect x="16" y="176" width="828" height="32" rx="6" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" />
+          <text x="430" y="196" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-text)">⚠️ 防資料洩漏鐵律：標準化Scaler的 μ 與 σ 必須「先依時間切分 Train/Val/Test」之後，再單獨在 Train 上執行 fit()，Val 與 Test 僅執行 transform()！</text>
+        </svg>
+        <p class="svg-caption">實務價值：透過這條管線，每一筆 JSON 巢狀日誌都會被轉換成穩定、無量綱且對齊時間序的 <span class="inline-code">(20, 10)</span> 張量，並保留 Scaler 參數給邊緣裝置推論使用。</p>
+      </figure>
+
+      <!-- 10-Feature Dictionary Table -->
+      <div class="tech-block is-neutral">
+        <h4>📊 第一站 10 維核心特徵字典表（輸入張量 <span class="inline-code">features = 10</span>）</h4>
+        <div class="table-wrap" style="margin:0.45rem 0 0;">
+          <table class="map-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>特徵欄位名稱</th>
+                <th>物理意義與來源</th>
+                <th>正常基準範圍</th>
+                <th>敏感異常類型</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><span class="inline-code">t_A_ext</span></td><td>氣缸 A 伸出行程時間 (ms)</td><td>800 ± 40 ms</td><td>氣壓不足、A+ 節流閥遲滯</td></tr>
+              <tr><td>2</td><td><span class="inline-code">t_A_ret</span></td><td>氣缸 A 縮回行程時間 (ms)</td><td>780 ± 40 ms</td><td>排氣消音器堵塞、電磁閥卡滯</td></tr>
+              <tr><td>3</td><td><span class="inline-code">t_B_ext</span></td><td>氣缸 B 壓入行程時間 (ms)</td><td>940 ± 50 ms</td><td>氣壓不足、工件卡料阻力大</td></tr>
+              <tr><td>4</td><td><span class="inline-code">t_B_ret</span></td><td>氣缸 B 退回行程時間 (ms)</td><td>900 ± 45 ms</td><td>B- 氣路漏氣、桿件偏移摩擦</td></tr>
+              <tr><td>5</td><td><span class="inline-code">t_A_ext_ma10</span></td><td>最近 10 次 A+ 移動平均</td><td>790～830 ms</td><td>捕捉<strong>緩慢漂移</strong>退化趨勢</td></tr>
+              <tr><td>6</td><td><span class="inline-code">p_mean_bar</span></td><td>單循環平均氣壓 (bar)</td><td>5.1～5.4 bar</td><td>空壓機跳脫、調壓閥偏移</td></tr>
+              <tr><td>7</td><td><span class="inline-code">p_drop_slope</span></td><td>動作期間氣壓瞬間壓降斜率</td><td>&lt; 0.15 bar/s</td><td>管路微小破裂漏氣</td></tr>
+              <tr><td>8</td><td><span class="inline-code">bounce_total</span></td><td>X1～X4 磁簧開關總抖動次數</td><td>0 次（偶發 1 次）</td><td>感測座鬆動、接點氧化</td></tr>
+              <tr><td>9</td><td><span class="inline-code">i_motor_peak</span></td><td>傳送帶馬達啟動湧浪峰值 (A)</td><td>1.42～1.58 A</td><td>軸承輕微卡阻、皮帶過緊</td></tr>
+              <tr><td>10</td><td><span class="inline-code">i_motor_steady</span></td><td>馬達穩態運轉平均電流 (A)</td><td>0.88～0.98 A</td><td>負載異常、馬達線圈老化</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 關鍵特徵清單與防呆設計</h4>
-        <ul class="clean-list">
-          <li><strong>時間特徵</strong>：單步動作時間（<span class="inline-code">t_A+</span>、<span class="inline-code">t_B+</span>）、最近 10 次循環的移動平均與標準差（捕捉緩慢退化）。</li>
-          <li><strong>抖動與穩定度特徵</strong>：磁簧開關在單一動作中出現 0→1→0→1 的次數（判斷固定座鬆動或接點氧化）。</li>
-          <li><strong>嚴禁隨機切分（No Random Shuffle）</strong>：時序設備資料若用一般隨機 K-Fold 交叉驗證，等於拿「明天的氣缸狀態」去預測「今天」，會造成虛假高分！必須改用<strong>時間序列交叉驗證／滑動視窗驗證</strong>。</li>
-          <li><strong>超參數與學習率控管</strong>：搭配早期停止（Early Stopping）與驗證集監控，避免模型背誦少數實習機台的雜訊而<strong>過擬合（Overfitting）</strong>。</li>
-        </ul>
+
+      <!-- Python Feature Engineering Snippet -->
+      <div class="tech-block is-neutral">
+        <span class="code-label">Python / Pandas 特徵工程與防洩漏滑動視窗範例</span>
+        <pre class="code-snippet">import numpy as np, pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+# 1. 讀取 JSON 日誌並剔除無效通訊封包與明顯假離群值
+df = pd.json_normalize(raw_cycle_logs)
+df = df[(df["valid_flag"] == True) &amp; (df["steps_ms.A_extend"].between(100, 5000))].copy()
+df = df.sort_values("ts").reset_index(drop=True)
+
+# 2. 時間窗特徵萃取：捕捉緩慢漂移趨勢
+df["t_A_ext_ma10"] = df["steps_ms.A_extend"].rolling(10, min_periods=1).mean()
+df["bounce_total"] = df[["bounce_cnt.X1","bounce_cnt.X2","bounce_cnt.X3","bounce_cnt.X4"]].sum(axis=1)
+
+# 3. 嚴格依「時間先後」切分 Train / Val / Test（禁止 shuffle=True！）
+n = len(df)
+train_df, val_df, test_df = df.iloc[:int(n*0.7)], df.iloc[int(n*0.7):int(n*0.85)], df.iloc[int(n*0.85):]
+
+# 4. 只在訓練集 fit 標準化器，避免未來資訊洩漏（Data Leakage）
+feat_cols = ["steps_ms.A_extend","steps_ms.A_retract","steps_ms.B_extend","steps_ms.B_retract",
+             "t_A_ext_ma10","pressure_bar","p_drop_slope","bounce_total","motor_peak_amp","motor_steady_amp"]
+scaler = StandardScaler().fit(train_df[feat_cols])
+X_train_s, X_val_s, X_test_s = scaler.transform(train_df[feat_cols]), scaler.transform(val_df[feat_cols]), scaler.transform(test_df[feat_cols])
+
+# 5. 建立長度 L=20 的滑動視窗張量 (samples, 20, 10)
+def make_windows(X, y, win=20):
+    return (np.array([X[i:i+win] for i in range(len(X)-win)]), np.array([y[i+win-1] for i in range(len(y)-win)]))</pre>
       </div>
+
+      <!-- SVG 5: Time-Series CV vs Random Shuffle + Feature Space Scatter -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 5：時間序列滑動驗證（防資料洩漏）vs 特徵空間異常分群示意</span>
+          <span class="svg-tag">SVG-05 · 驗證與分布</span>
+        </div>
+        <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="時間序列交叉驗證與特徵空間分群示意圖">
+          <rect x="0" y="0" width="860" height="300" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Left Panel: Time Series Split vs Wrong Random K-Fold -->
+          <rect x="18" y="18" width="435" height="264" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="34" y="42" font-size="12.2" font-weight="800" fill="var(--svg-text)">A. 正確：時間序列滑動驗證（Rolling Window CV）</text>
+
+          <!-- Fold 1 -->
+          <text x="34" y="72" font-size="10" font-weight="700" fill="var(--svg-muted)">Fold 1</text>
+          <rect x="82" y="57" width="160" height="22" rx="4" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+          <text x="162" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-blue)">訓練集 Train</text>
+          <rect x="246" y="57" width="58" height="22" rx="4" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" />
+          <text x="275" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">驗證 Val</text>
+
+          <!-- Fold 2 -->
+          <text x="34" y="106" font-size="10" font-weight="700" fill="var(--svg-muted)">Fold 2</text>
+          <rect x="82" y="91" width="218" height="22" rx="4" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+          <text x="191" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-blue)">擴展訓練集 Train</text>
+          <rect x="304" y="91" width="58" height="22" rx="4" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" />
+          <text x="333" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-amber)">驗證 Val</text>
+
+          <!-- Fold 3 -->
+          <text x="34" y="140" font-size="10" font-weight="700" fill="var(--svg-muted)">Fold 3</text>
+          <rect x="82" y="125" width="276" height="22" rx="4" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+          <text x="220" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-blue)">擴展訓練集 Train</text>
+          <rect x="362" y="125" width="68" height="22" rx="4" fill="var(--svg-green-soft)" stroke="var(--svg-green)" />
+          <text x="396" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-green)">測試 Test</text>
+
+          <!-- Arrow timeline -->
+          <line x1="82" y1="160" x2="428" y2="160" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <text x="255" y="174" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">時間軸：只能用「過去」預測「未來」 →</text>
+
+          <!-- Wrong Random Shuffle -->
+          <text x="34" y="206" font-size="11.8" font-weight="800" fill="var(--svg-red)">✗ 錯誤：隨機 K-Fold 洗牌（會造成資料洩漏！）</text>
+          <g>
+            <rect x="82" y="218" width="38" height="22" rx="3" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+            <rect x="124" y="218" width="38" height="22" rx="3" fill="var(--svg-red-soft)" stroke="var(--svg-red)" />
+            <rect x="166" y="218" width="38" height="22" rx="3" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+            <rect x="208" y="218" width="38" height="22" rx="3" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+            <rect x="250" y="218" width="38" height="22" rx="3" fill="var(--svg-red-soft)" stroke="var(--svg-red)" />
+            <rect x="292" y="218" width="38" height="22" rx="3" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+            <rect x="334" y="218" width="38" height="22" rx="3" fill="var(--svg-red-soft)" stroke="var(--svg-red)" />
+            <rect x="376" y="218" width="52" height="22" rx="3" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+          </g>
+          <text x="255" y="261" text-anchor="middle" font-size="9.5" fill="var(--svg-red)">紅塊夾在藍塊之間：等於偷看下一循環答案，驗證分數虛高！</text>
+
+          <!-- Right Panel: Feature Space Scatter -->
+          <rect x="470" y="18" width="372" height="264" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="488" y="42" font-size="12.2" font-weight="800" fill="var(--svg-text)">B. 特徵空間分群（A+ 行程 vs 氣源壓力）</text>
+
+          <!-- Axes -->
+          <line x1="518" y1="238" x2="818" y2="238" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <line x1="518" y1="62" x2="518" y2="238" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <text x="668" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">A+ 伸出行程時間 (s)</text>
+          <text x="492" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)" transform="rotate(-90 492 150)">氣源壓力 (bar)</text>
+
+          <!-- Ticks -->
+          <text x="556" y="250" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">0.8s</text>
+          <text x="646" y="250" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">1.1s</text>
+          <text x="736" y="250" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">1.4s</text>
+          <text x="512" y="102" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">5.2</text>
+          <text x="512" y="160" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">4.6</text>
+          <text x="512" y="218" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">4.0</text>
+
+          <!-- Cluster Ellipses -->
+          <ellipse cx="572" cy="104" rx="42" ry="26" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.5" />
+          <text x="572" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">正常運轉</text>
+          <circle cx="556" cy="98" r="3.5" fill="var(--svg-green)" /><circle cx="572" cy="105" r="3.5" fill="var(--svg-green)" />
+          <circle cx="585" cy="96" r="3.5" fill="var(--svg-green)" /><circle cx="566" cy="112" r="3.5" fill="var(--svg-green)" />
+          <circle cx="590" cy="111" r="3.5" fill="var(--svg-green)" /><circle cx="560" cy="104" r="3.5" fill="var(--svg-green)" />
+
+          <!-- Fault: Low Pressure -->
+          <ellipse cx="708" cy="196" rx="48" ry="28" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.5" stroke-dasharray="4,2" />
+          <text x="708" y="232" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-red)">氣壓不足（壓降+變慢）</text>
+          <circle cx="688" cy="192" r="3.5" fill="var(--svg-red)" /><circle cx="712" cy="202" r="3.5" fill="var(--svg-red)" />
+          <circle cx="732" cy="190" r="3.5" fill="var(--svg-red)" /><circle cx="702" cy="186" r="3.5" fill="var(--svg-red)" />
+
+          <!-- Fault: Valve / Throttle Lag -->
+          <ellipse cx="736" cy="108" rx="48" ry="26" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.5" stroke-dasharray="4,2" />
+          <text x="736" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-amber)">節流閥遲滯（氣壓正常）</text>
+          <circle cx="714" cy="104" r="3.5" fill="var(--svg-amber)" /><circle cx="742" cy="112" r="3.5" fill="var(--svg-amber)" />
+          <circle cx="760" cy="102" r="3.5" fill="var(--svg-amber)" /><circle cx="732" cy="99" r="3.5" fill="var(--svg-amber)" />
+        </svg>
+        <p class="svg-caption">關鍵洞見：右圖證明了為何「多特徵融合」遠勝單一門檻！當 <span class="inline-code">A+</span> 都是 1.3 秒時，只要搭配<strong>氣源壓力</strong>就能一眼分出是「空壓系統掉壓」還是「節流閥/氣缸本身遲滯」。</p>
+      </figure>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
-          特徵工程就像準備考試前的「重點筆記整理」：你不會把一整本 500 頁雜亂的逐字稿直接硬背，而是會先刪掉錯字（清洗），再整理出公式表與趨勢圖（特徵萃取），成績自然大幅提升！
+          特徵工程就像準備考試前的「重點筆記整理」：你不會把一整本 500 頁雜亂的逐字稿直接硬背，而是先刪掉錯字（清洗），再整理出公式表與趨勢圖（特徵萃取），成績自然大幅提升！
         </div>
         <div class="callout-warning">
           <strong>⚠️ 常見錯誤／風險警示</strong>
           「只做訓練期標準化」常被新手遺忘：若直接把全部資料（含未來測試集）一起算平均值與標準差再切分，會發生<strong>資料洩漏（Data Leakage）</strong>，上線後準確率會明顯下滑。
         </div>
       </div>
+
+      <details class="qa-box">
+        <summary>💡 階段四思考題：資料集裡 99% 是正常循環、只有 1% 是異常循環，不改模型架構的前提下，前處理可以怎麼改善？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong>這是標準的<strong>類別不平衡（Class Imbalance）</strong>問題（參考考古題 <span class="inline-code">115-1-1 Q37</span>）。可以在資料前處理階段針對<strong>訓練集</strong>（切忌動到驗證集／測試集！）採取<strong>過採樣（如 SMOTE 合成少數樣本）</strong>或<strong>欠採樣（適度減少多數類）</strong>，讓模型有機會學到少數故障類的邊界特徵。
+        </div>
+      </details>
     </article>
 
     <!-- Stage 5 -->
@@ -1146,36 +2324,237 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 05 · DISCRIMINATIVE AI &amp; TEMPORAL DIAGNOSIS</span>
-          <h3 class="stage-title">⑤ 精準診斷大腦：鑑別式 AI（LSTM / 分類模型）判斷異常與根因</h3>
+          <h3 class="stage-title">⑤ 精準診斷大腦：鑑別式 AI（LSTM）、混淆矩陣與邊緣部署</h3>
         </div>
         <a class="unit-badge" href="ai_course.html?chapter=unit5">📌 使用章節：單元五 — 鑑別式 AI 的原理與應用（神經網路、RNN/LSTM 時序辨識與評估指標）</a>
       </div>
       <p class="stage-summary">
-        對應單元五的<strong>鑑別式 AI（Discriminative AI）</strong>核心原理，模型要學習決策邊界 <span class="inline-code">P(故障類型 | 時序感測特徵)</span>。我們以 <strong>LSTM（長短期記憶網路）</strong>讀取連續 20 個循環的氣壓、行程時間與電流序列，捕捉「緩慢漂移 vs 突然卡死」的細微差異，並同時監控「精確率（Precision）、召回率（Recall）與 F1 分數」！
+        對應單元五的<strong>鑑別式 AI（Discriminative AI）</strong>核心原理，模型要學習決策邊界 <span class="inline-code">P(故障類型 | 時序感測特徵)</span>。我們以輕量 <strong>LSTM（長短期記憶網路）</strong>讀取連續 20 個循環的氣壓、行程時間與電流序列，捕捉「緩慢漂移 vs 突然卡死」的細微差異，並同時監控 <strong>Precision、Recall、F1 分數</strong>與線上<strong>資料漂移（Data Drift）</strong>！
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-item">
-          <span class="ipo-tag in">INPUT 輸入</span>
-          <p>長度為 20 個工作循環的多維度時序張量 <span class="inline-code">(batch, 20 steps, 10 features)</span>。</p>
+
+      <!-- SVG 6: LSTM Model Architecture -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 6：輕量 LSTM 時序異常分類網路架構圖（邊緣端 ONNX 推論 &lt; 20ms）</span>
+          <span class="svg-tag">SVG-06 · 模型架構</span>
         </div>
-        <div class="ipo-item">
-          <span class="ipo-tag proc">PROCESS 處理</span>
-          <p>輕量 LSTM 編碼器抽取時間依賴特徵 → Dense + Softmax 輸出 5 類機率：① 正常運轉、② 氣壓不足、③ 節流閥/氣缸遲滯、④ 磁簧感測異常、⑤ 馬達負載異常。</p>
+        <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LSTM時序異常診斷網路架構圖">
+          <defs>
+            <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-pink)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="860" height="250" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Input Tensor -->
+          <rect x="18" y="42" width="136" height="156" rx="10" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.8" />
+          <text x="86" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-blue)">時序輸入張量</text>
+          <text x="86" y="84" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">(batch, 20, 10)</text>
+          <rect x="36" y="96" width="100" height="14" rx="3" fill="var(--svg-card)" stroke="var(--svg-blue)" />
+          <text x="86" y="106" text-anchor="middle" font-size="8.2" fill="var(--svg-text)">t-19 [10 維特徵]</text>
+          <rect x="36" y="116" width="100" height="14" rx="3" fill="var(--svg-card)" stroke="var(--svg-blue)" />
+          <text x="86" y="126" text-anchor="middle" font-size="8.2" fill="var(--svg-text)">t-18 [10 維特徵]</text>
+          <text x="86" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-blue)">⋮</text>
+          <rect x="36" y="160" width="100" height="14" rx="3" fill="var(--svg-card)" stroke="var(--svg-blue)" />
+          <text x="86" y="170" text-anchor="middle" font-size="8.2" fill="var(--svg-text)">t（最新循環）</text>
+
+          <line x1="154" y1="120" x2="180" y2="120" stroke="var(--svg-pink)" stroke-width="2" marker-end="url(#arrK)" />
+
+          <!-- LSTM Layer -->
+          <rect x="184" y="34" width="210" height="172" rx="10" fill="var(--svg-pink-soft)" stroke="var(--svg-pink)" stroke-width="2" />
+          <text x="289" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-pink)">LSTM 編碼層 (64 units)</text>
+          <text x="289" y="74" text-anchor="middle" font-size="9.4" fill="var(--svg-muted)">解決長距離梯度消失問題</text>
+          <!-- 3 Gates -->
+          <rect x="198" y="88" width="182" height="28" rx="6" fill="var(--svg-card)" stroke="var(--svg-pink)" />
+          <text x="289" y="106" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--svg-text)">遺忘門 (Forget Gate)：篩除舊雜訊</text>
+          <rect x="198" y="122" width="182" height="28" rx="6" fill="var(--svg-card)" stroke="var(--svg-pink)" />
+          <text x="289" y="140" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--svg-text)">輸入門 (Input Gate)：寫入退化訊號</text>
+          <rect x="198" y="156" width="182" height="28" rx="6" fill="var(--svg-card)" stroke="var(--svg-pink)" />
+          <text x="289" y="174" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--svg-text)">輸出門 (Output Gate)：萃取時序表徵</text>
+
+          <line x1="394" y1="120" x2="420" y2="120" stroke="var(--svg-pink)" stroke-width="2" marker-end="url(#arrK)" />
+
+          <!-- Dropout + Dense -->
+          <rect x="424" y="56" width="136" height="128" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <text x="492" y="84" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-amber)">正則化與全連接</text>
+          <rect x="438" y="96" width="108" height="26" rx="5" fill="var(--svg-card)" stroke="var(--svg-amber)" />
+          <text x="492" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">Dropout (0.25)</text>
+          <rect x="438" y="128" width="108" height="26" rx="5" fill="var(--svg-card)" stroke="var(--svg-amber)" />
+          <text x="492" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">Dense (32, ReLU)</text>
+          <text x="492" y="172" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">抑制過擬合</text>
+
+          <line x1="560" y1="120" x2="586" y2="120" stroke="var(--svg-pink)" stroke-width="2" marker-end="url(#arrK)" />
+
+          <!-- Softmax Output Probabilities -->
+          <rect x="590" y="28" width="252" height="184" rx="10" fill="var(--svg-card)" stroke="var(--svg-green)" stroke-width="2" />
+          <text x="716" y="50" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--svg-green)">Softmax 5 類故障機率輸出</text>
+
+          <!-- Probability Bars -->
+          <text x="604" y="75" font-size="9.5" fill="var(--svg-text)">① 正常運轉</text>
+          <rect x="698" y="65" width="90" height="12" rx="3" fill="var(--svg-grid)" />
+          <rect x="698" y="65" width="6" height="12" rx="3" fill="var(--svg-green)" />
+          <text x="795" y="75" font-size="9" font-weight="700" fill="var(--svg-muted)">0.06</text>
+
+          <text x="604" y="102" font-size="9.5" fill="var(--svg-text)">② 氣壓不足</text>
+          <rect x="698" y="92" width="90" height="12" rx="3" fill="var(--svg-grid)" />
+          <rect x="698" y="92" width="9" height="12" rx="3" fill="var(--svg-red)" />
+          <text x="795" y="102" font-size="9" font-weight="700" fill="var(--svg-muted)">0.10</text>
+
+          <text x="604" y="129" font-size="9.5" font-weight="800" fill="var(--svg-amber)">③ 氣缸/閥遲滯</text>
+          <rect x="698" y="119" width="90" height="12" rx="3" fill="var(--svg-grid)" />
+          <rect x="698" y="119" width="69" height="12" rx="3" fill="var(--svg-amber)" />
+          <text x="795" y="129" font-size="9" font-weight="800" fill="var(--svg-amber)">0.77 ★</text>
+
+          <text x="604" y="156" font-size="9.5" fill="var(--svg-text)">④ 磁簧開關異常</text>
+          <rect x="698" y="146" width="90" height="12" rx="3" fill="var(--svg-grid)" />
+          <rect x="698" y="146" width="4" height="12" rx="3" fill="var(--svg-purple)" />
+          <text x="795" y="156" font-size="9" font-weight="700" fill="var(--svg-muted)">0.05</text>
+
+          <text x="604" y="183" font-size="9.5" fill="var(--svg-text)">⑤ 馬達負載異常</text>
+          <rect x="698" y="173" width="90" height="12" rx="3" fill="var(--svg-grid)" />
+          <rect x="698" y="173" width="2" height="12" rx="3" fill="var(--svg-blue)" />
+          <text x="795" y="183" font-size="9" font-weight="700" fill="var(--svg-muted)">0.02</text>
+
+          <!-- Footer note -->
+          <text x="430" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">部署最佳化：匯出 ONNX 並套用 INT8 動態量化 → 模型檔案縮小約 3.6×，樹莓派 4B CPU 推論延遲 &lt; 18 ms</text>
+        </svg>
+        <p class="svg-caption">架構解析：LSTM 的「記憶單元」能把前 19 個循環的微小速度趨勢保留下來，因此比單點邏輯迴歸更能分辨「偶發一次的單循環晃動」與「持續 15 次惡化的氣缸遲滯」。</p>
+      </figure>
+
+      <!-- SVG 7: Confusion Matrix + Precision-Recall Tradeoff -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 7：評估指標實戰視覺化 — 混淆矩陣與 Precision / Recall / F1 閾值權衡</span>
+          <span class="svg-tag">SVG-07 · 評估指標</span>
         </div>
-        <div class="ipo-item">
-          <span class="ipo-tag out">OUTPUT 輸出</span>
-          <p>結構化診斷結果 JSON：包含異常類別、信心度、觸發黃/紅燈之門檻判斷，以及關鍵偏差特徵（供下一階段 RAG 使用）。</p>
+        <svg viewBox="0 0 860 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="混淆矩陣與PR-F1權衡曲線圖">
+          <rect x="0" y="0" width="860" height="285" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Left: Confusion Matrix -->
+          <rect x="18" y="18" width="380" height="248" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="208" y="42" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--svg-text)">A. 測試集混淆矩陣（共 500 循環）</text>
+
+          <!-- Column Headers -->
+          <text x="195" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">預測：異常</text>
+          <text x="315" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">預測：正常</text>
+
+          <!-- Row Headers -->
+          <text x="86" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">實際：異常</text>
+          <text x="86" y="136" text-anchor="middle" font-size="9" fill="var(--svg-muted)">(40 筆)</text>
+          <text x="86" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">實際：正常</text>
+          <text x="86" y="212" text-anchor="middle" font-size="9" fill="var(--svg-muted)">(460 筆)</text>
+
+          <!-- TP -->
+          <rect x="138" y="84" width="114" height="72" rx="8" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.8" />
+          <text x="195" y="114" text-anchor="middle" font-size="20" font-weight="800" fill="var(--svg-green)">37</text>
+          <text x="195" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">TP 真異常抓到</text>
+
+          <!-- FN -->
+          <rect x="258" y="84" width="114" height="72" rx="8" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.8" />
+          <text x="315" y="114" text-anchor="middle" font-size="20" font-weight="800" fill="var(--svg-red)">3</text>
+          <text x="315" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">FN 漏檢（極危險）</text>
+
+          <!-- FP -->
+          <rect x="138" y="162" width="114" height="72" rx="8" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <text x="195" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="var(--svg-amber)">8</text>
+          <text x="195" y="211" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">FP 誤報（多巡檢）</text>
+
+          <!-- TN -->
+          <rect x="258" y="162" width="114" height="72" rx="8" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.8" />
+          <text x="315" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="var(--svg-blue)">452</text>
+          <text x="315" y="211" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-text)">TN 正常放行</text>
+
+          <text x="208" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-muted)">Precision = 82.2% ｜ Recall = 92.5% ｜ F1 = 87.1%</text>
+
+          <!-- Right: Precision / Recall / F1 vs Threshold -->
+          <rect x="416" y="18" width="426" height="248" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="629" y="42" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--svg-text)">B. 不同告警門檻 τ 下之 P / R / F1 權衡曲線</text>
+
+          <!-- Axes -->
+          <line x1="466" y1="214" x2="808" y2="214" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <line x1="466" y1="68" x2="466" y2="214" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <text x="637" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-muted)">分類門檻 τ（Threshold）→</text>
+          <text x="438" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-muted)" transform="rotate(-90 438 140)">指標分數</text>
+
+          <!-- Grid & Ticks -->
+          <line x1="466" y1="98" x2="808" y2="98" stroke="var(--svg-grid)" stroke-dasharray="3,3" />
+          <line x1="466" y1="156" x2="808" y2="156" stroke="var(--svg-grid)" stroke-dasharray="3,3" />
+          <text x="458" y="75" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">1.0</text>
+          <text x="458" y="102" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">0.8</text>
+          <text x="458" y="160" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">0.4</text>
+          <text x="458" y="218" text-anchor="end" font-size="8.8" fill="var(--svg-muted)">0.0</text>
+
+          <text x="466" y="229" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">0.1</text>
+          <text x="562" y="229" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--svg-green)">0.35</text>
+          <text x="637" y="229" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">0.5</text>
+          <text x="722" y="229" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">0.7</text>
+          <text x="802" y="229" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">0.9</text>
+
+          <!-- Recall Curve (falls as threshold increases) -->
+          <polyline points="466,72 520,76 562,82 637,104 722,148 802,196" fill="none" stroke="var(--svg-red)" stroke-width="2.4" />
+          <!-- Precision Curve (rises as threshold increases) -->
+          <polyline points="466,184 520,136 562,102 637,88 722,78 802,72" fill="none" stroke="var(--svg-blue)" stroke-width="2.4" />
+          <!-- F1 Curve (peaks near 0.35-0.5) -->
+          <polyline points="466,144 520,104 562,89 637,93 722,110 802,158" fill="none" stroke="var(--svg-green)" stroke-width="2.4" stroke-dasharray="6,3" />
+
+          <!-- Selected Operating Point τ = 0.35 -->
+          <line x1="562" y1="68" x2="562" y2="214" stroke="var(--svg-green)" stroke-width="1.6" stroke-dasharray="4,3" />
+          <circle cx="562" cy="82" r="4" fill="var(--svg-red)" />
+          <circle cx="562" cy="89" r="4" fill="var(--svg-green)" />
+          <circle cx="562" cy="102" r="4" fill="var(--svg-blue)" />
+          <rect x="572" y="60" width="138" height="21" rx="4" fill="var(--svg-green-soft)" />
+          <text x="641" y="74" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--svg-green)">★ 安全優先運作點 τ = 0.35</text>
+
+          <!-- Curve Legend -->
+          <line x1="484" y1="255" x2="508" y2="255" stroke="var(--svg-red)" stroke-width="2.4" />
+          <text x="514" y="259" font-size="9.2" fill="var(--svg-text)">Recall 召回率</text>
+          <line x1="598" y1="255" x2="622" y2="255" stroke="var(--svg-blue)" stroke-width="2.4" />
+          <text x="628" y="259" font-size="9.2" fill="var(--svg-text)">Precision 精確率</text>
+          <line x1="722" y1="255" x2="746" y2="255" stroke="var(--svg-green)" stroke-width="2.4" stroke-dasharray="6,3" />
+          <text x="752" y="259" font-size="9.2" fill="var(--svg-text)">F1 分數</text>
+        </svg>
+        <p class="svg-caption">選型結論：把門檻設在預設 <span class="inline-code">0.5</span> 雖然看起來自然，但調降至 <span class="inline-code">τ = 0.35</span> 才能讓 Recall 衝上 <strong>92.5%</strong>（漏檢壓到 3/40），同時 F1 達到高峰 <strong>87.1%</strong>！</p>
+      </figure>
+
+      <div class="split-grid">
+        <div class="tech-block" style="margin-bottom:0;">
+          <h4>🧮 評估指標手算算例（必考！）</h4>
+          <div class="formula-box">
+            <strong>【範例一：對應圖 7 混淆矩陣】</strong><br />
+            Accuracy  = (37 + 452) / 500 = <strong>97.8%</strong><br />
+            Precision = 37 / (37 + 8)   = <strong>0.822 (82.2%)</strong><br />
+            Recall    = 37 / (37 + 3)   = <strong>0.925 (92.5%)</strong><br />
+            F1-Score  = 2 × 0.822 × 0.925 / (0.822 + 0.925) = <strong>0.871</strong>
+          </div>
+          <div class="formula-box">
+            <strong>【範例二：調和平均 vs 算術平均（114-2-3 Q16）】</strong><br />
+            若 Precision = 0.80、Recall = 0.60：<br />
+            F1 = 2 × (0.80 × 0.60) / (0.80 + 0.60) = 0.96 / 1.40 = <strong>0.686</strong><br />
+            <span style="color:var(--text-muted);font-size:0.78rem;">（比算術平均 0.700 低，會「懲罰」偏科的極端模型！）</span>
+          </div>
+        </div>
+        <div class="tech-block is-neutral" style="margin-bottom:0;">
+          <span class="code-label">PyTorch / Keras 輕量 LSTM 與關鍵超參數</span>
+          <pre class="code-snippet">from tensorflow.keras import layers, models, callbacks
+
+model = models.Sequential([
+    layers.Input(shape=(20, 10)),
+    layers.LSTM(64, return_sequences=False),
+    layers.Dropout(0.25),
+    layers.Dense(32, activation="relu"),
+    layers.Dense(5, activation="softmax")  # 5 類故障機率
+])
+model.compile(
+    optimizer="adam",            # 學習率建議 1e-3 起調
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+es = callbacks.EarlyStopping(patience=8, restore_best_weights=True)
+model.fit(X_tr, y_tr, validation_data=(X_va, y_va),
+          epochs=60, batch_size=32, callbacks=[es])</pre>
         </div>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 模型評估防呆：為什麼不能只看 Accuracy（準確率）？</h4>
-        <p>假設第一站 100 次循環中有 95 次正常、只有 5 次異常。一個「永遠猜正常」的偷懶模型，準確率也高達 <strong>95%</strong>，但漏檢率卻是致命的 100%！因此我們必須同時檢視：</p>
-        <ul class="clean-list">
-          <li><strong>Recall（召回率）優先</strong>：把「真正的故障」抓出來的能力，機電安全情境目標需 <span class="inline-code">&gt;= 0.90</span>，避免漏檢導致停線或撞機。</li>
-          <li><strong>F1 分數兼顧誤報</strong>：使用 Precision 與 Recall 的調和平均（<span class="inline-code">2PR / (P+R)</span>），例如 Precision = 0.80、Recall = 0.60 時，F1 = <strong>0.686</strong>（而非算術平均 0.700），確保不因追求高召回而狂跳假警報。</li>
-          <li><strong>資料漂移（Data Drift）監控</strong>：當機台更換新氣缸或重新調整節流閥後，輸入分佈與原訓練集不同時，可搭配重建誤差或潛在空間分佈監控提醒團隊進行校正與微調。</li>
-        </ul>
-      </div>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
@@ -1183,9 +2562,16 @@ flowchart LR
         </div>
         <div class="callout-warning">
           <strong>⚠️ 常見錯誤／風險警示</strong>
-          訓練故障預測 DNN/LSTM 時，若「學習率（Learning Rate）」設得過大，損失曲線會劇烈震盪甚至無法收斂；設得太小則訓練極慢或停在局部解，應搭配驗證集曲線與調度器調整。
+          訓練故障預測 DNN/LSTM 時，若「學習率（Learning Rate）」設得過大，損失曲線會劇烈震盪甚至發散；此外上線後更換新氣缸或重調氣壓，會導致<strong>資料漂移（Data Drift）</strong>，應持續監控 PSI / 輸入分佈偏移並安排定期校準。
         </div>
       </div>
+
+      <details class="qa-box">
+        <summary>💡 階段五思考題：假設第一站 100 次循環中有 95 次正常、5 次異常，一個「全部猜正常」的模型 Accuracy 高達 95%，它可以用在產線嗎？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong><strong>絕對不行！</strong>雖然 Accuracy（準確率）高達 95%，但它的 <strong>Recall（召回率）是 0%</strong>，意味著 5 次真正故障全部漏檢（FN=5），完全失去預警價值。這正是類別不平衡情境下必須以 Recall、Precision 與 F1-score 取代 Accuracy 的原因（參考考古題 <span class="inline-code">114-2-3 Q16</span>、<span class="inline-code">115-1-3 Q32</span>）。
+        </div>
+      </details>
     </article>
 
     <!-- Stage 6 -->
@@ -1193,35 +2579,138 @@ flowchart LR
       <div class="stage-top">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 06 · GENERATIVE AI &amp; RAG ASSISTANT</span>
-          <h3 class="stage-title">⑥ 讓警報會說話：生成式 AI + RAG 檢修指引助理</h3>
+          <h3 class="stage-title">⑥ 讓警報會說話：生成式 AI + RAG 混合搜尋檢修助理</h3>
         </div>
         <a class="unit-badge" href="ai_course.html?chapter=unit6">📌 使用章節：單元六 — 生成式 AI 的原理與應用（NLP 關鍵片語、LLM 與 RAG 檢索增強生成）</a>
       </div>
       <p class="stage-summary">
-        光看到「類別 3：氣缸遲滯」對新手學員或夜班技師還是不夠直覺。在最後一關，我們把單元五的診斷結果接上單元六的<strong>生成式 AI + RAG（檢索增強生成）</strong>知識助理：先從「第一站檢修 SOP、氣壓元件手冊、歷史維修紀錄」中精準檢索出相關段落，再由 LLM 整理成「<strong>白話原因 → 3 步驟檢查清單 → 維修工單草稿</strong>」。
+        光看到「類別 3：氣缸遲滯 (77%)」對新手學員或夜班技師還是不夠直覺。在最後一關，我們把單元五的結構化診斷 JSON 接上單元六的<strong>生成式 AI + RAG（檢索增強生成）</strong>知識助理：透過 <strong>Hybrid Search（語意向量 + BM25 關鍵字 + RRF 融合排序）</strong>從檢修 SOP 與歷史工單中精準撈出段落，再由 LLM 整理成「<strong>置頂斷氣安全提醒 → 白話原因 → 3 步驟檢查清單 → 標準化維修工單草稿</strong>」。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-item">
-          <span class="ipo-tag in">INPUT 輸入</span>
-          <p>單元五診斷 JSON（如 <span class="inline-code">A_extend 遲滯 +38%、pressure 5.2 bar 正常</span>）＋ 技師補充的自然語言現象（如「伸出末端有輕微漏氣聲」）。</p>
+
+      <!-- SVG 8: RAG Hybrid Search & Anti-Hallucination Flow -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 8：RAG 混合搜尋（Vector + BM25 + RRF）與三道防幻覺鎖架構圖</span>
+          <span class="svg-tag">SVG-08 · 生成式 RAG</span>
         </div>
-        <div class="ipo-item">
-          <span class="ipo-tag proc">PROCESS 處理</span>
-          <p>① 關鍵片語擷取（<span class="inline-code">A+ 氣缸</span>、<span class="inline-code">節流閥</span>、<span class="inline-code">O型環</span>）；② <strong>混合搜尋 Hybrid Search</strong>（語意向量 + BM25 關鍵字 + RRF 排序）；③ 嚴格 Prompt 約束 LLM 僅依據檢索文件回答並標註來源。</p>
+        <svg viewBox="0 0 860 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RAG混合搜尋與防幻覺檢修助理架構圖">
+          <defs>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green)" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="860" height="315" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Input Query -->
+          <rect x="18" y="88" width="166" height="122" rx="10" fill="var(--svg-card)" stroke="var(--svg-blue)" stroke-width="1.8" />
+          <text x="101" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-blue)">① 結構化查詢組合</text>
+          <text x="101" y="136" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">LSTM 診斷 JSON：</text>
+          <text x="101" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-amber)">A+ 遲滯 +56%, 5.18 bar</text>
+          <text x="101" y="172" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">技師補充提問：</text>
+          <text x="101" y="188" text-anchor="middle" font-size="9" fill="var(--svg-muted)">「X2 燈有閃爍、微漏氣」</text>
+
+          <line x1="184" y1="125" x2="218" y2="85" stroke="var(--svg-green)" stroke-width="1.8" marker-end="url(#arrG)" />
+          <line x1="184" y1="172" x2="218" y2="212" stroke="var(--svg-green)" stroke-width="1.8" marker-end="url(#arrG)" />
+
+          <!-- Hybrid Search: Dense Vector -->
+          <rect x="222" y="34" width="176" height="92" rx="10" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.8" />
+          <text x="310" y="59" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-purple)">②A 語意向量搜尋</text>
+          <text x="310" y="77" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">Dense Embedding</text>
+          <text x="310" y="95" text-anchor="middle" font-size="9" fill="var(--svg-muted)">懂同義詞：「動作慢半拍」</text>
+          <text x="310" y="110" text-anchor="middle" font-size="9" fill="var(--svg-muted)">≈ 「氣缸行程遲滯」</text>
+
+          <!-- Hybrid Search: BM25 Keyword -->
+          <rect x="222" y="170" width="176" height="92" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.8" />
+          <text x="310" y="195" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--svg-amber)">②B BM25 關鍵字搜尋</text>
+          <text x="310" y="213" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">精準字面匹配</text>
+          <text x="310" y="231" text-anchor="middle" font-size="9" fill="var(--svg-muted)">不混淆編號：「X2」vs「X4」</text>
+          <text x="310" y="246" text-anchor="middle" font-size="9" fill="var(--svg-muted)">精準命中零件型號</text>
+
+          <!-- Knowledge Base Pill -->
+          <rect x="242" y="274" width="136" height="24" rx="12" fill="var(--svg-card)" stroke="var(--svg-stroke)" />
+          <text x="310" y="290" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-muted)">📚 SOP + 維修工單庫</text>
+
+          <line x1="398" y1="85" x2="432" y2="128" stroke="var(--svg-green)" stroke-width="1.8" marker-end="url(#arrG)" />
+          <line x1="398" y1="212" x2="432" y2="168" stroke="var(--svg-green)" stroke-width="1.8" marker-end="url(#arrG)" />
+
+          <!-- RRF Fusion & Rerank -->
+          <rect x="436" y="96" width="138" height="106" rx="10" fill="var(--svg-teal-soft)" stroke="var(--svg-teal)" stroke-width="1.8" />
+          <text x="505" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-teal)">③ RRF 融合重排</text>
+          <text x="505" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="var(--svg-text)">Σ 1 / (k + rank)</text>
+          <text x="505" y="160" text-anchor="middle" font-size="9" fill="var(--svg-muted)">取出 Top-3 最相關</text>
+          <text x="505" y="176" text-anchor="middle" font-size="9" fill="var(--svg-muted)">SOP 段落與歷史紀錄</text>
+          <text x="505" y="191" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--svg-teal)">含章節 ID 標籤</text>
+
+          <line x1="574" y1="149" x2="606" y2="149" stroke="var(--svg-green)" stroke-width="2" marker-end="url(#arrG)" />
+
+          <!-- LLM with 3 Guardrails -->
+          <rect x="610" y="34" width="232" height="228" rx="10" fill="var(--svg-card)" stroke="var(--svg-green)" stroke-width="2" />
+          <rect x="624" y="46" width="204" height="26" rx="6" fill="var(--svg-green-soft)" />
+          <text x="726" y="63" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-green)">④ 受約束 LLM（三道防幻覺鎖）</text>
+
+          <rect x="624" y="82" width="204" height="44" rx="6" fill="var(--svg-red-soft)" stroke="var(--svg-red)" />
+          <text x="726" y="100" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--svg-red)">鎖 1：安全模板強制置頂</text>
+          <text x="726" y="116" text-anchor="middle" font-size="8.8" fill="var(--svg-text)">「⚠️ 先關閉氣源並洩壓至 0 bar」</text>
+
+          <rect x="624" y="134" width="204" height="44" rx="6" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" />
+          <text x="726" y="152" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--svg-blue)">鎖 2：強制引用出處 (Grounding)</text>
+          <text x="726" y="168" text-anchor="middle" font-size="8.8" fill="var(--svg-text)">每步必附 [SOP_ST1_第4.2節]</text>
+
+          <rect x="624" y="186" width="204" height="44" rx="6" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" />
+          <text x="726" y="204" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--svg-purple)">鎖 3：查無依據誠實拒答</text>
+          <text x="726" y="220" text-anchor="middle" font-size="8.8" fill="var(--svg-text)">無紀錄 → 通知指導老師/工程師</text>
+
+          <text x="726" y="250" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--svg-green)">輸出：繁中處置卡 + 工單草稿</text>
+        </svg>
+        <p class="svg-caption">關鍵價值：<strong>RRF（Reciprocal Rank Fusion）</strong>把語意向量與 BM25 關鍵字的排名優勢結合起來，避免純向量搜尋把「<span class="inline-code">X2</span> 磁簧開關」誤配成「<span class="inline-code">X4</span> 磁簧開關」的致命誤差！</p>
+      </figure>
+
+      <div class="split-grid">
+        <div class="tech-block is-neutral" style="margin-bottom:0;">
+          <span class="code-label">RAG System Prompt 實戰範本</span>
+          <pre class="code-snippet">你是「機電整合丙級第一站」智慧檢修助理。
+規則（嚴格遵守）：
+1. 僅能依據【檢索文件】內容回答，禁止自行推測零件規格或扭力值。
+2. 每個檢查步驟結尾必須標註文件來源，如 [SOP_ST1_4.2]。
+3. 若涉及拆解氣壓管線、電磁閥或馬達接線，必須於第一行置頂：
+   「⚠️ 安全警告：操作前請切斷電源、關閉空壓源並洩壓至 0 bar。」
+4. 若檢索文件無法解答，請明確回覆「知識庫無相關紀錄，請通報資深技師。」
+5. 輸出格式：① 白話根因 ② 3 步驟檢查清單 ③ 維修工單草稿。</pre>
         </div>
-        <div class="ipo-item">
-          <span class="ipo-tag out">OUTPUT 輸出</span>
-          <p>螢幕顯示繁體中文處置卡（含<strong>SOP 章節出處</strong>、斷氣斷電安全提醒、檢查順序）及一鍵填入的標準化維修紀錄草稿。</p>
+        <div class="tech-block" style="margin-bottom:0;">
+          <h4>🧮 RRF 融合排序數值算例（k = 60）</h4>
+          <p style="margin-bottom:0.4rem;">假設搜尋「X2 抖動 + A+ 遲滯」，兩份候選段落排名如下：</p>
+          <div class="formula-box" style="font-size:0.8rem;">
+            <strong>段落 A [SOP_ST1_4.2：A+ 節流閥與 X2 固定座]</strong><br />
+            向量排名 #2、BM25 排名 #1<br />
+            RRF = 1/(60+2) + 1/(60+1) = 0.0161 + 0.0164 = <strong>0.0325 ★ 第 1 名</strong>
+          </div>
+          <div class="formula-box" style="font-size:0.8rem;">
+            <strong>段落 B [SOP_ST1_5.1：B+ 氣缸與 X4 調整]</strong><br />
+            向量排名 #1、BM25 排名 #15（無 X2 字樣）<br />
+            RRF = 1/(60+1) + 1/(60+15) = 0.0164 + 0.0133 = <strong>0.0297 第 2 名</strong>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.35rem;">→ 成功透過混合搜尋把真正對應 <strong>X2</strong> 的段落排到第 1 名！</p>
         </div>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 防止 LLM 幻覺（Hallucination）的三道鎖</h4>
+
+      <!-- RAG Final Output Example Card -->
+      <div class="tech-block" style="background:var(--analogy-bg);border-color:var(--analogy-border);margin-top:0.2rem;">
+        <h4 style="color:var(--analogy-text);">🖥️ RAG 助理實際輸出範例：現場繁中處置卡 &amp; 維修工單草稿</h4>
+        <div class="callout-warning" style="margin:0.45rem 0 0.6rem;padding:0.55rem 0.85rem;">
+          <strong>⚠️ 安全警告（強制置頂模板）：操作前請切斷電源、關閉空壓源並洩壓至 0 bar，確認氣缸無殘留推力！</strong>
+        </div>
         <ul class="clean-list">
-          <li><strong>強制引用來源（Grounding &amp; Citation）</strong>：規定 LLM 每個維修步驟都必須標出如 <span class="inline-code">[SOP_ST1_第4.2節]</span>，找不到依據時誠實回答「知識庫無此紀錄，請通知指導老師/資深工程師」。</li>
-          <li><strong>混合搜尋解決專有名詞盲點</strong>：純向量搜尋有時會混淆「<span class="inline-code">X2</span> 磁簧開關」與「<span class="inline-code">X4</span> 磁簧開關」這類語意很像但編號不同的查詢；加入 <strong>BM25 關鍵字搜尋 + RRF 融合排序</strong>才能精準命中。</li>
-          <li><strong>人機閉環更新知識庫</strong>：技師修好後點擊「確認根因與處置有效」，該筆工單經審核去識別化後可增量寫入 RAG 索引，讓系統越用越懂這台機台！</li>
+          <li><strong>① 白話可能根因</strong>：氣源壓力正常（<span class="inline-code">5.18 bar</span>），但氣缸 A 伸出時間從基準 <span class="inline-code">0.82s</span> 拉長至 <span class="inline-code">1.28s（+56%）</span>，且伴隨 <span class="inline-code">X2</span> 磁簧開關連續抖動 3 次，高度符合「<strong>A+ 節流閥微鬆動/排氣不順 + X2 感測固定座鬆脫</strong>」複合前兆 <span class="inline-code">[SOP_ST1_4.2]</span>。</li>
+          <li><strong>② 3 步驟現場檢查清單</strong>：
+            (1) 檢查氣缸 A 前後端<strong>節流閥鎖緊螺帽</strong>與排氣消音器是否有積塵油汙 <span class="inline-code">[SOP_ST1_4.2]</span>；
+            (2) 確認 <span class="inline-code">X2</span> 磁簧開關束帶固定是否滑動，以試燈確認伸出終點亮燈穩定 <span class="inline-code">[SOP_ST1_3.4]</span>；
+            (3) 重新送氣空轉 5 循環，確認 <span class="inline-code">A+</span> 恢復至 <span class="inline-code">0.80～0.88s</span> 後再投入生產 <span class="inline-code">[SOP_ST1_6.1]</span>。
+          </li>
+          <li><strong>③ 一鍵產生維修工單草稿</strong>：<span class="inline-code">工單 #WO-20261220-07 ｜ 機台：ST1 第一站 ｜ 類別：氣缸/閥遲滯 (0.77) ｜ 建議備品：消音器 1 顆、X2 磁簧夾座 ｜ 覆核技師：＿＿＿（填寫後回流 RAG 知識庫）</span></li>
         </ul>
       </div>
+
       <div class="callout-grid">
         <div class="callout-analogy">
           <strong>🏠 生活／實務小比喻</strong>
@@ -1232,6 +2721,13 @@ flowchart LR
           絕不可在沒有安全護欄的情況下，直接讓 LLM 自己「推測」拆解氣壓接頭的步驟而不提醒<strong>先關閉氣源並洩壓</strong>！高風險操作提示必須放在固定模板中強制置頂。
         </div>
       </div>
+
+      <details class="qa-box">
+        <summary>💡 階段六思考題：為什麼檢索機電設備 SOP 時，「純向量搜尋」常常不如「Hybrid Search（向量 + BM25 + RRF）」？</summary>
+        <div class="qa-body">
+          <strong>參考解答：</strong>因為向量模型擅長捕捉語意相似度，但對<strong>專屬代號與編號</strong>（如 <span class="inline-code">X2</span> vs <span class="inline-code">X4</span>、<span class="inline-code">Y0</span> vs <span class="inline-code">Y2</span>、零件料號 <span class="inline-code">SC32-50</span>）非常容易混淆（語意幾乎一模一樣）。加入 <strong>BM25 關鍵字搜尋</strong>能鎖定精準字面匹配，再用 RRF 融合排序才能大幅提升檢索精準度（參考考古題 <span class="inline-code">115-1-3 Q22</span> 與 <span class="inline-code">114-2-1 Q17</span>）。
+        </div>
+      </details>
     </article>
 
     <!-- Mapping Matrix Table -->
@@ -1254,7 +2750,7 @@ flowchart LR
           <tbody>
             <tr>
               <td><strong>① 問題定義</strong></td>
-              <td>單元一：AI 基礎理論<br /><span style="color:var(--text-muted);font-size:0.8rem;">弱 AI 定位、學習範式、資料品質</span></td>
+              <td>單元一：AI 基礎理論<br /><span style="color:var(--text-muted);font-size:0.78rem;">弱 AI 定位、學習範式、資料品質</span></td>
               <td>界定 PLC 硬控 vs AI 旁路監診範圍</td>
               <td>I/O 點位與故障表 → AI 導入規格書</td>
               <td>唯讀通訊、不取代 EMG 急停</td>
@@ -1262,7 +2758,7 @@ flowchart LR
             </tr>
             <tr>
               <td><strong>② 感知應用</strong></td>
-              <td>單元二：產業常見的 AI 應用功能<br /><span style="color:var(--text-muted);font-size:0.8rem;">異常偵測、智慧製造感測監控</span></td>
+              <td>單元二：產業常見的 AI 應用功能<br /><span style="color:var(--text-muted);font-size:0.78rem;">異常偵測、智慧製造感測監控</span></td>
               <td>擷取 I/O 切換時間、氣壓與馬達電流</td>
               <td>PLC/感測串流 → 標準化 JSON 循環日誌</td>
               <td>採樣頻率 10~20ms、異常封包標記</td>
@@ -1270,31 +2766,31 @@ flowchart LR
             </tr>
             <tr>
               <td><strong>③ 安全治理</strong></td>
-              <td>單元三：負責任的 AI 應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">可靠安全、透明解釋、公平問責</span></td>
-              <td>設定黃燈預警門檻與人工複核機制</td>
+              <td>單元三：負責任的 AI 應用<br /><span style="color:var(--text-muted);font-size:0.78rem;">可靠安全、透明解釋、公平問責</span></td>
+              <td>設定黃/紅燈門檻、冷卻期與 HITL 覆核</td>
               <td>風險矩陣 → 人機協作與稽核規範</td>
               <td>Fail-Safe 失效安全、避免誤報疲勞</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit3">前往單元三 ↗</a></td>
             </tr>
             <tr>
               <td><strong>④ 特徵驗證</strong></td>
-              <td>單元四：機器學習技術理論與案例<br /><span style="color:var(--text-muted);font-size:0.8rem;">清洗、標準化、特徵工程、驗證</span></td>
-              <td>萃取行程耗時/抖動次數並防過擬合</td>
-              <td>循環日誌 → 標準化特徵矩陣與基線</td>
+              <td>單元四：機器學習技術理論與案例<br /><span style="color:var(--text-muted);font-size:0.78rem;">清洗、標準化、特徵工程、驗證</span></td>
+              <td>萃取 10 維行程/抖動特徵並防過擬合</td>
+              <td>循環日誌 → 標準化張量 (N, 20, 10)</td>
               <td>滑動視窗時序驗證、防資料洩漏</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit4">前往單元四 ↗</a></td>
             </tr>
             <tr>
               <td><strong>⑤ 鑑別診斷</strong></td>
-              <td>單元五：鑑別式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">LSTM 時序辨識、Precision/Recall/F1</span></td>
+              <td>單元五：鑑別式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.78rem;">LSTM 時序辨識、Precision/Recall/F1</span></td>
               <td>預測異常前兆並分類 5 種常見根因</td>
               <td>連續 20 循環張量 → 異常類別與機率</td>
-              <td>Recall 優先、F1 評估、漂移監控</td>
+              <td>Recall ≥ 0.90、τ=0.35、漂移監控</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit5">前往單元五 ↗</a></td>
             </tr>
             <tr>
               <td><strong>⑥ 檢修助理</strong></td>
-              <td>單元六：生成式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.8rem;">關鍵片語、Hybrid Search、RAG</span></td>
+              <td>單元六：生成式 AI 的原理與應用<br /><span style="color:var(--text-muted);font-size:0.78rem;">關鍵片語、Hybrid Search、RAG</span></td>
               <td>依診斷結果自動檢索 SOP 與產生工單</td>
               <td>診斷 JSON + 提問 → 附出處檢修步驟</td>
               <td>強制引述來源、置頂斷氣洩壓提醒</td>
@@ -1302,6 +2798,175 @@ flowchart LR
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ROI & KPI Impact Section -->
+    <section class="section-card" id="roi">
+      <div class="section-heading">
+        <h2>📈 效益與 ROI 估算：導入前 vs 導入後 KPI 量化對比</h2>
+      </div>
+      <p class="section-sub">以下以「小型自動化產線（6 座同型氣壓壓入／送料站，全年運轉 300 天、日產兩班）」進行保守情境模擬估算（教學實習場域則主要體現在<strong>查修教學時間縮短</strong>與<strong>零件非預期損耗下降</strong>）：</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color: var(--u6);">
+          <div class="kpi-label">非預期停機次數</div>
+          <div class="kpi-value">-62%</div>
+          <div class="kpi-sub">從 4.2 次/月 降至 1.6 次/月</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--u1);">
+          <div class="kpi-label">平均故障排查時間 (MTTR)</div>
+          <div class="kpi-value">-71%</div>
+          <div class="kpi-sub">從 32 分鐘 縮短至 9.2 分鐘</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--u4);">
+          <div class="kpi-label">早期異常預警提前量</div>
+          <div class="kpi-value">10～30 循環</div>
+          <div class="kpi-sub">遠早於 PLC 5s 逾時紅燈</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--u5);">
+          <div class="kpi-label">預估投資回收期 (ROI)</div>
+          <div class="kpi-value">約 4.3 個月</div>
+          <div class="kpi-sub">單站改造成本約 NT$15,000</div>
+        </div>
+      </div>
+
+      <!-- SVG 9: Before vs After KPI Comparison Bar Chart -->
+      <figure class="svg-figure">
+        <div class="svg-figure-header">
+          <span>圖 9：導入前 vs 導入後四大關鍵指標（KPI）對比視覺化圖表</span>
+          <span class="svg-tag">SVG-09 · KPI 效益</span>
+        </div>
+        <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="導入前後關鍵績效指標KPI對比長條圖">
+          <rect x="0" y="0" width="860" height="250" rx="12" fill="var(--svg-bg)" />
+
+          <!-- Baseline -->
+          <line x1="60" y1="196" x2="800" y2="196" stroke="var(--svg-muted)" stroke-width="1.5" />
+          <line x1="60" y1="62" x2="800" y2="62" stroke="var(--svg-grid)" stroke-dasharray="3,3" />
+          <line x1="60" y1="129" x2="800" y2="129" stroke="var(--svg-grid)" stroke-dasharray="3,3" />
+          <text x="50" y="66" text-anchor="end" font-size="9" fill="var(--svg-muted)">100%</text>
+          <text x="50" y="133" text-anchor="end" font-size="9" fill="var(--svg-muted)">50%</text>
+          <text x="50" y="200" text-anchor="end" font-size="9" fill="var(--svg-muted)">0%</text>
+
+          <!-- Metric 1: Unplanned Downtime (Normalized to 100% -> 38%) -->
+          <rect x="108" y="62" width="42" height="134" rx="5" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.5" />
+          <text x="129" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">4.2次</text>
+          <rect x="158" y="145" width="42" height="51" rx="5" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.5" />
+          <text x="179" y="137" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">1.6次</text>
+          <text x="154" y="216" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-text)">月非預期停機</text>
+          <text x="154" y="232" text-anchor="middle" font-size="8.8" fill="var(--svg-green)">↓ 62%</text>
+
+          <!-- Metric 2: MTTR (32m -> 9.2m) -->
+          <rect x="290" y="62" width="42" height="134" rx="5" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.5" />
+          <text x="311" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">32分</text>
+          <rect x="340" y="158" width="42" height="38" rx="5" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.5" />
+          <text x="361" y="150" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">9.2分</text>
+          <text x="336" y="216" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-text)">平均排查 MTTR</text>
+          <text x="336" y="232" text-anchor="middle" font-size="8.8" fill="var(--svg-green)">↓ 71%</text>
+
+          <!-- Metric 3: Early Anomaly Detection Rate (15% -> 92.5%) -->
+          <rect x="472" y="176" width="42" height="20" rx="5" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.5" />
+          <text x="493" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">15%</text>
+          <rect x="522" y="72" width="42" height="124" rx="5" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.5" />
+          <text x="543" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">92.5%</text>
+          <text x="518" y="216" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-text)">異常早期召回率</text>
+          <text x="518" y="232" text-anchor="middle" font-size="8.8" fill="var(--svg-green)">↑ 6.1×</text>
+
+          <!-- Metric 4: New Tech Self-Fix Rate (35% -> 84%) -->
+          <rect x="654" y="149" width="42" height="47" rx="5" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.5" />
+          <text x="675" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">35%</text>
+          <rect x="704" y="83" width="42" height="113" rx="5" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.5" />
+          <text x="725" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">84%</text>
+          <text x="700" y="216" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-text)">新手獨立排查率</text>
+          <text x="700" y="232" text-anchor="middle" font-size="8.8" fill="var(--svg-green)">↑ 49%</text>
+
+          <!-- Legend -->
+          <rect x="308" y="14" width="16" height="12" rx="3" fill="var(--svg-red-soft)" stroke="var(--svg-red)" />
+          <text x="330" y="24" font-size="10" font-weight="700" fill="var(--svg-text)">導入前（傳統 PLC 純逾時）</text>
+          <rect x="498" y="14" width="16" height="12" rx="3" fill="var(--svg-green-soft)" stroke="var(--svg-green)" />
+          <text x="520" y="24" font-size="10" font-weight="700" fill="var(--svg-text)">導入後（AI 旁路 + RAG 助理）</text>
+        </svg>
+        <p class="svg-caption">效益估算說明：以 6 站總改造費用約 NT$90,000 計，每月減少停機損失與人力查修成本約 NT$21,000，保守估計約 <strong>4.3 個月</strong>可回收硬體建置投資。</p>
+      </figure>
+
+      <div class="tech-block is-neutral" style="margin-bottom:0;">
+        <h4>🗓️ 建議導入時程（4 週最小可行性試點 MVP）</h4>
+        <ul class="clean-list">
+          <li><strong>第 1 週（基礎隔離與採集）</strong>：完成 RS-485 唯讀接線、數位氣壓錶與比流器安裝，驗證 <span class="inline-code">10～20 ms</span> 輪詢不影響 PLC 掃描週期，開始累積正常循環日誌。</li>
+          <li><strong>第 2 週（清洗與非監督基線）</strong>：建立 <span class="inline-code">valid_flag</span> 清洗規則與 10 維特徵管線，先用孤立森林建立正常分佈基準，並以可控安全故障注入蒐集 3 類異常樣本。</li>
+          <li><strong>第 3 週（LSTM 診斷與人機介面）</strong>：完成滑動視窗驗證、ONNX 量化與三色燈黃/紅燈門檻調校（<span class="inline-code">τ = 0.35</span>），加上連 3 循環防疲勞過濾與特徵證據顯示。</li>
+          <li><strong>第 4 週（RAG 試點與驗收閉環）</strong>：匯入第一站檢修手冊與歷史維修單至混合搜尋索引，由指導老師與技師實測處置卡引述正確性與置頂安全提醒後正式啟用。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Common Pitfalls & FAQ -->
+    <section class="section-card" id="faq">
+      <div class="section-heading">
+        <h2>🛠️ 常見導入陷阱與實戰除錯 FAQ（點擊展開）</h2>
+      </div>
+      <details class="qa-box">
+        <summary>Q1. 為什麼模型在離線測試集 F1 有 0.94，裝到實習工場第一週卻天天亂跳假警報？</summary>
+        <div class="qa-body">
+          最常見的兩個原因：① <strong>資料洩漏（Data Leakage）</strong>（訓練時用了隨機洗牌或把全部資料一起標準化）；② <strong>環境工況偏移</strong>（測試時在冷氣房，現場早上氣溫較低或空壓機共用管路瞬間壓降）。解法：改用時間序列滑動驗證、加裝冷機啟動補償，並收集涵蓋不同時段的正常資料重新校正。
+        </div>
+      </details>
+      <details class="qa-box">
+        <summary>Q2. 我的 PLC 是入門款沒有類比輸入模組（沒接氣壓錶與 CT），還能做 AI 異常診斷嗎？</summary>
+        <div class="qa-body">
+          <strong>可以！</strong>光靠讀取既有數位 I/O（<span class="inline-code">X1～X5</span>、<span class="inline-code">Y0～Y4</span>）的高頻時間戳，就能算出 4 步行程時間、移動平均趨勢與磁簧開關抖動次數，仍能抓出「節流閥鬆脫、氣壓整體偏低導致變慢、感測座鬆動」等約 70% 的常見異常。氣壓錶與 CT 是為了讓模型更精準區分「壓降 vs 卡滯」與「馬達負載」。
+        </div>
+      </details>
+      <details class="qa-box">
+        <summary>Q3. AI 邊緣盒讀 PLC RS-485 讀取太頻繁，會不會拖慢 PLC 原本的掃描週期？</summary>
+        <div class="qa-body">
+          一般三菱 FX3U/FX5U PLC 的 RS-485 Modbus 輪詢間隔建議設在 <strong>10～20 ms</strong>（波特率 38,400 或 115,200 bps），並只讀取連續的 1 個 Word 位元映像暫存器（一次封包帶回全部 X/Y 狀態），對 PLC 掃描週期的額外負荷極低（通常 &lt; 0.3 ms），完全不影響控制安全性。
+        </div>
+      </details>
+      <details class="qa-box">
+        <summary>Q4. 如何取得「異常故障樣本」來訓練監督式分類器，而不會弄壞教學機台？</summary>
+        <div class="qa-body">
+          千萬別靠破壞硬體！教學與工廠實務皆採用<strong>「可控安全故障注入（Safe Fault Injection）」</strong>：① 將調壓閥安全調低至 4.2 bar 錄製 30 循環（氣壓不足）；② 微調節流閥減少排氣量錄製 30 循環（氣缸遲滯）；③ 故意稍微偏置磁簧開關產生輕微抖動（感測異常）。每種條件各收 30 循環即足夠建立高品質的驗證與微調資料集。
+        </div>
+      </details>
+      <details class="qa-box">
+        <summary>Q5. RAG 檢修助理偶爾會回答「手冊上沒有寫的拆解步驟」怎麼辦？</summary>
+        <div class="qa-body">
+          這是典型的 <strong>LLM 幻覺（Hallucination）</strong>。請立即啟用三道護欄：① 在 System Prompt 明定「找不到依據必須拒答」並將 <span class="inline-code">temperature</span> 調低至 <strong>0.1</strong>；② 檢查 Hybrid Search 的 RRF 檢索門檻，分數過低時直接回傳「請通報資深技師」；③ 強制輸出每個步驟的 SOP 章節編號供人工核對。
+        </div>
+      </details>
+      <details class="qa-box">
+        <summary>Q6. 機台剛更換全新的氣缸 A 與密封圈，舊的 LSTM 模型突然開始頻繁誤報怎麼辦？</summary>
+        <div class="qa-body">
+          新氣缸摩擦力與行程速度與舊品不同，這屬於典型的<strong>資料漂移（Data Drift）</strong>（參考考古題 <span class="inline-code">114-2-1 Q32</span>）。只要在維修工單標記「更換新零件」，系統即可自動觸發 50～100 個循環的「基準重校準（Baseline Re-calibration）」，更新 Scaler 的平均值與標準差並微調模型。
+        </div>
+      </details>
+    </section>
+
+    <!-- Interactive Deployment Checklist -->
+    <section class="section-card" id="checklist">
+      <div class="section-heading">
+        <h2>✅ 專案上線檢核清單（互動可勾選・自動記錄進度）</h2>
+      </div>
+      <div class="checklist-progress">
+        <span style="font-size:0.84rem;font-weight:800;color:var(--text-main);">上線準備度：</span>
+        <div class="progress-track"><div class="progress-fill" id="cl-fill"></div></div>
+        <span class="progress-text" id="cl-text">0 / 12 (0%)</span>
+        <button type="button" class="icon-btn" id="cl-reset" style="font-size:0.75rem;padding:0.26rem 0.6rem;">↺ 重置</button>
+      </div>
+      <div class="checklist-grid" id="checklist-grid">
+        <label class="check-item"><input type="checkbox" data-cl="c1" /><span><span class="check-title">1. 已確認硬體急停 (EMG) 與 AI 系統完全獨立</span><span class="check-meta">單元一／三 · 安全底線</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c2" /><span><span class="check-title">2. RS-485 通道已禁用寫入指令（Modbus Read-Only）</span><span class="check-meta">單元一 · 硬體隔離</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c3" /><span><span class="check-title">3. 採集頻率設定於 10～20 ms 且可捕捉接點抖動</span><span class="check-meta">單元二 · 感測採樣</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c4" /><span><span class="check-title">4. JSON 日誌具備 valid_flag 並過濾斷線假數值</span><span class="check-meta">單元一／二 · 資料品質</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c5" /><span><span class="check-title">5. 已設定防誤報疲勞規則（連 3 循環 + 冷卻 10 分）</span><span class="check-meta">單元三 · 人機協作</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c6" /><span><span class="check-title">6. 告警畫面明確列出特徵偏差證據（非黑箱機率）</span><span class="check-meta">單元三 · 可解釋性</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c7" /><span><span class="check-title">7. 依時間先後切分資料集且 Scaler 僅 fit 訓練集</span><span class="check-meta">單元四 · 防資料洩漏</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c8" /><span><span class="check-title">8. 已用時間序列滑動驗證並比較 IF/RF 基線模型</span><span class="check-meta">單元四 · 驗證嚴謹度</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c9" /><span><span class="check-title">9. 測試集 Recall ≥ 0.90 且 F1 優於基準閾值 0.5</span><span class="check-meta">單元五 · 指標驗收</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c10" /><span><span class="check-title">10. 模型匯出 ONNX 且邊緣推論延遲 &lt; 20 ms</span><span class="check-meta">單元五 · 邊緣部署</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c11" /><span><span class="check-title">11. RAG 啟用 Hybrid Search (Vector+BM25+RRF)</span><span class="check-meta">單元六 · 檢索精準</span></span></label>
+        <label class="check-item"><input type="checkbox" data-cl="c12" /><span><span class="check-title">12. 檢修回應強制置頂斷氣洩壓警告與 SOP 出處</span><span class="check-meta">單元六 · 防幻覺護欄</span></span></label>
       </div>
     </section>
 
@@ -1326,13 +2991,13 @@ flowchart LR
       </div>
     </section>
 
-    <!-- Related Real Exam Questions -->
+    <!-- Related Real Exam Questions (Expanded to 18) -->
     <section class="section-card" id="exam-links">
       <div class="section-heading">
-        <h2>🎯 相關考古題直達（已實查題幹・100% 切題）</h2>
+        <h2>🎯 相關考古題直達（共 18 題・已實查題庫 100% 切題）</h2>
       </div>
       <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
-        以下 12 題皆已直接核對 <span class="inline-code">questions_data.js</span> 題庫真實存在，點擊膠囊即可直接跳轉至對應考題解析：
+        以下 18 題皆已直接核對 <span class="inline-code">questions_data.js</span> 題庫真實存在，點擊膠囊即可直接跳轉至對應考題解析：
       </p>
       <div class="exam-grid">
 
@@ -1343,6 +3008,24 @@ flowchart LR
           </div>
           <div class="exam-q-title">辨析監督式、非監督式、半監督式與強化式學習的差異</div>
           <div class="exam-q-reason">對應階段①：判斷故障樣本稀缺時如何選擇學習模式</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元一／二 · 無標註異常偵測</span>
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=29">115-1-3 Q29 ↗</a>
+          </div>
+          <div class="exam-q-title">馬達軸承振動僅有大量正常資料、缺乏故障標註的任務範疇</div>
+          <div class="exam-q-reason">對應階段①②：理解為何裝機初期採非監督式異常偵測</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元一／二 · 感測異常預警</span>
+            <a class="exam-pill" href="index.html?subj=primary_115_1_1&qid=22">初級 115-1-1 Q22 ↗</a>
+          </div>
+          <div class="exam-q-title">缺乏異常標註下分析溫度、震動與壓力感測數據進行預警</div>
+          <div class="exam-q-reason">對應階段②：智慧製造設備多感測器異常監控技術選型</div>
         </div>
 
         <div class="exam-card">
@@ -1361,6 +3044,15 @@ flowchart LR
           </div>
           <div class="exam-q-title">半結構化 JSON 系統日誌巢狀欄位展開與時間窗口特徵萃取</div>
           <div class="exam-q-reason">對應階段②④：將 PLC 循環日誌轉為故障預測特徵</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元二／五 · 邊緣部署</span>
+            <a class="exam-pill" href="index.html?subj=115_1_1&qid=40">115-1-1 Q40 ↗</a>
+          </div>
+          <div class="exam-q-title">產線即時檢測部署於邊緣裝置仍逾時：模型壓縮與量化加速</div>
+          <div class="exam-q-reason">對應階段②⑤：理解邊緣盒推論延遲 &lt; 20ms 的最佳化關鍵</div>
         </div>
 
         <div class="exam-card">
@@ -1388,6 +3080,15 @@ flowchart LR
           </div>
           <div class="exam-q-title">連續型特徵標準化與類別型特徵編碼之特徵工程最佳實務</div>
           <div class="exam-q-reason">對應階段④：同時處理行程時間/氣壓與工站模式特徵</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元四 · 類別不平衡</span>
+            <a class="exam-pill" href="index.html?subj=115_1_1&qid=37">115-1-1 Q37 ↗</a>
+          </div>
+          <div class="exam-q-title">產線良品 99% vs 瑕疵 1% 嚴重不平衡的前處理改善策略</div>
+          <div class="exam-q-reason">對應階段④：處理故障樣本極少導致模型偏向正常類</div>
         </div>
 
         <div class="exam-card">
@@ -1428,6 +3129,24 @@ flowchart LR
 
         <div class="exam-card">
           <div class="exam-card-head">
+            <span class="exam-unit-tag">單元五 · P-R 權衡</span>
+            <a class="exam-pill" href="index.html?subj=115_1_3&qid=32">115-1-3 Q32 ↗</a>
+          </div>
+          <div class="exam-q-title">Precision 與 Recall 取捨關係下，F1-score 所反映的特性</div>
+          <div class="exam-q-reason">對應階段⑤：搭配圖 7 選擇安全優先運作門檻 τ = 0.35</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
+            <span class="exam-unit-tag">單元五 · 線上漂移監控</span>
+            <a class="exam-pill" href="index.html?subj=114_2_1&qid=32">114-2-1 Q32 ↗</a>
+          </div>
+          <div class="exam-q-title">模型部署後提前偵測效能衰退風險之最具預測效力監控指標</div>
+          <div class="exam-q-reason">對應階段⑤：更換新氣缸或季節溫差時的資料漂移預警</div>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-card-head">
             <span class="exam-unit-tag">單元六 · RAG 挑戰</span>
             <a class="exam-pill" href="index.html?subj=114_2_1&qid=17">114-2-1 Q17 ↗</a>
           </div>
@@ -1449,7 +3168,7 @@ flowchart LR
 
     <footer class="page-footer">
       <p>
-        本頁為「AI 應用規劃師（中級）× 機電整合丙級」端到端教學實例 ·
+        本頁為「AI 應用規劃師（中級）× 機電整合丙級」端到端深度教學實例 ·
         <a href="ai_course.html">返回 AI 核心課程總覽</a> ·
         <a href="index.html">返回考古題首頁</a> ·
         下一站：<a href="case_mecha_2.html">🤖 機電丙級 2：材質分揀 AI 智慧升級 →</a>
@@ -1461,6 +3180,7 @@ flowchart LR
   <script>
     (function () {
       const STORAGE_KEY = "ai_course_theme";
+      const CL_KEY = "case_mecha_1_checklist_v1";
       const htmlEl = document.documentElement;
       const toggleBtn = document.getElementById("theme-toggle");
       const iconEl = document.getElementById("theme-icon");
@@ -1529,6 +3249,60 @@ flowchart LR
           applyTheme(next);
         });
       }
+
+      // Interactive Deployment Checklist
+      const boxes = Array.from(document.querySelectorAll('#checklist-grid input[type="checkbox"]'));
+      const fillEl = document.getElementById("cl-fill");
+      const textEl = document.getElementById("cl-text");
+      const resetBtn = document.getElementById("cl-reset");
+
+      function loadChecklist() {
+        try {
+          return JSON.parse(localStorage.getItem(CL_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecklist(state) {
+        try {
+          localStorage.setItem(CL_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function refreshChecklistUI() {
+        const done = boxes.filter(b => b.checked).length;
+        const total = boxes.length || 1;
+        const pct = Math.round((done / total) * 100);
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (textEl) textEl.textContent = done + " / " + total + " (" + pct + "%)";
+        boxes.forEach(b => {
+          const item = b.closest(".check-item");
+          if (item) item.classList.toggle("is-done", b.checked);
+        });
+      }
+
+      const savedState = loadChecklist();
+      boxes.forEach(b => {
+        const key = b.getAttribute("data-cl");
+        if (savedState[key]) b.checked = true;
+        b.addEventListener("change", function () {
+          const st = loadChecklist();
+          st[key] = b.checked;
+          saveChecklist(st);
+          refreshChecklistUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          boxes.forEach(b => { b.checked = false; });
+          saveChecklist({});
+          refreshChecklistUI();
+        });
+      }
+
+      refreshChecklistUI();
     })();
   </script>
 </body>

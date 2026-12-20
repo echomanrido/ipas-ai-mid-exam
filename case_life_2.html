@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師 — 全單元貫通實戰教材</title>
+  <title>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師 — 全單元貫通實戰教材（深度擴充版）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <style>
     :root {
@@ -14,82 +14,142 @@
       --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
       --bg-hover: #f1f5f9;
-      --border-color: #e2e8f0;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #475569;
       --accent: #d97706;
       --accent-soft: #fef3c7;
       --accent-text: #92400e;
       --life-accent: #059669;
       --life-soft: #ecfdf5;
-      --life-border: #a7f3d0;
+      --life-border: #6ee7b7;
       --life-text: #065f46;
       --analogy-bg: #f0fdf4;
-      --analogy-border: #bbf7d0;
+      --analogy-border: #86efac;
       --analogy-text: #166534;
       --warning-bg: #fef2f2;
-      --warning-border: #fecaca;
+      --warning-border: #fca5a5;
       --warning-text: #991b1b;
       --info-bg: #eff6ff;
-      --info-border: #bfdbfe;
+      --info-border: #93c5fd;
       --info-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #c4b5fd;
+      --purple-text: #5b21b6;
       --exam-bg: #fffbeb;
-      --exam-border: #fde68a;
+      --exam-border: #fcd34d;
       --exam-text: #92400e;
       --code-bg: #0f172a;
       --code-text: #e2e8f0;
+      --code-header: #1e293b;
       --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
       --header-h: 62px;
+
+      /* SVG semantic colors (light) */
+      --svg-bg: #f8fafc;
+      --svg-panel: #ffffff;
+      --svg-panel-alt: #f1f5f9;
+      --svg-stroke: #94a3b8;
+      --svg-text: #0f172a;
+      --svg-muted: #475569;
+      --svg-grid: #e2e8f0;
+      --svg-blue: #2563eb;
+      --svg-blue-soft: #dbeafe;
+      --svg-green: #059669;
+      --svg-green-soft: #d1fae5;
+      --svg-amber: #d97706;
+      --svg-amber-soft: #fef3c7;
+      --svg-red: #dc2626;
+      --svg-red-soft: #fee2e2;
+      --svg-purple: #7c3aed;
+      --svg-purple-soft: #ede9fe;
+      --svg-cyan: #0891b2;
+      --svg-cyan-soft: #cffafe;
+      --svg-pink: #db2777;
+      --svg-pink-soft: #fce7f3;
     }
 
     html[data-theme="dark"] {
       --bg-app: #0f172a;
       --bg-card: #1e293b;
-      --bg-subtle: #263348;
+      --bg-subtle: #243247;
       --bg-hover: #334155;
-      --border-color: #334155;
-      --text-main: #f1f5f9;
+      --border-color: #475569;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
       --text-muted: #94a3b8;
       --accent: #fbbf24;
       --accent-soft: rgba(251, 191, 36, 0.16);
       --accent-text: #fcd34d;
       --life-accent: #34d399;
       --life-soft: rgba(16, 185, 129, 0.16);
-      --life-border: rgba(52, 211, 153, 0.35);
+      --life-border: rgba(52, 211, 153, 0.45);
       --life-text: #6ee7b7;
-      --analogy-bg: rgba(22, 101, 52, 0.22);
-      --analogy-border: rgba(74, 222, 128, 0.35);
+      --analogy-bg: rgba(22, 101, 52, 0.25);
+      --analogy-border: rgba(74, 222, 128, 0.4);
       --analogy-text: #86efac;
-      --warning-bg: rgba(153, 27, 27, 0.22);
-      --warning-border: rgba(248, 113, 113, 0.38);
+      --warning-bg: rgba(153, 27, 27, 0.28);
+      --warning-border: rgba(248, 113, 113, 0.45);
       --warning-text: #fca5a5;
-      --info-bg: rgba(30, 64, 175, 0.24);
-      --info-border: rgba(96, 165, 250, 0.35);
+      --info-bg: rgba(30, 64, 175, 0.26);
+      --info-border: rgba(96, 165, 250, 0.42);
       --info-text: #93c5fd;
-      --exam-bg: rgba(217, 119, 6, 0.14);
-      --exam-border: rgba(251, 191, 36, 0.35);
+      --purple-bg: rgba(91, 33, 182, 0.26);
+      --purple-border: rgba(167, 139, 250, 0.45);
+      --purple-text: #c4b5fd;
+      --exam-bg: rgba(217, 119, 6, 0.16);
+      --exam-border: rgba(251, 191, 36, 0.4);
       --exam-text: #fcd34d;
       --code-bg: #020617;
       --code-text: #e2e8f0;
-      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --code-header: #0f172a;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+
+      /* SVG semantic colors (dark) */
+      --svg-bg: #0f172a;
+      --svg-panel: #1e293b;
+      --svg-panel-alt: #263348;
+      --svg-stroke: #64748b;
+      --svg-text: #f1f5f9;
+      --svg-muted: #94a3b8;
+      --svg-grid: #334155;
+      --svg-blue: #60a5fa;
+      --svg-blue-soft: rgba(37, 99, 235, 0.25);
+      --svg-green: #34d399;
+      --svg-green-soft: rgba(5, 150, 105, 0.26);
+      --svg-amber: #fbbf24;
+      --svg-amber-soft: rgba(217, 119, 6, 0.26);
+      --svg-red: #f87171;
+      --svg-red-soft: rgba(220, 38, 38, 0.26);
+      --svg-purple: #a78bfa;
+      --svg-purple-soft: rgba(124, 58, 237, 0.28);
+      --svg-cyan: #22d3ee;
+      --svg-cyan-soft: rgba(8, 145, 178, 0.26);
+      --svg-pink: #f472b6;
+      --svg-pink-soft: rgba(219, 39, 119, 0.26);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-app);
-      color: var(--text-main);
-      line-height: 1.7;
+      color: var(--text-body);
+      line-height: 1.72;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.88em;
+      background: var(--bg-hover);
+      color: var(--text-main);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
     }
 
     /* Sticky Top Chrome */
@@ -97,13 +157,13 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.2);
     }
 
     .app-header {
       min-height: var(--header-h);
       background: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-light);
       padding: 0.5rem 1.25rem;
       display: flex;
       align-items: center;
@@ -136,10 +196,7 @@
       transition: all 0.15s ease;
     }
 
-    .btn-home-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .btn-home-link:hover { border-color: var(--accent); color: var(--accent); }
 
     .brand-title {
       display: flex;
@@ -147,6 +204,7 @@
       gap: 0.5rem;
       font-size: 1rem;
       font-weight: 800;
+      color: var(--text-main);
       flex-wrap: wrap;
     }
 
@@ -161,12 +219,7 @@
       white-space: nowrap;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
+    .header-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
 
     .icon-btn {
       display: inline-flex;
@@ -185,23 +238,18 @@
       transition: all 0.15s ease;
       white-space: nowrap;
     }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Sub-nav Strip */
     .sub-nav-strip {
       background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-light);
       padding: 0.46rem 1.25rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
     .sub-nav-label {
       font-size: 0.78rem;
       font-weight: 800;
@@ -209,7 +257,6 @@
       white-space: nowrap;
       margin-right: 0.15rem;
     }
-
     .sub-nav-link {
       text-decoration: none;
       display: inline-flex;
@@ -225,69 +272,25 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-
-    .sub-nav-link.sub-nav-case-life {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .sub-nav-link.sub-nav-case-life:hover {
-      border-color: #10b981;
-      color: #059669;
-      background: rgba(16, 185, 129, 0.18);
-    }
-
-    html[data-theme="dark"] .sub-nav-link.sub-nav-case-life:hover {
-      color: #6ee7b7;
-    }
-
-    .sub-nav-link.sub-nav-case-ind {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .sub-nav-link.sub-nav-case-ind:hover {
-      border-color: #0284c7;
-      color: #0369a1;
-      background: rgba(56, 189, 248, 0.18);
-    }
-
-    html[data-theme="dark"] .sub-nav-link.sub-nav-case-ind:hover {
-      color: #7dd3fc;
-    }
-
-    .sub-nav-link.sub-nav-case-mecha {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: rgba(245, 158, 11, 0.08);
-    }
-
-    .sub-nav-link.sub-nav-case-mecha:hover {
-      border-color: #d97706;
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.18);
-    }
-
-    html[data-theme="dark"] .sub-nav-link.sub-nav-case-mecha:hover {
-      color: #fcd34d;
-    }
-
+    .sub-nav-link.sub-nav-case-life { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+    .sub-nav-link.sub-nav-case-life:hover { border-color: #10b981; color: #059669; background: rgba(16, 185, 129, 0.18); }
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-life:hover { color: #6ee7b7; }
+    .sub-nav-link.sub-nav-case-ind { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.08); }
+    .sub-nav-link.sub-nav-case-ind:hover { border-color: #0284c7; color: #0369a1; background: rgba(56, 189, 248, 0.18); }
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-ind:hover { color: #7dd3fc; }
+    .sub-nav-link.sub-nav-case-mecha { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.08); }
+    .sub-nav-link.sub-nav-case-mecha:hover { border-color: #d97706; color: #b45309; background: rgba(245, 158, 11, 0.18); }
+    html[data-theme="dark"] .sub-nav-link.sub-nav-case-mecha:hover { color: #fcd34d; }
     .sub-nav-link.active {
       background: var(--life-accent) !important;
       border-color: var(--life-accent) !important;
       color: #ffffff !important;
       box-shadow: 0 3px 10px rgba(5, 150, 105, 0.32);
     }
+    html[data-theme="dark"] .sub-nav-link.active { color: #022c22 !important; }
 
-    html[data-theme="dark"] .sub-nav-link.active {
-      color: #022c22 !important;
-    }
-
-    /* Main Content Container */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 3.5rem;
-    }
+    /* Container */
+    .container { max-width: 1220px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
 
     /* Hero Banner */
     .hero-card {
@@ -298,14 +301,12 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 1.75rem;
     }
-
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       font-size: 0.8rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
       color: var(--life-text);
       background: var(--bg-card);
       border: 1px solid var(--life-border);
@@ -313,24 +314,20 @@
       border-radius: 999px;
       margin-bottom: 0.9rem;
     }
-
     .hero-title {
-      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
       font-weight: 800;
       line-height: 1.3;
+      color: var(--text-main);
       margin-bottom: 0.75rem;
     }
-
     .hero-desc {
       font-size: 1rem;
       color: var(--text-muted);
-      max-width: 860px;
+      max-width: 920px;
       margin-bottom: 1.25rem;
     }
-
-    .hero-desc strong {
-      color: var(--text-main);
-    }
+    .hero-desc strong { color: var(--text-main); }
 
     .kpi-grid {
       display: grid;
@@ -338,26 +335,15 @@
       gap: 0.85rem;
       margin-bottom: 1.25rem;
     }
-
     .kpi-item {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 12px;
       padding: 0.85rem 1rem;
     }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .kpi-value {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .kpi-value { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
+    .kpi-sub { font-size: 0.75rem; color: var(--life-text); font-weight: 600; margin-top: 0.15rem; }
 
     .jump-bar {
       display: flex;
@@ -366,7 +352,6 @@
       padding-top: 0.9rem;
       border-top: 1px dashed var(--life-border);
     }
-
     .jump-pill {
       text-decoration: none;
       font-size: 0.8rem;
@@ -378,101 +363,96 @@
       color: var(--text-main);
       transition: all 0.15s ease;
     }
+    .jump-pill:hover { border-color: var(--life-accent); color: var(--life-accent); transform: translateY(-1px); }
 
-    .jump-pill:hover {
-      border-color: var(--life-accent);
-      color: var(--life-accent);
-      transform: translateY(-1px);
-    }
-
-    /* Generic Section Card */
+    /* Section Card */
     .section-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 18px;
       padding: 1.6rem 1.7rem;
       box-shadow: var(--shadow-card);
       margin-bottom: 1.6rem;
       scroll-margin-top: 124px;
     }
-
     .section-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
       padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-light);
     }
-
     .section-heading h2 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
-
-    .section-subtitle {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .section-subtitle { font-size: 0.86rem; color: var(--text-muted); font-weight: 500; }
 
     /* Mermaid Wrapper */
     .mermaid-wrap {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 1.25rem;
       overflow-x: auto;
       text-align: center;
     }
-
-    .mermaid-wrap svg {
-      max-width: 100%;
-      height: auto;
+    .mermaid-wrap svg { max-width: 100%; height: auto; }
+    .mermaid-note { margin-top: 0.75rem; font-size: 0.84rem; color: var(--text-muted); text-align: left; }
+    .mermaid-fallback {
+      text-align: left; padding: 1rem; background: var(--warning-bg);
+      border: 1px solid var(--warning-border); border-radius: 10px;
+      color: var(--warning-text); font-size: 0.85rem;
+    }
+    .mermaid-fallback pre {
+      margin-top: 0.5rem; white-space: pre-wrap;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--text-main);
     }
 
-    .mermaid-note {
+    /* Inline SVG Diagram Wrapper */
+    .svg-figure {
+      margin: 1.2rem 0;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1rem 1rem 0.85rem;
+      overflow-x: auto;
+    }
+    .svg-figure svg {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    .svg-caption {
       margin-top: 0.65rem;
       font-size: 0.82rem;
       color: var(--text-muted);
-      text-align: left;
+      text-align: center;
+      line-height: 1.55;
     }
+    .svg-caption strong { color: var(--text-main); }
 
-    .mermaid-fallback {
-      text-align: left;
-      padding: 1rem;
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 10px;
-      color: var(--warning-text);
-      font-size: 0.85rem;
-    }
-
-    .mermaid-fallback pre {
-      margin-top: 0.5rem;
-      white-space: pre-wrap;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--text-main);
-    }
-
-    /* Stage Cards */
+    /* Stage Card */
     .stage-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-left: 6px solid var(--life-accent);
       border-radius: 16px;
-      padding: 1.5rem 1.6rem;
+      padding: 1.6rem 1.7rem;
       box-shadow: var(--shadow-card);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.65rem;
       scroll-margin-top: 124px;
     }
-
     .stage-card[data-unit="unit1"] { border-left-color: #6366f1; }
     .stage-card[data-unit="unit2"] { border-left-color: #0ea5e9; }
     .stage-card[data-unit="unit3"] { border-left-color: #10b981; }
@@ -486,132 +466,93 @@
       justify-content: space-between;
       gap: 0.8rem;
       flex-wrap: wrap;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
     }
-
-    .stage-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
+    .stage-title-group { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
     .stage-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.22rem 0.68rem;
-      border-radius: 8px;
-      background: var(--code-bg);
-      color: #f8fafc;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.22rem 0.68rem; border-radius: 8px;
+      background: var(--code-bg); color: #f8fafc;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700;
     }
-
-    .stage-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
+    .stage-title { font-size: 1.26rem; font-weight: 800; color: var(--text-main); }
 
     .chapter-badge-link {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.34rem 0.82rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid rgba(217, 119, 6, 0.35);
-      font-size: 0.8rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.34rem 0.82rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      font-size: 0.8rem; font-weight: 800; transition: all 0.15s ease;
+    }
+    .chapter-badge-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-1px); }
+    html[data-theme="dark"] .chapter-badge-link:hover { color: #0f172a; }
+
+    .stage-body-text { font-size: 0.95rem; color: var(--text-body); margin-bottom: 1rem; }
+    .sub-h3 {
+      font-size: 1.02rem;
       font-weight: 800;
-      transition: all 0.15s ease;
-    }
-
-    .chapter-badge-link:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    html[data-theme="dark"] .chapter-badge-link:hover {
-      color: #0f172a;
-    }
-
-    .stage-body-text {
-      font-size: 0.95rem;
       color: var(--text-main);
-      margin-bottom: 1rem;
+      margin: 1.2rem 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     /* IPO Grid */
     .ipo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
+      gap: 0.85rem;
       margin-bottom: 1rem;
     }
-
-    @media (max-width: 820px) {
-      .ipo-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    @media (max-width: 820px) { .ipo-grid { grid-template-columns: 1fr; } }
     .ipo-box {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 12px;
-      padding: 0.85rem 0.95rem;
+      padding: 0.9rem 1rem;
     }
-
     .ipo-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 0.14rem 0.5rem;
-      border-radius: 6px;
-      margin-bottom: 0.45rem;
-      font-family: "JetBrains Mono", monospace;
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.03em; padding: 0.14rem 0.5rem; border-radius: 6px;
+      margin-bottom: 0.45rem; font-family: "JetBrains Mono", monospace;
     }
-
     .ipo-in .ipo-tag { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
     .ipo-proc .ipo-tag { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--exam-border); }
     .ipo-out .ipo-tag { background: var(--life-soft); color: var(--life-text); border: 1px solid var(--life-border); }
+    .ipo-box p { font-size: 0.87rem; color: var(--text-body); line-height: 1.62; }
 
-    .ipo-box p {
-      font-size: 0.86rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* Tech List */
+    /* Tech & Math Blocks */
     .tech-block {
       background: var(--info-bg);
       border: 1px solid var(--info-border);
       border-radius: 12px;
-      padding: 0.9rem 1.05rem;
-      margin-bottom: 0.9rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1rem;
     }
+    .tech-block h4 { font-size: 0.9rem; font-weight: 800; color: var(--info-text); margin-bottom: 0.45rem; }
+    .tech-block ul, .tech-block ol { padding-left: 1.25rem; font-size: 0.88rem; color: var(--text-body); }
+    .tech-block li { margin-bottom: 0.35rem; }
 
-    .tech-block h4 {
+    .math-box {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin: 0.95rem 0;
       font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--info-text);
-      margin-bottom: 0.45rem;
     }
-
-    .tech-block ul {
-      padding-left: 1.2rem;
-      font-size: 0.87rem;
+    .math-box h4 { font-size: 0.9rem; font-weight: 800; color: var(--purple-text); margin-bottom: 0.45rem; }
+    .math-box .formula {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      background: var(--bg-card);
+      border: 1px dashed var(--purple-border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      margin: 0.45rem 0;
       color: var(--text-main);
-    }
-
-    .tech-block li {
-      margin-bottom: 0.3rem;
+      font-size: 0.83rem;
+      overflow-x: auto;
     }
 
     /* Callouts */
@@ -619,251 +560,255 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
+      margin-top: 1rem;
     }
+    @media (max-width: 780px) { .callout-grid { grid-template-columns: 1fr; } }
+    .callout-box { border-radius: 12px; padding: 0.9rem 1.05rem; font-size: 0.87rem; }
+    .callout-box h4 { font-size: 0.88rem; font-weight: 800; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.35rem; }
+    .analogy-box { background: var(--analogy-bg); border: 1px solid var(--analogy-border); color: var(--analogy-text); }
+    .warning-box { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); }
+    .analogy-box p, .warning-box p { color: var(--text-body); }
 
-    @media (max-width: 780px) {
-      .callout-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .callout-box {
+    /* Code Block with Header */
+    .code-panel {
       border-radius: 12px;
-      padding: 0.85rem 1rem;
-      font-size: 0.87rem;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      margin: 0.95rem 0 1.05rem;
     }
-
-    .callout-box h4 {
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-bottom: 0.35rem;
+    .code-panel-bar {
+      background: var(--code-header);
+      color: #cbd5e1;
+      padding: 0.42rem 0.9rem;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.35rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     }
-
-    .analogy-box {
-      background: var(--analogy-bg);
-      border: 1px solid var(--analogy-border);
-      color: var(--analogy-text);
-    }
-
-    .warning-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      color: var(--warning-text);
-    }
-
-    .analogy-box p, .warning-box p {
-      color: var(--text-main);
-    }
-
-    /* Sample Output Card */
     .code-snippet {
       background: var(--code-bg);
       color: var(--code-text);
-      border-radius: 12px;
       padding: 0.95rem 1.1rem;
       font-family: "JetBrains Mono", "Noto Sans TC", monospace;
       font-size: 0.8rem;
-      line-height: 1.65;
+      line-height: 1.62;
       overflow-x: auto;
-      margin-bottom: 0.95rem;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      white-space: pre;
+      margin: 0;
     }
 
-    /* Mapping Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.85rem 0 1rem; }
     table.mapping-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
-
-    table.mapping-table th,
-    table.mapping-table td {
-      padding: 0.72rem 0.85rem;
-      border: 1px solid var(--border-color);
+    table.mapping-table th, table.mapping-table td {
+      padding: 0.68rem 0.82rem;
+      border: 1px solid var(--border-light);
       text-align: left;
       vertical-align: top;
     }
-
     table.mapping-table thead th {
       background: var(--bg-subtle);
       font-weight: 800;
       color: var(--text-main);
       white-space: nowrap;
     }
-
-    table.mapping-table tbody tr:hover {
-      background: var(--bg-hover);
-    }
-
+    table.mapping-table tbody tr:hover { background: var(--bg-hover); }
     .table-unit-link {
-      text-decoration: none;
-      color: var(--accent-text);
+      text-decoration: none; color: var(--accent-text);
+      font-weight: 700; border-bottom: 1px dashed var(--accent);
+    }
+    .table-unit-link:hover { color: var(--accent); }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--life-soft); color: var(--life-text); border: 1px solid var(--life-border); }
+    .badge-amber { background: var(--exam-bg); color: var(--exam-text); border: 1px solid var(--exam-border); }
+    .badge-red { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge-blue { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+
+    /* Quiz / FAQ Details */
+    details.quiz-item, details.faq-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      margin: 0.7rem 0;
+      overflow: hidden;
+    }
+    details.quiz-item summary, details.faq-item summary {
+      cursor: pointer;
+      padding: 0.72rem 1rem;
+      font-size: 0.89rem;
       font-weight: 700;
-      border-bottom: 1px dashed var(--accent);
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      user-select: none;
+    }
+    details.quiz-item summary::-webkit-details-marker,
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.quiz-item summary::after,
+    details.faq-item summary::after {
+      content: "展開解答 ▾";
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.faq-item summary::after { content: "展開除錯 ▾"; color: var(--info-text); background: var(--info-bg); }
+    details[open].quiz-item summary::after,
+    details[open].faq-item summary::after { content: "收合 ▴"; }
+    .details-body {
+      padding: 0.75rem 1rem 0.95rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.87rem;
+      color: var(--text-body);
+      background: var(--bg-card);
     }
 
-    .table-unit-link:hover {
-      color: var(--accent);
+    /* Checklist */
+    .checklist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
     }
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 12px;
+      background: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--life-accent), #34d399);
+      transition: width 0.25s ease;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.7rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--life-accent); }
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--life-accent);
+      flex-shrink: 0;
+    }
+    .check-item.checked {
+      background: var(--life-soft);
+      border-color: var(--life-border);
+    }
+    .check-item.checked .check-text { text-decoration: line-through; color: var(--text-muted); }
 
     /* Takeaway Box */
     .takeaway-box {
       background: var(--exam-bg);
       border: 1px solid var(--exam-border);
       border-radius: 14px;
-      padding: 1.1rem 1.25rem;
+      padding: 1.15rem 1.3rem;
       margin-bottom: 1.25rem;
     }
-
-    .takeaway-box h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--exam-text);
-      margin-bottom: 0.5rem;
-    }
-
-    .takeaway-box ul {
-      padding-left: 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .takeaway-box li {
-      margin-bottom: 0.35rem;
-    }
+    .takeaway-box h3 { font-size: 1rem; font-weight: 800; color: var(--exam-text); margin-bottom: 0.5rem; }
+    .takeaway-box ul { padding-left: 1.25rem; font-size: 0.9rem; }
+    .takeaway-box li { margin-bottom: 0.35rem; }
 
     /* Exam Cards */
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 0.95rem;
     }
-
     .exam-card {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.7rem;
+      gap: 0.65rem;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-
-    .exam-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-
-    .exam-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    .exam-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .exam-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
     .exam-source {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--exam-text);
-      background: var(--exam-bg);
-      border: 1px solid var(--exam-border);
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; color: var(--exam-text);
+      background: var(--exam-bg); border: 1px solid var(--exam-border);
+      padding: 0.16rem 0.55rem; border-radius: 999px;
     }
-
-    .exam-unit-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      font-family: "JetBrains Mono", monospace;
-    }
-
-    .exam-q {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
+    .exam-unit-tag { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); font-family: "JetBrains Mono", monospace; }
+    .exam-q { font-size: 0.86rem; font-weight: 600; color: var(--text-main); line-height: 1.58; }
+    .exam-point { font-size: 0.78rem; color: var(--text-muted); background: var(--bg-card); border-left: 3px solid var(--info-text); padding: 0.32rem 0.55rem; border-radius: 4px; }
     .exam-ans {
-      font-size: 0.8rem;
-      color: var(--life-text);
-      background: var(--life-soft);
-      border: 1px solid var(--life-border);
-      border-radius: 8px;
-      padding: 0.45rem 0.65rem;
-      line-height: 1.5;
+      font-size: 0.8rem; color: var(--life-text); background: var(--life-soft);
+      border: 1px solid var(--life-border); border-radius: 8px; padding: 0.45rem 0.65rem; line-height: 1.5;
     }
-
     .exam-link-btn {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.42rem 0.8rem;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.35rem; padding: 0.42rem 0.8rem; border-radius: 8px;
+      background: var(--accent); color: #ffffff; font-size: 0.8rem; font-weight: 800;
       transition: opacity 0.15s ease;
     }
-
-    html[data-theme="dark"] .exam-link-btn {
-      color: #0f172a;
-    }
-
-    .exam-link-btn:hover {
-      opacity: 0.88;
-    }
+    html[data-theme="dark"] .exam-link-btn { color: #0f172a; }
+    .exam-link-btn:hover { opacity: 0.88; }
 
     /* Footer */
     .page-footer {
-      margin-top: 2rem;
-      padding: 1.25rem 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      margin-top: 2rem; padding: 1.25rem 1.5rem;
+      background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--text-muted);
     }
-
-    .footer-links {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    .footer-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .footer-link {
-      text-decoration: none;
-      padding: 0.34rem 0.78rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-weight: 700;
-      transition: all 0.15s ease;
+      text-decoration: none; padding: 0.34rem 0.78rem; border-radius: 8px;
+      border: 1px solid var(--border-color); background: var(--bg-subtle);
+      color: var(--text-main); font-weight: 700; transition: all 0.15s ease;
     }
-
-    .footer-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .footer-link:hover { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -875,7 +820,7 @@
         <a href="ai_course.html" class="btn-home-link">🎓 課程總覽</a>
         <div class="brand-title">
           <span>✈️ 個人智慧旅遊與多語行程規劃師</span>
-          <span class="brand-badge">生活實例 2・全單元貫通</span>
+          <span class="brand-badge">生活實例 2・深度圖解擴充版</span>
         </div>
       </div>
       <div class="header-right">
@@ -900,55 +845,305 @@
   <main class="container">
     <!-- Hero Banner -->
     <section class="hero-card">
-      <div class="hero-eyebrow">📌 端到端實戰教學｜從 5 天 4 夜東京自由行看懂 AI 全六大單元</div>
+      <div class="hero-eyebrow">📌 端到端深度實戰教材｜從 5 天 4 夜東京自由行看懂 AI 全六大單元（8 張向量圖解＋16 題考古題）</div>
       <h1 class="hero-title">個人智慧旅遊與多語行程規劃師</h1>
       <p class="hero-desc">
-        規劃出國自由行常同時面臨<strong>語言隔閡（日文菜單與路標看不懂）、資訊過載（網紅評論真偽難辨）、行程變動（天氣與班次即時更新）與個資風險（護照／訂位代號外洩）</strong>。本實例用一套「智慧旅遊小幫手」架構，帶你從頭到尾走過經濟部產業發展署公版教材的<strong>單元一～單元六</strong>，理解每個 AI 概念在真實生活系統中各司其職的位置。
+        規劃出國自由行常同時面臨<strong>語言隔閡（日文直排菜單與手寫看板看不懂）、資訊過載（網紅業配與反諷評論真偽難辨）、行程變動（班機延誤、公休日與降雨即時更新）與個資風險（護照號碼、訂位代號與 GPS 軌跡外洩）</strong>。本深度教材以一套完整的「智慧旅遊小幫手」系統架構為主軸，搭配 <strong>8 張原創純向量 Inline SVG 圖解、真實 JSON/CSV/Python/Prompt 範例、算例推導、互動檢核清單與 16 題實查歷屆考古題</strong>，帶你從頭到尾徹底貫通經濟部產業發展署公版教材的<strong>單元一～單元六</strong>。
       </p>
 
       <div class="kpi-grid">
         <div class="kpi-item">
           <div class="kpi-label">貫通課程範圍</div>
           <div class="kpi-value">單元一 ～ 單元六（全覆蓋）</div>
+          <div class="kpi-sub">含架構圖、算例、程式碼與隨堂測驗</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-label">核心應用場景</div>
-          <div class="kpi-value">拍照識菜單・多語翻譯・排行程</div>
+          <div class="kpi-label">向量圖解數量</div>
+          <div class="kpi-value">1 張 Mermaid + 8 張 Inline SVG</div>
+          <div class="kpi-sub">淺深色雙主題自動適配・全繁中標註</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-label">三重安全防線</div>
           <div class="kpi-value">個資遮罩・RAG 查證・分級審核</div>
+          <div class="kpi-sub">PII 分離 Vault + 低信心重拍攔截</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-label">實證對應考題</div>
-          <div class="kpi-value">9 題真實考古題直達驗證</div>
+          <div class="kpi-value">16 題真實考古題直達驗證</div>
+          <div class="kpi-sub">覆蓋初級與中級・附對應考點剖析</div>
         </div>
       </div>
 
       <div class="jump-bar">
-        <a href="#architecture" class="jump-pill">🗺️ 全域架構圖</a>
-        <a href="#stage-1" class="jump-pill">1️⃣ 價值與範式</a>
-        <a href="#stage-2" class="jump-pill">2️⃣ 功能藍圖</a>
+        <a href="#architecture" class="jump-pill">🗺️ 全域架構與系統配置</a>
+        <a href="#comparison" class="jump-pill">⚖️ 傳統 vs AI 比較</a>
+        <a href="#stage-1" class="jump-pill">1️⃣ 價值與 ROI</a>
+        <a href="#stage-2" class="jump-pill">2️⃣ 多模態藍圖</a>
         <a href="#stage-3" class="jump-pill">3️⃣ 隱私與負責任 AI</a>
         <a href="#stage-4" class="jump-pill">4️⃣ 分群與防洩漏</a>
         <a href="#stage-5" class="jump-pill">5️⃣ 視覺辨識 OCR</a>
         <a href="#stage-6" class="jump-pill">6️⃣ 生成・RAG・工具呼叫</a>
-        <a href="#mapping-table" class="jump-pill">📋 章節對照總表</a>
-        <a href="#exam-links" class="jump-pill">📝 相關考古題</a>
+        <a href="#kpi-roi" class="jump-pill">📊 KPI 與 ROI 效益</a>
+        <a href="#faq" class="jump-pill">🛠️ 常見陷阱 FAQ</a>
+        <a href="#checklist" class="jump-pill">✅ 上線檢核清單</a>
+        <a href="#mapping-table" class="jump-pill">📋 章節對照表</a>
+        <a href="#exam-links" class="jump-pill">📝 16 題考古題</a>
       </div>
     </section>
 
-    <!-- Section 1: Global Architecture Mermaid -->
+    <!-- Section 1: Global Architecture Mermaid + SVG 1 System Config -->
     <section id="architecture" class="section-card">
       <div class="section-heading">
-        <h2>🗺️ 全域實戰架構圖（End-to-End Pipeline）</h2>
-        <span class="section-subtitle">資料由左至右流動：先定義價值與合規邊界，再進入機器學習、視覺辨識與生成式代理</span>
+        <h2>🗺️ 全域實戰架構圖與端雲硬體配置（End-to-End Architecture）</h2>
+        <span class="section-subtitle">資料由左至右流動：先建立價值邊界與合規護欄，再依任務分層調用 ML、CV 與 GenAI</span>
       </div>
+
       <div class="mermaid-wrap">
         <div id="mermaid-canvas" class="mermaid-target"></div>
         <p class="mermaid-note">
-          💡 <strong>讀圖重點：</strong>真正的 AI 旅遊產品不會「把所有問題丟給單一聊天機器人」。正確做法是將<strong>規則查詢（即時 API）、鑑別式模型（拍照 OCR 與偏好分群）、生成式 LLM（多語翻譯與行程敘述）與負責任 AI 護欄（個資遮罩、RAG 查證、人工分級審核）</strong>分層串接，並保留旅客回饋迴圈持續優化推薦品質。
+          💡 <strong>讀圖重點：</strong>真正的商業級 AI 旅遊產品不會「把所有問題丟給單一聊天機器人」。正確做法是將<strong>確定性程式與外部即時 API（票價／航班／天氣）、鑑別式模型（拍照 OCR 與旅客偏好分群）、生成式 LLM（多語翻譯與行程敘述）與負責任 AI 護欄（個資遮罩、RAG 查證、人工分級審核）</strong>分層串接，並保留旅客滿意度回饋迴圈持續校準推薦模型。
         </p>
+      </div>
+
+      <!-- SVG 1: Field / Hardware / Cloud-Edge Architecture -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 400" role="img" aria-label="智慧旅遊系統端雲混合與多模態配置示意圖">
+          <rect x="0" y="0" width="820" height="400" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="var(--svg-text)">圖 1：智慧旅遊多模態端雲混合架構與硬體配置示意圖</text>
+          <text x="410" y="46" text-anchor="middle" font-size="11" fill="var(--svg-muted)">邊緣手機端負責感測前處理與離線備援；API Gateway 執行個資遮罩與 Token 配額控管；雲端微服務分層協作</text>
+
+          <!-- Zone 1: Edge / Mobile -->
+          <rect x="18" y="64" width="168" height="296" rx="10" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.6"/>
+          <text x="102" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-blue)">📱 旅客終端（Edge）</text>
+          <rect x="30" y="98" width="144" height="48" rx="7" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="102" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">相機實拍感測器</text>
+          <text x="102" y="135" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">12MP RGB｜自動對焦・HDR</text>
+
+          <rect x="30" y="156" width="144" height="48" rx="7" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="102" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">麥克風與 GPS 定位</text>
+          <text x="102" y="193" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">16kHz 降噪語音・經緯度</text>
+
+          <rect x="30" y="214" width="144" height="48" rx="7" fill="var(--svg-panel)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="102" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">PDF／確認信上傳</text>
+          <text x="102" y="251" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">電子機票・飯店訂房憑證</text>
+
+          <rect x="30" y="274" width="144" height="72" rx="7" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="102" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-green)">端側輕量備援層</text>
+          <text x="102" y="311" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">離線日文常用句庫</text>
+          <text x="102" y="326" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">影像壓縮與透視預處理</text>
+          <text x="102" y="340" text-anchor="middle" font-size="9" fill="var(--svg-muted)">地鐵無訊號仍可查行程</text>
+
+          <!-- Arrow Edge -> Gateway -->
+          <line x1="186" y1="210" x2="218" y2="210" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+          <polygon points="218,205 227,210 218,215" fill="var(--svg-stroke)"/>
+          <text x="205" y="198" text-anchor="middle" font-size="9" fill="var(--svg-muted)">TLS 1.3</text>
+
+          <!-- Zone 2: Security Gateway -->
+          <rect x="228" y="64" width="136" height="296" rx="10" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.6"/>
+          <text x="296" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-amber)">🛡️ 安全閘道層</text>
+          <rect x="240" y="102" width="112" height="58" rx="7" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="296" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">PII 個資遮罩</text>
+          <text x="296" y="140" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Regex + NER 偵測</text>
+          <text x="296" y="153" text-anchor="middle" font-size="9" fill="var(--svg-muted)">護照／電話／卡號</text>
+
+          <rect x="240" y="172" width="112" height="52" rx="7" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="296" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">分離式 Vault</text>
+          <text x="296" y="211" text-anchor="middle" font-size="9" fill="var(--svg-muted)">對照表獨立加密區</text>
+
+          <rect x="240" y="236" width="112" height="52" rx="7" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="296" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">快取與限流</text>
+          <text x="296" y="275" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Redis 熱門景點快取</text>
+
+          <rect x="240" y="300" width="112" height="46" rx="7" fill="var(--svg-panel)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="296" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">Token 預算守衛</text>
+          <text x="296" y="336" text-anchor="middle" font-size="9" fill="var(--svg-muted)">單日配額與稽核日誌</text>
+
+          <!-- Arrow Gateway -> Cloud -->
+          <line x1="364" y1="210" x2="396" y2="210" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+          <polygon points="396,205 405,210 396,215" fill="var(--svg-stroke)"/>
+
+          <!-- Zone 3: Cloud AI Microservices -->
+          <rect x="406" y="64" width="234" height="296" rx="10" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.6"/>
+          <text x="523" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-purple)">☁️ 雲端 AI 微服務層</text>
+
+          <rect x="418" y="98" width="102" height="62" rx="7" fill="var(--svg-panel)" stroke="var(--svg-cyan)" stroke-width="1.2"/>
+          <text x="469" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-cyan)">IDP 文件解析</text>
+          <text x="469" y="135" text-anchor="middle" font-size="9" fill="var(--svg-muted)">抽取航班／航廈</text>
+          <text x="469" y="149" text-anchor="middle" font-size="9" fill="var(--svg-muted)">取消期限・行李</text>
+
+          <rect x="528" y="98" width="100" height="62" rx="7" fill="var(--svg-panel)" stroke="var(--svg-pink)" stroke-width="1.2"/>
+          <text x="578" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-pink)">CV / OCR 引擎</text>
+          <text x="578" y="135" text-anchor="middle" font-size="9" fill="var(--svg-muted)">CNN 文字框偵測</text>
+          <text x="578" y="149" text-anchor="middle" font-size="9" fill="var(--svg-muted)">過敏原多任務 NER</text>
+
+          <rect x="418" y="170" width="210" height="58" rx="7" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="523" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-green)">ML 偏好分群與擁擠度預測</text>
+          <text x="523" y="207" text-anchor="middle" font-size="9" fill="var(--svg-muted)">K-Means／DBSCAN + XGBoost（GroupKFold 驗證）</text>
+          <text x="523" y="220" text-anchor="middle" font-size="9" fill="var(--svg-muted)">輸出 Top-K 景點分數與預期排隊等級</text>
+
+          <rect x="418" y="238" width="210" height="56" rx="7" fill="var(--svg-panel)" stroke="var(--svg-purple)" stroke-width="1.4"/>
+          <text x="523" y="259" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-purple)">LLM 多語代理（Orchestrator）</text>
+          <text x="523" y="275" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Self-Attention 翻譯｜System Prompt 制約</text>
+          <text x="523" y="288" text-anchor="middle" font-size="9" fill="var(--svg-muted)">Tool Calling + RAG 引用來源生成</text>
+
+          <rect x="418" y="304" width="210" height="44" rx="7" fill="var(--svg-panel-alt)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+          <text x="523" y="323" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">向量資料庫（Vector DB + BM25）</text>
+          <text x="523" y="338" text-anchor="middle" font-size="9" fill="var(--svg-muted)">官方觀光局・公休日・入境規定・Reranker</text>
+
+          <!-- Arrows Cloud <-> External -->
+          <line x1="640" y1="150" x2="670" y2="150" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="670,145 679,150 670,155" fill="var(--svg-stroke)"/>
+          <line x1="670" y1="255" x2="640" y2="255" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="649,250 640,255 649,260" fill="var(--svg-stroke)"/>
+
+          <!-- Zone 4: External Real-time APIs & HITL -->
+          <rect x="680" y="64" width="122" height="296" rx="10" fill="var(--svg-cyan-soft)" stroke="var(--svg-cyan)" stroke-width="1.6"/>
+          <text x="741" y="86" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-cyan)">🌐 外部系統與人工</text>
+
+          <rect x="690" y="102" width="102" height="46" rx="6" fill="var(--svg-panel)" stroke="var(--svg-cyan)" stroke-width="1.1"/>
+          <text x="741" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">即時氣象 API</text>
+          <text x="741" y="137" text-anchor="middle" font-size="9" fill="var(--svg-muted)">降雨機率・警報</text>
+
+          <rect x="690" y="158" width="102" height="46" rx="6" fill="var(--svg-panel)" stroke="var(--svg-cyan)" stroke-width="1.1"/>
+          <text x="741" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">航班與交通 API</text>
+          <text x="741" y="193" text-anchor="middle" font-size="9" fill="var(--svg-muted)">座位・誤點・票價</text>
+
+          <rect x="690" y="214" width="102" height="46" rx="6" fill="var(--svg-panel)" stroke="var(--svg-cyan)" stroke-width="1.1"/>
+          <text x="741" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">地圖與匯率 API</text>
+          <text x="741" y="249" text-anchor="middle" font-size="9" fill="var(--svg-muted)">轉乘時間・JPY/TWD</text>
+
+          <rect x="690" y="276" width="102" height="70" rx="6" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.3"/>
+          <text x="741" y="297" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-red)">人工審核（HITL）</text>
+          <text x="741" y="314" text-anchor="middle" font-size="9" fill="var(--svg-text)">簽證／入境規定</text>
+          <text x="741" y="328" text-anchor="middle" font-size="9" fill="var(--svg-text)">緊急災防與過敏</text>
+          <text x="741" y="341" text-anchor="middle" font-size="8.5" fill="var(--svg-muted)">發布前 100% 核對</text>
+
+          <!-- Footer note inside SVG -->
+          <text x="410" y="384" text-anchor="middle" font-size="10" fill="var(--svg-muted)">設計原則：確定性計算交給 API / 規則程式｜語意理解交給 ML / LLM｜高風險決策保留人類最終審核權</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 1 說明：</strong>本系統採用「端側輕量前處理＋閘道個資隔離＋雲端微服務分層＋外部即時 API 呼叫＋高風險 HITL 審核」架構，確保旅途中無網路時仍能離線瀏覽核心行程，且敏感護照資料永不直接進入外部 LLM 推論端。</figcaption>
+      </figure>
+
+      <h3 class="sub-h3">⚙️ 系統軟硬體與雲端服務規格參考表</h3>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>層級元件</th>
+              <th>建議規格／選型</th>
+              <th>延遲目標 (SLA)</th>
+              <th>核心職責與備援機制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>旅客手機端 (Edge)</strong></td>
+              <td>iOS / Android App，相機 ≥ 12MP，本地 SQLite 離線庫</td>
+              <td>拍照預處理 &lt; 250 ms</td>
+              <td>影像壓縮、透視校正、離線行程與日文急救句庫播放</td>
+            </tr>
+            <tr>
+              <td><strong>安全閘道 (Gateway)</strong></td>
+              <td>API Gateway + Regex/NER PII Scrubber + Redis Cache</td>
+              <td>&lt; 60 ms（含遮罩）</td>
+              <td>個資去識別化、熱門景點翻譯快取（目標命中率 &gt; 45%）、單日 Token 配額限流</td>
+            </tr>
+            <tr>
+              <td><strong>IDP &amp; CV/OCR 服務</strong></td>
+              <td>GPU T4/L4 推論節點、多語 OCR（日/英/繁中）+ NER</td>
+              <td>菜單辨識 &lt; 1.8 s</td>
+              <td>斜拍文字框定位、過敏原實體抽取、信心度 &lt; 0.80 主動標記重拍</td>
+            </tr>
+            <tr>
+              <td><strong>ML 推薦與預測服務</strong></td>
+              <td>K-Means/DBSCAN + XGBoost（容器化 FastAPI）</td>
+              <td>Top-K 推薦 &lt; 120 ms</td>
+              <td>依偏好群集排序景點、預測排隊擁擠度與訂單取消風險</td>
+            </tr>
+            <tr>
+              <td><strong>RAG 向量與關鍵字庫</strong></td>
+              <td>Vector DB (HNSW) + BM25 混合索引 + Cross-Encoder Reranker</td>
+              <td>檢索 Top-5 &lt; 180 ms</td>
+              <td>官方景點開放時間、公休規則、入境規定，每 24 小時增量同步</td>
+            </tr>
+            <tr>
+              <td><strong>LLM 代理與工具呼叫</strong></td>
+              <td>多模態 LLM（Temperature 0.1–0.3）+ Function Calling</td>
+              <td>首字延遲 (TTFT) &lt; 1.2 s</td>
+              <td>結構化 JSON 行程生成、禮貌多語潤飾、即時氣象與航班工具調用</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Traditional vs AI Deep Comparison -->
+    <section id="comparison" class="section-card">
+      <div class="section-heading">
+        <h2>⚖️ 傳統手動／規則法 vs AI 智慧旅遊方案深度比較表</h2>
+        <span class="section-subtitle">先看清傳統方法的瓶頸與 AI 的強項邊界，才能精準規劃導入範圍</span>
+      </div>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>傳統人工／規則程式方案</th>
+              <th>AI 智慧旅遊規劃師方案</th>
+              <th>混合最佳實務（建議採用）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>行程規劃耗時</strong></td>
+              <td>自行查網紅文、Excel 貼景點、對地圖估車程，約需 <strong>6～10 小時</strong></td>
+              <td>自然語言輸入條件，<strong>3～5 分鐘</strong>產生含雨天備案的初版時間軸</td>
+              <td>AI 產初版 → 旅客微調確認 → 規則引擎校驗車程與預算總額</td>
+            </tr>
+            <tr>
+              <td><strong>菜單與路標翻譯</strong></td>
+              <td>逐字手打查詢字典或傳統逐詞翻譯，直排／手寫字辨識率差</td>
+              <td>透視校正 + CNN/OCR + LLM 語境潤飾，附價格換算與菜色簡介</td>
+              <td>信心分數 &lt; 0.80 或牽涉過敏原時強制標記「橘框／紅框請店員確認」</td>
+            </tr>
+            <tr>
+              <td><strong>票價／匯率／班次</strong></td>
+              <td>SQL 查詢官方 API 或確定性公式計算，<strong>100% 精準零幻覺</strong></td>
+              <td>純 LLM 憑記憶回答極易幻覺編造過期價格與停駛班次</td>
+              <td><strong>交回傳統程式與 Tool Calling</strong>，嚴禁 LLM 自行推測數字</td>
+            </tr>
+            <tr>
+              <td><strong>多語評論整理</strong></td>
+              <td>人工翻閱數百則日／英／中評論，主觀偏差且耗時</td>
+              <td>NLP 情感分析 + 主題摘要，秒級歸納排隊時間、長輩友善與雷點</td>
+              <td>分語系驗證 macro F1-score，避免反諷與文化語氣誤判</td>
+            </tr>
+            <tr>
+              <td><strong>個性化適配</strong></td>
+              <td>固定套用部落客「東京 5 日懶人包」，無法兼顧體力與禁忌</td>
+              <td>K-Means 分群 + 距離權重 + 擁擠度預測，動態產生 Top-K 候選</td>
+              <td>新旅客透過 3 題冷啟動問答快速映射群組，保留手動篩選器</td>
+            </tr>
+            <tr>
+              <td><strong>隱私與合規風險</strong></td>
+              <td>資料僅存於旅客本機，雲端外洩風險低但難以即時協作</td>
+              <td>若直接將護照與訂位信原文丟雲端 LLM，具極高個資外洩風險</td>
+              <td>前置 PII 雙層遮罩＋對照表分離存放於獨立加密 Vault</td>
+            </tr>
+            <tr>
+              <td><strong>突發狀況應變</strong></td>
+              <td>遇颱風、停駛須手動重新查網站並逐項改訂飯店／門票</td>
+              <td>即時 API 觸發重新規劃，自動替換室內備案並提示免費取消期限</td>
+              <td>高風險災防與入境規定發布前必經官方核對與 HITL 人工確認</td>
+            </tr>
+            <tr>
+              <td><strong>邊際營運成本</strong></td>
+              <td>人工多語客服每則訊息約 50 元，旺季人力難以彈性擴張</td>
+              <td>API 每則僅約 1.6 元（含快取後更低），可 7×24 同時服務萬人</td>
+              <td>設立單日 Token 上限、Redis 快取與分層模型路由（小模型處理簡單分類）</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -957,35 +1152,150 @@
       <div class="stage-header">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 01</span>
-          <h3 class="stage-title">問題定義、AI 價值盤點與 ROI 試算</h3>
+          <h3 class="stage-title">問題定義、AI 價值盤點與 ROI 投資報酬率試算</h3>
         </div>
         <a href="ai_course.html?chapter=unit1" class="chapter-badge-link">📌 使用章節：單元一 — 2-1. AI 基礎概論與演進 / 2-2. AI 應用概論</a>
       </div>
       <p class="stage-body-text">
-        專案啟動第一步不是挑最貴的大模型，而是先釐清<strong>哪些旅遊任務適合用規則程式（Rule-based）、哪些才需要弱人工智慧（ANI）</strong>，同時量化導入效益。例如「計算 5 天總預算不超過 4 萬元」或「匯率換算」用傳統程式最準確；而「理解旅客自然語言需求、辨識日文手寫菜單、將長篇評論濃縮成避雷重點」才屬於 AI 的核心強項。
+        AI 專案最常見的失敗原因不是模型不夠強，而是「<strong>在不需要 AI 的地方亂用 AI</strong>」。啟動第一步應先依據單元一的範式分類，釐清哪些任務交給<strong>確定性規則程式（Rule-based）</strong>、哪些才適合交給<strong>弱人工智慧（Narrow AI / ANI）</strong>，並建立量化投資報酬率（ROI）與 Token 成本模型，確保專案具備商業可行性。
       </p>
+
       <div class="ipo-grid">
         <div class="ipo-box ipo-in">
           <span class="ipo-tag">INPUT 輸入</span>
-          <p>旅客痛點清單（排行程耗時 8 小時、語言不通、臨時變更交通）、人工多語客服成本（例如每月 600 則訊息、每則 50 元）。</p>
+          <p>旅客痛點訪談（排行程耗時 8 小時、語言不通、臨時變更交通）、既有客服帳單（每月 600 則多語翻譯訊息 × 每則 50 元 = 30,000 元）、系統整合報價（一次性 200,000 元）。</p>
         </div>
         <div class="ipo-box ipo-proc">
           <span class="ipo-tag">PROCESS 處理</span>
-          <p>套用 AI 任務分類矩陣（區分規則計算、預測分類與內容生成）並執行 API Token 成本與系統整合費的 ROI 回收期估算。</p>
+          <p>套用「確定性 vs 機率性」任務分類矩陣（區分規則計算、ML 預測分類、GenAI 內容生成與人類決策），並計算 API Token 推論成本、快取命中率與回收期。</p>
         </div>
         <div class="ipo-box ipo-out">
           <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>明確的 MVP 範疇定義書（聚焦行程排程、拍照菜單翻譯、即時票務查詢三大高價值功能）與投資回收期目標（如 7 個月回本）。</p>
+          <p>MVP 範疇定義書（聚焦行程排程、拍照菜單翻譯、即時票務查詢三大高價值功能）、每月成本節省估算表與 KPI 成功標準（規劃耗時縮短 ≥ 70%）。</p>
         </div>
       </div>
+
+      <!-- SVG 2: Task Classification Matrix & ROI Payback Curve -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 390" role="img" aria-label="旅遊任務 AI 分工矩陣與 API Token 成本回收曲線圖">
+          <rect x="0" y="0" width="820" height="390" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 2：旅遊任務 AI 分工矩陣（左）與 ROI 損益兩平回收曲線（右）</text>
+
+          <!-- Left Panel: 2x2 Matrix -->
+          <text x="200" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-muted)">任務語意複雜度 × 容錯要求分工象限</text>
+          <rect x="44" y="68" width="156" height="122" rx="8" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.3"/>
+          <text x="122" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-blue)">傳統規則程式 (Rule)</text>
+          <text x="122" y="112" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 預算加總與匯率換算</text>
+          <text x="122" y="130" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 跨日日期與時差計算</text>
+          <text x="122" y="148" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 地鐵兩站票價查詢</text>
+          <text x="122" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-blue)">零幻覺・成本極低</text>
+
+          <rect x="208" y="68" width="156" height="122" rx="8" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.3"/>
+          <text x="286" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-red)">人工審核 / HITL 決策</text>
+          <text x="286" y="112" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 入境簽證法規變動</text>
+          <text x="286" y="130" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 嚴重過敏原最終確認</text>
+          <text x="286" y="148" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 災防避難緊急通告</text>
+          <text x="286" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-red)">零容錯・人類負全責</text>
+
+          <rect x="44" y="198" width="156" height="122" rx="8" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.3"/>
+          <text x="122" y="220" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-green)">鑑別式 AI (ML / CV)</text>
+          <text x="122" y="242" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 菜單文字框偵測 OCR</text>
+          <text x="122" y="260" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 旅客偏好分群 K-Means</text>
+          <text x="122" y="278" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 景點擁擠與取消預測</text>
+          <text x="122" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-green)">可量化評估 F1 / AUC</text>
+
+          <rect x="208" y="198" width="156" height="122" rx="8" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.3"/>
+          <text x="286" y="220" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--svg-purple)">生成式 AI (LLM + RAG)</text>
+          <text x="286" y="242" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 多語自然流暢翻譯</text>
+          <text x="286" y="260" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 個人化攻略與敘述</text>
+          <text x="286" y="278" text-anchor="middle" font-size="10" fill="var(--svg-text)">• 評論重點摘要與對話</text>
+          <text x="286" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--svg-purple)">須搭配來源查證護欄</text>
+
+          <text x="204" y="344" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">→ 錯誤代價／風險等級（低 → 高）→</text>
+          <text x="22" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)" transform="rotate(-90 22 195)">非結構化程度（低 → 高）</text>
+
+          <!-- Divider -->
+          <line x1="392" y1="54" x2="392" y2="352" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <!-- Right Panel: ROI Payback Line Chart -->
+          <text x="606" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-muted)">累計成本節省 vs 初期整合投資（單位：萬元）</text>
+          <!-- Plot area: x=450..780 (w=330, 12 months => 27.5/mo), y=80..310 (h=230, range -25..+20 => 45 units => 5.11px/unit, y=0 at 80 + 20*5.11 = 182.2) -->
+          <!-- Gridlines -->
+          <line x1="450" y1="80" x2="780" y2="80" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="450" y1="131" x2="780" y2="131" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="450" y1="182" x2="780" y2="182" stroke="var(--svg-text)" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="450" y1="233" x2="780" y2="233" stroke="var(--svg-grid)" stroke-width="1"/>
+          <line x1="450" y1="284" x2="780" y2="284" stroke="var(--svg-grid)" stroke-width="1"/>
+          <!-- Axes -->
+          <line x1="450" y1="76" x2="450" y2="310" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+          <line x1="450" y1="310" x2="784" y2="310" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+
+          <!-- Y labels -->
+          <text x="442" y="84" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">+20</text>
+          <text x="442" y="135" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">+10</text>
+          <text x="442" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--svg-text)">0 損益兩平</text>
+          <text x="442" y="237" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">-10</text>
+          <text x="442" y="288" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">-20</text>
+
+          <!-- X labels (months 0,2,4,6,8,10,12) -->
+          <text x="450" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M0</text>
+          <text x="505" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M2</text>
+          <text x="560" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M4</text>
+          <text x="615" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M6</text>
+          <text x="670" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M8</text>
+          <text x="725" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M10</text>
+          <text x="780" y="328" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">M12</text>
+          <text x="615" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-muted)">導入後運作月份（每月淨省 29,040 元）</text>
+
+          <!-- Area fill for positive profit -->
+          <polygon points="639.5,182 780,106.1 780,182" fill="var(--svg-green-soft)" opacity="0.75"/>
+
+          <!-- Cumulative Net Line: y(m) = 182.2 - (-20 + 2.904*m)*5.11 -->
+          <!-- M0: -20 => 284.4, M6: -2.576 => 195.4, M6.89: 0 => 182.2, M7: +0.328 => 180.5, M12: +14.848 => 106.3 -->
+          <polyline points="450,284.4 477.5,269.6 505,254.7 532.5,239.9 560,225.1 587.5,210.2 615,195.4 642.5,180.5 670,165.7 697.5,150.9 725,136.0 752.5,121.2 780,106.3" fill="none" stroke="var(--svg-green)" stroke-width="2.8"/>
+
+          <!-- Key dots -->
+          <circle cx="450" cy="284.4" r="4.5" fill="var(--svg-red)"/>
+          <text x="458" y="299" font-size="9.5" font-weight="700" fill="var(--svg-red)">初期投入 -20 萬</text>
+
+          <circle cx="639.5" cy="182.2" r="5.5" fill="var(--svg-amber)" stroke="var(--svg-panel)" stroke-width="1.5"/>
+          <line x1="639.5" y1="182.2" x2="639.5" y2="128" stroke="var(--svg-amber)" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <rect x="576" y="101" width="128" height="28" rx="6" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="640" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="var(--svg-amber)">約 6.89 個月回本 (M7)</text>
+
+          <circle cx="780" cy="106.3" r="4.8" fill="var(--svg-green)"/>
+          <text x="772" y="96" text-anchor="end" font-size="9.5" font-weight="800" fill="var(--svg-green)">M12 淨省 +14.85 萬</text>
+
+          <text x="410" y="374" text-anchor="middle" font-size="10" fill="var(--svg-muted)">參考題源：115 年第一次初級・第二科 #25（每月 600 則翻譯、2,000 Tokens/則、整合費 20 萬元）</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 2 說明：</strong>左圖依據「非結構化程度」與「錯誤代價」將旅遊功能精準分配給最適技術；右圖呈現實際 ROI 算例：第 1～6 個月攤提整合費，於第 7 個月（約 6.89 個月）正式損益兩平，首年結束淨賺 14.85 萬元。</figcaption>
+      </figure>
+
+      <div class="math-box">
+        <h4>🧮 ROI 與 API Token 成本計算算例（對應考古題 primary_115_1_2 #25）</h4>
+        <div class="formula">1. 原每月人工翻譯成本 ＝ 600 則 × 50 元/則 ＝ 30,000 元 / 月</div>
+        <div class="formula">2. 改用生成式 API 成本 ＝ 600 則 × (2,000 ÷ 1,000) 千 Tokens × 0.8 元/千 Tokens ＝ 960 元 / 月</div>
+        <div class="formula">3. 每月直接節省成本 ＝ 30,000 − 960 ＝ 29,040 元 / 月（降幅高達 96.8%！）</div>
+        <div class="formula">4. 整合成本回收期 ＝ 200,000 元 ÷ 29,040 元/月 ＝ 6.887 個月 ≈ 約 7 個月回本</div>
+        <p style="margin-top:0.5rem;"><strong>進階實務補充（隱性成本別漏算）：</strong>真實專案還應計入「雲端主機與向量庫維護費（約 3,000～5,000 元/月）」、「官方知識庫更新人力」與「高風險審核工時」；反之也能加上「Redis 快取命中 45% 省下的 Token 費」與「7×24 即時回覆帶來的轉換率提升」等無形效益，進行完整 TCO（總擁有成本）評估。</p>
+      </div>
+
       <div class="tech-block">
         <h4>🛠️ 具體技術與防呆設計</h4>
         <ul>
-          <li><strong>人機分工界線：</strong>財務加減、日期跨日計算、票價比較交給確定性程式；語意理解與跨語言生成才交給 AI 模型。</li>
-          <li><strong>成本護欄：</strong>設定每位旅客每日 Token 預算上限與常見問答快取（Cache），避免重複翻譯同一張熱門景點介紹。</li>
-          <li><strong>成功指標先行：</strong>定義「行程規劃時間縮短 70%」、「翻譯誤解回報率 &lt; 2%」而非只看模型技術分數。</li>
+          <li><strong>弱人工智慧（ANI）定位清晰：</strong>旅遊助理的翻譯、OCR、分群與排程都是針對特定任務優化的弱人工智慧（Narrow AI），不具備通用人工智慧（AGI）的自主跨領域常識判斷。</li>
+          <li><strong>分層模型路由（Model Routing）：</strong>把「語言偵測、意圖分類」交給低價小模型（或本地規則），只有「複雜行程規劃、跨語長文潤飾」才呼叫高階大模型，平均再降 40% API 支出。</li>
+          <li><strong>成本護欄：</strong>設定每位旅客每日 Token 上限與異常流量告警，防止惡意爬蟲刷爆帳單。</li>
         </ul>
       </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段一隨堂測驗：為什麼「兩站地鐵票價查詢」不應該直接交給 LLM 回答？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>因為票價屬於<strong>確定性、高精準度要求且隨時間調整</strong>的結構化資料。直接讓 LLM 回答不僅會產生額外推論延遲與 Token 費用（殺雞用牛刀），還可能因記憶過期或數字幻覺（Hallucination）報錯票價。正確做法是以傳統程式／Tool Calling 直接查詢官方交通 API，再交給 LLM 用友善語氣整理呈現。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
@@ -993,7 +1303,7 @@
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>拿大砲打小鳥：</strong>把「兩站地鐵票價查詢」硬塞給 LLM 回答，不僅浪費推論成本與延遲時間，還可能因數字幻覺報錯票價。</p>
+          <p><strong>只看 API 單價忽略整體 ROI：</strong>如果沒有提前評估「每月使用量」與「系統整合維護費」，對每個月只有 20 筆翻譯需求的微型旅行社而言，砸 20 萬元開發反而永遠難以回本。</p>
         </div>
       </div>
     </article>
@@ -1003,35 +1313,189 @@
       <div class="stage-header">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 02</span>
-          <h3 class="stage-title">旅遊應用功能藍圖與多模態管線設計</h3>
+          <h3 class="stage-title">旅遊應用功能藍圖與多模態資料前處理管線</h3>
         </div>
         <a href="ai_course.html?chapter=unit2" class="chapter-badge-link">📌 使用章節：單元二 — 2-1. 電腦視覺 / 2-2. NLP / 2-4. 智慧文件處理 / 2-5. 生成式 AI</a>
       </div>
       <p class="stage-body-text">
-        旅遊體驗天生是<strong>多模態（Multimodal）</strong>的：出發前收到 PDF 機票與飯店確認信、旅途中會拍路牌與菜單、搜尋景點時要讀幾百則多語評論、遇到狀況則需要口語對話翻譯。這個階段依照單元二介紹的產業常見 AI 功能，把需求拆解成四條協作管線。
+        真實旅遊資訊天生是<strong>多模態（Multimodal）</strong>的：出發前收到電子機票 PDF 與訂房信、旅途中拍日文菜單與交通告示 JPG、規劃時讀幾百則跨語言評論 TXT、邊走邊用口語提問 WAV。本階段將四種異質資料統一轉譯為結構化的 <code>TripContext</code> 物件，為後續推薦與生成引擎打好地基。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box ipo-in">
-          <span class="ipo-tag">INPUT 輸入</span>
-          <p>電子機票 PDF、飯店確認信、手機拍攝的日文菜單與交通告示、多語景點評論文字、旅客即時語音提問。</p>
-        </div>
-        <div class="ipo-box ipo-proc">
-          <span class="ipo-tag">PROCESS 處理</span>
-          <p>智慧文件處理（IDP）抽欄位 → CV 辨識菜單圖文 → NLP 做評論情感分析與意圖分類 → 生成式 AI 產出個人化攻略與多語小卡。</p>
-        </div>
-        <div class="ipo-box ipo-out">
-          <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>結構化行程時間軸（含航班、報到時間、訂位碼摘要）、中英日對照菜單卡、景點優缺點情感摘要與緊急對話句庫。</p>
-        </div>
+
+      <!-- SVG 3: Multimodal Data Fields & Preprocessing Pipeline -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 400" role="img" aria-label="多模態旅遊資料欄位與前處理管線示意圖">
+          <rect x="0" y="0" width="820" height="400" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 3：四大旅遊多模態資料欄位與前處理匯流管線圖</text>
+          <text x="410" y="45" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">非結構化原始資料 → 專屬前處理模組 → 結構化標準欄位（統一專有名詞與時區格式）</text>
+
+          <!-- Row 1: PDF -->
+          <rect x="20" y="64" width="150" height="62" rx="8" fill="var(--svg-cyan-soft)" stroke="var(--svg-cyan)" stroke-width="1.3"/>
+          <text x="95" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-cyan)">📄 電子機票／飯店 PDF</text>
+          <text x="95" y="103" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">版面複雜・多語表格</text>
+          <text x="95" y="117" text-anchor="middle" font-size="9" fill="var(--svg-muted)">含取消期限與條款小字</text>
+          <line x1="170" y1="95" x2="205" y2="95" stroke="var(--svg-cyan)" stroke-width="2"/>
+          <polygon points="205,90 214,95 205,100" fill="var(--svg-cyan)"/>
+          <rect x="215" y="64" width="215" height="62" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-cyan)" stroke-width="1.2"/>
+          <text x="322" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">IDP 智慧文件處理管線</text>
+          <text x="322" y="100" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">版面分析 → 鍵值對抽取 (KV Pair)</text>
+          <text x="322" y="114" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">ISO-8601 時區統一・訂位碼遮罩</text>
+
+          <!-- Row 2: Image -->
+          <rect x="20" y="140" width="150" height="62" rx="8" fill="var(--svg-pink-soft)" stroke="var(--svg-pink)" stroke-width="1.3"/>
+          <text x="95" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-pink)">📷 實拍菜單／路標 JPG</text>
+          <text x="95" y="179" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">斜拍變形・反光・直排</text>
+          <text x="95" y="193" text-anchor="middle" font-size="9" fill="var(--svg-muted)">手寫日文與價格符號 ¥</text>
+          <line x1="170" y1="171" x2="205" y2="171" stroke="var(--svg-pink)" stroke-width="2"/>
+          <polygon points="205,166 214,171 205,176" fill="var(--svg-pink)"/>
+          <rect x="215" y="140" width="215" height="62" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-pink)" stroke-width="1.2"/>
+          <text x="322" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">CV 視覺與 OCR 前處理</text>
+          <text x="322" y="176" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">透視校正 → 去反光 → 對比強化</text>
+          <text x="322" y="190" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">文字框偵測 + 過敏原實體標註</text>
+
+          <!-- Row 3: Text Reviews -->
+          <rect x="20" y="216" width="150" height="62" rx="8" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.3"/>
+          <text x="95" y="238" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-amber)">💬 多語景點評論 TXT</text>
+          <text x="95" y="255" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">中／日／英／西混雜</text>
+          <text x="95" y="269" text-anchor="middle" font-size="9" fill="var(--svg-muted)">含表情符號・反諷語氣</text>
+          <line x1="170" y1="247" x2="205" y2="247" stroke="var(--svg-amber)" stroke-width="2"/>
+          <polygon points="205,242 214,247 205,252" fill="var(--svg-amber)"/>
+          <rect x="215" y="216" width="215" height="62" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="322" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">NLP 清洗與情感分析</text>
+          <text x="322" y="252" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">語系偵測 → 去廣告灌水 → 分詞</text>
+          <text x="322" y="266" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">正負情感分數 + 面向標籤抽取</text>
+
+          <!-- Row 4: Voice -->
+          <rect x="20" y="292" width="150" height="62" rx="8" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.3"/>
+          <text x="95" y="314" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-blue)">🎙️ 旅客口語提問 WAV</text>
+          <text x="95" y="331" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">車站環境噪音・中英夾雜</text>
+          <text x="95" y="345" text-anchor="middle" font-size="9" fill="var(--svg-muted)">「幫我找附近無障礙拉麵」</text>
+          <line x1="170" y1="323" x2="205" y2="323" stroke="var(--svg-blue)" stroke-width="2"/>
+          <polygon points="205,318 214,323 205,328" fill="var(--svg-blue)"/>
+          <rect x="215" y="292" width="215" height="62" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-blue)" stroke-width="1.2"/>
+          <text x="322" y="312" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-text)">ASR 語音轉寫與意圖辨識</text>
+          <text x="322" y="328" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">VAD 靜音切除 → 降噪 → Whisper</text>
+          <text x="322" y="342" text-anchor="middle" font-size="9.2" fill="var(--svg-muted)">意圖槽位抽取 (地點/需求/禁忌)</text>
+
+          <!-- Converging lines to Entity Normalization -->
+          <path d="M 430 95 L 468 95 L 468 205 L 490 205" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <path d="M 430 171 L 468 171" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <path d="M 430 247 L 468 247 L 468 205" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <path d="M 430 323 L 468 323 L 468 205" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <polygon points="486,200 495,205 486,210" fill="var(--svg-stroke)"/>
+
+          <!-- Right Unified Schema -->
+          <rect x="496" y="76" width="302" height="264" rx="10" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.8"/>
+          <text x="647" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="var(--svg-green)">📦 統一結構化物件：TripContext JSON</text>
+          <rect x="512" y="114" width="270" height="44" rx="6" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.1"/>
+          <text x="524" y="132" font-size="10" font-weight="700" fill="var(--svg-text)">1. 專有名詞對照詞典 (Glossary)</text>
+          <text x="524" y="148" font-size="9.2" fill="var(--svg-muted)">浅草寺 ↔ Senso-ji ↔ 淺草寺（前後一致）</text>
+
+          <rect x="512" y="166" width="270" height="48" rx="6" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.1"/>
+          <text x="524" y="184" font-size="10" font-weight="700" fill="var(--svg-text)">2. 行程核心欄位 (Flights / Hotels)</text>
+          <text x="524" y="200" font-size="9.2" fill="var(--svg-muted)">departure_jst, terminal, baggage_kg, cancel_by</text>
+
+          <rect x="512" y="222" width="270" height="48" rx="6" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.1"/>
+          <text x="524" y="240" font-size="10" font-weight="700" fill="var(--svg-text)">3. 語意標籤與情感分數 (Aspect Polarity)</text>
+          <text x="524" y="256" font-size="9.2" fill="var(--svg-muted)">queue: 負向 0.72｜wheelchair: 正向 0.91</text>
+
+          <rect x="512" y="278" width="270" height="48" rx="6" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.1"/>
+          <text x="524" y="296" font-size="10" font-weight="700" fill="var(--svg-text)">4. 即時意圖與約束 (Constraints)</text>
+          <text x="524" y="312" font-size="9.2" fill="var(--svg-muted)">diet: ["無甲殼類"], max_walk_km: 6.0</text>
+
+          <text x="410" y="378" text-anchor="middle" font-size="10" fill="var(--svg-muted)">關鍵品質指標：跨語種評論情感分析需「分語系驗證 macro F1-score」，切忌用英文分數直接推論日／西語表現</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 3 說明：</strong>智慧旅遊規劃師把 PDF、JPG、TXT、WAV 四種異質資料各自清洗轉換，最後對齊成統一時區、統一譯名且已去識別化的 <code>TripContext</code> JSON，讓下游模型能穩定讀取而不互相打架。</figcaption>
+      </figure>
+
+      <h3 class="sub-h3">📄 真實多模態匯流資料範例（<code>TripContext</code> JSON）</h3>
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>JSON｜TripContext v1.2（已去識別化）</span><span>IDP + NLP + Glossary 整合輸出</span></div>
+        <pre class="code-snippet">{
+  "trip_id": "TRIP_TOKYO_2026_8842",
+  "traveler_ref": "ANON_T2091",                  // 真實姓名/護照號已於閘道分離存放
+  "flight_from_idp": {
+    "flight_no": "JL098",
+    "route": "TSA -> HND",
+    "arrival_local": "2026-04-11T16:40:00+09:00",
+    "terminal": "T3",
+    "baggage_allowance_kg": 23,
+    "confidence": 0.98,
+    "user_confirmed": true                        // 強制要求旅客二次確認關鍵時間
+  },
+  "glossary_terms": {
+    "浅草寺": { "zh_tw": "淺草寺", "en": "Senso-ji Temple", "poi_id": "POI_TYO_0012" },
+    "東京駅": { "zh_tw": "東京車站", "en": "Tokyo Station", "poi_id": "POI_TYO_0001" }
+  },
+  "review_sentiment_summary": {
+    "poi_id": "POI_TYO_0012",
+    "sample_size": 420,
+    "lang_breakdown": { "ja": 180, "en": 130, "zh_tw": 110 },
+    "aspects": {
+      "crowd_queue": { "score": -0.68, "note": "上午10:30後仲見世通人潮擁擠" },
+      "accessibility": { "score": 0.85, "note": "本堂側邊設有電梯與無障礙坡道" },
+      "payment_card": { "score": 0.42, "note": "部分老店僅收現金或交通IC卡" }
+    }
+  },
+  "voice_intent": {
+    "raw_transcript": "明天中午幫我找淺草附近適合長輩、不用排太久、不吃蝦的餐廳",
+    "intent": "search_restaurant",
+    "slots": { "area": "淺草", "party": "senior", "max_wait_min": 20, "avoid_allergens": ["甲殼類"] }
+  }
+}</pre>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>智慧文件處理（IDP）：</strong>自動從確認信擷取「起飛時間、航廈、行李額度、免費取消期限」，並以行事曆預覽要求旅客確認一次。</li>
-          <li><strong>NLP 情感分析與摘要：</strong>將數百則 Google／社群評論歸納為「排隊時間長」「適合長輩」「刷卡友善」等正負向標籤。</li>
-          <li><strong>跨語言一致性：</strong>將同一份景點專有名詞建立對照詞典（如「浅草寺 = Senso-ji」），避免同一行程裡前後譯名不一。</li>
-        </ul>
+
+      <h3 class="sub-h3">🌍 跨語種情感分析效能落差實測表（對應考古題 114_2_3 #30）</h3>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>評論語系</th>
+              <th>Precision（精確率）</th>
+              <th>Recall（召回率）</th>
+              <th>macro F1-score</th>
+              <th>主要錯誤現象與改善對策</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>英文 (EN，訓練主語系)</strong></td>
+              <td>0.92</td>
+              <td>0.90</td>
+              <td><span class="badge-pill badge-green">0.91</span></td>
+              <td>語料豐富且訓練充分，表現穩定可靠</td>
+            </tr>
+            <tr>
+              <td><strong>繁體中文 (ZH-TW)</strong></td>
+              <td>0.84</td>
+              <td>0.76</td>
+              <td><span class="badge-pill badge-amber">0.80</span></td>
+              <td>「好笑到哭」「貴但值得」等混合情緒易判為中性 → 補微調繁中在地評論</td>
+            </tr>
+            <tr>
+              <td><strong>日文 (JA，高禮貌反諷)</strong></td>
+              <td>0.78</td>
+              <td>0.59</td>
+              <td><span class="badge-pill badge-red">0.67</span></td>
+              <td>「まあまあですね（還好啦）」實為負評 → 加入日文委婉語料與面向級標註</td>
+            </tr>
+            <tr>
+              <td><strong>西班牙文 (ES，跨語系遷移)</strong></td>
+              <td>0.71</td>
+              <td>0.49</td>
+              <td><span class="badge-pill badge-red">0.58</span></td>
+              <td><strong>語言轉移導致召回率大幅下滑</strong>，模型漏抓關鍵情緒詞 → 採多語預訓練模型（XLM-R / mDeBERTa）微調</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段二隨堂測驗：情感分析、意圖辨識與文本摘要三者有何不同？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>三者皆屬 NLP 任務，但目的不同：① <strong>情感分析（Sentiment Analysis）</strong>判斷評論表達的情緒極性（正面／負面／中立）；② <strong>意圖辨識（Intent Recognition）</strong>判斷旅客當下想執行的動作（如「查航班延誤」「改訂飯店」）；③ <strong>文本摘要（Text Summarization）</strong>將數百則長評論濃縮成精簡重點列表。實務上旅遊 App 通常同時串聯這三者。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
@@ -1039,7 +1503,7 @@
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>忽略跨語種效能落差：</strong>英文評論情感分析準確率很高（如 F1 = 0.91），但直接套用到日文或西班牙文反諷語氣評論時，召回率可能驟降，必須分語系驗證！</p>
+          <p><strong>只驗證單一高資源語系就全球上線：</strong>英文 macro F1 = 0.91 不代表日文或西班牙文一樣準！跨語種遷移常導致 <strong>Recall 驟降</strong>，使系統漏判負評與避雷警訊。</p>
         </div>
       </div>
     </article>
@@ -1049,43 +1513,197 @@
       <div class="stage-header">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 03</span>
-          <h3 class="stage-title">旅客隱私保護與負責任 AI 治理閘道</h3>
+          <h3 class="stage-title">旅客隱私保護與負責任 AI 治理閘道（Responsible AI）</h3>
         </div>
         <a href="ai_course.html?chapter=unit3" class="chapter-badge-link">📌 使用章節：單元三 — 2. 負責任 AI 六大核心原則 / 3. 核心技術工具</a>
       </div>
       <p class="stage-body-text">
-        智慧旅遊規劃師會接觸到極度敏感的個人資料：<strong>護照號碼、信用卡資訊、航班訂位代號、即時 GPS 定位與同行家人名單</strong>。依據單元三的負責任 AI 六大核心原則（公平性、可靠性與安全、隱私與安全性、包容性、透明度、當責性），必須在資料送出雲端或發布內容前設立治理閘道。
+        智慧旅遊規劃師會接觸極度敏感的個人資料：<strong>護照號碼、信用卡資訊、航班訂位代號、即時 GPS 定位與同行家人名單</strong>；同時也會產出牽涉旅客安全與權益的內容（入境簽證、災防避難、飲食過敏）。依據單元三的<strong>負責任 AI 六大核心原則</strong>，必須在資料送出雲端與內容發布前設立雙重治理閘道。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box ipo-in">
-          <span class="ipo-tag">INPUT 輸入</span>
-          <p>旅客對話紀錄、訂位確認信原文、定位軌跡，以及 AI 代理自動生成的景點介紹、入境規定與緊急安全提醒草稿。</p>
-        </div>
-        <div class="ipo-box ipo-proc">
-          <span class="ipo-tag">PROCESS 處理</span>
-          <p>PII 個資掃描與遮罩（Regex + NER）、代碼對照表分離控管、推薦偏差稽核、風險分級內容審核（低風險抽查／高風險發布前人工查證）。</p>
-        </div>
-        <div class="ipo-box ipo-out">
-          <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>已去識別化的安全 Prompt（如 <code>[PASSPORT_MASKED]</code>）、附帶「資料來源與更新時間」標示的行程建議、可追蹤的審核稽核日誌。</p>
-        </div>
+
+      <!-- SVG 4: PII De-identification Gateway & HITL Risk Tiered Review -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 400" role="img" aria-label="PII 去識別化閘道與分級人機協作 HITL 審核流程圖">
+          <rect x="0" y="0" width="820" height="400" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 4：雙層 PII 個資去識別化閘道（上）與風險分級 HITL 審核（下）</text>
+
+          <!-- Top half: PII Masking Pipeline -->
+          <rect x="20" y="48" width="780" height="150" rx="10" fill="var(--svg-panel-alt)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+          <text x="36" y="69" font-size="11.5" font-weight="800" fill="var(--svg-amber)">A. 資料送入雲端 LLM 前的隱私保護閘道（Privacy Gate）</text>
+
+          <rect x="34" y="84" width="160" height="72" rx="7" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.3"/>
+          <text x="114" y="103" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-red)">原始敏感對話</text>
+          <text x="114" y="120" text-anchor="middle" font-size="9" fill="var(--svg-text)">「我叫王小明，護照</text>
+          <text x="114" y="133" text-anchor="middle" font-size="9" fill="var(--svg-text)">312345678，電話 0912</text>
+          <text x="114" y="146" text-anchor="middle" font-size="9" fill="var(--svg-text)">-345678，住信義區...」</text>
+
+          <line x1="194" y1="120" x2="220" y2="120" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="220,115 229,120 220,125" fill="var(--svg-stroke)"/>
+
+          <rect x="230" y="84" width="168" height="72" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.4"/>
+          <text x="314" y="103" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-amber)">雙層掃描與遮罩</text>
+          <text x="314" y="120" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">1. Regex：格式型個資</text>
+          <text x="314" y="134" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">2. NER：自由文字姓名/住址</text>
+          <text x="314" y="148" text-anchor="middle" font-size="9" fill="var(--svg-muted)">替換為語意化佔位符</text>
+
+          <!-- Down arrow to Separated Vault -->
+          <line x1="314" y1="156" x2="314" y2="173" stroke="var(--svg-red)" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <rect x="218" y="172" width="208" height="20" rx="4" fill="var(--svg-red)" />
+          <text x="322" y="186" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">🔒 對照表分離存放於獨立加密 Vault</text>
+
+          <line x1="398" y1="120" x2="424" y2="120" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="424,115 433,120 424,125" fill="var(--svg-stroke)"/>
+
+          <rect x="434" y="84" width="198" height="72" rx="7" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.3"/>
+          <text x="533" y="103" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-green)">去識別化安全 Prompt</text>
+          <text x="533" y="120" text-anchor="middle" font-size="9" fill="var(--svg-text)">「我叫 [NAME]，護照</text>
+          <text x="533" y="133" text-anchor="middle" font-size="9" fill="var(--svg-text)">[PASSPORT_MASKED]，電話</text>
+          <text x="533" y="146" text-anchor="middle" font-size="9" fill="var(--svg-text)">[PHONE_MASKED]，住 [LOC]」</text>
+
+          <line x1="632" y1="120" x2="658" y2="120" stroke="var(--svg-stroke)" stroke-width="2"/>
+          <polygon points="658,115 667,120 658,125" fill="var(--svg-stroke)"/>
+
+          <rect x="668" y="84" width="116" height="72" rx="7" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.3"/>
+          <text x="726" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-blue)">雲端 LLM 推論</text>
+          <text x="726" y="126" text-anchor="middle" font-size="9" fill="var(--svg-text)">Zero-Data-Retention</text>
+          <text x="726" y="140" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">不用於模型再訓練</text>
+
+          <!-- Bottom half: HITL Risk-Tiered Review -->
+          <rect x="20" y="214" width="780" height="156" rx="10" fill="var(--svg-panel-alt)" stroke="var(--svg-grid)" stroke-width="1.2"/>
+          <text x="36" y="235" font-size="11.5" font-weight="800" fill="var(--svg-purple)">B. 內容發布前的風險分級審核機制（Risk-Tiered Human-in-the-Loop）</text>
+
+          <rect x="34" y="264" width="136" height="78" rx="8" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.4"/>
+          <text x="102" y="290" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--svg-purple)">AI 生成草稿</text>
+          <text x="102" y="309" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">風險分類器自動評分</text>
+          <text x="102" y="325" text-anchor="middle" font-size="9" fill="var(--svg-muted)">（影響範圍 × 嚴重度）</text>
+
+          <!-- Branch arrows -->
+          <path d="M 170 282 L 222 282" fill="none" stroke="var(--svg-green)" stroke-width="2"/>
+          <path d="M 170 304 L 196 304 L 196 320 L 222 320" fill="none" stroke="var(--svg-amber)" stroke-width="2"/>
+          <path d="M 170 326 L 186 326 L 186 355 L 222 355" fill="none" stroke="var(--svg-red)" stroke-width="2"/>
+
+          <!-- Tier 1 -->
+          <rect x="224" y="250" width="222" height="36" rx="6" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="234" y="266" font-size="10" font-weight="800" fill="var(--svg-green)">L1 低風險｜景點趣聞・拍照點</text>
+          <text x="234" y="280" font-size="8.8" fill="var(--svg-text)">自動發布 ＋ 每週 5% 隨機抽查 ＋ 錯誤回報鈕</text>
+
+          <!-- Tier 2 -->
+          <rect x="224" y="292" width="222" height="36" rx="6" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.2"/>
+          <text x="234" y="308" font-size="10" font-weight="800" fill="var(--svg-amber)">L2 中風險｜營業公休・優惠券</text>
+          <text x="234" y="322" font-size="8.8" fill="var(--svg-text)">強制附官方來源連結與更新時間・異常即下架</text>
+
+          <!-- Tier 3 -->
+          <rect x="224" y="334" width="222" height="32" rx="6" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.4"/>
+          <text x="234" y="349" font-size="10" font-weight="800" fill="var(--svg-red)">L3 高風險｜簽證・醫療・災防</text>
+          <text x="234" y="361" font-size="8.8" fill="var(--svg-text)">攔截發布，強制人工與官方公告雙人覆核</text>
+
+          <!-- Right outcomes -->
+          <line x1="446" y1="268" x2="486" y2="268" stroke="var(--svg-green)" stroke-width="1.8"/>
+          <polygon points="486,263 495,268 486,273" fill="var(--svg-green)"/>
+          <line x1="446" y1="310" x2="486" y2="310" stroke="var(--svg-amber)" stroke-width="1.8"/>
+          <polygon points="486,305 495,310 486,315" fill="var(--svg-amber)"/>
+          <line x1="446" y1="350" x2="486" y2="350" stroke="var(--svg-red)" stroke-width="1.8"/>
+          <polygon points="486,345 495,350 486,355" fill="var(--svg-red)"/>
+
+          <rect x="496" y="250" width="150" height="78" rx="7" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.2"/>
+          <text x="571" y="278" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">直接推播旅客端</text>
+          <text x="571" y="297" text-anchor="middle" font-size="9" fill="var(--svg-muted)">標示「AI 輔助生成」</text>
+          <text x="571" y="313" text-anchor="middle" font-size="9" fill="var(--svg-muted)">保留來源追溯網址</text>
+
+          <rect x="496" y="334" width="150" height="32" rx="7" fill="var(--svg-red)" />
+          <text x="571" y="354" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">👩‍💼 專員核准後放行</text>
+
+          <rect x="664" y="250" width="120" height="116" rx="7" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+          <text x="724" y="276" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-text)">稽核日誌庫</text>
+          <text x="724" y="295" text-anchor="middle" font-size="9" fill="var(--svg-muted)">審核人員 ID</text>
+          <text x="724" y="310" text-anchor="middle" font-size="9" fill="var(--svg-muted)">官方引用快照</text>
+          <text x="724" y="325" text-anchor="middle" font-size="9" fill="var(--svg-muted)">放行時間戳記</text>
+          <text x="724" y="346" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--svg-purple)">落實當責性</text>
+
+          <text x="410" y="388" text-anchor="middle" font-size="10" fill="var(--svg-muted)">參考題源：115 年第四次初級・第一科 #16（對照表分離控管）｜115 年第四次初級・第二科 #49（風險分級審核）</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 4 說明：</strong>上半部展示「Regex + NER 遮罩」與「Vault 對照表分離」防止假去識別化；下半部展示依錯誤衝擊分級的 HITL 審核流程，在效率與安全性之間取得最佳平衡。</figcaption>
+      </figure>
+
+      <h3 class="sub-h3">📜 負責任 AI 六大核心原則 × 旅遊規劃師落地檢核表</h3>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>負責任 AI 原則</th>
+              <th>旅遊情境可能風險</th>
+              <th>本系統具體技術落實</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 公平性 (Fairness)</strong></td>
+              <td>過度推薦商業贊助餐廳，忽略高 CP 值在地小店</td>
+              <td>推薦排序加入商業權重上限，稽核不同價格帶與區域曝光比例</td>
+            </tr>
+            <tr>
+              <td><strong>2. 可靠性與安全</strong></td>
+              <td>誤報餐廳無過敏原、編造已停駛新幹線班次</td>
+              <td>過敏原信心度 &lt; 0.80 警示重拍；即時資訊強制走 Tool Calling API</td>
+            </tr>
+            <tr>
+              <td><strong>3. 隱私與安全性</strong></td>
+              <td>對話中的護照號、電話、住址與航班代碼外洩</td>
+              <td>雙層 PII 遮罩、對照表獨立 Vault 隔離、禁用個資再訓練外部模型</td>
+            </tr>
+            <tr>
+              <td><strong>4. 包容性 (Inclusiveness)</strong></td>
+              <td>行程忽略輪椅無障礙坡道、素食者、銀髮休息站</td>
+              <td>介面內建無障礙、清真、全素與親子友善篩選，語音字體支援大字模式</td>
+            </tr>
+            <tr>
+              <td><strong>5. 透明度 (Transparency)</strong></td>
+              <td>旅客誤以為 AI 生成猜測等同官方公告</td>
+              <td>明確標註「AI 輔助生成」、每個景點附來源連結與最後更新日期</td>
+            </tr>
+            <tr>
+              <td><strong>6. 當責性 (Accountability)</strong></td>
+              <td>出現錯誤入境建議時無法追蹤責任歸屬</td>
+              <td>完整保存 Prompt 版本、檢索快照、風險分級與 HITL 核准人稽核日誌</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>隱私去識別化：</strong>只把姓名與會員編號換成代碼還不夠！必須掃描自由對話文字中的電話、住址與護照號並遮罩，且將<strong>代碼對照表分離存放與控管</strong>。</li>
-          <li><strong>公平性與包容性：</strong>監控推薦結果是否過度偏向特定商業贊助景點，並主動提供無障礙坡道、素食、過敏原與親子友善篩選條件。</li>
-          <li><strong>風險分級審核機制（Human-in-the-Loop）：</strong>一般景點趣聞採抽查與異常通報；但<strong>入境簽證規定、醫療緊急提醒、災害避難訊息</strong>必須經官方來源核對與人工審核後才發布。</li>
-        </ul>
+
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>JSON｜治理閘道遮罩與稽核日誌範例</span><span>PII Scrubber Audit Log</span></div>
+        <pre class="code-snippet">{
+  "audit_id": "AUD-20260412-004921",
+  "timestamp": "2026-04-12T09:14:22+08:00",
+  "masked_entities": [
+    { "type": "PERSON_NAME", "detector": "NER",   "placeholder": "[NAME_1]" },
+    { "type": "PASSPORT_NO", "detector": "REGEX", "placeholder": "[PASSPORT_MASKED]" },
+    { "type": "PHONE_TW",    "detector": "REGEX", "placeholder": "[PHONE_MASKED]" },
+    { "type": "ADDRESS",     "detector": "NER",   "placeholder": "[ADDR_MASKED]" }
+  ],
+  "vault_ref_storage": "kms-vault-isolated-zone-b (AES-256-GCM, TTL=7d)",
+  "content_risk_level": "L3_HIGH_VISA_POLICY",
+  "hitl_action": "BLOCKED_PENDING_REVIEW",
+  "reviewer_id": "STAFF_QA_07",
+  "approved_source_url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
+}</pre>
       </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段三隨堂測驗：為何把姓名改成「USER_001」且對照表放同個資料夾仍算高風險？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>因為存在兩大漏洞：① 自由文字對話中仍可能包含電話、住址、航班號（如 JL098）與同行人關係，經交叉比對即可「再識別化」還原身分；② 若代碼對照表與訓練資料放在同一空間且未獨立控管權限，只要該資料夾遭存取便等於全面明文外洩。因此必須<strong>遮罩內文識別資訊，並分離控管對照表</strong>。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
-          <p>就像把機票影本交給代辦前，先用黑筆塗掉身分證字號與卡號（去識別化），而且對照本鎖在家裡保險箱（分離控管），不能連同資料一起寄出去。</p>
+          <p>就像把機票影本交給代辦前，先用黑筆塗掉身分證字號與卡號（去識別化），而且對照本鎖在家裡保險箱（分離控管），絕不能連同資料一起寄出去。</p>
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>假去識別化：</strong>以為把姓名改成 <code>USER_001</code> 就安全了，卻忽略對話裡寫了「我住在台北市信義區某號、明天飛 JL098」，交叉比對依然能還原真實身分！</p>
+          <p><strong>把所有內容一律人工審核或一律自動發布：</strong>全部人工審核會讓即時旅遊客服卡死；全部自動發布則可能因一篇錯誤簽證文造成旅客遭遣返。必須採用<strong>風險分級審核</strong>！</p>
         </div>
       </div>
     </article>
@@ -1095,35 +1713,162 @@
       <div class="stage-header">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 04</span>
-          <h3 class="stage-title">旅客偏好分群、特徵工程與防資料洩漏評估</h3>
+          <h3 class="stage-title">旅客偏好分群、特徵工程與防資料洩漏驗證設計</h3>
         </div>
         <a href="ai_course.html?chapter=unit4" class="chapter-badge-link">📌 使用章節：單元四 — 機器學習三大類型 / 監督式與非監督式 / 特徵工程</a>
       </div>
       <p class="stage-body-text">
-        同樣去東京 5 天，大學生特種兵行程與帶長輩親子團的節奏截然不同。這個階段運用單元四的機器學習方法：先以<strong>非監督式學習</strong>將歷史旅遊行為分群，搭配<strong>監督式學習</strong>預測景點熱門擁擠度與訂單取消風險，同時做好特徵工程與嚴謹的驗證集切分。
+        同樣去東京 5 天，大學生「特種兵踩點」與帶長輩的「親子慢遊」節奏截然不同。本階段運用單元四的機器學習雙引擎：以<strong>非監督式學習（K-Means / DBSCAN）</strong>探索旅客偏好分群並偵測極端異常行程，搭配<strong>監督式學習（XGBoost）</strong>預測景點擁擠度與訂單取消機率，並以嚴謹的 <strong>GroupKFold 交叉驗證</strong>防堵資料洩漏。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box ipo-in">
-          <span class="ipo-tag">INPUT 輸入</span>
-          <p>去識別化旅客偏好（預算區間、每日步行上限、飲食禁忌、歷史收藏景點）與外部環境特徵（星期、季節、節慶、天氣預報）。</p>
-        </div>
-        <div class="ipo-box ipo-proc">
-          <span class="ipo-tag">PROCESS 處理</span>
-          <p>非監督式分群（K-Means / DBSCAN）建立「藝文慢遊／美食購物／親子放電」群組；監督式模型（XGBoost / 羅吉斯迴歸）預測擁擠度與取消機率。</p>
-        </div>
-        <div class="ipo-box ipo-out">
-          <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>Top-K 個人化景點候選清單（含距離權重、預算適配分數與預期排隊等級），供後續生成式排程使用。</p>
-        </div>
+
+      <!-- SVG 5: Clustering Scatter + GroupKFold vs Random Split Comparison -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 400" role="img" aria-label="旅客偏好分群分布與 GroupKFold 防資料洩漏切分對比圖">
+          <rect x="0" y="0" width="820" height="400" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 5：旅客偏好分群分布（左）與 GroupKFold 防資料洩漏對比（右）</text>
+
+          <!-- Left: Clustering scatter plot -->
+          <text x="206" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-muted)">K-Means / DBSCAN 客群分群特徵空間</text>
+          <rect x="48" y="66" width="316" height="252" rx="8" fill="var(--svg-panel-alt)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+          <!-- Grid -->
+          <line x1="48" y1="150" x2="364" y2="150" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+          <line x1="48" y1="234" x2="364" y2="234" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+          <line x1="153" y1="66" x2="153" y2="318" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+          <line x1="258" y1="66" x2="258" y2="318" stroke="var(--svg-grid)" stroke-dasharray="3,3"/>
+
+          <!-- Cluster 1: Senior/Family slow travel -->
+          <ellipse cx="116" cy="242" rx="54" ry="44" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <circle cx="96" cy="235" r="5" fill="var(--svg-green)"/><circle cx="114" cy="222" r="5" fill="var(--svg-green)"/>
+          <circle cx="132" cy="244" r="5" fill="var(--svg-green)"/><circle cx="108" cy="258" r="5" fill="var(--svg-green)"/>
+          <circle cx="126" cy="264" r="5" fill="var(--svg-green)"/><circle cx="90" cy="252" r="5" fill="var(--svg-green)"/>
+          <text x="116" y="299" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--svg-green)">群集 A：親子／長輩慢活</text>
+
+          <!-- Cluster 2: Art & Culture -->
+          <ellipse cx="176" cy="128" rx="56" ry="42" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <circle cx="150" cy="122" r="5" fill="var(--svg-blue)"/><circle cx="170" cy="112" r="5" fill="var(--svg-blue)"/>
+          <circle cx="192" cy="126" r="5" fill="var(--svg-blue)"/><circle cx="164" cy="142" r="5" fill="var(--svg-blue)"/>
+          <circle cx="186" cy="148" r="5" fill="var(--svg-blue)"/><circle cx="206" cy="134" r="5" fill="var(--svg-blue)"/>
+          <text x="176" y="82" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--svg-blue)">群集 B：藝文咖啡深遊</text>
+
+          <!-- Cluster 3: Shopping & Food Marathon -->
+          <ellipse cx="290" cy="192" rx="56" ry="50" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <circle cx="268" cy="176" r="5" fill="var(--svg-amber)"/><circle cx="290" cy="166" r="5" fill="var(--svg-amber)"/>
+          <circle cx="312" cy="182" r="5" fill="var(--svg-amber)"/><circle cx="282" cy="202" r="5" fill="var(--svg-amber)"/>
+          <circle cx="304" cy="214" r="5" fill="var(--svg-amber)"/><circle cx="264" cy="198" r="5" fill="var(--svg-amber)"/>
+          <text x="290" y="256" text-anchor="middle" font-size="9.8" font-weight="800" fill="var(--svg-amber)">群集 C：特種兵美食血拚</text>
+
+          <!-- Noise points (DBSCAN) -->
+          <circle cx="336" cy="92" r="5" fill="var(--svg-red)"/>
+          <text x="326" y="86" text-anchor="end" font-size="8.8" font-weight="700" fill="var(--svg-red)">雜訊點 (極端單筆)</text>
+          <circle cx="72" cy="108" r="5" fill="var(--svg-red)"/>
+
+          <text x="206" y="338" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-muted)">每日步行距離 / 景點密度（低 → 高）</text>
+          <text x="26" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-muted)" transform="rotate(-90 26 192)">平均消費預算（低 → 高）</text>
+
+          <!-- Divider -->
+          <line x1="392" y1="52" x2="392" y2="352" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <!-- Right: Random Split vs GroupKFold -->
+          <text x="606" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-muted)">訂單取消預測：驗證集切分設計對比</text>
+
+          <!-- Wrong box -->
+          <rect x="414" y="68" width="382" height="118" rx="9" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="1.4"/>
+          <text x="430" y="89" font-size="11" font-weight="800" fill="var(--svg-red)">❌ 錯誤做法：隨機 8:2 切分訂單（資料洩漏 Data Leakage）</text>
+          <rect x="430" y="100" width="225" height="32" rx="5" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
+          <text x="542" y="120" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">訓練集：旅客 U1(單1,2)、U2(單1)、U3(單1,3)</text>
+          <rect x="665" y="100" width="116" height="32" rx="5" fill="var(--svg-red)" />
+          <text x="723" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">測試集：U1(單3)</text>
+          <text x="430" y="153" font-size="9.5" fill="var(--svg-text)">⚠ 同旅客習慣同時出現在訓練與測試集，且反覆看測試集調參！</text>
+          <text x="430" y="172" font-size="10" font-weight="800" fill="var(--svg-red)">離線 AUC = 0.94（虛高假象）  →  上線新旅客 AUC = 0.71（崩跌！）</text>
+
+          <!-- Correct box -->
+          <rect x="414" y="200" width="382" height="118" rx="9" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.4"/>
+          <text x="430" y="221" font-size="11" font-weight="800" fill="var(--svg-green)">✅ 正確做法：依旅客 ID 分組（GroupKFold）＋ 獨立測試集</text>
+          <rect x="430" y="232" width="225" height="32" rx="5" fill="var(--svg-panel)" stroke="var(--svg-green)" stroke-width="1.1"/>
+          <text x="542" y="252" text-anchor="middle" font-size="9.5" fill="var(--svg-text)">5-Fold 交叉驗證：U1~U1600（完整旅客）</text>
+          <rect x="665" y="232" width="116" height="32" rx="5" fill="var(--svg-green)" />
+          <text x="723" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">鎖定測試：U1601~</text>
+          <text x="430" y="285" font-size="9.5" fill="var(--svg-text)">✓ 同一旅客的所有訂單必須落在同一折；測試集只在最後評一次</text>
+          <text x="430" y="304" font-size="10" font-weight="800" fill="var(--svg-green)">離線 AUC = 0.82（真實水準）  →  上線新旅客 AUC = 0.81（穩定！）</text>
+
+          <!-- Footer note -->
+          <text x="605" y="340" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">新用戶無歷史訂單？→ 使用 3 題快速偏好問答映射至群集 A/B/C（解冷啟動）</text>
+          <text x="410" y="378" text-anchor="middle" font-size="10" fill="var(--svg-muted)">參考題源：115 年第二次中級・第一科 #38（旅遊取消預測 GroupKFold）｜114 年第二次中級・第一科 #11（DBSCAN 超參數）</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 5 說明：</strong>左圖展示 DBSCAN/K-Means 如何將旅客依步行耐受力與預算分群並濾除極端雜訊點；右圖視覺化為何同一旅客有多筆訂單時，必須使用 <code>GroupKFold</code> 依旅客 ID 切分，避免離線高分但上線崩跌。</figcaption>
+      </figure>
+
+      <h3 class="sub-h3">📊 旅客與環境特徵工程規格表</h3>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>特徵名稱</th>
+              <th>型別／來源</th>
+              <th>前處理／編碼方式</th>
+              <th>防雷設計說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>poi_id</code>（景點編號）</td>
+              <td>高基數類別（&gt; 30,000 筆）</td>
+              <td><strong>Embedding 嵌入向量</strong>／類別群組</td>
+              <td>禁用 One-Hot Encoding，避免產生數萬維度稀疏矩陣爆記憶體</td>
+            </tr>
+            <tr>
+              <td><code>daily_budget_twd</code></td>
+              <td>連續數值（台幣）</td>
+              <td>StandardScaler 標準化 + 極端值截斷</td>
+              <td>防止少數奢華行程主導歐氏距離，拉歪 K-Means 群心位置</td>
+            </tr>
+            <tr>
+              <td><code>is_holiday_jp</code> / <code>weather_rain</code></td>
+              <td>二元／機率特徵</td>
+              <td>直接數值化，缺值補區域歷史平均</td>
+              <td>只用「訂房當下可得」資訊，禁用未來天氣實測值（防時序洩漏）</td>
+            </tr>
+            <tr>
+              <td><code>past_cancel_rate</code></td>
+              <td>旅客歷史統計特徵</td>
+              <td>目標編碼（Target Encoding，<strong>限訓練折內計算</strong>）</td>
+              <td>若先在全資料算平均再切分，會將測試集標籤偷偷洩漏給訓練集</td>
+            </tr>
+            <tr>
+              <td><code>party_type</code></td>
+              <td>類別（獨旅／情侶／親子／長輩）</td>
+              <td>One-Hot（基數僅 4 類）</td>
+              <td>新旅客透過冷啟動 3 題問答直接填入此欄位</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>高基數特徵防爆：</strong>全球數萬個景點若直接做 One-Hot Encoding 會導致維度爆炸；改用嵌入向量（Embedding）或類別群組編碼（如「博物館」「拉麵店」）。</li>
-          <li><strong>解決冷啟動（Cold Start）：</strong>新用戶沒有歷史紀錄時，透過 3 題快速問答（預算／體力／必去主題）映射到最接近的旅客群集。</li>
-          <li><strong>嚴防資料洩漏（Data Leakage）：</strong>預測旅客取消或偏好時，同一位旅客有多筆歷史訂單；<strong>必須依「旅客 ID」分組切出獨立測試集（GroupKFold）</strong>，且測試集只在最後評估一次！</li>
-        </ul>
+
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>CSV｜去識別化訓練樣本資料（orders_ml_sample.csv）</span><span>Group Key = traveler_id</span></div>
+        <pre class="code-snippet">traveler_id,order_id,party_type,daily_budget_twd,max_walk_km,lead_time_days,rain_prob,is_free_cancel,canceled
+U1002,ORD_8801,senior,3500,4.5,45,0.20,1,0
+U1002,ORD_8849,senior,3800,4.0,32,0.75,1,1
+U1005,ORD_8809,solo,1800,14.0,12,0.10,0,0
+U1011,ORD_8815,family,5200,6.0,60,0.35,1,0
+U1018,ORD_8822,couple,4600,9.5,21,0.60,1,1</pre>
       </div>
+
+      <div class="math-box">
+        <h4>🧮 DBSCAN 超參數與取消預測混淆矩陣指標算例</h4>
+        <div class="formula">DBSCAN 兩大超參數：① 鄰域半徑 Epsilon (ε) ｜ ② 核心點最小樣本數 (MinPts)</div>
+        <div class="formula">假設獨立測試集 400 筆訂單：TP=64（預測取消且真取消）、FP=16（誤報）、FN=20（漏抓）、TN=300</div>
+        <div class="formula">Precision（精確率）＝ 64 ÷ (64 + 16) ＝ 80.0% ｜ Recall（召回率）＝ 64 ÷ (64 + 20) ＝ 76.2%</div>
+        <div class="formula">F1-score ＝ 2 × (0.800 × 0.762) ÷ (0.800 + 0.762) ＝ 78.1%</div>
+      </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段四隨堂測驗：使用 DBSCAN 做客群分群時，相較 K-Means 的最大優勢是什麼？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>① 不需要事先手動指定群集數量 <em>K</em>；② 能辨識任意形狀的群集；③ 能自動將極端離群訂單標記為<strong>雜訊（Noise）</strong>，不讓異常值拖偏整體群心。其關鍵超參數為鄰域半徑（<code>Epsilon ε</code>）與最小點數（<code>MinPts</code>）。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
@@ -1131,7 +1876,7 @@
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>隨機切分訂單 + 反覆調參看測試集：</strong>同一旅客的相似訂單同時落入訓練集與測試集，會讓離線測試分數虛高，一上線面對新旅客時準確率立刻崩跌！</p>
+          <p><strong>反覆看測試集調參：</strong>即使一開始有切出獨立測試集，但若工程師每改一次超參數就看測試集分數決定取捨，最終模型也會對測試集「隱性過擬合」，喪失真實泛化評估力！</p>
         </div>
       </div>
     </article>
@@ -1146,38 +1891,150 @@
         <a href="ai_course.html?chapter=unit5" class="chapter-badge-link">📌 使用章節：單元五 — 卷積神經網路 (CNN) / 物件偵測 / 電腦視覺服務</a>
       </div>
       <p class="stage-body-text">
-        旅途中最常見的即時需求是「舉起手機拍一張日文居酒屋菜單、車站發車看板或藥妝店說明書」。這裡由<strong>鑑別式 AI（電腦視覺）</strong>負責把像素陣列精準轉譯成結構化資訊，並透過門檻判定避免錯誤辨識誤導飲食過敏者。
+        旅途中最常見的即時需求就是「舉起手機拍一張昏暗的居酒屋直排菜單、反光的車站電子看板或藥妝店說明書」。這裡由<strong>鑑別式 AI（電腦視覺 CNN + 物件偵測 + OCR）</strong>把像素陣列精準轉譯成結構化項目，並透過 <strong>IoU 邊界框品質評估</strong>與<strong>信心分數門檻（&lt; 0.80）</strong>攔截高風險誤判。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box ipo-in">
-          <span class="ipo-tag">INPUT 輸入</span>
-          <p>手機實拍 RGB 彩色影像（可能含斜拍、反光、直排日文書法字體、手寫價格標籤）。</p>
-        </div>
-        <div class="ipo-box ipo-proc">
-          <span class="ipo-tag">PROCESS 處理</span>
-          <p>卷積神經網路（CNN）與物件偵測定位文字框 → OCR 光學字元辨識 → 同時執行菜名分類與實體抽取（價格、辣度、牛肉／甲殼類等過敏原）。</p>
-        </div>
-        <div class="ipo-box ipo-out">
-          <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>雙語對照菜單項目清單（含信心分數 Confidence、換算台幣價格與高風險過敏原醒目標示）。</p>
-        </div>
+
+      <!-- SVG 6: Menu OCR Detection, Bounding Box & Allergen Confidence -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 405" role="img" aria-label="日文居酒屋菜單實拍 OCR 邊界框偵測與過敏原信心度警示圖">
+          <rect x="0" y="0" width="820" height="405" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 6：實景日文菜單透視校正、CNN/OCR 邊界框偵測與信心度攔截示意圖</text>
+
+          <!-- Step 1: Raw skewed photo -->
+          <rect x="20" y="54" width="175" height="270" rx="10" fill="var(--svg-panel-alt)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+          <text x="107" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-text)">① 原始實拍影像</text>
+          <!-- Skewed paper polygon -->
+          <polygon points="52,98 164,114 152,276 38,262" fill="#f5e6c8" stroke="#a16207" stroke-width="1.6"/>
+          <text x="105" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#451a03" transform="rotate(6 105 138)">鳥の唐揚げ ¥680</text>
+          <text x="102" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#451a03" transform="rotate(6 102 182)">手写 豚バラ? ¥550</text>
+          <text x="99" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#451a03" transform="rotate(6 99 228)">海老天ぷら ¥920</text>
+          <!-- Glare overlay -->
+          <polygon points="64,158 148,142 152,166 56,184" fill="#ffffff" opacity="0.52"/>
+          <text x="107" y="298" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">斜拍變形＋局部反光＋手寫</text>
+          <text x="107" y="313" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--svg-amber)">→ 透視校正＋去反光＋CLAHE</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="195" y1="188" x2="225" y2="188" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+          <polygon points="225,183 234,188 225,193" fill="var(--svg-stroke)"/>
+
+          <!-- Step 2: Corrected + Bounding Boxes -->
+          <rect x="235" y="54" width="275" height="270" rx="10" fill="var(--svg-panel-alt)" stroke="var(--svg-blue)" stroke-width="1.4"/>
+          <text x="372" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-blue)">② CNN 偵測邊界框 + OCR / 過敏原 NER</text>
+          <rect x="253" y="92" width="239" height="196" rx="6" fill="var(--svg-panel)" stroke="var(--svg-stroke)" stroke-width="1"/>
+
+          <!-- Box 1: High confidence green -->
+          <rect x="264" y="106" width="217" height="44" rx="4" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="2"/>
+          <text x="272" y="124" font-size="11.5" font-weight="800" fill="var(--svg-text)">鳥の唐揚げ  ¥680（約 NT$146）</text>
+          <text x="272" y="141" font-size="9" font-weight="700" fill="var(--svg-green)">✅ 唐揚雞｜信心 0.96｜IoU 0.91｜無過敏原</text>
+
+          <!-- Box 2: Low confidence amber warning -->
+          <rect x="264" y="164" width="217" height="48" rx="4" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="272" y="183" font-size="11.5" font-weight="800" fill="var(--svg-text)">豚バラ(?)   ¥550（約 NT$118）</text>
+          <text x="272" y="201" font-size="9" font-weight="700" fill="var(--svg-amber)">⚠ 信心 0.64 (&lt;0.80)｜疑似豬/雞｜建議重拍</text>
+
+          <!-- Box 3: Allergen alert red -->
+          <rect x="264" y="226" width="217" height="48" rx="4" fill="var(--svg-red-soft)" stroke="var(--svg-red)" stroke-width="2"/>
+          <text x="272" y="245" font-size="11.5" font-weight="800" fill="var(--svg-text)">海老天ぷら  ¥920（約 NT$198）</text>
+          <text x="272" y="263" font-size="9" font-weight="700" fill="var(--svg-red)">🚨 炸蝦天婦羅｜信心 0.94｜含甲殼類過敏原！</text>
+
+          <text x="372" y="309" text-anchor="middle" font-size="9.5" fill="var(--svg-muted)">綠框＝直接信任顯示｜橘框＝低信心要求重拍｜紅框＝匹配個人過敏禁忌</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="510" y1="188" x2="540" y2="188" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+          <polygon points="540,183 549,188 540,193" fill="var(--svg-stroke)"/>
+
+          <!-- Step 3: Multi-task Loss & Threshold -->
+          <rect x="550" y="54" width="250" height="270" rx="10" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.4"/>
+          <text x="675" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="var(--svg-purple)">③ 多任務 Loss 權重與門檻防呆</text>
+
+          <!-- Sub-panel: Loss balance bars -->
+          <rect x="564" y="92" width="222" height="104" rx="7" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1"/>
+          <text x="574" y="111" font-size="9.8" font-weight="800" fill="var(--svg-text)">多任務學習權重平衡（避免競爭）</text>
+          <text x="574" y="131" font-size="9" fill="var(--svg-muted)">未平衡：NER 主導（分類跌落）</text>
+          <rect x="574" y="136" width="160" height="12" rx="3" fill="var(--svg-red)"/>
+          <rect x="736" y="136" width="38" height="12" rx="3" fill="var(--svg-amber)"/>
+          <text x="574" y="166" font-size="9" fill="var(--svg-muted)">動態加權：L = 0.45·L_cls + 0.55·L_ner</text>
+          <rect x="574" y="171" width="90" height="12" rx="3" fill="var(--svg-green)"/>
+          <rect x="666" y="171" width="108" height="12" rx="3" fill="var(--svg-blue)"/>
+
+          <!-- Sub-panel: Confidence decision rule -->
+          <rect x="564" y="208" width="222" height="102" rx="7" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1"/>
+          <text x="574" y="227" font-size="9.8" font-weight="800" fill="var(--svg-text)">信心度門檻狀態機</text>
+          <!-- Bar scale -->
+          <rect x="574" y="242" width="76" height="16" rx="3" fill="var(--svg-red)"/>
+          <rect x="650" y="242" width="60" height="16" rx="3" fill="var(--svg-amber)"/>
+          <rect x="710" y="242" width="64" height="16" rx="3" fill="var(--svg-green)"/>
+          <text x="612" y="254" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">&lt;0.60</text>
+          <text x="680" y="254" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">0.6–0.8</text>
+          <text x="742" y="254" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">≥0.80</text>
+          <text x="574" y="275" font-size="8.8" fill="var(--svg-red)">• &lt;0.60：拒翻，要求重新對焦拍攝</text>
+          <text x="574" y="289" font-size="8.8" fill="var(--svg-amber)">• 0.60–0.79：橘框警示，建議店員核對</text>
+          <text x="574" y="303" font-size="8.8" fill="var(--svg-green)">• ≥0.80：正常顯示雙語譯名與價格</text>
+
+          <!-- Bottom formula strip -->
+          <rect x="20" y="338" width="780" height="32" rx="7" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1"/>
+          <text x="410" y="358" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--svg-blue)">IoU（交併比）＝ 預測框 ∩ 真實框 ÷ 預測框 ∪ 真實框｜閾值設定越高 → 邊界框重疊要求越嚴格、偵測越精準</text>
+          <text x="410" y="388" text-anchor="middle" font-size="10" fill="var(--svg-muted)">參考題源：114 年第二次中級・第一科 #47（多任務 Loss 平衡）｜#7（mAP 與 IoU）｜第三科 #5（CNN 第一層局部特徵）</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 6 說明：</strong>菜單影像辨識絕不是「硬吐一段翻譯就結束」。透過透視校正、CNN 局部特徵提取、多任務權重平衡、IoU 邊界框驗證與三段式信心度門檻，才能真正避免把「豚（豬肉）」誤認成「鶏（雞肉）」的食安／宗教禁忌事故。</figcaption>
+      </figure>
+
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>JSON｜菜單辨識與過敏原偵測輸出（menu_ocr_result.json）</span><span>含信心度防呆動作</span></div>
+        <pre class="code-snippet">{
+  "image_id": "IMG_IZAKAYA_20260412_1915",
+  "preprocess": ["perspective_deskew", "specular_glare_removal", "clahe_contrast"],
+  "fx_rate_jpy_to_twd": 0.215,
+  "items": [
+    {
+      "bbox": [42, 108, 496, 178],
+      "iou_eval_avg": 0.91,
+      "ocr_text": "鳥の唐揚げ",
+      "zh_translation": "日式唐揚雞",
+      "price_jpy": 680,
+      "price_twd": 146,
+      "allergens": [],
+      "confidence": 0.96,
+      "ui_action": "DISPLAY_NORMAL"
+    },
+    {
+      "bbox": [44, 198, 492, 266],
+      "ocr_text": "豚バラ",
+      "zh_translation": "豬五花串燒（待確認）",
+      "price_jpy": 550,
+      "confidence": 0.64,
+      "ui_action": "WARN_RETAKE_OR_ASK_STAFF"     // &lt; 0.80 強制橘框攔截！
+    },
+    {
+      "bbox": [40, 290, 498, 360],
+      "ocr_text": "海老天ぷら",
+      "zh_translation": "炸蝦天婦羅",
+      "price_jpy": 920,
+      "price_twd": 198,
+      "allergens": ["甲殼類 (蝦)"],
+      "matches_user_restriction": true,
+      "confidence": 0.94,
+      "ui_action": "ALERT_ALLERGEN_RED"
+    }
+  ]
+}</pre>
       </div>
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>影像前處理：</strong>自動進行透視校正（Perspective Correction）、去反光與對比度增強，顯著提升斜拍菜單與反光玻璃看板的 OCR 辨識率。</li>
-          <li><strong>低信心度攔截：</strong>若菜名或過敏原關鍵字辨識信心值低於門檻（例如 <code>&lt; 0.80</code>），介面以橘色框標示「建議重新拍攝確認或向店員核對」，絕不瞎猜。</li>
-          <li><strong>多任務權重平衡：</strong>當單一模型同時訓練「文字區塊分類」與「命名實體辨識（NER）」時，須調整損失函數（Loss Function）權重，防止任務間互相競爭拉低準確率。</li>
-        </ul>
-      </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段五隨堂測驗：CNN 的第一層卷積層（Convolutional Layer）主要負責什麼工作？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>負責透過卷積濾鏡（Kernel）自動提取輸入影像的<strong>低階局部特徵</strong>，例如文字的筆畫邊緣、直線／斜線角度、顏色對比與角落轉折。隨著網路層數加深，才會組合成「漢字偏旁」「菜名區塊」等高階語意特徵。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
-          <p>CNN 的卷積濾鏡就像你拿放大鏡從左到右掃描菜單，先認出筆畫邊緣與價錢符號（¥），再組合成「唐揚雞 680 日圓」，看不清楚的地方會特別圈起來叫店員再確認。</p>
+          <p>CNN 濾鏡就像拿放大鏡從左到右掃描菜單，先認出筆畫邊緣與價錢符號（¥），再組合成「唐揚雞 680 日圓」；看不清楚的地方會特別用橘筆圈起來，請店員當面確認。</p>
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>把模糊影像硬翻成肯定答案：</strong>將手寫「豚（豬肉）」誤辨識成「鶏（雞肉）」卻未顯示信心警告，對於宗教禁忌或嚴重食物過敏旅客會造成真實的人身風險！</p>
+          <p><strong>忽略多任務損失權重平衡：</strong>單一模型同時訓練「文字區塊分類」與「過敏原 NER」時，若未平衡兩者 Loss 權重，可能出現 NER 越學越準、分類準確率卻暴跌的任務競爭現象！</p>
         </div>
       </div>
     </article>
@@ -1187,54 +2044,216 @@
       <div class="stage-header">
         <div class="stage-title-group">
           <span class="stage-num">STAGE 06</span>
-          <h3 class="stage-title">多語行程生成、RAG 知識查證與工具呼叫代理（生成式 AI）</h3>
+          <h3 class="stage-title">多語行程生成、RAG 混合檢索與 Tool Calling 代理（生成式 AI）</h3>
         </div>
         <a href="ai_course.html?chapter=unit6" class="chapter-badge-link">📌 使用章節：單元六 — Transformer 注意力機制 / LLM 基礎 / 提示工程與應用</a>
       </div>
       <p class="stage-body-text">
-        最後一步由<strong>生成式 AI（LLM）</strong>整合前面所有成果：運用 Transformer 自注意力機制（Self-Attention）精準掌握長距離語境進行多語翻譯，透過 <strong>RAG（檢索增強生成）</strong>查證最新景點營業資訊，再搭配 <strong>Tool Calling（工具呼叫）</strong>即時取得天氣、航班座位與票價，並以結構化提示詞輸出可直接執行的每日行程表。
+        最後一步由<strong>生成式 AI（LLM Agent）</strong>擔任「總指揮官」：利用 Transformer 的<strong>自注意力機制（Self-Attention）</strong>捕捉長距離語境進行道地多語翻譯；透過 <strong>RAG（檢索增強生成）</strong>查證官方開放時間與入境規定；搭配 <strong>Tool Calling（工具呼叫）</strong>即時取得天氣、航班座位與動態票價，最後用結構化 System Prompt 輸出可渲染的 5 日行程 JSON 卡片。
       </p>
-      <div class="ipo-grid">
-        <div class="ipo-box ipo-in">
-          <span class="ipo-tag">INPUT 輸入</span>
-          <p>去識別化旅客需求、Stage 4 候選景點分數、Stage 5 辨識文字、RAG 官方知識庫片段、即時天氣與航班 API 回傳 JSON。</p>
-        </div>
-        <div class="ipo-box ipo-proc">
-          <span class="ipo-tag">PROCESS 處理</span>
-          <p>意圖判斷 → 觸發 Tool Calling 查即時數據 → RAG 語意檢索 + 重排序（Rerank）確保相關性 → 結構化 System Prompt 制約輸出格式與語氣。</p>
-        </div>
-        <div class="ipo-box ipo-out">
-          <span class="ipo-tag">OUTPUT 輸出</span>
-          <p>包含時間、交通轉乘、雨天備案與附引用來源的 5 日行程表（JSON／卡片介面），以及可播放的禮貌日文點餐／問路語音小卡。</p>
-        </div>
+
+      <!-- SVG 7: RAG Hybrid Search + Tool Calling Hallucination Reduction Chart -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 400" role="img" aria-label="RAG 混合檢索管線與幻覺壓制效能對比圖">
+          <rect x="0" y="0" width="820" height="400" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="27" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 7：RAG 混合檢索 + Rerank 管線（左）與幻覺率／即時正確率對比（右）</text>
+
+          <!-- Left: RAG Pipeline -->
+          <text x="210" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-muted)">雙路混合檢索＋重排序（解語意相似但無實質關聯）</text>
+          <rect x="28" y="68" width="356" height="44" rx="7" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1.3"/>
+          <text x="206" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-blue)">旅客提問（Query）</text>
+          <text x="206" y="104" text-anchor="middle" font-size="9.2" fill="var(--svg-text)">「淺草雷門本店週三有開嗎？明早下雨機率多少？」</text>
+
+          <!-- Two branches -->
+          <line x1="120" y1="112" x2="120" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <line x1="292" y1="112" x2="292" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+          <rect x="28" y="133" width="170" height="56" rx="7" fill="var(--svg-cyan-soft)" stroke="var(--svg-cyan)" stroke-width="1.2"/>
+          <text x="113" y="153" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-cyan)">① 關鍵字檢索 (BM25)</text>
+          <text x="113" y="169" text-anchor="middle" font-size="9" fill="var(--svg-text)">精準鎖定「淺草・週三」</text>
+          <text x="113" y="182" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">避免誤抓別的分店/城市</text>
+
+          <rect x="214" y="133" width="170" height="56" rx="7" fill="var(--svg-purple-soft)" stroke="var(--svg-purple)" stroke-width="1.2"/>
+          <text x="299" y="153" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-purple)">② 向量語意檢索 (Dense)</text>
+          <text x="299" y="169" text-anchor="middle" font-size="9" fill="var(--svg-text)">理解「有開嗎 ↔ 營業時間」</text>
+          <text x="299" y="182" text-anchor="middle" font-size="8.8" fill="var(--svg-muted)">捕捉同義改寫與跨語言</text>
+
+          <!-- Converge to Rerank -->
+          <line x1="113" y1="189" x2="113" y2="205" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <line x1="299" y1="189" x2="299" y2="205" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <line x1="113" y1="205" x2="299" y2="205" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <line x1="206" y1="205" x2="206" y2="218" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+          <polygon points="201,215 206,224 211,215" fill="var(--svg-stroke)"/>
+
+          <rect x="44" y="225" width="324" height="44" rx="7" fill="var(--svg-amber-soft)" stroke="var(--svg-amber)" stroke-width="1.3"/>
+          <text x="206" y="245" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--svg-amber)">③ RRF 融合 ＋ Cross-Encoder Rerank</text>
+          <text x="206" y="261" text-anchor="middle" font-size="9" fill="var(--svg-text)">篩出真正相關 Top-3 官方片段 ＋ 排除過期文件</text>
+
+          <!-- Tool Calling Parallel Pill -->
+          <rect x="44" y="279" width="324" height="36" rx="7" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1.3"/>
+          <text x="206" y="301" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--svg-green)">④ Tool Calling：weather_api("Tokyo", "2026-04-12")</text>
+
+          <rect x="44" y="325" width="324" height="34" rx="7" fill="var(--svg-panel-alt)" stroke="var(--svg-purple)" stroke-width="1.2"/>
+          <text x="206" y="346" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--svg-text)">⑤ LLM (Temp=0.2) 整合生成＋強制標註引用來源</text>
+
+          <!-- Divider -->
+          <line x1="406" y1="54" x2="406" y2="358" stroke="var(--svg-grid)" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <!-- Right: Grouped Bar Chart -->
+          <text x="606" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-muted)">三種架構實測表現對比（%）</text>
+          <!-- Plot area x=462..780, y=88..288 (h=200 => 2px/1%) -->
+          <line x1="462" y1="88" x2="780" y2="88" stroke="var(--svg-grid)"/>
+          <line x1="462" y1="138" x2="780" y2="138" stroke="var(--svg-grid)"/>
+          <line x1="462" y1="188" x2="780" y2="188" stroke="var(--svg-grid)"/>
+          <line x1="462" y1="238" x2="780" y2="238" stroke="var(--svg-grid)"/>
+          <line x1="462" y1="288" x2="780" y2="288" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+          <line x1="462" y1="82" x2="462" y2="288" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+
+          <text x="454" y="92" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">100%</text>
+          <text x="454" y="142" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">75%</text>
+          <text x="454" y="192" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">50%</text>
+          <text x="454" y="242" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">25%</text>
+          <text x="454" y="292" text-anchor="end" font-size="9.5" fill="var(--svg-muted)">0%</text>
+
+          <!-- Group 1: Pure LLM (Hallucination 28%, Realtime Acc 31%) -->
+          <rect x="488" y="232" width="32" height="56" rx="3" fill="var(--svg-red)"/>
+          <text x="504" y="226" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-red)">28%</text>
+          <rect x="524" y="226" width="32" height="62" rx="3" fill="var(--svg-blue)"/>
+          <text x="540" y="220" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-blue)">31%</text>
+          <text x="522" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">純 LLM</text>
+          <text x="522" y="320" text-anchor="middle" font-size="8.5" fill="var(--svg-muted)">（無查證）</text>
+
+          <!-- Group 2: LLM + RAG (Hallucination 7%, Realtime Acc 62%) -->
+          <rect x="594" y="274" width="32" height="14" rx="3" fill="var(--svg-red)"/>
+          <text x="610" y="268" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-red)">7%</text>
+          <rect x="630" y="164" width="32" height="124" rx="3" fill="var(--svg-blue)"/>
+          <text x="646" y="158" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-blue)">62%</text>
+          <text x="628" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">LLM + RAG</text>
+          <text x="628" y="320" text-anchor="middle" font-size="8.5" fill="var(--svg-muted)">（靜態知識）</text>
+
+          <!-- Group 3: LLM + RAG + Tool (Hallucination 1.5%, Realtime Acc 97%) -->
+          <rect x="700" y="285" width="32" height="3" rx="1" fill="var(--svg-red)"/>
+          <text x="716" y="278" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-red)">1.5%</text>
+          <rect x="736" y="94" width="32" height="194" rx="3" fill="var(--svg-green)"/>
+          <text x="752" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">97%</text>
+          <text x="734" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-text)">RAG + Tool</text>
+          <text x="734" y="320" text-anchor="middle" font-size="8.5" fill="var(--svg-green)">（推薦架構）</text>
+
+          <!-- Legend -->
+          <rect x="498" y="338" width="12" height="12" rx="2" fill="var(--svg-red)"/>
+          <text x="515" y="348" font-size="9.5" fill="var(--svg-text)">幻覺錯誤率（越低越好）</text>
+          <rect x="640" y="338" width="12" height="12" rx="2" fill="var(--svg-blue)"/>
+          <rect x="654" y="338" width="12" height="12" rx="2" fill="var(--svg-green)"/>
+          <text x="671" y="348" font-size="9.5" fill="var(--svg-text)">即時資訊正確率</text>
+
+          <text x="410" y="384" text-anchor="middle" font-size="10" fill="var(--svg-muted)">參考題源：114 年第二次中級・第一科 #2（Transformer Self-Attention）、#17（RAG 檢索挑戰）｜115 年第一次中級・第一科 #16（ReAct 防幻覺）</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 7 說明：</strong>結合關鍵字與向量的混合檢索可顯著避免「語意相似但其實無關」的誤導片段；再疊加 Tool Calling 即時查詢後，幻覺率由 28% 驟降至 1.5%，即時資訊正確率躍升至 97%。</figcaption>
+      </figure>
+
+      <h3 class="sub-h3">🧠 實戰 System Prompt 與防幻覺 Tool Calling 範例</h3>
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>SYSTEM PROMPT｜旅遊多語規劃師（Temperature = 0.2）</span><span>強制工具呼叫＋拒答機制</span></div>
+        <pre class="code-snippet">你是「個人智慧旅遊與多語行程規劃師」。請嚴格遵守以下規則：
+1. 【即時資訊禁止推測】凡涉及天氣、航班座位、即時票價、匯率、公休日等變動資訊，
+   必須先呼叫對應 Tool（get_weather / check_flight_status / search_official_kb），
+   取得結果後才可作答，嚴禁直接依賴訓練記憶輸出數字。
+2. 【查無資料坦白拒答】若 RAG 與工具皆無明確來源，請回覆：
+   「目前無法確認最新資訊，建議以官方公告為準」，並提供官方連結。
+3. 【安全與過敏原】飲食建議須嚴格排除旅客 avoid_allergens 清單內成分。
+4. 【輸出格式】所有每日行程必須輸出合法 JSON Schema（不含多餘前言），
+   且每個景點必須附帶 verified_source 與 updated_at 欄位。
+5. 【跨語一致性】地名與寺廟專有名詞須嚴格使用輸入的 glossary_terms 對照譯名。</pre>
       </div>
 
-      <div class="code-snippet">
-// 結構化行程輸出範例（Prompt 要求輸出固定 JSON Schema 以便 App 渲染卡片）
-{
-  "day": 2,
-  "theme": "淺草・隅田川慢遊（雨天備案已就緒）",
-  "weather_source": "tool_call:weather_api (2026-04-12 08:00 更新，降雨機率 20%)",
-  "stops": [
-    {
-      "time": "09:30 - 11:00",
-      "place": "淺草寺 (Senso-ji)",
-      "crowd_level": "中（ML 預測分數 0.58）",
-      "verified_source": "RAG: 官方觀光局頁面｜開放時間 06:00-17:00",
-      "phrase_card": "すみません、写真を撮っていただけますか？(請問可以幫我們拍照嗎？)"
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>JSON｜Function / Tool Calling Schema 定義範例</span><span>ReAct Agent 工具清單</span></div>
+        <pre class="code-snippet">[
+  {
+    "name": "get_weather",
+    "description": "查詢指定城市與日期的即時降雨機率與警報（禁止 LLM 自行猜測）",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": { "type": "string", "description": "城市英文名，如 Tokyo" },
+        "date": { "type": "string", "description": "ISO 日期 YYYY-MM-DD" }
+      },
+      "required": ["city", "date"]
     }
-  ],
-  "disclaimer": "班次與營業資訊以現場公告為準；點擊景點可開啟官方來源連結"
-}</div>
-
-      <div class="tech-block">
-        <h4>🛠️ 具體技術與防呆設計</h4>
-        <ul>
-          <li><strong>RAG 檢索階段防呆：</strong>結合「向量語意搜尋 + 關鍵字混合檢索 + Rerank」，避免檢索出「語意看起來很像、但其實是別的城市或已歇業門市」的誤導資料。</li>
-          <li><strong>Tool Calling 即時同步：</strong>凡涉及天氣、航班座位、即時匯率與動態票價等持續變動資訊，禁止 LLM 憑記憶回答，強制透過外部 API 工具呼叫取回最新數據。</li>
-          <li><strong>幻覺壓制參數：</strong>排行程與查證時刻表時將 <code>Temperature</code> 調低（如 <code>0.1–0.3</code>），並強制每個景點標註引用來源；查無資料時坦白回覆「無法確認，請以官方公告為準」。</li>
-        </ul>
+  },
+  {
+    "name": "check_flight_status",
+    "description": "查詢航班最新起降時間、延誤狀態與剩餘座位等級",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "flight_no": { "type": "string", "description": "航班編號，如 JL098" },
+        "date": { "type": "string", "description": "起飛日期 YYYY-MM-DD" }
+      },
+      "required": ["flight_no", "date"]
+    }
+  }
+]</pre>
       </div>
+
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>PYTHON｜RAG 混合檢索＋Rerank 核心虛擬碼</span><span>Hybrid Retrieval</span></div>
+        <pre class="code-snippet">def retrieve_official_facts(query: str, city: str, top_k: int = 3):
+    # 1. 雙路檢索：BM25 抓精準名詞 + Dense Vector 抓語意相似
+    bm25_hits  = bm25_index.search(query, filter={"city": city}, k=15)
+    dense_hits = vector_db.search(embed(query), filter={"city": city}, k=15)
+
+    # 2. RRF（Reciprocal Rank Fusion）融合排名，消除分數尺度差異
+    candidates = reciprocal_rank_fusion(bm25_hits, dense_hits, k=60)[:12]
+
+    # 3. Cross-Encoder Rerank 精排：過濾僅語意相似但與查詢意圖無關的雜訊
+    reranked = reranker.score_pairs([(query, c.text) for c in candidates])
+    return [c for c, score in sorted(zip(candidates, reranked), key=lambda x: -x[1])
+            if score >= 0.65][:top_k]   # 相關度不足直接回空，觸發拒答保護</pre>
+      </div>
+
+      <h3 class="sub-h3">🌡️ LLM 生成參數（Temperature）情境建議對照表</h3>
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>旅遊任務類型</th>
+              <th>建議 Temperature</th>
+              <th>設計理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JSON 結構化行程表 / 交通轉乘查證</strong></td>
+              <td><code>0.0 – 0.2</code></td>
+              <td>追求最高確定性、格式嚴謹零破版、最低幻覺風險</td>
+            </tr>
+            <tr>
+              <td><strong>菜單直譯 / 入境條款摘要</strong></td>
+              <td><code>0.1 – 0.3</code></td>
+              <td>忠實原文與檢索片段，避免擅自加油添醋</td>
+            </tr>
+            <tr>
+              <td><strong>禮貌問路日文小卡 / 景點故事潤飾</strong></td>
+              <td><code>0.5 – 0.7</code></td>
+              <td>兼顧自然語氣、文化禮貌層級與可讀性</td>
+            </tr>
+            <tr>
+              <td><strong>小眾私房行程腦力激盪 / 遊記標題發想</strong></td>
+              <td><code>0.8 – 1.0</code></td>
+              <td>提高多樣性與創意，但產出後仍須標記為靈感參考</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="quiz-item">
+        <summary>💡 階段六隨堂測驗：ReAct Agent 明明有搜尋工具，卻直接憑記憶瞎答最新數據怎麼辦？</summary>
+        <div class="details-body">
+          <strong>解答：</strong>這是 115 年第一次中級考古題（#16）的經典考點！主因在於 <strong>System Prompt 未明確規定「即時性問題必須先呼叫工具驗證」</strong>，導致模型自信輸出既有記憶產生幻覺。解法：① 在 System Prompt 強制規定遇到即時數據先呼叫工具；② 在後端程式檢查回答是否附帶工具回傳的引用 ID，否則攔截退回重跑。
+        </div>
+      </details>
+
       <div class="callout-grid">
         <div class="callout-box analogy-box">
           <h4>💡 生活小比喻</h4>
@@ -1242,16 +2261,193 @@
         </div>
         <div class="callout-box warning-box">
           <h4>⚠️ 常見錯誤／風險警示</h4>
-          <p><strong>把生成式模型當即時資料庫：</strong>未接 RAG 與工具呼叫就問「明天這班新幹線還有空位嗎？」或「這家拉麵禮拜三有開嗎？」，模型極可能用流暢自信的語氣編造錯誤資訊，導致旅客白跑一趟！</p>
+          <p><strong>把向量相似度當成「絕對相關」：</strong>檢索出「京都淺草風餐廳」跟「東京淺草寺」向量距離很近，若沒有 Metadata 城市過濾、BM25 關鍵字與 Rerank，LLM 就會把錯誤城市的公休資料拼進東京行程！</p>
         </div>
       </div>
     </article>
+
+    <!-- Section: Before vs After KPI SVG 8 + ROI Sensitivity Table -->
+    <section id="kpi-roi" class="section-card">
+      <div class="section-heading">
+        <h2>📊 導入前 vs 導入後 KPI 效益儀表板與 ROI 敏感度分析</h2>
+        <span class="section-subtitle">量化驗證 AI 導入成果，呈現保守／基準／樂觀三種營運情境</span>
+      </div>
+
+      <!-- SVG 8: Before vs After KPI Comparison -->
+      <figure class="svg-figure">
+        <svg viewBox="0 0 820 385" role="img" aria-label="智慧旅遊系統導入前 vs 導入後關鍵 KPI 對比圖">
+          <rect x="0" y="0" width="820" height="385" rx="12" fill="var(--svg-panel)" stroke="var(--svg-grid)" stroke-width="1.5"/>
+          <text x="410" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--svg-text)">圖 8：智慧旅遊系統導入前（灰／紅）vs 導入後（綠）關鍵 KPI 對比</text>
+          <text x="410" y="46" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">百分比標準化長條對比：右欄標註實際數值變化與改善幅度</text>
+
+          <!-- Legend -->
+          <rect x="296" y="58" width="14" height="10" rx="2" fill="var(--svg-stroke)"/>
+          <text x="315" y="67" font-size="10" font-weight="700" fill="var(--svg-muted)">導入前（傳統人工）</text>
+          <rect x="436" y="58" width="14" height="10" rx="2" fill="var(--svg-green)"/>
+          <text x="455" y="67" font-size="10" font-weight="700" fill="var(--svg-green)">導入後（AI 混合架構）</text>
+
+          <!-- KPI 1: Planning time 8h -> 1.8h (-77.5%) -->
+          <text x="196" y="102" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-text)">1. 5日行程規劃耗時</text>
+          <rect x="210" y="88" width="380" height="15" rx="4" fill="var(--svg-stroke)" opacity="0.55"/>
+          <rect x="210" y="106" width="85" height="15" rx="4" fill="var(--svg-green)"/>
+          <text x="602" y="100" font-size="10" fill="var(--svg-muted)">8.0 小時 → <tspan font-weight="800" fill="var(--svg-green)">1.8 小時</tspan></text>
+          <rect x="720" y="91" width="76" height="22" rx="11" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1"/>
+          <text x="758" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">↓ 77.5%</text>
+
+          <!-- KPI 2: Translation Cost 30,000 -> 960 (-96.8%) -->
+          <text x="196" y="158" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-text)">2. 月多語翻譯直接成本</text>
+          <rect x="210" y="144" width="380" height="15" rx="4" fill="var(--svg-stroke)" opacity="0.55"/>
+          <rect x="210" y="162" width="12" height="15" rx="4" fill="var(--svg-green)"/>
+          <text x="602" y="156" font-size="10" fill="var(--svg-muted)">30,000 元 → <tspan font-weight="800" fill="var(--svg-green)">960 元</tspan></text>
+          <rect x="720" y="147" width="76" height="22" rx="11" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1"/>
+          <text x="758" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">↓ 96.8%</text>
+
+          <!-- KPI 3: Allergen miss risk 14% -> 1.2% -->
+          <text x="196" y="214" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-text)">3. 菜單過敏原漏判風險</text>
+          <rect x="210" y="200" width="310" height="15" rx="4" fill="var(--svg-red)" opacity="0.72"/>
+          <rect x="210" y="218" width="27" height="15" rx="4" fill="var(--svg-green)"/>
+          <text x="602" y="212" font-size="10" fill="var(--svg-muted)">14.0% → <tspan font-weight="800" fill="var(--svg-green)">1.2%</tspan></text>
+          <rect x="720" y="203" width="76" height="22" rx="11" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1"/>
+          <text x="758" y="218" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">↓ 91.4%</text>
+
+          <!-- KPI 4: Outdated/Hallucinated schedule 24% -> 1.5% -->
+          <text x="196" y="270" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-text)">4. 公休／即時資訊誤報</text>
+          <rect x="210" y="256" width="345" height="15" rx="4" fill="var(--svg-amber)" opacity="0.82"/>
+          <rect x="210" y="274" width="22" height="15" rx="4" fill="var(--svg-green)"/>
+          <text x="602" y="268" font-size="10" fill="var(--svg-muted)">24.0% → <tspan font-weight="800" fill="var(--svg-green)">1.5%</tspan></text>
+          <rect x="720" y="259" width="76" height="22" rx="11" fill="var(--svg-green-soft)" stroke="var(--svg-green)" stroke-width="1"/>
+          <text x="758" y="274" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-green)">↓ 93.8%</text>
+
+          <!-- KPI 5: CSAT 72% -> 93% (+21pp) -->
+          <text x="196" y="326" text-anchor="end" font-size="11" font-weight="800" fill="var(--svg-text)">5. 旅客行程滿意度 CSAT</text>
+          <rect x="210" y="312" width="282" height="15" rx="4" fill="var(--svg-stroke)" opacity="0.55"/>
+          <rect x="210" y="330" width="365" height="15" rx="4" fill="var(--svg-blue)"/>
+          <text x="602" y="324" font-size="10" fill="var(--svg-muted)">72% → <tspan font-weight="800" fill="var(--svg-blue)">93%</tspan></text>
+          <rect x="720" y="315" width="76" height="22" rx="11" fill="var(--svg-blue-soft)" stroke="var(--svg-blue)" stroke-width="1"/>
+          <text x="758" y="330" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-blue)">↑ +21 pp</text>
+
+          <text x="410" y="368" text-anchor="middle" font-size="9.8" fill="var(--svg-muted)">註：第 1～4 項越短越優，第 5 項 CSAT 越長越優；實測基線依 5 天 4 夜自由行與月均 600 則多語客服試算情境</text>
+        </svg>
+        <figcaption class="svg-caption"><strong>圖 8 說明：</strong>導入分層 AI 混合架構後，在「效率（規劃耗時 -77.5%）、成本（翻譯費 -96.8%）、安全（過敏原漏判 -91.4%）、正確性（誤報 -93.8%）」四大構面同步大幅躍進，直接帶動旅客滿意度提升 21 個百分點。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>情境假設</th>
+              <th>每月多語翻譯量</th>
+              <th>月直接節省金額</th>
+              <th>扣維運後月淨省（假設維運 4,000 元）</th>
+              <th>整合費 20 萬元回收期</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>保守情境（淡季）</strong></td>
+              <td>350 則 / 月</td>
+              <td>16,940 元 / 月</td>
+              <td>12,940 元 / 月</td>
+              <td>約 15.5 個月</td>
+            </tr>
+            <tr>
+              <td><strong>基準情境（考題設定）</strong></td>
+              <td>600 則 / 月</td>
+              <td>29,040 元 / 月</td>
+              <td>25,040 元 / 月（未扣維運 6.9 個月）</td>
+              <td>約 8.0 個月（含維運）</td>
+            </tr>
+            <tr>
+              <td><strong>樂觀情境（旺季＋快取）</strong></td>
+              <td>1,200 則 / 月</td>
+              <td>58,944 元 / 月</td>
+              <td>54,944 元 / 月</td>
+              <td>約 3.6 個月</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section: Troubleshooting FAQ -->
+    <section id="faq" class="section-card">
+      <div class="section-heading">
+        <h2>🛠️ 常見導入陷阱與除錯 FAQ（點擊展開解法）</h2>
+        <span class="section-subtitle">彙整智慧旅遊 AI 專案上線後最常遇到的 7 大實戰問題與標準排除步驟</span>
+      </div>
+
+      <details class="faq-item">
+        <summary>Q1：為什麼 AI 偶爾把東京「淺草寺」翻成 Senso-ji，下一段又變成 Asakusa Temple？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>未綁定專有名詞詞典（Glossary）。請在 Stage 2 建立 <code>glossary_terms</code> JSON 字典，並在 Stage 6 System Prompt 中強制引用固定 <code>poi_id</code> 對應的標準譯名，確保整份 5 日行程與 PDF 匯出完全一致。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q2：RAG 上線後，問「新宿某家拉麵週二有沒有開」卻抓到澀谷分店的資訊？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>純向量檢索容易被「同品牌、同菜單語意」干擾。解法是改採<strong>Metadata 預過濾（地區／分店 ID）＋ BM25 關鍵字與向量混合檢索 ＋ Rerank 重排序</strong>，若相關度低於門檻則直接觸發拒答提醒。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q3：地鐵地下街訊號很差，拍照識菜單與看行程一直轉圈圈怎麼辦？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>缺乏端側離線備援。解法是將「每日確認後的行程時間軸、交通轉乘截圖與 200 句常用日文急救句庫」同步寫入手機本地 SQLite，並設定 API 逾時 4 秒後自動降級顯示離線卡片與壓縮圖重傳佇列。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q4：原本測試日文評論情感分析準確率很高，結果遇到「表面客氣但抱怨」的評論全判成正面？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>跨語種與反諷語氣遷移誤差。需建立分語系測試集（獨立追蹤 EN / ZH-TW / JA / ES 的 Recall 與 macro F1），並針對日文委婉否定詞（如「少し残念」「まあまあ」）補充在地微調資料。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q5：訂單取消預測模型上線前 AUC 高達 0.94，上線第一個月卻只剩 0.71？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>典型資料洩漏（Data Leakage）！同一旅客多筆訂單被隨機分散在訓練集與測試集，再加上反覆看測試集調參。應改用 <code>GroupKFold</code> 依旅客 ID 切分，且目標編碼僅能在訓練折內計算，鎖定的獨立測試集只在最後評估一次。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q6：LLM API 月帳單突然暴增 3 倍，該怎麼快速排查與止血？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>常見原因包含：未限制 System Prompt 歷史對話長度、同一熱門景點重複呼叫翻譯未快取、或遭機器人刷 API。建議立即啟用① Redis 翻譯快取；② 對話摘要壓縮（Sliding Window）；③ 單一帳號每日 Token 配額上限；④ 簡單意圖改路由給輕量小模型。</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q7：多語言翻譯時，日文敬語有時對店員太沒禮貌，對同行朋友又太生硬怎麼辦？</summary>
+        <div class="details-body"><strong>原因與解法：</strong>Prompt 未指定語境與敬語層級（Register）。在多語語音小卡模板中加入 <code>audience: "restaurant_staff" | "elder" | "friend"</code> 參數，讓 Transformer 依對話對象自動切換丁寧語（です／ます）或親切口語。</div>
+      </details>
+    </section>
+
+    <!-- Section: Interactive Deployment Checklist -->
+    <section id="checklist" class="section-card">
+      <div class="section-heading">
+        <h2>✅ 專案上線檢核清單（互動可勾選・自動儲存進度）</h2>
+        <span class="section-subtitle">正式部署智慧旅遊 AI 規劃師前，逐項核對 12 個關鍵品質與治理關卡</span>
+      </div>
+
+      <div class="checklist-toolbar">
+        <strong id="checklistStatus" style="font-size:0.9rem;color:var(--text-main);">已完成 0 / 12 項（0%）</strong>
+        <div class="progress-track" aria-label="檢核清單完成進度">
+          <div id="checklistFill" class="progress-fill"></div>
+        </div>
+        <button id="resetChecklistBtn" class="icon-btn" type="button">↺ 重置勾選</button>
+      </div>
+
+      <div class="checklist-grid" id="checklistGrid">
+        <label class="check-item"><input type="checkbox" data-check="c1" /><span class="check-text"><strong>[單元一]</strong> 已區分規則計算（票價／匯率）與 AI 任務，禁止 LLM 憑記憶回答確定性數字。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c2" /><span class="check-text"><strong>[單元一]</strong> 已完成 API Token 成本、快取命中率與系統整合費 ROI 回收期估算。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c3" /><span class="check-text"><strong>[單元二]</strong> 已建立跨語專有名詞對照詞典，確保景點中／英／日譯名前後一致。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c4" /><span class="check-text"><strong>[單元二]</strong> 情感分析模型已「分語系」獨立驗證 Recall 與 macro F1-score。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c5" /><span class="check-text"><strong>[單元三]</strong> 自由文字對話已套用 Regex + NER 雙層遮罩，且對照表分離存放於獨立加密 Vault。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c6" /><span class="check-text"><strong>[單元三]</strong> 已啟用風險分級審核：入境簽證、醫療與災防訊息 100% 發布前人工核對。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c7" /><span class="check-text"><strong>[單元四]</strong> 取消預測／偏好模型已依旅客 ID 執行 <code>GroupKFold</code>，獨立測試集只評一次。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c8" /><span class="check-text"><strong>[單元四]</strong> 新旅客已配置 3 題快速問答解決冷啟動，高基數景點已採 Embedding 編碼。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c9" /><span class="check-text"><strong>[單元五]</strong> 菜單影像前處理已含透視校正與去反光，低信心度（&lt; 0.80）強制橘框警示重拍。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c10" /><span class="check-text"><strong>[單元五]</strong> 多任務 OCR 分類與過敏原 NER 已平衡損失函數權重，無明顯任務競爭跌落。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c11" /><span class="check-text"><strong>[單元六]</strong> RAG 已整合 Metadata 過濾、BM25＋向量混合檢索與 Rerank 重排序。</span></label>
+        <label class="check-item"><input type="checkbox" data-check="c12" /><span class="check-text"><strong>[單元六]</strong> System Prompt 已設定低 Temperature、強制 Tool Calling、引用來源連結與查無資料拒答。</span></label>
+      </div>
+    </section>
 
     <!-- Section 3: Chapter Mapping Summary Table -->
     <section id="mapping-table" class="section-card">
       <div class="section-heading">
         <h2>📋 六大單元 × 旅遊實戰章節對照總表</h2>
-        <span class="section-subtitle">點擊「對應單元章節」可直接跳回 ai_course.html 複習該單元完整投影片</span>
+        <span class="section-subtitle">點擊「對應單元章節」可直接跳回 ai_course.html 複習該單元完整教材</span>
       </div>
       <div class="table-wrap">
         <table class="mapping-table">
@@ -1261,7 +2457,7 @@
               <th>旅遊規劃師實戰任務</th>
               <th>對應單元與具體章節（可點擊）</th>
               <th>核心 AI 技術</th>
-              <th>關鍵防呆／檢核指標</th>
+              <th>關鍵圖解／防呆指標</th>
             </tr>
           </thead>
           <tbody>
@@ -1269,62 +2465,62 @@
               <td><strong>階段 1</strong></td>
               <td>問題定義與 ROI 盤點</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit1">單元一：2-1 AI 基礎概論 / 2-2 AI 應用概論</a></td>
-              <td>弱人工智慧 (ANI)、規則 vs AI 分工、ROI 評估</td>
-              <td>Token 預算上限、7 個月成本回收期</td>
+              <td>弱人工智慧 (ANI)、規則 vs AI 分工、Token ROI</td>
+              <td>圖 2｜單日 Token 上限、約 7 個月回本</td>
             </tr>
             <tr>
               <td><strong>階段 2</strong></td>
               <td>多模態功能藍圖拆解</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit2">單元二：2-1 CV / 2-2 NLP / 2-4 IDP / 2-5 GenAI</a></td>
               <td>IDP 抽確認信、情感分析、專有名詞統一</td>
-              <td>跨語種 F1-score 分語系驗證</td>
+              <td>圖 3｜跨語種 F1-score 分語系驗證</td>
             </tr>
             <tr>
               <td><strong>階段 3</strong></td>
               <td>隱私保護與內容治理</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit3">單元三：2. 負責任 AI 六大原則 / 3. 核心工具</a></td>
-              <td>PII 個資遮罩、分離對照表、分級人工審核</td>
-              <td>高風險入境／緊急訊息 100% 發布前查證</td>
+              <td>PII 個資遮罩、分離 Vault、分級 HITL 審核</td>
+              <td>圖 4｜高風險入境／緊急訊息 100% 查證</td>
             </tr>
             <tr>
               <td><strong>階段 4</strong></td>
               <td>旅客分群與擁擠度預測</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit4">單元四：機器學習三大類型 / 特徵工程</a></td>
-              <td>K-Means 分群、監督式預測、Embedding</td>
-              <td>依旅客 ID 分組交叉驗證（防資料洩漏）</td>
+              <td>K-Means / DBSCAN、XGBoost、Embedding</td>
+              <td>圖 5｜依旅客 ID 分組 <code>GroupKFold</code> 防洩漏</td>
             </tr>
             <tr>
               <td><strong>階段 5</strong></td>
               <td>菜單與路標拍照辨識</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit5">單元五：CNN / 物件偵測 / 電腦視覺服務</a></td>
-              <td>透視校正、OCR 文字辨識、多任務 NER</td>
-              <td>信心分數 &lt; 0.80 警示重拍、損失權重平衡</td>
+              <td>透視校正、OCR、多任務 NER、IoU 評估</td>
+              <td>圖 6｜信心度 &lt; 0.80 警示重拍、Loss 平衡</td>
             </tr>
             <tr>
               <td><strong>階段 6</strong></td>
               <td>多語翻譯・行程生成・即時查詢</td>
               <td><a class="table-unit-link" href="ai_course.html?chapter=unit6">單元六：Transformer 注意力 / LLM / 提示工程</a></td>
               <td>Self-Attention、RAG 混合檢索、Tool Calling</td>
-              <td>低 Temperature、引用來源連結、查無資料拒答</td>
+              <td>圖 7｜低 Temperature、引用來源與拒答機制</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Section 4: Summary & Verified Past Exam Links -->
+    <!-- Section 4: Summary & 16 Verified Past Exam Links -->
     <section id="exam-links" class="section-card">
       <div class="section-heading">
-        <h2>📝 實例總結與相關考古題直達（已實查驗證）</h2>
-        <span class="section-subtitle">每一題皆來自 questions_data.js 真實題庫，點擊按鈕即可直達原題與詳解</span>
+        <h2>📝 實例總結與 16 題相關考古題直達（已實查驗證）</h2>
+        <span class="section-subtitle">每一題皆實查存在於 questions_data.js 真實題庫，點擊即可直達原題與完整詳解</span>
       </div>
 
       <div class="takeaway-box">
         <h3>🎯 如果這個實例只記住三句話</h3>
         <ul>
-          <li><strong>先分工再選模型：</strong>能用確定性 API 算的（票價、匯率、即時航班）交給程式與 Tool Calling；語意理解、影像轉譯與多語潤飾才交給 AI。</li>
-          <li><strong>先設護欄再上線：</strong>送往雲端前必做「完整個資遮罩與對照表分離控管」，高風險資訊（入境規定、緊急提醒、飲食過敏原）必備人工或信心度把關。</li>
-          <li><strong>RAG + 分組驗證缺一不可：</strong>對外知識靠 RAG 減少幻覺，對內模型靠依旅客分組的交叉驗證防止測試分數虛高。</li>
+          <li><strong>先分工再選模型：</strong>能用確定性 API 算的（票價、匯率、即時航班）交給程式與 Tool Calling；語意理解、影像轉譯與多語潤飾才交給弱人工智慧（ANI）。</li>
+          <li><strong>先設護欄再上線：</strong>送往雲端前必做「Regex+NER 雙層個資遮罩與對照表分離控管」，高風險資訊（入境規定、緊急提醒、飲食過敏原）必備 HITL 人工或低信心度攔截。</li>
+          <li><strong>RAG + 分組驗證缺一不可：</strong>對外知識靠混合 RAG 與工具呼叫壓制幻覺，對內 ML 模型靠依旅客分組的 <code>GroupKFold</code> 防止測試分數虛高。</li>
         </ul>
       </div>
 
@@ -1334,123 +2530,230 @@
           <div>
             <div class="exam-meta">
               <span class="exam-source">115年第一次初級・第二科 #25</span>
-              <span class="exam-unit-tag">對應 單元一 / ROI</span>
+              <span class="exam-unit-tag">單元一 / ROI</span>
             </div>
             <p class="exam-q">某機構計畫導入生成式 AI 旅遊資訊服務對話系統自動生成多語言對話。每月人工翻譯 600 則（每則 50 元），改用 API 每則 2000 Tokens（0.8 元/1000 Tokens），整合費 20 萬元，ROI 評估為何？</p>
+            <div class="exam-point"><strong>考點：</strong>直接對應 Stage 1 算例：月省 29,040 元，200,000 ÷ 29,040 ≈ 6.89 個月。</div>
           </div>
           <div class="exam-ans">✅ 正解 (A)：每月節省成本 29,040 元，系統整合成本約 7 個月回收</div>
           <a class="exam-link-btn" href="index.html?subj=primary_115_1_2&qid=25">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q2: 114_2_3 #30 -->
+        <!-- Q2: primary_115_3_1 #5 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第三次初級・第一科 #5</span>
+              <span class="exam-unit-tag">單元一 / 弱人工智慧</span>
+            </div>
+            <p class="exam-q">某新創公司開發三款針對特定任務設計的 AI 產品（智慧行銷助理、人臉辨識門禁、客戶流失預測模型），依人工智慧的分類皆屬於下列何者？</p>
+            <div class="exam-point"><strong>考點：</strong>旅遊規劃師的翻譯、OCR 與推薦模組皆屬專攻單一任務的弱人工智慧 (Weak AI / ANI)。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (B)：弱人工智慧（Weak AI）</div>
+          <a class="exam-link-btn" href="index.html?subj=primary_115_3_1&qid=5">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q3: 114_2_1 #1 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #1</span>
+              <span class="exam-unit-tag">單元二 / 情感分析</span>
+            </div>
+            <p class="exam-q">某電商企業希望利用自然語言處理（NLP）技術分析顧客評論以即時掌握滿意度變化，若採用情感分析（Sentiment Analysis）模型，其主要目的為何？</p>
+            <div class="exam-point"><strong>考點：</strong>區分情感分析（正負極性）、機器翻譯與文本摘要三大 NLP 任務邊界。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (B)：判斷文本中所表達的情感傾向</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=1">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q4: 114_2_3 #30 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">114年第二次中級・第三科 #30</span>
-              <span class="exam-unit-tag">對應 單元二 / 多語 NLP</span>
+              <span class="exam-unit-tag">單元二 / 多語 NLP</span>
             </div>
             <p class="exam-q">某情感分析模型在英文資料集 macro F1-score = 0.91，部署於西班牙文資料集時驟降至 0.58，下列哪一項解釋最合理？</p>
+            <div class="exam-point"><strong>考點：</strong>跨語種評論必須分語系驗證，否則容易漏抓關鍵負評詞彙導致 Recall 暴跌。</div>
           </div>
           <div class="exam-ans">✅ 正解 (C)：語言轉移造成召回率（Recall）下降，模型無法正確辨識關鍵情緒詞彙</div>
           <a class="exam-link-btn" href="index.html?subj=114_2_3&qid=30">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q3: primary_115_4_1 #16 -->
+        <!-- Q5: primary_115_4_1 #16 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">115年第四次初級・第一科 #16</span>
-              <span class="exam-unit-tag">對應 單元三 / 隱私治理</span>
+              <span class="exam-unit-tag">單元三 / 隱私治理</span>
             </div>
             <p class="exam-q">含個資的客服紀錄不得離開內網，團隊已將姓名及會員編號改為代碼，但對話文字仍可能包含電話、地址等資訊且代碼對照表同處一空間，正式訓練前應如何處理？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 4 上半部：完整遮罩自由文字個資＋對照表分離控管，才不算假去識別化。</div>
           </div>
           <div class="exam-ans">✅ 正解 (C)：檢查並遮罩對話中的識別資訊，分離控管對照表後在內網訓練</div>
           <a class="exam-link-btn" href="index.html?subj=primary_115_4_1&qid=16">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q4: primary_115_4_2 #49 -->
+        <!-- Q6: primary_115_4_2 #49 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">115年第四次初級・第二科 #49</span>
-              <span class="exam-unit-tag">對應 單元三 / 風險審核</span>
+              <span class="exam-unit-tag">單元三 / 風險審核</span>
             </div>
             <p class="exam-q">某旅遊平台導入 AI 代理自動產生景點介紹、優惠資訊、入境規定及緊急事件提醒文章。為兼顧發布效率與內容風險，何種審核機制最適當？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 4 下半部：L1/L2/L3 風險分級審核，高風險內容發布前必查證。</div>
           </div>
           <div class="exam-ans">✅ 正解 (C)：依內容錯誤可能造成的影響分級，入境規定與緊急提醒發布前查證，低風險內容採抽查及異常通報</div>
           <a class="exam-link-btn" href="index.html?subj=primary_115_4_2&qid=49">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q5: 115_2_1 #38 -->
+        <!-- Q7: 115_1_1 #27 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第一次中級・第一科 #27</span>
+              <span class="exam-unit-tag">單元三 / HITL 架構</span>
+            </div>
+            <p class="exam-q">在人命攸關且需確保最終決策責任由人類承擔的 AI 輔助系統情境下，從系統設計架構層面，最關鍵的安全機制為何？</p>
+            <div class="exam-point"><strong>考點：</strong>高風險旅遊建議（災防、簽證、嚴重過敏）同樣應採用 HITL 由人類最終拍板。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：採用人機協作（Human-in-the-Loop, HITL）架構，由醫師（人類專家）最終審核決策</div>
+          <a class="exam-link-btn" href="index.html?subj=115_1_1&qid=27">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q8: 114_2_1 #11 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #11</span>
+              <span class="exam-unit-tag">單元四 / DBSCAN</span>
+            </div>
+            <p class="exam-q">使用 DBSCAN 演算法進行顧客行為分群，並希望自動區分主要群集與雜訊資料。決定聚類結果的兩個主要超參數為何？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 5 左圖：非監督式分群自動濾除極端離群行程雜訊點。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (C)：鄰域半徑（Epsilon ε）與最小點數（MinPts）</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=11">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q9: 115_2_1 #38 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">115年第二次中級・第一科 #38</span>
-              <span class="exam-unit-tag">對應 單元四 / 驗證設計</span>
+              <span class="exam-unit-tag">單元四 / 驗證設計</span>
             </div>
             <p class="exam-q">某旅遊平台建立訂單取消預測模型（8,000 筆訂單來自 2,000 位旅客），先前隨機 8:2 切分並反覆依測試集調參，結果上線表現明顯下滑。最合理的評估設計為何？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 5 右圖：實務極高頻的 GroupKFold 防資料洩漏考題！</div>
           </div>
           <div class="exam-ans">✅ 正解 (A)：依旅客切出獨立測試集，其餘資料依旅客分組的交叉驗證選擇超參數，測試集只在最後評估一次</div>
           <a class="exam-link-btn" href="index.html?subj=115_2_1&qid=38">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q6: 114_2_1 #47 -->
+        <!-- Q10: 114_2_3 #5 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第三科 #5</span>
+              <span class="exam-unit-tag">單元五 / CNN 特徵</span>
+            </div>
+            <p class="exam-q">影像辨識系統採用卷積神經網路（CNN）作為主要模型架構，其中第一層卷積層（Convolutional Layer）主要負責的功能為何？</p>
+            <div class="exam-point"><strong>考點：</strong>菜單 OCR 的基礎就是 CNN 先提取筆畫邊緣與對比等低階局部特徵。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：自動提取輸入影像中的局部特徵</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_3&qid=5">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q11: 114_2_1 #7 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">114年第二次中級・第一科 #7</span>
+              <span class="exam-unit-tag">單元五 / mAP & IoU</span>
+            </div>
+            <p class="exam-q">物件偵測模型評估指標採用 mAP，其中 IoU（Intersection over Union）閾值設定較高時，代表下列哪一項意義？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 6 底部公式：菜單文字框預測越貼合真實文字區域，IoU 越高。</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：預測邊界框與真實邊界框的重疊程度越高，模型偵測結果越精準</div>
+          <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=7">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q12: 114_2_1 #47 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">114年第二次中級・第一科 #47</span>
-              <span class="exam-unit-tag">對應 單元五 / OCR 多任務</span>
+              <span class="exam-unit-tag">單元五 / OCR 多任務</span>
             </div>
             <p class="exam-q">導入多任務學習架構同時執行 OCR 後文檔分類與命名實體辨識（NER），部署初期發現 NER 準確率提升時分類準確率反而下降，最可能原因為何？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 6 右側長條圖：多任務學習必須對損失函數進行權重平衡。</div>
           </div>
           <div class="exam-ans">✅ 正解 (C)：損失函數（Loss Function）未進行權重平衡，導致任務間競爭</div>
           <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=47">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q7: 114_2_1 #2 -->
+        <!-- Q13: 114_2_1 #2 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">114年第二次中級・第一科 #2</span>
-              <span class="exam-unit-tag">對應 單元六 / Transformer</span>
+              <span class="exam-unit-tag">單元六 / Transformer</span>
             </div>
             <p class="exam-q">導入 Transformer 架構開發多語客服系統以提升長篇文件自動翻譯品質，下列何者為該模型能顯著改善翻譯準確度的主要原因？</p>
+            <div class="exam-point"><strong>考點：</strong>Self-Attention 解決傳統 RNN/N-gram 遺忘前文脈絡與譯名不一致的痛點。</div>
           </div>
           <div class="exam-ans">✅ 正解 (A)：透過自注意力機制（Self-Attention Mechanism）捕捉長距離語境依賴關係</div>
           <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=2">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q8: 114_2_1 #17 -->
+        <!-- Q14: 114_2_1 #17 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">114年第二次中級・第一科 #17</span>
-              <span class="exam-unit-tag">對應 單元六 / RAG</span>
+              <span class="exam-unit-tag">單元六 / RAG</span>
             </div>
             <p class="exam-q">建立高效能檢索增強生成（RAG）系統以減少知識過時與幻覺時，下列何者為在「檢索階段」最關鍵的挑戰？</p>
+            <div class="exam-point"><strong>考點：</strong>對應圖 7 左側管線：需透過 Metadata 過濾＋BM25＋Rerank 避免抓到「看似相似但無關」的資料。</div>
           </div>
           <div class="exam-ans">✅ 正解 (D)：避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯的情況</div>
           <a class="exam-link-btn" href="index.html?subj=114_2_1&qid=17">前往題庫作答與看詳解 →</a>
         </div>
 
-        <!-- Q9: primary_115_4_2 #19 -->
+        <!-- Q15: primary_115_4_2 #19 -->
         <div class="exam-card">
           <div>
             <div class="exam-meta">
               <span class="exam-source">115年第四次初級・第二科 #19</span>
-              <span class="exam-unit-tag">對應 單元六 / Tool Calling</span>
+              <span class="exam-unit-tag">單元六 / Tool Calling</span>
             </div>
             <p class="exam-q">某旅遊平台的 AI 客服需查詢最新天氣、航班座位及即時票價等持續變動的資訊，且資料分散於不同外部系統。下列哪一種系統設計最適合？</p>
+            <div class="exam-point"><strong>考點：</strong>動態外部資料必須靠 Tool Calling 即時存取 API，而非依賴靜態向量庫。</div>
           </div>
           <div class="exam-ans">✅ 正解 (C)：採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果</div>
           <a class="exam-link-btn" href="index.html?subj=primary_115_4_2&qid=19">前往題庫作答與看詳解 →</a>
+        </div>
+
+        <!-- Q16: 115_1_1 #16 -->
+        <div class="exam-card">
+          <div>
+            <div class="exam-meta">
+              <span class="exam-source">115年第一次中級・第一科 #16</span>
+              <span class="exam-unit-tag">單元六 / ReAct 防幻覺</span>
+            </div>
+            <p class="exam-q">ReAct 框架的 AI Agent 擁有搜尋工具，卻未呼叫搜尋即直接自信輸出錯誤最新數字。請問此設計存在什麼問題，應如何改善？</p>
+            <div class="exam-point"><strong>考點：</strong>對應 Stage 6 System Prompt：明訂即時問題必須強制先執行工具驗證！</div>
+          </div>
+          <div class="exam-ans">✅ 正解 (A)：System Prompt 未要求回答前使用工具驗證導致幻覺；應明確規定即時問題需先呼叫搜尋工具</div>
+          <a class="exam-link-btn" href="index.html?subj=115_1_1&qid=16">前往題庫作答與看詳解 →</a>
         </div>
       </div>
     </section>
 
     <!-- Footer Navigation -->
     <footer class="page-footer">
-      <div>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師｜AI 應用規劃師（中級）全單元貫通教學</div>
+      <div>✈️ 生活實例 2：個人智慧旅遊與多語行程規劃師（深度擴充版）｜AI 應用規劃師（中級）全單元貫通教學</div>
       <div class="footer-links">
         <a href="case_life_1.html" class="footer-link">← 上一個實例：智慧家庭節能管家</a>
         <a href="ai_course.html" class="footer-link">🎓 返回課程總覽</a>
@@ -1461,7 +2764,10 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "ai_case_theme";
+      const STORAGE_KEY = "ai_course_theme";
+      const FALLBACK_KEY = "ai_case_theme";
+      const CHECK_KEY = "case_life_2_checklist_v1";
+
       const htmlEl = document.documentElement;
       const toggleBtn = document.getElementById("themeToggle");
       const themeIcon = document.getElementById("themeIcon");
@@ -1470,18 +2776,18 @@
 
       const FLOWCHART_DEF = [
         "flowchart LR",
-        '  U["旅客輸入需求: 語音 / 文字 / 菜單照片 / 確認信PDF"]',
+        '  U["旅客輸入: 語音 / 文字 / 菜單照片 / 確認信PDF"]',
         '  S1["單元一: AI價值盤點與規則分工 (ANI / ROI試算)"]',
         '  S2["單元二: 多模態藍圖 (CV + NLP + IDP + GenAI)"]',
-        '  S3["單元三: 負責任AI護欄 (個資遮罩 / 對照表分離)"]',
-        '  S4["單元四: 偏好分群與擁擠度預測 (K-Means / GroupKFold)"]',
+        '  S3["單元三: 負責任AI護欄 (個資遮罩 / 分離Vault)"]',
+        '  S4["單元四: 偏好分群與擁擠預測 (K-Means / GroupKFold)"]',
         '  S5["單元五: 鑑別式視覺引擎 (CNN / OCR / 過敏原偵測)"]',
-        '  S6["單元六: 生成式代理 (Self-Attention + RAG + Tool Calling)"]',
+        '  S6["單元六: 生成式代理 (Self-Attention + RAG + Tool)"]',
         '  API["即時外部系統: 天氣 / 航班 / 票價 API"]',
-        '  KB["官方景點知識庫: 開放時間 / 入境規定"]',
+        '  KB["官方知識庫: 開放時間 / 公休 / 入境規定"]',
         '  GATE{"風險分級審核閘道"}',
         '  OUT["輸出: 多語行程卡片 / 菜單翻譯 / 語音小卡"]',
-        '  HUMAN["人工查證與官方核對"]',
+        '  HUMAN["HITL 人工查證與官方核對"]',
         "  U --> S1",
         "  S1 --> S2",
         "  S2 --> S3",
@@ -1492,10 +2798,10 @@
         "  API <--> S6",
         "  KB --> S6",
         "  S6 --> GATE",
-        '  GATE -->|"一般景點與行程建議"| OUT',
-        '  GATE -->|"入境規定與緊急提醒"| HUMAN',
+        '  GATE -->|"L1/L2 一般景點與行程"| OUT',
+        '  GATE -->|"L3 入境規定與緊急提醒"| HUMAN',
         "  HUMAN --> OUT",
-        '  OUT -.->|"行程滿意度回饋"| S4'
+        '  OUT -.->|"滿意度回饋迴圈"| S4'
       ].join("\n");
 
       function updateThemeButton(theme) {
@@ -1574,7 +2880,7 @@
 
       let initialTheme = "light";
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(FALLBACK_KEY);
         if (saved === "dark" || saved === "light") {
           initialTheme = saved;
         } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -1592,6 +2898,65 @@
       }
 
       applyTheme(initialTheme);
+
+      // Interactive Deployment Checklist
+      const checkboxes = Array.from(document.querySelectorAll('#checklistGrid input[type="checkbox"]'));
+      const statusEl = document.getElementById("checklistStatus");
+      const fillEl = document.getElementById("checklistFill");
+      const resetBtn = document.getElementById("resetChecklistBtn");
+
+      function loadChecklist() {
+        try {
+          const raw = localStorage.getItem(CHECK_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveChecklist(state) {
+        try {
+          localStorage.setItem(CHECK_KEY, JSON.stringify(state));
+        } catch (_) {
+          // ignore
+        }
+      }
+
+      function updateChecklistUI() {
+        const total = checkboxes.length;
+        let done = 0;
+        const state = {};
+        checkboxes.forEach(function (cb) {
+          const key = cb.getAttribute("data-check");
+          const label = cb.closest(".check-item");
+          state[key] = cb.checked;
+          if (cb.checked) {
+            done += 1;
+            if (label) label.classList.add("checked");
+          } else if (label) {
+            label.classList.remove("checked");
+          }
+        });
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        if (statusEl) statusEl.textContent = "已完成 " + done + " / " + total + " 項（" + pct + "%）";
+        if (fillEl) fillEl.style.width = pct + "%";
+        saveChecklist(state);
+      }
+
+      const initialState = loadChecklist();
+      checkboxes.forEach(function (cb) {
+        const key = cb.getAttribute("data-check");
+        if (initialState[key]) cb.checked = true;
+        cb.addEventListener("change", updateChecklistUI);
+      });
+      updateChecklistUI();
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          updateChecklistUI();
+        });
+      }
     })();
   </script>
 </body>
