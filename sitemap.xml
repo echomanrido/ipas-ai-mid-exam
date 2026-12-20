@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- 網站首頁（考古題學習系統主入口） -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- AI 核心課程重製投影片互動教學系統 -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/ai_course.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 六大獨立端到端實例教學網頁 -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_life_1.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_life_2.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_ind_1.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_ind_2.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_mecha_1.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/case_mecha_2.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 官方學習指引與考點速記頁面 -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/study_guide_notes.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_coding.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_l11.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_l12.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_l21.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_l22.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/quick_notes_l23.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 官方專有名詞大典與評鑑大綱 -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/official_glossary_analysis.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/syllabus.html</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
