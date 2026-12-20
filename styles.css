@@ -1900,35 +1900,51 @@ html, body {
     }
 
     .header-actions {
-        display: none !important;
+        display: flex !important;
         width: 100% !important;
         min-width: 0 !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 0.45rem 0 0.25rem !important;
+        gap: 0.45rem !important;
+    }
+
+    header:has(.mobile-menu-toggle) .header-actions {
+        display: none !important;
         flex-wrap: wrap !important;
         overflow-x: visible !important;
         padding: 0.65rem 0 0.2rem !important;
         margin-top: 0.2rem !important;
         border-top: 1px solid rgba(148, 163, 184, 0.28) !important;
-        gap: 0.45rem !important;
     }
 
-    .header-actions.is-open {
+    header:has(.mobile-menu-toggle) .header-actions.is-open {
         display: flex !important;
     }
 
     .header-actions > .btn,
     .header-actions > a,
     .header-actions > .switch-container {
-        flex: 1 1 calc(50% - 0.3rem) !important;
+        flex: 0 0 auto !important;
         min-width: 0 !important;
-        white-space: normal !important;
+        white-space: nowrap !important;
         text-align: center !important;
         justify-content: center !important;
         font-size: 0.8rem !important;
-        padding: 0.5rem 0.6rem !important;
+        padding: 0.45rem 0.68rem !important;
+        min-height: 38px !important;
+    }
+
+    header:has(.mobile-menu-toggle) .header-actions > .btn,
+    header:has(.mobile-menu-toggle) .header-actions > a {
+        flex: 1 1 calc(50% - 0.3rem) !important;
+        white-space: normal !important;
         min-height: 40px !important;
     }
 
-    .header-actions > .switch-container {
+    header:has(.mobile-menu-toggle) .header-actions > .switch-container {
         flex: 1 1 100% !important;
         background: rgba(255, 255, 255, 0.08);
         border-radius: 8px;
