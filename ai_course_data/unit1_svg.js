@@ -4,6 +4,114 @@
  * 對應 ai_course_data/unit1.js 的 0-based slide index
  */
 window.UNIT_1_SVG = {
+  "0": `<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+  <defs>
+    <linearGradient id="u1s0-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="u1s0-banner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="u1s0-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="480" rx="16" fill="url(#u1s0-bg)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">單元一：AI 基礎理論 — 課程導論與教學目標</text>
+  <text x="400" y="58" text-anchor="middle" font-size="13" fill="#475569">經濟部產業發展署「產業 AI 三日班公版教材」先備知識、目標與學習路徑</text>
+
+  <!-- 左欄：先備知識與經驗 -->
+  <rect x="32" y="82" width="214" height="266" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="32" y="82" width="214" height="36" rx="14" fill="#eff6ff"/>
+  <rect x="32" y="104" width="214" height="14" fill="#eff6ff"/>
+  <text x="139" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">1. 建議先備知識</text>
+
+  <rect x="46" y="132" width="186" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="66" cy="154" r="10" fill="#dbeafe"/>
+  <rect x="61" y="149" width="10" height="8" rx="1.5" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="59" y1="160" x2="73" y2="160" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="84" y="158" font-size="13" font-weight="700" fill="#1e293b">基礎數位素養</text>
+  <text x="58" y="182" font-size="11" fill="#64748b">具備電腦與網路基本操作能力</text>
+
+  <rect x="46" y="212" width="186" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="66" cy="234" r="10" fill="#dbeafe"/>
+  <circle cx="66" cy="234" r="4" fill="#2563eb"/>
+  <text x="84" y="238" font-size="13" font-weight="700" fill="#1e293b">日常 AI 應用經驗</text>
+  <text x="58" y="260" font-size="11" fill="#64748b">曾使用語音助理、推薦系統、</text>
+  <text x="58" y="276" font-size="11" fill="#64748b">聊天機器人或線上翻譯工具</text>
+
+  <rect x="46" y="300" width="186" height="34" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="139" y="321" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">無需深厚數學或程式背景即可入門</text>
+
+  <!-- 箭頭 左 -> 中 -->
+  <line x1="248" y1="215" x2="282" y2="215" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u1s0-arr)"/>
+
+  <!-- 中欄：三大教學目標 -->
+  <rect x="290" y="82" width="224" height="266" rx="14" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <rect x="290" y="82" width="224" height="36" rx="14" fill="#eef2ff"/>
+  <rect x="290" y="104" width="224" height="14" fill="#eef2ff"/>
+  <text x="402" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">2. 三大教學目標</text>
+
+  <rect x="304" y="132" width="196" height="60" rx="10" fill="#f8fafc" stroke="#c7d2fe"/>
+  <circle cx="324" cy="162" r="12" fill="#4f46e5"/>
+  <text x="324" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="344" y="156" font-size="13" font-weight="700" fill="#1e293b">提供 AI 基礎知識</text>
+  <text x="344" y="175" font-size="11" fill="#64748b">理解定義、演進與圖靈測試</text>
+
+  <rect x="304" y="202" width="196" height="60" rx="10" fill="#f8fafc" stroke="#c7d2fe"/>
+  <circle cx="324" cy="232" r="12" fill="#4f46e5"/>
+  <text x="324" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="344" y="226" font-size="13" font-weight="700" fill="#1e293b">探索 AI 技術應用</text>
+  <text x="344" y="245" font-size="11" fill="#64748b">認識機器學習、DL/NLP/CV</text>
+
+  <rect x="304" y="272" width="196" height="60" rx="10" fill="#f8fafc" stroke="#c7d2fe"/>
+  <circle cx="324" cy="302" r="12" fill="#4f46e5"/>
+  <text x="324" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="344" y="296" font-size="13" font-weight="700" fill="#1e293b">理解技術發展趨勢</text>
+  <text x="344" y="315" font-size="11" fill="#64748b">掌握大數據 5V 與商業落地</text>
+
+  <!-- 箭頭 中 -> 右 -->
+  <line x1="516" y1="215" x2="550" y2="215" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#u1s0-arr)"/>
+
+  <!-- 右欄：單元目錄脈絡 -->
+  <rect x="558" y="82" width="210" height="266" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="558" y="82" width="210" height="36" rx="14" fill="#ecfdf5"/>
+  <rect x="558" y="104" width="210" height="14" fill="#ecfdf5"/>
+  <text x="663" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">3. 單元課程脈絡</text>
+
+  <rect x="572" y="132" width="182" height="44" rx="8" fill="#f0fdf4" stroke="#a7f3d0"/>
+  <text x="584" y="151" font-size="12" font-weight="700" fill="#065f46">1. 課程目標與先備知識</text>
+  <text x="584" y="167" font-size="10.5" fill="#047857">建立學習起點與認知地圖</text>
+
+  <rect x="572" y="186" width="182" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="584" y="205" font-size="12" font-weight="700" fill="#1e293b">2-1. AI 基礎概論與演進</text>
+  <text x="584" y="221" font-size="10.5" fill="#64748b">五大價值、圖靈測試、三盤棋</text>
+
+  <rect x="572" y="240" width="182" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="584" y="259" font-size="12" font-weight="700" fill="#1e293b">2-2. AI 應用概論</text>
+  <text x="584" y="275" font-size="10.5" fill="#64748b">ML 四範式、核心領域、大數據</text>
+
+  <rect x="572" y="294" width="182" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="584" y="312" font-size="12" font-weight="700" fill="#1e293b">3. 產業實務案例集</text>
+  <text x="584" y="327" font-size="10.5" fill="#64748b">Amazon 推薦系統與 A/B 測試</text>
+
+  <!-- 底部總結橫幅 -->
+  <rect x="32" y="366" width="736" height="90" rx="12" fill="url(#u1s0-banner)"/>
+  <text x="400" y="394" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">單元學習核心：從「日常 AI 體驗」出發，看懂「技術原理」並對接「企業現場需求」</text>
+
+  <rect x="86" y="410" width="180" height="30" rx="15" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.5"/>
+  <text x="176" y="429" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">通識入門友善</text>
+
+  <rect x="310" y="410" width="180" height="30" rx="15" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.5"/>
+  <text x="400" y="429" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">理論與案例並重</text>
+
+  <rect x="534" y="410" width="180" height="30" rx="15" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.5"/>
+  <text x="624" y="429" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">產業應用導向</text>
+</svg>`,
   "1": `<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
   <defs>
     <linearGradient id="u1s1-bg" x1="0" y1="0" x2="1" y2="1">
