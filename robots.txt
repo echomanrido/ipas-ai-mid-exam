@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://echomanrido.github.io/ipas-ai-mid-exam/sitemap.xml
