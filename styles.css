@@ -2567,5 +2567,189 @@ header .logo-area {
     display: none;
 }
 
+/* ==========================================================================
+   DESKTOP SINGLE-ROW HEADER DROPDOWNS & INLINE QUIZ RECITE MODE TOGGLE
+   ========================================================================== */
+@media (min-width: 993px) {
+    header:has(.nav-dropdown) {
+        flex-wrap: nowrap !important;
+        padding: 0.6rem 1.25rem !important;
+        gap: 0.75rem !important;
+        min-height: 66px;
+    }
+
+    header:has(.nav-dropdown) .header-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+        margin-left: auto;
+    }
+
+    header:has(.nav-dropdown) .header-actions > .btn,
+    header:has(.nav-dropdown) .header-actions > .switch-container,
+    header:has(.nav-dropdown) .header-actions > .nav-dropdown > .nav-dropdown-trigger {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+.nav-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-dropdown-trigger {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    min-width: 215px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 12px;
+    padding: 0.4rem;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+    z-index: 300;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu {
+    display: flex;
+}
+
+@media (hover: hover) and (min-width: 993px) {
+    .nav-dropdown:hover .nav-dropdown-menu {
+        display: flex;
+    }
+}
+
+.nav-dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #f1f5f9 !important;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+    background: rgba(59, 130, 246, 0.22);
+    color: #ffffff !important;
+}
+
+@media (max-width: 992px) {
+    .nav-dropdown {
+        flex: 1 1 100% !important;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .nav-dropdown-trigger {
+        width: 100% !important;
+        min-height: 44px !important;
+        justify-content: space-between !important;
+        padding: 0.5rem 0.85rem !important;
+    }
+
+    .nav-dropdown-menu {
+        position: static !important;
+        box-shadow: none !important;
+        margin-top: 0.3rem;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        width: 100%;
+        min-width: 0;
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-dropdown.is-open .nav-dropdown-menu {
+        display: grid !important;
+    }
+
+    .nav-dropdown-menu a {
+        min-height: 44px;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+        font-size: 0.82rem;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Inline Recite Mode Toggle on every quiz page */
+.quiz-study-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    min-height: 40px !important;
+    padding: 0.35rem 0.8rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color) !important;
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+}
+
+.quiz-study-toggle.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+}
+
+@media (max-width: 992px) {
+    .quiz-study-toggle {
+        min-height: 44px !important;
+        padding: 0.4rem 0.9rem !important;
+    }
+}
+
+/* Quiz Loading Indicator for lazy-loaded subjects */
+.quiz-loading-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.quiz-loading-spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: quizSpin 0.8s linear infinite;
+}
+@keyframes quizSpin {
+    to { transform: rotate(360deg); }
+}
+
+
 
 
