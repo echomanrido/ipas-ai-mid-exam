@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 核心考點速記 - 初級 科目一（L11）：人工智慧基礎概論</title>
-    <link rel="stylesheet" href="styles.css?v=20261220_mobile4">
+    <link rel="stylesheet" href="styles.css?v=20261222_plan1">
     <script>
         window.MathJax = {
             tex: {
@@ -808,7 +808,23 @@
                 word-break: break-word !important;
             }
         }
+    
+        .progress-text, .progress-label, .stats-count, .progress-stats {
+            white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+            .copy-btn, .copy-code-btn {
+                min-height: 36px !important;
+                padding: 0.35rem 0.75rem !important;
+                font-size: 0.8rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+        }
+
     </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
     <!-- Top Sticky Header -->
@@ -819,6 +835,7 @@
             </h1>
             <span class="notes-subject-badge">初級 科目一（L11）：人工智慧基礎概論</span>
         </div>
+        <button type="button" class="subpage-menu-btn" id="btn-subpage-menu" aria-expanded="false" aria-label="展開或收合選單">☰ 選單</button>
         <div class="header-actions">
                 <a href="index.html" class="nav-btn-link" title="返回考古題測驗">
                     <span>🏠</span> 首頁
@@ -1276,6 +1293,28 @@
             updateProgressUI();
             renderCards();
         });
+    </script>
+
+    <script>
+        (function () {
+            const btn = document.getElementById("btn-subpage-menu");
+            const actions = document.querySelector("header.notes-header-sticky .header-actions");
+            if (!btn || !actions) return;
+            const setOpen = (open) => {
+                actions.classList.toggle("is-open", open);
+                btn.setAttribute("aria-expanded", String(open));
+                btn.textContent = open ? "✕ 收合" : "☰ 選單";
+            };
+            btn.addEventListener("click", () => setOpen(!actions.classList.contains("is-open")));
+            actions.querySelectorAll("a, button:not(.theme-toggle-btn)").forEach((el) => {
+                el.addEventListener("click", () => {
+                    if (window.innerWidth <= 992) setOpen(false);
+                });
+            });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 992) setOpen(false);
+            });
+        })();
     </script>
 </body>
 </html>

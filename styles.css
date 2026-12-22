@@ -1023,6 +1023,18 @@ header label, header span {
     color: #e2e8f0 !important;
 }
 
+/* Fix light-mode contrast for subpage sticky dark headers */
+header.notes-header-sticky .notes-title-main,
+header.notes-header-sticky h1 {
+    color: #f8fafc !important;
+}
+
+header.notes-header-sticky .notes-subject-badge {
+    color: #bfdbfe !important;
+    background-color: rgba(59, 130, 246, 0.22) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+}
+
 /* Light border / text for buttons in Dark Header */
 #btn-back-landing {
     background-color: rgba(255, 255, 255, 0.08) !important;
@@ -1941,21 +1953,27 @@ html, body {
     header:has(.mobile-menu-toggle) .header-actions > a {
         flex: 1 1 calc(50% - 0.3rem) !important;
         white-space: normal !important;
-        min-height: 40px !important;
+        min-height: 44px !important;
     }
 
     header:has(.mobile-menu-toggle) .header-actions > .switch-container {
         flex: 1 1 100% !important;
         background: rgba(255, 255, 255, 0.08);
         border-radius: 8px;
-        padding: 0.45rem 0.75rem !important;
+        padding: 0.5rem 0.75rem !important;
+        min-height: 44px !important;
     }
 
+    header:has(.mobile-menu-toggle) .header-actions > .btn-icon.theme-toggle,
     .header-actions > .btn-icon.theme-toggle {
         flex: 0 0 44px !important;
         width: 44px !important;
         height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 9999px !important;
         padding: 0.45rem !important;
+        margin-left: auto !important;
     }
 
     .workspace-area,
@@ -2317,5 +2335,237 @@ html, body {
         font-size: 1.4rem !important;
     }
 }
+
+/* ==========================================================================
+   PHASE 2: Mobile Quiz Progress Strip & Full-Featured Question Sheet
+   ========================================================================== */
+.mobile-quiz-progress {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .mobile-quiz-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 0.85rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-quiz-progress-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        flex-wrap: nowrap;
+    }
+
+    .mobile-quiz-stats {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .mobile-quick-wrong-btn {
+        padding: 0.3rem 0.65rem !important;
+        min-height: 36px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-radius: 9999px;
+    }
+
+    .mobile-quick-wrong-btn.is-active {
+        background-color: var(--error-light) !important;
+        color: var(--error) !important;
+        border-color: var(--error) !important;
+    }
+
+    .modal-close {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 9999px !important;
+        font-size: 1.6rem !important;
+        line-height: 1 !important;
+    }
+
+    .mobile-sheet-content {
+        display: flex;
+        flex-direction: column;
+        max-height: 85vh !important;
+    }
+
+    .mobile-sheet-controls {
+        padding: 0.65rem 0 0.5rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        flex-shrink: 0;
+    }
+
+    .mobile-sheet-footer {
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--border-color);
+        margin-top: 0.35rem;
+        flex-shrink: 0;
+    }
+
+    .mobile-sheet-reset-btn {
+        width: 100%;
+        min-height: 44px !important;
+        font-size: 0.85rem !important;
+        color: var(--error) !important;
+        border-color: rgba(239, 68, 68, 0.4) !important;
+        background: transparent !important;
+    }
+
+    .nav-jump-select,
+    .jump-select,
+    .btn-mobile-sheet {
+        min-height: 44px !important;
+    }
+
+    .flagship-banner-subactions .btn,
+    .flagship-cases-grid .btn,
+    .quick-tools-grid > div a.btn {
+        min-height: 44px !important;
+    }
+
+    /* Sticky bottom single-hand nav inside practice view */
+    .practice-container .nav-actions {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg-card);
+        padding: 0.65rem 0.25rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+        margin-left: -0.25rem;
+        margin-right: -0.25rem;
+        border-top: 1px solid var(--border-color);
+        z-index: 20;
+    }
+}
+
+/* Fix brand logo wrapping on desktop header */
+header .logo-text h1 {
+    white-space: nowrap;
+}
+header .logo-area {
+    flex-shrink: 0;
+}
+
+/* Unified mobile menu button & drawer for subpages */
+.subpage-menu-btn {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    header.notes-header-sticky {
+        padding: 0.6rem 0.9rem !important;
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+
+    header.notes-header-sticky .notes-title-group {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.15rem !important;
+    }
+
+    header.notes-header-sticky .notes-title-main {
+        font-size: 1.02rem !important;
+        line-height: 1.25 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    header.notes-header-sticky .notes-subject-badge {
+        font-size: 0.7rem !important;
+        padding: 0.15rem 0.5rem !important;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    header.notes-header-sticky .subpage-menu-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        min-height: 44px !important;
+        padding: 0.45rem 0.85rem !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #f8fafc !important;
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        white-space: nowrap !important;
+    }
+
+    header.notes-header-sticky .header-actions {
+        display: none !important;
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        gap: 0.45rem !important;
+        padding-top: 0.55rem !important;
+        border-top: 1px solid rgba(148, 163, 184, 0.28) !important;
+    }
+
+    header.notes-header-sticky .header-actions.is-open {
+        display: flex !important;
+    }
+
+    header.notes-header-sticky .header-actions > a,
+    header.notes-header-sticky .header-actions > button:not(.theme-toggle-btn) {
+        flex: 1 1 calc(50% - 0.25rem) !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+    }
+
+    header.notes-header-sticky .theme-toggle-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 9999px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        flex: 0 0 44px !important;
+    }
+}
+
+/* Smooth hide scrollbars for horizontal filter pill strips */
+.filter-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+
 
 

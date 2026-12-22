@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>官方考古題專有名詞深度剖析與評鑑指標大典 - iPAS AI 學習王</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261222_plan1">
     <style>
         :root {
             --glossary-primary: #0284c7;
@@ -62,8 +62,8 @@
         /* 跨科統計儀表板：全寬橫向 5 格網格 */
         .stats-summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1.15rem;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
             width: 100%;
         }
         .stat-box {
@@ -405,11 +405,18 @@
             .stats-summary-grid {
                 grid-template-columns: 1fr 1fr;
             }
+            .stats-summary-grid .stat-box:last-child {
+                grid-column: 1 / -1;
+            }
+            .filter-btn, .overlap-btn, .subject-filter-btn {
+                min-height: 44px !important;
+            }
             .terms-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
     <div class="app-container">
@@ -423,8 +430,8 @@
                     <p>互動式考古題研習系統</p>
                 </div>
             </div>
-            
-            <div class="header-actions">
+            <button type="button" class="btn btn-secondary mobile-menu-toggle" id="btn-mobile-menu" aria-expanded="false" aria-controls="header-actions" aria-label="展開或收合選單">☰ 選單</button>
+            <div class="header-actions" id="header-actions">
                 <a href="index.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700;">🏠 返回題庫首頁</a>
                 <a href="study_guide_notes.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; color: #7c3aed; font-weight: 700;">📖 學習指引精華</a>
                 <a href="syllabus.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;">📋 評鑑內容對照表</a>
@@ -3935,6 +3942,28 @@ def forward(x, p, training...">114-2-3 Q39 ↗</a><a href="index.html?subj=115_1
         backToTopBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
+    </script>
+
+    <script>
+        (function () {
+            const menuBtn = document.getElementById("btn-mobile-menu");
+            const headerActions = document.getElementById("header-actions");
+            if (!menuBtn || !headerActions) return;
+            const setOpen = (open) => {
+                headerActions.classList.toggle("is-open", open);
+                menuBtn.setAttribute("aria-expanded", String(open));
+                menuBtn.textContent = open ? "✕ 收合" : "☰ 選單";
+            };
+            menuBtn.addEventListener("click", () => setOpen(!headerActions.classList.contains("is-open")));
+            headerActions.querySelectorAll("a, button:not(.theme-toggle)").forEach((el) => {
+                el.addEventListener("click", () => {
+                    if (window.innerWidth <= 992) setOpen(false);
+                });
+            });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 992) setOpen(false);
+            });
+        })();
     </script>
 </body>
 </html>

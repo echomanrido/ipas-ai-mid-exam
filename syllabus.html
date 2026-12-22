@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 應用規劃師能力鑑定 - 考試科目與評鑑內容規範對照表</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261222_plan1">
     <style>
         .syllabus-container {
             max-width: 1200px;
@@ -280,23 +280,36 @@
 
         @media (max-width: 768px) {
             .syllabus-container {
-                padding: 1rem 1rem 3rem 1rem;
+                padding: 0.85rem 0.5rem 2.5rem 0.5rem;
             }
             .syllabus-header-card {
-                padding: 1.5rem;
+                padding: 1.1rem 0.9rem;
             }
             .page-main-title {
-                font-size: 1.5rem;
+                font-size: 1.35rem;
             }
             .table-section {
-                padding: 1.25rem;
+                padding: 0.85rem 0.5rem;
+            }
+            .table-responsive {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .spec-table {
+                min-width: 560px;
             }
             .spec-table th, .spec-table td {
-                padding: 0.75rem 0.85rem;
+                padding: 0.7rem 0.75rem;
                 font-size: 0.88rem;
+            }
+            .syllabus-img-card,
+            .img-preview-box,
+            .image-card {
+                padding: 0.4rem !important;
             }
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
     <div class="app-container">
@@ -309,8 +322,8 @@
                     <p>考試科目與評鑑內容對照規範</p>
                 </div>
             </div>
-            
-            <div class="header-actions">
+            <button type="button" class="btn btn-secondary mobile-menu-toggle" id="btn-mobile-menu" aria-expanded="false" aria-controls="header-actions" aria-label="展開或收合選單">☰ 選單</button>
+            <div class="header-actions" id="header-actions">
                 <a href="index.html" class="nav-btn-link" title="返回考古題測驗">
                     <span>🏠</span> 首頁
                 </a>
@@ -654,7 +667,7 @@
     <!-- Image Lightbox Modal -->
     <div id="image-modal" class="image-modal" style="display: none;" onclick="closeImageModal()">
         <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
-        <img class="image-modal-content" id="modal-image" src="" alt="放大檢視" onclick="event.stopPropagation()">
+        <img class="image-modal-content" id="modal-image" alt="放大檢視" onclick="event.stopPropagation()">
         <div id="image-modal-caption" class="image-modal-caption">點擊背景或右上角 &times; 關閉</div>
     </div>
 
@@ -706,6 +719,28 @@
                 closeImageModal();
             }
         });
+    </script>
+
+    <script>
+        (function () {
+            const menuBtn = document.getElementById("btn-mobile-menu");
+            const headerActions = document.getElementById("header-actions");
+            if (!menuBtn || !headerActions) return;
+            const setOpen = (open) => {
+                headerActions.classList.toggle("is-open", open);
+                menuBtn.setAttribute("aria-expanded", String(open));
+                menuBtn.textContent = open ? "✕ 收合" : "☰ 選單";
+            };
+            menuBtn.addEventListener("click", () => setOpen(!headerActions.classList.contains("is-open")));
+            headerActions.querySelectorAll("a, button:not(.theme-toggle)").forEach((el) => {
+                el.addEventListener("click", () => {
+                    if (window.innerWidth <= 992) setOpen(false);
+                });
+            });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 992) setOpen(false);
+            });
+        })();
     </script>
 </body>
 </html>

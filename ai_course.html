@@ -1664,24 +1664,27 @@
         top: 0;
         bottom: 0;
         left: 0;
+        margin-left: 0 !important;
         width: min(300px, 85vw);
         max-width: 85vw;
         height: 100vh;
         height: 100dvh;
         z-index: 60;
+        transform: translateX(0);
+        opacity: 1;
         box-shadow: 8px 0 28px rgba(0, 0, 0, 0.28);
         transition: transform 0.22s ease, opacity 0.22s ease;
       }
 
       .sidebar.collapsed {
-        margin-left: 0;
+        margin-left: 0 !important;
         transform: translateX(-100%);
         opacity: 0;
         pointer-events: none;
       }
 
       .btn-collapse-sidebar {
-        min-height: 34px;
+        min-height: 40px;
         padding: 0.3rem 0.68rem;
         font-size: 0.8rem;
       }
@@ -1701,14 +1704,19 @@
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        padding: 0.65rem 0.65rem 0;
+        padding: 0.55rem 0.6rem 0;
         overflow: visible;
         justify-content: flex-start;
-        gap: 0.55rem;
+        gap: 0.5rem;
       }
 
       .sidebar.collapsed ~ .stage {
-        padding-top: 0.65rem;
+        padding-top: 0.55rem;
+      }
+
+      .floating-expand-btn,
+      .sidebar.collapsed ~ .stage .floating-expand-btn {
+        display: none !important;
       }
 
       .floating-expand-btn {
@@ -1816,7 +1824,12 @@
       }
 
       .comp-table {
-        min-width: 520px;
+        min-width: 560px;
+      }
+      .comp-table th:first-child,
+      .comp-table td:first-child {
+        min-width: 110px;
+        white-space: normal;
       }
 
       .code-pre,
@@ -1965,6 +1978,7 @@
       }
     }
   </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
   <header class="app-header">
