@@ -10,7 +10,7 @@
     <meta property="og:title" content="AI 應用規劃師（中級／初級）考古題學習系統 — AI 學習王">
     <meta property="og:description" content="收錄 iPAS AI 應用規劃師中級與初級歷屆考古題詳解、考點速記、程式實戰速記、專有名詞大典與 AI 核心課程投影片。">
     <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/">
-    <link rel="stylesheet" href="styles.css?v=20261222_plan2">
+    <link rel="stylesheet" href="styles.css?v=20261222_plan3">
     <script>
         window.MathJax = {
             tex: {
@@ -115,6 +115,35 @@
             <section class="landing-panel" id="landing-panel">
                 <h2 class="landing-title">AI 應用規劃師能力鑑定考古題系統</h2>
                 <p class="landing-desc">本系統收錄 AI 應用規劃師「中級」與「初級」能力鑑定考試之官方試題。為每道題目提供詳細解答、解題邏輯與技術背景，並針對涉及的機器學習與人工智慧方法提供詳細的技術百科與應用實例，協助您深度掌握核心技術觀念。</p>
+
+                <!-- 首頁全域即時搜尋 -->
+                <div class="global-search-wrapper" id="global-search-wrapper">
+                    <div class="global-search-input-row">
+                        <span class="global-search-icon" aria-hidden="true">🔍</span>
+                        <input
+                            type="search"
+                            id="global-search-input"
+                            class="global-search-input"
+                            placeholder="搜尋 850 題考古題、技術百科或速記頁面（例如：RAG、Transformer、PCA）"
+                            autocomplete="off"
+                            aria-label="搜尋考古題、技術百科或頁面"
+                        >
+                        <button type="button" class="global-search-clear" id="global-search-clear" aria-label="清除搜尋">&times;</button>
+                    </div>
+                    <div class="global-search-results" id="global-search-results" role="region" aria-label="搜尋結果">
+                        <div class="global-search-tabs" id="global-search-tabs">
+                            <button type="button" class="gsearch-tab is-active" data-gtab="all">全部 <span id="gcount-all">(0)</span></button>
+                            <button type="button" class="gsearch-tab" data-gtab="q">考古題 <span id="gcount-q">(0)</span></button>
+                            <button type="button" class="gsearch-tab" data-gtab="wiki">技術百科 <span id="gcount-wiki">(0)</span></button>
+                            <button type="button" class="gsearch-tab" data-gtab="page">頁面捷徑 <span id="gcount-page">(0)</span></button>
+                        </div>
+                        <div class="global-search-list" id="global-search-list"></div>
+                        <div class="gsearch-hint-bar" id="gsearch-hint-bar">
+                            <span>點擊題目可直接跳轉作答或背題</span>
+                            <span>按 Esc 收起</span>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- 官方考題專有名詞深度剖析大典 (旗艦入口看板) -->
                 <div class="glossary-portal-banner" style="width: 100%; margin: 1.25rem 0 2rem 0;">
@@ -2363,6 +2392,256 @@
                     }
                 })();
             }
+            // ==================================================================
+            // Homepage Global Search (lazy-loads data/search_index.json on demand)
+            // ==================================================================
+            const gSearchInput = document.getElementById("global-search-input");
+            const gSearchClear = document.getElementById("global-search-clear");
+            const gSearchResults = document.getElementById("global-search-results");
+            const gSearchList = document.getElementById("global-search-list");
+            const gSearchTabs = document.querySelectorAll(".gsearch-tab");
+
+            const PAGE_SHORTCUTS = [
+                { title: "AI 核心課程重製投影片", desc: "6 大單元 275 頁＋2 頁總覽＝277 核心頁（含補充 554 頁）", url: "ai_course.html", kw: "投影片 課程 三日班 流程圖 mermaid" },
+                { title: "官方考題專有名詞深度剖析大典", desc: "532 個核心專有名詞、跨科必考詞與真題直達", url: "official_glossary_analysis.html", kw: "專有名詞 名詞 大典 glossary 評鑑指標" },
+                { title: "考點速記：初級一（L11）", desc: "人工智慧基礎概論 32 個核心考點", url: "quick_notes_l11.html", kw: "l11 初級一 基礎概論 物理 ai 圖靈測試" },
+                { title: "考點速記：初級二（L12）", desc: "生成式 AI 應用與規劃 20 個核心考點", url: "quick_notes_l12.html", kw: "l12 初級二 生成式 prompt rag" },
+                { title: "考點速記：中級 1（L21）", desc: "人工智慧技術應用與規劃 84 個核心考點", url: "quick_notes_l21.html", kw: "l21 中級一 歐盟 ai 法案 nlp cv genai" },
+                { title: "考點速記：中級 2（L22）", desc: "大數據處理分析與應用 80 個核心考點", url: "quick_notes_l22.html", kw: "l22 中級二 大數據 spark hadoop lakehouse 差分隱私 聯邦學習" },
+                { title: "考點速記：中級 3（L23）", desc: "機器學習技術與應用 88 個核心考點", url: "quick_notes_l23.html", kw: "l23 中級三 機器學習 深度學習 梯度下降 正則化" },
+                { title: "AI 程式實戰速記", desc: "NumPy / pandas / scikit-learn / PyTorch / Keras / Matplotlib 64 個考點", url: "quick_notes_coding.html", kw: "python 程式 code numpy pandas sklearn pytorch keras matplotlib" },
+                { title: "官方學習指引核心精華", desc: "iPAS 中級官方學習指引 31 個重點章節精華", url: "study_guide_notes.html", kw: "學習指引 精華" },
+                { title: "評鑑內容對照表", desc: "初級與中級考試科目與官方評鑑大綱", url: "syllabus.html", kw: "評鑑 規範 大綱 科目 syllabus" },
+                { title: "生活實例 1：智慧家庭節能與健康管家", desc: "單元一～六深度圖解實戰教材", url: "case_life_1.html", kw: "實例 智慧家庭 節能 健康" },
+                { title: "生活實例 2：個人智慧旅遊規劃師", desc: "多語行程規劃全單元貫通教材", url: "case_life_2.html", kw: "實例 智慧旅遊 行程規劃" },
+                { title: "工業實例 1：PCB／金屬表面 AOI 瑕疵檢測", desc: "智慧工廠良率改善實戰教材", url: "case_ind_1.html", kw: "實例 工業 aoi pcb 瑕疵檢測" },
+                { title: "工業實例 2：馬達／軸承預測性維護", desc: "產線 PdM 與智慧派工實戰教材", url: "case_ind_2.html", kw: "實例 工業 馬達 軸承 預測性維護 pdm" },
+                { title: "機電丙級 1：順序控制與異常診斷", desc: "單元一～六 AI 實戰全攻略", url: "case_mecha_1.html", kw: "實例 機電 順序控制 異常診斷" },
+                { title: "機電丙級 2：形狀／材質分類分揀升級", desc: "分揀系統 AI 智慧升級實例", url: "case_mecha_2.html", kw: "實例 機電 分揀 材質" }
+            ];
+
+            let searchIndexData = null;
+            let searchIndexPromise = null;
+            let activeGTab = "all";
+            let lastQuery = "";
+
+            const ensureSearchIndex = async () => {
+                if (searchIndexData) return searchIndexData;
+                if (!searchIndexPromise) {
+                    searchIndexPromise = fetch("data/search_index.json")
+                        .then((res) => {
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            return res.json();
+                        })
+                        .then((data) => {
+                            searchIndexData = data;
+                            return data;
+                        })
+                        .catch((err) => {
+                            searchIndexPromise = null;
+                            throw err;
+                        });
+                }
+                return searchIndexPromise;
+            };
+
+            const escapeHtml = (str) => String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+
+            const highlightMatch = (text, query) => {
+                const safe = escapeHtml(text);
+                if (!query) return safe;
+                const escQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                try {
+                    return safe.replace(new RegExp(`(${escQ})`, "ig"), "<mark>$1</mark>");
+                } catch (_) {
+                    return safe;
+                }
+            };
+
+            const renderGlobalSearch = () => {
+                if (!gSearchList || !gSearchResults) return;
+                const q = lastQuery.trim();
+                const qLow = q.toLowerCase();
+
+                if (!q) {
+                    gSearchResults.classList.remove("is-open");
+                    return;
+                }
+                gSearchResults.classList.add("is-open");
+
+                // 1. Page shortcuts
+                const pageHits = PAGE_SHORTCUTS.filter((p) =>
+                    p.title.toLowerCase().includes(qLow) ||
+                    p.desc.toLowerCase().includes(qLow) ||
+                    p.kw.toLowerCase().includes(qLow)
+                );
+
+                // 2. Wiki entries (already in memory)
+                const wikiHits = [];
+                if (typeof WIKI_DATA !== "undefined") {
+                    for (const [key, item] of Object.entries(WIKI_DATA)) {
+                        const title = String(item.title || key);
+                        const summary = String(item.summary || "");
+                        const kw = Array.isArray(item.keywords) ? item.keywords.join(" ") : "";
+                        if (
+                            title.toLowerCase().includes(qLow) ||
+                            summary.toLowerCase().includes(qLow) ||
+                            kw.toLowerCase().includes(qLow)
+                        ) {
+                            wikiHits.push({ key, title, summary });
+                        }
+                    }
+                }
+
+                // 3. Exam questions (from lazy-loaded index)
+                const qHits = [];
+                if (searchIndexData) {
+                    for (let i = 0; i < searchIndexData.length; i++) {
+                        const row = searchIndexData[i];
+                        if (
+                            row.q.toLowerCase().includes(qLow) ||
+                            row.m.toLowerCase().includes(qLow) ||
+                            row.k.toLowerCase().includes(qLow) ||
+                            row.sn.toLowerCase().includes(qLow)
+                        ) {
+                            qHits.push(row);
+                        }
+                    }
+                }
+
+                const total = qHits.length + wikiHits.length + pageHits.length;
+                const cAll = document.getElementById("gcount-all");
+                const cQ = document.getElementById("gcount-q");
+                const cWiki = document.getElementById("gcount-wiki");
+                const cPage = document.getElementById("gcount-page");
+                if (cAll) cAll.textContent = `(${total})`;
+                if (cQ) cQ.textContent = searchIndexData ? `(${qHits.length})` : "(…)";
+                if (cWiki) cWiki.textContent = `(${wikiHits.length})`;
+                if (cPage) cPage.textContent = `(${pageHits.length})`;
+
+                gSearchList.innerHTML = "";
+                const showPage = activeGTab === "all" || activeGTab === "page";
+                const showWiki = activeGTab === "all" || activeGTab === "wiki";
+                const showQ = activeGTab === "all" || activeGTab === "q";
+
+                let rendered = 0;
+
+                if (showPage) {
+                    pageHits.slice(0, activeGTab === "page" ? 20 : 4).forEach((p) => {
+                        const a = document.createElement("a");
+                        a.className = "gsearch-item";
+                        a.href = p.url;
+                        a.innerHTML = `<div class="gsearch-item-meta"><span class="gsearch-badge gsearch-badge-page">頁面捷徑</span><span>${highlightMatch(p.title, q)}</span></div><div class="gsearch-item-text" style="color: var(--text-secondary); font-size: 0.84rem;">${highlightMatch(p.desc, q)}</div>`;
+                        gSearchList.appendChild(a);
+                        rendered++;
+                    });
+                }
+
+                if (showWiki) {
+                    wikiHits.slice(0, activeGTab === "wiki" ? 30 : 5).forEach((w) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "gsearch-item";
+                        btn.innerHTML = `<div class="gsearch-item-meta"><span class="gsearch-badge gsearch-badge-wiki">技術百科</span><span>${highlightMatch(w.title, q)}</span></div><div class="gsearch-item-text" style="color: var(--text-secondary); font-size: 0.84rem;">${highlightMatch(w.summary.slice(0, 100), q)}</div>`;
+                        btn.addEventListener("click", () => {
+                            gSearchResults.classList.remove("is-open");
+                            switchToWikiView(w.key);
+                        });
+                        gSearchList.appendChild(btn);
+                        rendered++;
+                    });
+                }
+
+                if (showQ) {
+                    if (!searchIndexData) {
+                        const msg = document.createElement("div");
+                        msg.className = "gsearch-status";
+                        msg.textContent = "⏳ 正在載入 850 題考古題搜尋索引...";
+                        gSearchList.appendChild(msg);
+                        rendered++;
+                    } else {
+                        qHits.slice(0, activeGTab === "q" ? 50 : 12).forEach((row) => {
+                            const btn = document.createElement("button");
+                            btn.type = "button";
+                            btn.className = "gsearch-item";
+                            const methodTag = row.m ? `<span style="color: var(--primary); font-weight: 600;">${highlightMatch(row.m, q)}</span>` : "";
+                            btn.innerHTML = `<div class="gsearch-item-meta"><span class="gsearch-badge gsearch-badge-q">${escapeHtml(row.sn)} 第 ${row.id} 題</span>${methodTag}</div><div class="gsearch-item-text">${highlightMatch(row.q, q)}</div>`;
+                            btn.addEventListener("click", () => {
+                                gSearchResults.classList.remove("is-open");
+                                loadSubject(row.s, row.i);
+                            });
+                            gSearchList.appendChild(btn);
+                            rendered++;
+                        });
+                    }
+                }
+
+                if (rendered === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "gsearch-status";
+                    empty.textContent = `找不到與「${q}」相關的內容`;
+                    gSearchList.appendChild(empty);
+                }
+            };
+
+            if (gSearchInput) {
+                let debounceTimer = null;
+                const triggerLoad = () => {
+                    if (!searchIndexData && !searchIndexPromise) {
+                        ensureSearchIndex()
+                            .then(() => renderGlobalSearch())
+                            .catch((err) => {
+                                console.error("Search index load failed:", err);
+                                if (gSearchList && lastQuery.trim()) {
+                                    gSearchList.innerHTML = `<div class="gsearch-status">題庫索引載入失敗，仍可搜尋技術百科與頁面捷徑。</div>`;
+                                }
+                            });
+                    }
+                };
+
+                gSearchInput.addEventListener("focus", triggerLoad);
+                gSearchInput.addEventListener("input", (e) => {
+                    lastQuery = e.target.value;
+                    if (gSearchClear) gSearchClear.classList.toggle("is-visible", Boolean(lastQuery.trim()));
+                    triggerLoad();
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(renderGlobalSearch, 90);
+                });
+                gSearchInput.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") {
+                        gSearchResults.classList.remove("is-open");
+                        gSearchInput.blur();
+                    }
+                });
+            }
+
+            if (gSearchClear && gSearchInput) {
+                gSearchClear.addEventListener("click", () => {
+                    gSearchInput.value = "";
+                    lastQuery = "";
+                    gSearchClear.classList.remove("is-visible");
+                    gSearchResults.classList.remove("is-open");
+                    gSearchInput.focus();
+                });
+            }
+
+            gSearchTabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    activeGTab = tab.getAttribute("data-gtab") || "all";
+                    gSearchTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+                    renderGlobalSearch();
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (gSearchResults && !e.target.closest("#global-search-wrapper")) {
+                    gSearchResults.classList.remove("is-open");
+                }
+            });
         });
 
         // Global Image Modal (Lightbox) Functions
