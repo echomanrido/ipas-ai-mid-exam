@@ -3,9 +3,17 @@
   <!-- 網站首頁（考古題學習系統主入口） -->
   <url>
     <loc>https://echomanrido.github.io/ipas-ai-mid-exam/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- 全站學習心智圖 -->
+  <url>
+    <loc>https://echomanrido.github.io/ipas-ai-mid-exam/mindmap.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- AI 核心課程重製投影片互動教學系統 -->

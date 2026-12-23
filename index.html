@@ -76,6 +76,7 @@
                 <div class="nav-dropdown" data-dropdown>
                     <button type="button" class="btn btn-secondary nav-dropdown-trigger" aria-expanded="false">🎓 教學資源 ▾</button>
                     <div class="nav-dropdown-menu">
+                        <a href="mindmap.html">🗺️ 全站學習心智圖</a>
                         <a href="ai_course.html">🎓 AI 課程投影片</a>
                         <a href="official_glossary_analysis.html" target="_blank" rel="noopener noreferrer">📘 專有名詞大典</a>
                         <a href="study_guide_notes.html">📖 學習指引精華</a>
@@ -142,6 +143,11 @@
                             <span>點擊題目可直接跳轉作答或背題</span>
                             <span>按 Esc 收起</span>
                         </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-top: 0.7rem;">
+                        <a href="mindmap.html" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px; min-height: 40px; padding: 0.4rem 1.05rem; font-size: 0.88rem; font-weight: 700; border-color: rgba(37, 99, 235, 0.35); color: var(--primary);">
+                            <span>🗺️</span> 全站學習心智圖（一圖掌握 850 題與所有教材）➔
+                        </a>
                     </div>
                 </div>
 
@@ -2402,6 +2408,7 @@
             const gSearchTabs = document.querySelectorAll(".gsearch-tab");
 
             const PAGE_SHORTCUTS = [
+                { title: "全站學習心智圖", desc: "互動式學習全景圖與 4 階段備考路線，支援展開收合、搜尋與縮放", url: "mindmap.html", kw: "心智圖 mindmap 地圖 路線 導覽 全景" },
                 { title: "AI 核心課程重製投影片", desc: "6 大單元 275 頁＋2 頁總覽＝277 核心頁（含補充 554 頁）", url: "ai_course.html", kw: "投影片 課程 三日班 流程圖 mermaid" },
                 { title: "官方考題專有名詞深度剖析大典", desc: "532 個核心專有名詞、跨科必考詞與真題直達", url: "official_glossary_analysis.html", kw: "專有名詞 名詞 大典 glossary 評鑑指標" },
                 { title: "考點速記：初級一（L11）", desc: "人工智慧基礎概論 32 個核心考點", url: "quick_notes_l11.html", kw: "l11 初級一 基礎概論 物理 ai 圖靈測試" },
