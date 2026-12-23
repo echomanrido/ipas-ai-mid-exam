@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 完整學習路線圖：從機器學習 → 深度學習 → LLM | iPAS AI 學習王</title>
+  <meta name="description" content="系統化整理學習 AI 的完整步驟：從 Python 與數學基礎出發，循序掌握機器學習 (ML)、深度學習 (DL) 到大型語言模型 (LLM) 與 RAG／Agentic AI 實戰應用。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --s0: #64748b; --s0-bg: rgba(100, 116, 139, 0.12);
+      --s1: #0284c7; --s1-bg: rgba(2, 132, 199, 0.12);
+      --s2: #7c3aed; --s2-bg: rgba(124, 58, 237, 0.12);
+      --s3: #d97706; --s3-bg: rgba(217, 119, 6, 0.12);
+      --ok: #059669; --ok-bg: rgba(5, 150, 105, 0.12);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0b1220;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --s0: #94a3b8; --s0-bg: rgba(148, 163, 184, 0.16);
+      --s1: #38bdf8; --s1-bg: rgba(56, 189, 248, 0.16);
+      --s2: #c084fc; --s2-bg: rgba(192, 132, 252, 0.16);
+      --s3: #fbbf24; --s3-bg: rgba(251, 191, 36, 0.16);
+      --ok: #34d399; --ok-bg: rgba(52, 211, 153, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --code-bg: #030712;
+      --code-text: #f8fafc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      white-space: nowrap;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .hbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .hbtn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Quick Stage Nav Strip */
+    .stage-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stage-pill {
+      flex: 0 0 auto;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-sub);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .stage-pill:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b192c 0%, #1e1b4b 50%, #0f172a 100%);
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      border-radius: 20px;
+      padding: 2rem 2rem 1.75rem;
+      color: #f8fafc;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b, #34d399);
+    }
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-chip {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f1f5f9;
+    }
+
+    /* Progress Box inside Hero */
+    .progress-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+    }
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #34d399);
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      cursor: pointer;
+    }
+
+    /* Card Section */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .panel-desc {
+      margin: 0 0 1.1rem;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem;
+    }
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+
+    /* Stage Header */
+    .stage-section {
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 76px;
+    }
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--stage-color, var(--primary));
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .stage-header h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .stage-badge {
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--stage-bg, var(--primary-soft));
+      color: var(--stage-color, var(--primary));
+    }
+
+    /* Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-width: 0;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .step-card.done {
+      border-color: var(--ok);
+      background: linear-gradient(180deg, var(--ok-bg) 0%, var(--bg-card) 48%);
+    }
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .step-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: #059669;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-title-wrap { min-width: 0; flex: 1; }
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--stage-color, var(--primary));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step-title {
+      margin: 0.1rem 0 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .step-goal {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+    }
+    .step-list li { margin-bottom: 0.28rem; }
+    .step-list strong { color: var(--text-main); }
+    .step-project {
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--stage-color, var(--primary));
+      font-size: 0.83rem;
+      color: var(--text-sub);
+    }
+    .step-project strong { color: var(--text-main); }
+    .step-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border);
+    }
+    .slink {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.24rem 0.6rem;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      transition: all 0.15s ease;
+    }
+    .slink:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.cmp-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.cmp-table th,
+    table.cmp-table td {
+      border: 1px solid var(--border);
+      padding: 0.68rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.cmp-table thead th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    table.cmp-table tbody tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.05);
+    }
+
+    /* Code Peek */
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .code-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .code-card-head {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    pre.mini-pre {
+      margin: 0;
+      padding: 0.85rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    /* Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .tip-card {
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .tip-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 1.5rem 0 0.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Mobile RWD */
+    @media (max-width: 900px) {
+      .steps-grid { grid-template-columns: minmax(0, 1fr); }
+      .code-grid, .tips-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .top-header {
+        position: relative;
+        top: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.65rem 0.9rem;
+      }
+      .brand { font-size: 0.98rem; flex-wrap: wrap; }
+      .header-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.15rem;
+      }
+      .stage-nav { padding: 0.45rem 0.9rem; }
+      .container { padding: 1rem 0.85rem 3rem; }
+      .hero { padding: 1.35rem 1.15rem; border-radius: 16px; }
+      .hero h1 { font-size: 1.35rem; }
+      .hero p { font-size: 0.9rem; }
+      .panel { padding: 1.1rem 0.95rem; }
+      .step-card { padding: 1rem 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <a class="brand" href="index.html">
+      <span>🧭 AI 完整學習路線圖</span>
+      <span class="brand-badge">ML → DL → LLM</span>
+    </a>
+    <nav class="header-links" aria-label="主導覽">
+      <a class="hbtn" href="index.html">🏠 考古題首頁</a>
+      <a class="hbtn" href="mindmap.html">🗺️ 學習心智圖</a>
+      <a class="hbtn" href="ai_course.html">🎓 AI 課程投影片</a>
+      <a class="hbtn" href="quick_notes_coding.html">💻 程式速記</a>
+      <a class="hbtn" href="study_plan.html">🗓️ 衝刺計畫</a>
+      <button type="button" class="hbtn" id="theme-toggle" title="切換淺／深色主題">🌙 深色</button>
+    </nav>
+  </header>
+
+  <nav class="stage-nav" aria-label="階段快速跳轉">
+    <a class="stage-pill" href="#overview">🗺️ 演進架構圖</a>
+    <a class="stage-pill" href="#stage-0">0. 基礎先備 (2 週)</a>
+    <a class="stage-pill" href="#stage-1">1. 機器學習 ML (4 週)</a>
+    <a class="stage-pill" href="#stage-2">2. 深度學習 DL (4 週)</a>
+    <a class="stage-pill" href="#stage-3">3. 大型語言模型 LLM (5 週)</a>
+    <a class="stage-pill" href="#compare">📊 三世代對比表</a>
+    <a class="stage-pill" href="#code-peek">💻 最小程式碼對照</a>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>學習 AI 的完整步驟：從機器學習 → 深度學習 → LLM</h1>
+      <p>
+        這份路線圖為初學者到實務開發者設計，依循「<strong>先打底 → 再學經典機器學習 → 進階神經網路與深度學習 → 最後掌握大型語言模型（LLM）、RAG 與 Agentic AI</strong>」的黃金學習順序，一共 <strong>4 大階段、16 個具體步驟</strong>。勾選已完成的步驟會自動記錄在瀏覽器中，方便隨時追蹤進度！
+      </p>
+      <div class="hero-stats">
+        <span class="hero-chip">📚 4 大階段 · 16 個實戰步驟</span>
+        <span class="hero-chip">⏱️ 建議週期：約 15 週（每週 6～8 小時）</span>
+        <span class="hero-chip">🎯 直連站內速記與 iPAS 考古題</span>
+      </div>
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>📈 目前學習進度：<span id="progress-text">0 / 16 步驟（0%）</span></span>
+          <button type="button" class="reset-btn" id="btn-reset-progress">重設勾選進度</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evolution SVG -->
+    <section class="panel" id="overview">
+      <h2 class="panel-title">🗺️ AI 技術演進與學習依賴架構圖</h2>
+      <p class="panel-desc">下層概念是上層的基石：掌握前一步驟的資料處理、評估思維與程式工具，進入下一步會事半功倍。</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 學習演進架構圖：基礎先備到機器學習到深度學習到 LLM">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+            </marker>
+          </defs>
+          <!-- Background -->
+          <rect x="0" y="0" width="960" height="320" rx="12" fill="none"/>
+
+          <!-- Stage 0 -->
+          <rect x="18" y="42" width="166" height="236" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <rect x="18" y="42" width="166" height="44" rx="12" fill="#475569"/>
+          <text x="101" y="69" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">階段 0：基礎先備</text>
+          <text x="101" y="114" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">Python / Jupyter</text>
+          <text x="101" y="140" text-anchor="middle" fill="#334155" font-size="11.5" font-family="Noto Sans TC, sans-serif">NumPy · pandas · 繪圖</text>
+          <line x1="36" y1="158" x2="166" y2="158" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="101" y="182" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">核心數學直覺</text>
+          <text x="101" y="206" text-anchor="middle" fill="#334155" font-size="11.5" font-family="Noto Sans TC, sans-serif">向量矩陣 · 機率統計</text>
+          <text x="101" y="226" text-anchor="middle" fill="#334155" font-size="11.5" font-family="Noto Sans TC, sans-serif">微分與鏈鎖法則</text>
+          <rect x="44" y="242" width="114" height="22" rx="11" fill="#e2e8f0"/>
+          <text x="101" y="257" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">約 2 週 · 打穩地基</text>
+
+          <!-- Arrow 0->1 -->
+          <line x1="186" y1="160" x2="210" y2="160" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Stage 1 -->
+          <rect x="214" y="42" width="174" height="236" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="214" y="42" width="174" height="44" rx="12" fill="#0284c7"/>
+          <text x="301" y="69" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">階段 1：機器學習 ML</text>
+          <text x="301" y="114" text-anchor="middle" fill="#0c4a6e" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">人工特徵工程</text>
+          <text x="301" y="138" text-anchor="middle" fill="#0369a1" font-size="11.5" font-family="Noto Sans TC, sans-serif">清洗 · 編碼 · 標準化 · PCA</text>
+          <line x1="232" y1="156" x2="370" y2="156" stroke="#7dd3fc" stroke-dasharray="4 3"/>
+          <text x="301" y="179" text-anchor="middle" fill="#0c4a6e" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">三大範式與演算法</text>
+          <text x="301" y="201" text-anchor="middle" fill="#0369a1" font-size="11.5" font-family="Noto Sans TC, sans-serif">迴歸 · SVM · 樹 · XGBoost</text>
+          <text x="301" y="221" text-anchor="middle" fill="#0369a1" font-size="11.5" font-family="Noto Sans TC, sans-serif">K-Means · 交叉驗證 / F1</text>
+          <rect x="239" y="242" width="124" height="22" rx="11" fill="#bae6fd"/>
+          <text x="301" y="257" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">約 4 週 · 表格資料王者</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="390" y1="160" x2="414" y2="160" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Stage 2 -->
+          <rect x="418" y="42" width="174" height="236" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+          <rect x="418" y="42" width="174" height="44" rx="12" fill="#7c3aed"/>
+          <text x="505" y="69" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">階段 2：深度學習 DL</text>
+          <text x="505" y="114" text-anchor="middle" fill="#4c1d95" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">自動特徵表徵學習</text>
+          <text x="505" y="138" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-family="Noto Sans TC, sans-serif">MLP · 反向傳播 · Adam</text>
+          <line x1="436" y1="156" x2="574" y2="156" stroke="#d8b4fe" stroke-dasharray="4 3"/>
+          <text x="505" y="179" text-anchor="middle" fill="#4c1d95" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">核心神經網路家族</text>
+          <text x="505" y="201" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-family="Noto Sans TC, sans-serif">CNN（影像 / YOLO）</text>
+          <text x="505" y="221" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-family="Noto Sans TC, sans-serif">RNN / LSTM · 注意力機制</text>
+          <rect x="441" y="242" width="128" height="22" rx="11" fill="#e9d5ff"/>
+          <text x="505" y="257" text-anchor="middle" fill="#5b21b6" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">約 4 週 · 影像與語音核心</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="594" y1="160" x2="618" y2="160" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 -->
+          <rect x="622" y="42" width="180" height="236" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <rect x="622" y="42" width="180" height="44" rx="12" fill="#d97706"/>
+          <text x="712" y="69" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="Noto Sans TC, sans-serif">階段 3：LLM 大語言模型</text>
+          <text x="712" y="114" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">Transformer 架構</text>
+          <text x="712" y="138" text-anchor="middle" fill="#b45309" font-size="11.5" font-family="Noto Sans TC, sans-serif">Self-Attention · Token</text>
+          <line x1="640" y1="156" x2="784" y2="156" stroke="#fcd34d" stroke-dasharray="4 3"/>
+          <text x="712" y="179" text-anchor="middle" fill="#78350f" font-size="12.5" font-weight="700" font-family="Noto Sans TC, sans-serif">應用與對齊工程</text>
+          <text x="712" y="201" text-anchor="middle" fill="#b45309" font-size="11.5" font-family="Noto Sans TC, sans-serif">預訓練 · SFT · RLHF · LoRA</text>
+          <text x="712" y="221" text-anchor="middle" fill="#b45309" font-size="11.5" font-family="Noto Sans TC, sans-serif">Prompt · RAG 知識庫</text>
+          <rect x="647" y="242" width="130" height="22" rx="11" fill="#fde68a"/>
+          <text x="712" y="257" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">約 5 週 · 生成式與推理</text>
+
+          <!-- Arrow 3->Out -->
+          <line x1="804" y1="160" x2="826" y2="160" stroke="#64748b" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Outcome -->
+          <rect x="830" y="72" width="112" height="176" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="886" y="106" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800" font-family="Noto Sans TC, sans-serif">🎯 落地應用</text>
+          <text x="886" y="138" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700" font-family="Noto Sans TC, sans-serif">Agentic AI</text>
+          <text x="886" y="160" text-anchor="middle" fill="#047857" font-size="11" font-family="Noto Sans TC, sans-serif">工具呼叫工作流</text>
+          <text x="886" y="186" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700" font-family="Noto Sans TC, sans-serif">負責任 AI</text>
+          <text x="886" y="208" text-anchor="middle" fill="#047857" font-size="11" font-family="Noto Sans TC, sans-serif">資安 · 治理 · 合規</text>
+          <text x="886" y="232" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700" font-family="Noto Sans TC, sans-serif">MLOps / LLMOps</text>
+
+          <!-- Bottom Axis -->
+          <line x1="28" y1="298" x2="928" y2="298" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+          <text x="480" y="314" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="Noto Sans TC, sans-serif">資料規模需求 ↑　｜　算力與 GPU 需求 ↑　｜　自動化特徵萃取能力 ↑　｜　建議由左向右循序學習</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STAGE 0 -->
+    <section class="stage-section" id="stage-0" style="--stage-color: var(--s0); --stage-bg: var(--s0-bg);">
+      <div class="stage-header">
+        <h2>階段 0：數學與程式先備基礎（Foundation）</h2>
+        <div class="stage-meta">
+          <span class="stage-badge">建議時數：12～16 小時</span>
+          <span class="stage-badge">第 1～2 週</span>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card" data-step="s0-1">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s0-1" aria-label="標記步驟 0.1 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 0.1</div>
+              <h3 class="step-title">Python 環境與資料科學套件</h3>
+            </div>
+          </div>
+          <p class="step-goal">建立能讀寫表格資料、做陣列運算與畫圖表的基本實作能力。</p>
+          <ul class="step-list">
+            <li><strong>Python 基礎</strong>：list / dict、函式、list comprehension、虛擬環境（venv / conda）或 Google Colab。</li>
+            <li><strong>NumPy</strong>：ndarray 形狀（shape）、廣播（broadcasting）、矩陣乘法 <code>@</code>。</li>
+            <li><strong>pandas</strong>：DataFrame 讀取 CSV、篩選、遺失值處理、groupby 統計。</li>
+            <li><strong>Matplotlib</strong>：折線圖、直方圖、散佈圖與箱型圖視覺化。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>下載一份 CSV 公開資料，用 pandas 整理並畫出 3 張分布與趨勢圖。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_coding.html">💻 AI 程式實戰速記</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s0-2">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s0-2" aria-label="標記步驟 0.2 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 0.2</div>
+              <h3 class="step-title">AI 必備線性代數直覺</h3>
+            </div>
+          </div>
+          <p class="step-goal">理解資料與權重在電腦中如何用「向量與矩陣」表示與計算。</p>
+          <ul class="step-list">
+            <li><strong>向量與內積</strong>：代表特徵相似度（如餘弦相似度 Cosine Similarity，RAG 核心）。</li>
+            <li><strong>矩陣乘法</strong>：神經網路每一層的本質就是 <code>Y = XW + b</code>。</li>
+            <li><strong>特徵值與分解</strong>：SVD / 特徵分解是 PCA 降維的數學基礎。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>用 NumPy 手寫兩筆文字向量的餘弦相似度函式，比較哪兩句最接近。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_l23.html">⚡ 中級 L23 速記</a>
+            <a class="slink" href="formulas.html">🧮 必考公式總整理</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s0-3">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s0-3" aria-label="標記步驟 0.3 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 0.3</div>
+              <h3 class="step-title">機率統計與資料思維</h3>
+            </div>
+          </div>
+          <p class="step-goal">看懂資料分布、不確定性與模型推論背後的統計意義。</p>
+          <ul class="step-list">
+            <li><strong>敘述統計</strong>：平均數、中位數、變異數、標準差、IQR 四分位距偵測離群值。</li>
+            <li><strong>常見分布</strong>：常態分布、柏努利分布、二項分布與 softmax 機率輸出。</li>
+            <li><strong>貝氏定理與 p 值</strong>：條件機率、先驗／後驗、相關不等於因果、辛普森悖論。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>比較含極端值的薪資資料「平均數 vs 中位數」差異，畫出箱型圖。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_l22.html">⚡ 中級 L22 速記</a>
+            <a class="slink" href="ai_course.html?chapter=unit1">🎓 單元一：AI 基礎</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s0-4">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s0-4" aria-label="標記步驟 0.4 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 0.4</div>
+              <h3 class="step-title">微積分直覺：導數與梯度下降</h3>
+            </div>
+          </div>
+          <p class="step-goal">不必死背複雜積分，只需看懂「模型怎麼一步步修正誤差」。</p>
+          <ul class="step-list">
+            <li><strong>導數 / 偏微分</strong>：告訴我們「往哪個方向微調權重，誤差（Loss）會下降最快」。</li>
+            <li><strong>梯度下降（Gradient Descent）</strong>：參數更新公式 <code>w = w - η · ∇L</code>，學習率 <code>η</code> 過大震盪、過小收斂慢。</li>
+            <li><strong>鏈鎖法則（Chain Rule）</strong>：理解深度學習反向傳播（Backpropagation）的關鍵鑰匙。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>用 20 行 Python 寫梯度下降，找出拋物線 <code>f(x)=(x-3)²</code> 的最小值。</div>
+          <div class="step-links">
+            <a class="slink" href="formulas.html">🧮 梯度與損失公式</a>
+            <a class="slink" href="ai_course.html?chapter=unit4">🎓 單元四：ML 理論</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 1 -->
+    <section class="stage-section" id="stage-1" style="--stage-color: var(--s1); --stage-bg: var(--s1-bg);">
+      <div class="stage-header">
+        <h2>階段 1：機器學習（Machine Learning）</h2>
+        <div class="stage-meta">
+          <span class="stage-badge">建議時數：24～32 小時</span>
+          <span class="stage-badge">第 3～6 週</span>
+          <span class="stage-badge">主要工具：scikit-learn</span>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card" data-step="s1-1">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s1-1" aria-label="標記步驟 1.1 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 1.1</div>
+              <h3 class="step-title">建立機器學習全景與三大範式</h3>
+            </div>
+          </div>
+          <p class="step-goal">面對任何問題，都能正確判斷該用哪一類學習方式。</p>
+          <ul class="step-list">
+            <li><strong>監督式學習</strong>：有標籤（分類：垃圾信／瑕疵品；迴歸：房價／預測用電）。</li>
+            <li><strong>非監督式學習</strong>：無標籤（分群：客群分眾；降維：PCA；關聯規則：購物籃）。</li>
+            <li><strong>半監督／強化學習</strong>：少量標籤搭配大量未標籤；透過環境互動與獎勵（Reward）學習決策。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>列出你工作或生活中 5 個痛點，各自判斷屬於分類、迴歸、分群或強化學習。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_l11.html">⚡ 初級 L11 速記</a>
+            <a class="slink" href="concepts_pk.html">⚔️ 易混淆觀念 PK</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s1-2">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s1-2" aria-label="標記步驟 1.2 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 1.2</div>
+              <h3 class="step-title">資料前處理與特徵工程（Garbage In, Garbage Out）</h3>
+            </div>
+          </div>
+          <p class="step-goal">實務上決定模型表現上限的往往不是演算法，而是資料品質。</p>
+          <ul class="step-list">
+            <li><strong>清理與分割</strong>：先切分 <code>train / val / test</code>（防 Data Leakage 資料洩漏！），再做填補缺值。</li>
+            <li><strong>編碼與縮放</strong>：類別轉 One-Hot / Label Encoding；數值做標準化（Z-score）或正規化（Min-Max）。</li>
+            <li><strong>類別不平衡</strong>：詐欺／瑕疵樣本極少時，使用類別權重（Class Weight）或過採樣（SMOTE）。</li>
+            <li><strong>降維與特徵選擇</strong>：PCA、相關係數過濾、移除共線性特徵。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>用 scikit-learn <code>Pipeline</code> + <code>ColumnTransformer</code> 封裝完整前處理流程。</div>
+          <div class="step-links">
+            <a class="slink" href="ai_course.html?chapter=unit4">🎓 單元四：特徵工程</a>
+            <a class="slink" href="case_ind_1.html">🏭 工業實例：AOI 檢測</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s1-3">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s1-3" aria-label="標記步驟 1.3 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 1.3</div>
+              <h3 class="step-title">精通經典機器學習演算法</h3>
+            </div>
+          </div>
+          <p class="step-goal">掌握每一類演算法的適用場景、優缺點與超參數。</p>
+          <ul class="step-list">
+            <li><strong>線性模型</strong>：線性迴歸、L1 (Lasso) / L2 (Ridge) 正則化、邏輯迴歸（Logistic Regression）。</li>
+            <li><strong>距離與邊界</strong>：KNN（需縮放）、SVM（核技巧 RBF）。</li>
+            <li><strong>樹模型與集成學習（表格王者）</strong>：決策樹 → 隨機森林（Bagging 降方差）→ XGBoost / LightGBM（Boosting 降偏差）。</li>
+            <li><strong>非監督與異常偵測</strong>：K-Means、DBSCAN、Isolation Forest。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>在鐵達尼號或房價資料集上同時訓練 4 種模型並比較表現差異。</div>
+          <div class="step-links">
+            <a class="slink" href="ai_course.html?chapter=unit5">🎓 單元五：鑑別式 AI</a>
+            <a class="slink" href="case_ind_2.html">⚙️ 馬達預測性維護</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s1-4">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s1-4" aria-label="標記步驟 1.4 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 1.4</div>
+              <h3 class="step-title">模型評估、偏差-方差權衡與可解釋性</h3>
+            </div>
+          </div>
+          <p class="step-goal">避免被單一「準確率 Accuracy」騙倒，診斷過擬合與欠擬合。</p>
+          <ul class="step-list">
+            <li><strong>分類指標</strong>：混淆矩陣、Precision、Recall（醫療／瑕疵重視高 Recall）、F1-Score、ROC-AUC。</li>
+            <li><strong>迴歸指標</strong>：MAE、MSE、RMSE、決定係數 R²。</li>
+            <li><strong>泛化與調參</strong>：K-Fold 交叉驗證、GridSearchCV、識別過擬合（訓練高、測試低）。</li>
+            <li><strong>可解釋性 XAI</strong>：特徵重要性、SHAP、LIME（金融與醫療必備）。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>針對不平衡資料畫出 ROC 與 PR 曲線，並用 SHAP 視覺化模型決策理由。</div>
+          <div class="step-links">
+            <a class="slink" href="errata.html">⚠️ Recall 官方勘誤</a>
+            <a class="slink" href="ai_course.html?chapter=unit3">🎓 單元三：負責任 AI</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-section" id="stage-2" style="--stage-color: var(--s2); --stage-bg: var(--s2-bg);">
+      <div class="stage-header">
+        <h2>階段 2：深度學習（Deep Learning）</h2>
+        <div class="stage-meta">
+          <span class="stage-badge">建議時數：28～36 小時</span>
+          <span class="stage-badge">第 7～10 週</span>
+          <span class="stage-badge">主要工具：PyTorch / Keras</span>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card" data-step="s2-1">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s2-1" aria-label="標記步驟 2.1 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 2.1</div>
+              <h3 class="step-title">神經網路基礎、活化函數與反向傳播</h3>
+            </div>
+          </div>
+          <p class="step-goal">理解深度學習如何靠多層非線性轉換「自動學會特徵」。</p>
+          <ul class="step-list">
+            <li><strong>MLP 多層感知器</strong>：輸入層 → 隱藏層 → 輸出層；前向傳播與張量維度（shape）。</li>
+            <li><strong>活化函數</strong>：ReLU（緩解梯度消失）、Sigmoid（二元機率）、Softmax（多分類機率）。</li>
+            <li><strong>損失函數與優化器</strong>：Cross-Entropy、MSE；SGD + Momentum、Adam / AdamW。</li>
+            <li><strong>訓練迴圈</strong>：<code>zero_grad → forward → loss → backward → step</code>。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>用 PyTorch 建置 3 層 MLP 分類 MNIST 手寫數字，觀察 loss 與 val_acc 曲線。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_coding.html">💻 PyTorch / Keras 速記</a>
+            <a class="slink" href="quick_notes_l23.html">⚡ L23 深度學習考點</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s2-2">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s2-2" aria-label="標記步驟 2.2 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 2.2</div>
+              <h3 class="step-title">卷積神經網路（CNN）與電腦視覺</h3>
+            </div>
+          </div>
+          <p class="step-goal">學會處理影像、辨識物件與瑕疵檢測的核心架構。</p>
+          <ul class="step-list">
+            <li><strong>CNN 三要素</strong>：卷積層（局部感受野與權重共享）、池化層（降維與平移不變）、全連接層。</li>
+            <li><strong>經典與現代架構</strong>：ResNet（殘差跳躍連接解決退化問題）、YOLO（即時物件偵測）。</li>
+            <li><strong>遷移學習（Transfer Learning）</strong>：凍結預訓練主幹（Backbone），用少量資料微調分類頭。</li>
+            <li><strong>資料增強</strong>：旋轉、翻轉、亮度擾動、裁切，提升小資料集泛化力。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>使用預訓練 ResNet18 / YOLOv8 微調自己的商品或零件瑕疵圖片分類器。</div>
+          <div class="step-links">
+            <a class="slink" href="case_mecha_2.html">🤖 機電丙級：材質分揀</a>
+            <a class="slink" href="ai_course.html?chapter=unit2">🎓 單元二：AI 視覺應用</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s2-3">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s2-3" aria-label="標記步驟 2.3 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 2.3</div>
+              <h3 class="step-title">序列模型：RNN、LSTM 到注意力機制</h3>
+            </div>
+          </div>
+          <p class="step-goal">處理時間序列與文字順序資料，並理解為何會演化出 Transformer。</p>
+          <ul class="step-list">
+            <li><strong>RNN 的瓶頸</strong>：難以平行運算，長序列容易出現梯度消失或爆炸。</li>
+            <li><strong>LSTM / GRU</strong>：透過遺忘門、輸入門、輸出門保存長期記憶，常用於感測器時序預測。</li>
+            <li><strong>詞嵌入（Word Embedding）</strong>：Word2Vec、GloVe 把離散文字轉成帶語意距離的稠密向量。</li>
+            <li><strong>Attention 注意力直覺</strong>：讓模型在預測時「動態聚焦」在最關鍵的輸入位置。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>使用 LSTM 預測氣溫或用電量未來 24 小時趨勢，並與線性模型比較 RMSE。</div>
+          <div class="step-links">
+            <a class="slink" href="case_life_1.html">🏠 智慧家庭節能管家</a>
+            <a class="slink" href="case_mecha_1.html">🔧 機電順序控制診斷</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s2-4">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s2-4" aria-label="標記步驟 2.4 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 2.4</div>
+              <h3 class="step-title">訓練穩定技巧、生成基礎與邊緣部署</h3>
+            </div>
+          </div>
+          <p class="step-goal">讓深度模型訓練得穩、不爆顯存，也能縮小模型放到手機或邊緣設備。</p>
+          <ul class="step-list">
+            <li><strong>防過擬合與穩定</strong>：Dropout、BatchNorm / LayerNorm、Early Stopping、Learning Rate Scheduler。</li>
+            <li><strong>早期生成式架構</strong>：VAE（編碼-解碼壓縮與取樣）、GAN（生成器 vs 鑑別器對抗訓練）、Diffusion（去噪擴散）。</li>
+            <li><strong>模型壓縮部署</strong>：剪枝（Pruning）、知識蒸餾（Distillation）、量化（FP32 → INT8）、ONNX Runtime。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>將 PyTorch 模型匯出成 ONNX 格式，並量測推論延遲前後差異。</div>
+          <div class="step-links">
+            <a class="slink" href="ai_course.html?chapter=unit6">🎓 單元六：生成式 AI</a>
+            <a class="slink" href="concepts_pk.html">⚔️ 鑑別式 vs 生成式</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-section" id="stage-3" style="--stage-color: var(--s3); --stage-bg: var(--s3-bg);">
+      <div class="stage-header">
+        <h2>階段 3：大型語言模型（LLM）與現代 AI 系統</h2>
+        <div class="stage-meta">
+          <span class="stage-badge">建議時數：32～40 小時</span>
+          <span class="stage-badge">第 11～15 週</span>
+          <span class="stage-badge">主要工具：Transformers / RAG / Agent</span>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card" data-step="s3-1">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s3-1" aria-label="標記步驟 3.1 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 3.1</div>
+              <h3 class="step-title">Transformer 與 Self-Attention 核心原理</h3>
+            </div>
+          </div>
+          <p class="step-goal">讀懂現代幾乎所有 LLM（GPT、Gemini、Claude、Llama）的共同心臟。</p>
+          <ul class="step-list">
+            <li><strong>Tokenization 與 Embedding</strong>：BPE 子詞切分、Token 計費、位置編碼（Positional Encoding / RoPE）。</li>
+            <li><strong>Self-Attention（Q、K、V）</strong>：計算 <code>Softmax(QKᵀ / √dₖ) · V</code>，以及 Multi-Head 多頭注意力。</li>
+            <li><strong>Encoder vs Decoder</strong>：BERT（雙向理解、分類抽取）vs GPT（單向自回歸、生成文字）。</li>
+            <li><strong>解碼參數</strong>：Temperature、Top-k、Top-p 控制輸出隨機性與創意度。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>用 Hugging Face <code>transformers</code> 載入開源模型，比較不同 Temperature 的生成差異。</div>
+          <div class="step-links">
+            <a class="slink" href="ai_course.html?chapter=unit6">🎓 單元六：Transformer</a>
+            <a class="slink" href="study_guide_notes.html">📖 官方指引精華</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s3-2">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s3-2" aria-label="標記步驟 3.2 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 3.2</div>
+              <h3 class="step-title">LLM 三階段訓練：預訓練 → SFT → 對齊</h3>
+            </div>
+          </div>
+          <p class="step-goal">清楚分辨「模型本來就知道什麼」與「為什麼它會聽話回答問題」。</p>
+          <ul class="step-list">
+            <li><strong>Pre-training（預訓練）</strong>：在海量語料做 Next-Token Prediction，獲得語言與世界知識（耗費極大算力）。</li>
+            <li><strong>SFT（監督式微調）</strong>：用高品質「指令-回覆」資料教模型聽懂對話格式與任務。</li>
+            <li><strong>RLHF / DPO（人類偏好對齊）</strong>：讓輸出更符合有幫助（Helpful）、誠實（Honest）、無害（Harmless）。</li>
+            <li><strong>湧現能力與幻覺</strong>：理解為何 LLM 會自信地說錯（Hallucination），以及長上下文失焦問題。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>整理 50 筆領域 QA JSONL 資料，熟悉微調格式並了解與 RAG 的取捨。</div>
+          <div class="step-links">
+            <a class="slink" href="quick_notes_l12.html">⚡ 初級 L12 生成式速記</a>
+            <a class="slink" href="concepts_pk.html">⚔️ RAG vs Fine-tuning</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s3-3">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s3-3" aria-label="標記步驟 3.3 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 3.3</div>
+              <h3 class="step-title">Prompt Engineering 與 RAG 檢索增強生成</h3>
+            </div>
+          </div>
+          <p class="step-goal">企業落地最實用的兩大技術：不用重訓模型也能讓它精準回答私有知識。</p>
+          <ul class="step-list">
+            <li><strong>提示詞技巧</strong>：角色設定、Zero-shot / Few-shot、思維鏈（CoT）、結構化 JSON 輸出。</li>
+            <li><strong>RAG 標準管線</strong>：文件切分（Chunking）→ Embedding → 向量資料庫（FAISS / Qdrant / Chroma）→ 檢索重排（Rerank）→ 生成並附引用。</li>
+            <li><strong>混合檢索</strong>：BM25 關鍵字 + 向量語意檢索（RRF 融合），大幅降低專有名詞漏檢。</li>
+            <li><strong>評估方法</strong>：忠實度（Faithfulness）、檢索召回率（Recall@K）、避免編造來源。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>把一份 PDF 規範做成可引用頁碼與出處的 RAG 問答助手。</div>
+          <div class="step-links">
+            <a class="slink" href="case_life_2.html">✈️ 智慧旅遊 RAG 規劃</a>
+            <a class="slink" href="quick_notes_l21.html">⚡ 中級 L21 速記</a>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="s3-4">
+          <div class="step-top">
+            <input type="checkbox" class="step-check" id="chk-s3-4" aria-label="標記步驟 3.4 已完成">
+            <div class="step-title-wrap">
+              <div class="step-num">Step 3.4</div>
+              <h3 class="step-title">LoRA 微調、Agentic AI 與 AI 安全治理</h3>
+            </div>
+          </div>
+          <p class="step-goal">打造能調用工具、可監控、合規且安全的生產級 AI 系統。</p>
+          <ul class="step-list">
+            <li><strong>PEFT / LoRA / QLoRA</strong>：低秩適應微調，只需更新極少參數即可在單張消費級 GPU 客製小語言模型（SLM）。</li>
+            <li><strong>Agentic AI 與 MCP</strong>：Planning（規劃）、Tool Calling（呼叫 API / 資料庫）、記憶與多代理協作，搭配 Human-in-the-Loop。</li>
+            <li><strong>安全防禦</strong>：防範 Prompt Injection、個資遮罩（PII）、輸出護欄（Guardrails）、影子 IT 控管。</li>
+            <li><strong>法規與治理</strong>：歐盟 AI 法案（EU AI Act 四級風險）、台灣個資法（PDPA）、ISO/IEC 42001 與模型漂移監控（LLMOps）。</li>
+          </ul>
+          <div class="step-project"><strong>小實作：</strong>設計一個含「查詢 API 工具 + 人工審核閘門 + 錯誤重試」的迷你 AI Agent 工作流。</div>
+          <div class="step-links">
+            <a class="slink" href="ai_governance.html">⚖️ AI 法規與治理速查</a>
+            <a class="slink" href="mock_exam.html">🎯 模擬測驗驗收</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="panel" id="compare">
+      <h2 class="panel-title">📊 三世代核心技術比較總表（ML vs DL vs LLM）</h2>
+      <p class="panel-desc">實際專案中並非「越新越好」，而是依據資料型態、成本、延遲與可解釋性挑選最適合的工具。</p>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>機器學習（ML）</th>
+              <th>深度學習（DL）</th>
+              <th>大型語言模型（LLM）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>擅長資料型態</strong></td>
+              <td>結構化表格（CSV、交易、感測指標）</td>
+              <td>非結構化（影像、音訊、時序波形）</td>
+              <td>自然語言、程式碼、多模態文件與推理</td>
+            </tr>
+            <tr>
+              <td><strong>特徵工程</strong></td>
+              <td>需大量人工設計特徵（Domain Knowledge）</td>
+              <td>模型透過多層網路自動萃取特徵</td>
+              <td>靠預訓練獲得通用語意與跨領域表徵</td>
+            </tr>
+            <tr>
+              <td><strong>資料量與算力</strong></td>
+              <td>中小資料即可；CPU 通常足夠</td>
+              <td>中大型資料；通常需 GPU 訓練</td>
+              <td>海量預訓練；API 呼叫或 LoRA 微調</td>
+            </tr>
+            <tr>
+              <td><strong>可解釋性</strong></td>
+              <td>高（決策樹、線性權重、SHAP）</td>
+              <td>中低（黑盒，需 Grad-CAM 等輔助）</td>
+              <td>低～中（可附 RAG 引用降低幻覺）</td>
+            </tr>
+            <tr>
+              <td><strong>代表演算法／架構</strong></td>
+              <td>線性／邏輯迴歸、SVM、RF、XGBoost、K-Means</td>
+              <td>MLP、CNN（ResNet / YOLO）、LSTM、VAE / GAN</td>
+              <td>Transformer（GPT / Gemini / Claude / Llama）</td>
+            </tr>
+            <tr>
+              <td><strong>典型落地場景</strong></td>
+              <td>信用評分、客戶流失、良率迴歸預測</td>
+              <td>AOI 瑕疵檢測、語音辨識、異常波形偵測</td>
+              <td>企業知識問答（RAG）、客服助理、程式與 Agent</td>
+            </tr>
+            <tr>
+              <td><strong>對應 iPAS 科目</strong></td>
+              <td>初級 L11 · 中級 L22 / L23</td>
+              <td>中級 L21 / L23</td>
+              <td>初級 L12 · 中級 L21 / L22 / 治理</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Minimal Code Peek -->
+    <section class="panel" id="code-peek">
+      <h2 class="panel-title">💻 一眼看懂三階段的「最小實戰程式碼」</h2>
+      <p class="panel-desc">從 classic <code>fit/predict</code>，到自訂神經網路訓練迴圈，再到現代 LLM 的結構化推理。</p>
+      <div class="code-grid">
+        <div class="code-card">
+          <div class="code-card-head">1️⃣ 機器學習（scikit-learn）</div>
+          <pre class="mini-pre">from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2)
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X_tr, y_tr)
+preds = model.predict(X_te)</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">2️⃣ 深度學習（PyTorch）</div>
+          <pre class="mini-pre">import torch.nn as nn
+
+net = nn.Sequential(
+    nn.Linear(10, 32), nn.ReLU(),
+    nn.Linear(32, 2)
+)
+loss = criterion(net(x_batch), y_batch)
+optimizer.zero_grad()
+loss.backward()
+optimizer.step()</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">3️⃣ 大型語言模型（RAG / Transformers）</div>
+          <pre class="mini-pre">from transformers import pipeline
+
+gen = pipeline("text-generation", model="...")
+prompt = f"請僅依以下資料回答：\n{docs}\n問題：{q}"
+out = gen(prompt, max_new_tokens=200, temperature=0.2)
+print(out[0]["generated_text"])</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Tips -->
+    <section class="panel">
+      <h2 class="panel-title">💡 學習不踩坑的 3 個黃金建議</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>1. 先做專案，再補數學證明</h3>
+          <p>遇到不懂的矩陣或微分先記住「幾何直覺與用途」，把模型跑起來看到結果，回頭補數學會更有感。</p>
+        </div>
+        <div class="tip-card">
+          <h3>2. 不要跳過機器學習直接玩 LLM</h3>
+          <p>資料洩漏、評估指標（Precision/Recall/F1）、過擬合與誤差分析都來自經典 ML，也是實務判斷 RAG 品質與部署成敗的基礎。</p>
+        </div>
+        <div class="tip-card">
+          <h3>3. 以考促學：每學完一階段就刷題</h3>
+          <p>學完各階段立刻搭配 <a href="index.html">考古題系統</a>、<a href="official_glossary_analysis.html">專有名詞大典</a> 與 <a href="mock_exam.html">模擬測驗中心</a> 驗證盲點。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>iPAS AI 應用規劃師學習系統 · <a href="index.html">返回考古題首頁</a> · <a href="mindmap.html">全站學習心智圖</a> · <a href="ai_course.html">AI 課程投影片</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Theme toggle (sync with site theme key)
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const applyTheme = (t) => {
+        root.setAttribute("data-theme", t);
+        if (themeBtn) themeBtn.textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色";
+      };
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          localStorage.setItem("theme", next);
+          applyTheme(next);
+        });
+      }
+
+      // Checklist progress persistence
+      const STORAGE_KEY = "ai_learning_roadmap_progress_v1";
+      const checks = Array.from(document.querySelectorAll(".step-check"));
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
+      const resetBtn = document.getElementById("btn-reset-progress");
+
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { doneMap = {}; }
+
+      const updateUI = () => {
+        let doneCount = 0;
+        checks.forEach((chk) => {
+          const card = chk.closest(".step-card");
+          const stepId = card ? card.dataset.step : chk.id;
+          const isDone = !!doneMap[stepId];
+          chk.checked = isDone;
+          if (card) card.classList.toggle("done", isDone);
+          if (isDone) doneCount++;
+        });
+        const total = checks.length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        if (progressText) progressText.textContent = `${doneCount} / ${total} 步驟（${pct}%）`;
+        if (progressFill) progressFill.style.width = `${pct}%`;
+      };
+
+      checks.forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const card = chk.closest(".step-card");
+          const stepId = card ? card.dataset.step : chk.id;
+          doneMap[stepId] = chk.checked;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+          updateUI();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (confirm("確定要重設所有學習進度勾選嗎？")) {
+            doneMap = {};
+            localStorage.removeItem(STORAGE_KEY);
+            updateUI();
+          }
+        });
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
