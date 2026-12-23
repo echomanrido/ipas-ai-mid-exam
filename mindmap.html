@@ -779,30 +779,100 @@
             applyTransform();
         };
 
+        // Pan & Pinch-Zoom Controller (supports mouse drag + 1-finger pan + 2-finger pinch zoom)
+        const activePointers = new Map();
+        let lastPinchDist = 0;
+        let lastPinchMidX = 0;
+        let lastPinchMidY = 0;
+
+        const getPinchState = () => {
+            const pts = Array.from(activePointers.values());
+            const dx = pts[1].x - pts[0].x;
+            const dy = pts[1].y - pts[0].y;
+            return {
+                dist: Math.hypot(dx, dy),
+                midX: (pts[0].x + pts[1].x) / 2,
+                midY: (pts[0].y + pts[1].y) / 2
+            };
+        };
+
         viewport.addEventListener("pointerdown", (e) => {
-            isDragging = true;
-            didDrag = false;
-            startX = e.clientX;
-            startY = e.clientY;
-            startTx = tx;
-            startTy = ty;
-            viewport.classList.add("is-dragging");
+            viewport.setPointerCapture?.(e.pointerId);
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size === 1) {
+                isDragging = true;
+                didDrag = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                startTx = tx;
+                startTy = ty;
+                viewport.classList.add("is-dragging");
+            } else if (activePointers.size === 2) {
+                didDrag = true;
+                const ps = getPinchState();
+                lastPinchDist = ps.dist;
+                lastPinchMidX = ps.midX;
+                lastPinchMidY = ps.midY;
+            }
         });
-        window.addEventListener("pointermove", (e) => {
-            if (!isDragging) return;
-            const dx = e.clientX - startX;
-            const dy = e.clientY - startY;
-            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
-            tx = startTx + dx;
-            ty = startTy + dy;
-            applyTransform();
+
+        viewport.addEventListener("pointermove", (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size === 1 && isDragging) {
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 5 || Math.abs(dy) > 5) didDrag = true;
+                tx = startTx + dx;
+                ty = startTy + dy;
+                applyTransform();
+            } else if (activePointers.size >= 2) {
+                didDrag = true;
+                const ps = getPinchState();
+                if (lastPinchDist > 8 && ps.dist > 8) {
+                    const rect = viewport.getBoundingClientRect();
+                    const prevCx = lastPinchMidX - rect.left;
+                    const prevCy = lastPinchMidY - rect.top;
+                    const curCx = ps.midX - rect.left;
+                    const curCy = ps.midY - rect.top;
+                    const factor = ps.dist / lastPinchDist;
+                    const next = Math.max(0.2, Math.min(2.6, scale * factor));
+                    tx = curCx - (prevCx - tx) * (next / scale);
+                    ty = curCy - (prevCy - ty) * (next / scale);
+                    scale = next;
+                    applyTransform();
+                }
+                lastPinchDist = ps.dist;
+                lastPinchMidX = ps.midX;
+                lastPinchMidY = ps.midY;
+            }
         });
-        window.addEventListener("pointerup", () => {
-            if (!isDragging) return;
-            isDragging = false;
-            viewport.classList.remove("is-dragging");
-            setTimeout(() => { didDrag = false; }, 30);
-        });
+
+        const handlePointerEnd = (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            activePointers.delete(e.pointerId);
+
+            if (activePointers.size === 1) {
+                // Seamlessly continue panning with the remaining finger
+                const rem = Array.from(activePointers.values())[0];
+                isDragging = true;
+                startX = rem.x;
+                startY = rem.y;
+                startTx = tx;
+                startTy = ty;
+                lastPinchDist = 0;
+            } else if (activePointers.size === 0) {
+                isDragging = false;
+                lastPinchDist = 0;
+                viewport.classList.remove("is-dragging");
+                setTimeout(() => { didDrag = false; }, 60);
+            }
+        };
+        viewport.addEventListener("pointerup", handlePointerEnd);
+        viewport.addEventListener("pointercancel", handlePointerEnd);
+        viewport.addEventListener("lostpointercapture", handlePointerEnd);
 
         viewport.addEventListener("wheel", (e) => {
             e.preventDefault();
@@ -890,15 +960,19 @@
 
         // Touch hint
         if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
-            document.getElementById("mm-hint").textContent = "拖曳平移 · 點擊放大／全覽 · 點擊節點直達該頁";
+            document.getElementById("mm-hint").textContent = "雙指縮放 · 單指拖曳平移 · 點擊節點直達該頁";
         }
 
-        // Init & auto-fit nicely on load and resize
+        // Init & auto-fit nicely on load and orientation/width resize only
         buildMindmapSVG();
         buildOutline();
         requestAnimationFrame(() => fitAll());
+        let lastWindowW = window.innerWidth;
         window.addEventListener("resize", () => {
-            if (!isOutline) fitAll();
+            if (!isOutline && Math.abs(window.innerWidth - lastWindowW) > 40) {
+                lastWindowW = window.innerWidth;
+                fitAll();
+            }
         });
     </script>
 </body>
