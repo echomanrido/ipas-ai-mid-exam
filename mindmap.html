@@ -613,6 +613,7 @@
                         style: `--glow: ${b.color};`
                     }, nodesLayer);
                     catG.dataset.text = b.title.toLowerCase();
+                    catG.dataset.url = b.url;
                     svgEl("rect", {
                         x: catX,
                         y: bCenterY - CAT_H / 2,
@@ -690,6 +691,7 @@
                             style: `--glow: ${nodeStroke};`
                         }, nodesLayer);
                         leafG.dataset.text = `${displayLabel} ${b.title}`.toLowerCase();
+                        leafG.dataset.url = item.url;
                         svgEl("rect", {
                             x: leafX,
                             y: leafY,
@@ -819,6 +821,7 @@
         let lastPinchDist = 0;
         let lastPinchMidX = 0;
         let lastPinchMidY = 0;
+        let pressedNodeUrl = null;
 
         const getPinchState = () => {
             const pts = Array.from(activePointers.values());
@@ -832,10 +835,11 @@
         };
 
         viewport.addEventListener("pointerdown", (e) => {
-            viewport.setPointerCapture?.(e.pointerId);
             activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
             if (activePointers.size === 1) {
+                const hitNode = e.target.closest ? e.target.closest(".mm-node-link") : null;
+                pressedNodeUrl = hitNode ? (hitNode.dataset.url || null) : null;
                 isDragging = true;
                 didDrag = false;
                 startX = e.clientX;
@@ -844,6 +848,7 @@
                 startTy = ty;
                 viewport.classList.add("is-dragging");
             } else if (activePointers.size === 2) {
+                pressedNodeUrl = null;
                 didDrag = true;
                 const ps = getPinchState();
                 lastPinchDist = ps.dist;
@@ -859,12 +864,16 @@
             if (activePointers.size === 1 && isDragging) {
                 const dx = e.clientX - startX;
                 const dy = e.clientY - startY;
-                if (Math.abs(dx) > 5 || Math.abs(dy) > 5) didDrag = true;
+                if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+                    didDrag = true;
+                    pressedNodeUrl = null;
+                }
                 tx = startTx + dx;
                 ty = startTy + dy;
                 applyTransform();
             } else if (activePointers.size >= 2) {
                 didDrag = true;
+                pressedNodeUrl = null;
                 const ps = getPinchState();
                 if (lastPinchDist > 8 && ps.dist > 8) {
                     const rect = viewport.getBoundingClientRect();
@@ -890,8 +899,8 @@
             activePointers.delete(e.pointerId);
 
             if (activePointers.size === 1) {
-                // Seamlessly continue panning with the remaining finger
                 const rem = Array.from(activePointers.values())[0];
+                pressedNodeUrl = null;
                 isDragging = true;
                 startX = rem.x;
                 startY = rem.y;
@@ -899,15 +908,20 @@
                 startTy = ty;
                 lastPinchDist = 0;
             } else if (activePointers.size === 0) {
+                const targetUrl = (!didDrag && e.type === "pointerup") ? pressedNodeUrl : null;
+                pressedNodeUrl = null;
                 isDragging = false;
                 lastPinchDist = 0;
                 viewport.classList.remove("is-dragging");
+                if (targetUrl) {
+                    window.location.href = targetUrl;
+                    return;
+                }
                 setTimeout(() => { didDrag = false; }, 60);
             }
         };
         viewport.addEventListener("pointerup", handlePointerEnd);
         viewport.addEventListener("pointercancel", handlePointerEnd);
-        viewport.addEventListener("lostpointercapture", handlePointerEnd);
 
         viewport.addEventListener("wheel", (e) => {
             e.preventDefault();
