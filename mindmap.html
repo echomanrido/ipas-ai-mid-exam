@@ -628,11 +628,33 @@
                     minX = Math.min(minX, catX);
                     maxX = Math.max(maxX, catX + CAT_W);
 
+                    // Read user quiz progress once per branch render
+                    let userProgress = {};
+                    try {
+                        userProgress = JSON.parse(localStorage.getItem("ai_exam_user_progress") || "{}") || {};
+                    } catch (_) {}
+
                     // Leaf nodes
                     let leafY = curY;
                     const catEdgeToLeafX = dir === -1 ? catX : catX + CAT_W;
                     b.items.forEach((item) => {
-                        const leafW = Math.max(180, Math.ceil(measureText(item.label) + 34));
+                        const subjMatch = item.url && item.url.match(/\?subj=([a-z0-9_]+)/i);
+                        let displayLabel = item.label;
+                        let nodeStroke = b.color;
+                        let nodeFill = "#0b1426";
+                        if (subjMatch) {
+                            const prog = userProgress[subjMatch[1]];
+                            const answered = prog ? Object.keys(prog).length : 0;
+                            if (answered >= 50) {
+                                displayLabel = `${item.label} ✓`;
+                                nodeStroke = "#10b981";
+                                nodeFill = "#09211d";
+                            } else if (answered > 0) {
+                                displayLabel = `${item.label} · ${answered}/50`;
+                            }
+                        }
+
+                        const leafW = Math.max(180, Math.ceil(measureText(displayLabel) + 34));
                         const leafX = dir === -1
                             ? catX - GAP_CAT_TO_LEAF - leafW
                             : catX + CAT_W + GAP_CAT_TO_LEAF;
@@ -644,7 +666,7 @@
                         svgEl("path", {
                             d: `M ${catEdgeToLeafX} ${bCenterY} C ${midX2} ${bCenterY}, ${midX2} ${leafCenterY}, ${leafEdgeX} ${leafCenterY}`,
                             fill: "none",
-                            stroke: b.color,
+                            stroke: nodeStroke,
                             "stroke-width": 1.4,
                             "stroke-opacity": 0.65,
                             "stroke-dasharray": "4 3"
@@ -652,19 +674,19 @@
 
                         const leafG = svgEl("g", {
                             class: "mm-node-link",
-                            style: `--glow: ${b.color};`
+                            style: `--glow: ${nodeStroke};`
                         }, nodesLayer);
-                        leafG.dataset.text = `${item.label} ${b.title}`.toLowerCase();
+                        leafG.dataset.text = `${displayLabel} ${b.title}`.toLowerCase();
                         svgEl("rect", {
                             x: leafX,
                             y: leafY,
                             width: leafW,
                             height: LEAF_H,
                             rx: 8,
-                            fill: "#0b1426",
-                            stroke: b.color,
-                            "stroke-opacity": 0.72,
-                            "stroke-width": 1.35
+                            fill: nodeFill,
+                            stroke: nodeStroke,
+                            "stroke-opacity": 0.78,
+                            "stroke-width": 1.4
                         }, leafG);
                         const lt = svgEl("text", {
                             x: leafX + leafW / 2,
@@ -674,7 +696,7 @@
                             "font-size": 12,
                             "font-weight": 600
                         }, leafG);
-                        lt.textContent = item.label;
+                        lt.textContent = displayLabel;
                         leafG.addEventListener("click", () => {
                             if (didDrag) return;
                             window.location.href = item.url;
