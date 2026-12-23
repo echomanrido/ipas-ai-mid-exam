@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考前 30 天／7 天衝刺讀書計畫表 — AI 學習王 | iPAS AI 應用規劃師</title>
+    <meta name="description" content="iPAS AI 應用規劃師互動式考前讀書計畫表：提供「30 天完整衝刺」與「7 天考前急救」雙模式、考試倒數計時、每日任務勾選與進度自動儲存，一鍵直達全站 850 題考古題、考點速記、公式試算機與模擬考。">
+    <link rel="canonical" href="https://echomanrido.github.io/ipas-ai-mid-exam/study_plan.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="考前 30 天／7 天衝刺讀書計畫表 — AI 學習王 | iPAS AI 應用規劃師">
+    <meta property="og:description" content="支援 30 天完整衝刺與 7 天考前急救雙模式、考試倒數計時與進度自動儲存，直達全站所有教材與 17 份考古題。">
+    <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/study_plan.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=20261223_plan4">
+    <script>
+        (function () {
+            try {
+                const t = localStorage.getItem("theme") || "light";
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        .notes-header-sticky {
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+        .notes-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .notes-title-main {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .notes-subject-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .sp-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 4rem;
+        }
+
+        /* Hero */
+        .sp-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        .sp-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), #06b6d4, var(--success));
+        }
+        .sp-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .sp-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            margin-bottom: 0.75rem;
+        }
+        .sp-hero h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        .sp-hero p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            max-width: 660px;
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* Countdown card */
+        .countdown-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .countdown-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .countdown-input-row {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .countdown-input {
+            flex: 1;
+            padding: 0.45rem 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-family: inherit;
+        }
+        .countdown-clear-btn {
+            padding: 0.45rem 0.65rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .countdown-clear-btn:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+        .countdown-display {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 1.4rem;
+        }
+        .countdown-display.urgent {
+            color: var(--error);
+        }
+        .countdown-display.today {
+            color: var(--accent);
+        }
+        .countdown-display.past {
+            color: var(--text-muted);
+        }
+        .countdown-num {
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Progress Bar */
+        .sp-progress-wrap {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .sp-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .sp-progress-stats {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .sp-progress-stats span {
+            color: var(--primary);
+        }
+        .sp-progress-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .sp-bar-track {
+            width: 100%;
+            height: 14px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .sp-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 9999px;
+            transition: width 0.35s ease;
+        }
+        .sp-progress-sub {
+            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Toolbar: Tabs + Filters */
+        .sp-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+        .sp-tabs {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.3rem;
+            gap: 0.3rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sp-tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .sp-tab-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-main);
+        }
+        .sp-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+        .sp-filters {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .sp-pill {
+            padding: 0.4rem 0.85rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+        .sp-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .sp-pill.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .sp-btn-secondary {
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+        .sp-btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .sp-btn-danger {
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: var(--bg-card);
+            color: var(--error);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+        .sp-btn-danger:hover {
+            background: var(--error-light);
+            border-color: var(--error);
+        }
+
+        /* Quick Resource Directory */
+        .sp-resource-strip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sp-resource-strip summary {
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .sp-resource-strip summary::-webkit-details-marker {
+            display: none;
+        }
+        .sp-resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 0.6rem;
+            margin-top: 0.9rem;
+        }
+        .sp-res-link {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .sp-res-link:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Phase Section */
+        .sp-phase {
+            margin-bottom: 2rem;
+        }
+        .sp-phase-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0.85rem 1.15rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--primary);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.9rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sp-phase-header.phase-2 { border-left-color: #8b5cf6; }
+        .sp-phase-header.phase-3 { border-left-color: var(--accent); }
+        .sp-phase-header.phase-4 { border-left-color: var(--success); }
+        .sp-phase-header.phase-urgent { border-left-color: var(--error); }
+        .sp-phase-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        .sp-phase-goal {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+        .sp-phase-meta {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+            background: var(--primary-light);
+            padding: 0.25rem 0.7rem;
+            border-radius: 9999px;
+        }
+
+        /* Day Card */
+        .sp-days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1rem;
+        }
+        .sp-day-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+        }
+        .sp-day-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .sp-day-card.is-complete {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, var(--bg-card) 45%);
+        }
+        .sp-day-card.is-today {
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+        .sp-day-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .sp-day-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .sp-day-num {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: var(--primary);
+            padding: 0.18rem 0.55rem;
+            border-radius: 6px;
+        }
+        .sp-day-card.is-complete .sp-day-num {
+            background: var(--success);
+        }
+        .sp-day-time {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .sp-today-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            padding: 0.12rem 0.45rem;
+            border-radius: 9999px;
+        }
+        [data-theme="dark"] .sp-today-tag {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+        .sp-day-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0.3rem 0 0;
+            line-height: 1.35;
+        }
+        .sp-day-check-count {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        /* Task List */
+        .sp-task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sp-task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-main);
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        .sp-task-item:hover {
+            border-color: var(--border-color);
+        }
+        .sp-task-item.checked {
+            opacity: 0.72;
+        }
+        .sp-task-item.checked .sp-task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+        .sp-task-checkbox {
+            margin-top: 0.22rem;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--success);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .sp-task-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .sp-task-label {
+            display: block;
+            cursor: pointer;
+            font-size: 0.87rem;
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
+        .sp-task-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.35rem;
+        }
+        .sp-inline-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            border-radius: 6px;
+            padding: 0.14rem 0.48rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        .sp-inline-link:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .sp-day-tip {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            background: var(--accent-light);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.45rem 0.65rem;
+            line-height: 1.45;
+            margin-top: auto;
+        }
+        [data-theme="dark"] .sp-day-tip {
+            background: rgba(245, 158, 11, 0.12);
+            color: #fde68a;
+        }
+
+        .sp-empty {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .sp-footer {
+            text-align: center;
+            padding: 1.5rem 1rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .sp-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .sp-container { padding: 1.1rem 0.85rem 3rem; }
+            .sp-hero { padding: 1.35rem; }
+            .sp-hero h2 { font-size: 1.38rem; }
+            .sp-days-grid { grid-template-columns: 1fr; }
+            .countdown-box { width: 100%; min-width: 0; }
+            .sp-tab-btn { font-size: 0.86rem; padding: 0.5rem 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="notes-header-sticky">
+        <div class="notes-title-group">
+            <h1 class="notes-title-main">
+                <span>📅</span> 衝刺讀書計畫表
+            </h1>
+            <span class="notes-subject-badge">iPAS AI 應用規劃師 · 30天 / 7天</span>
+        </div>
+        <button type="button" class="subpage-menu-btn" id="btn-subpage-menu" aria-expanded="false" aria-label="展開或收合選單">☰ 選單</button>
+        <div class="header-actions">
+            <a href="index.html" class="nav-btn-link"><span>🏠</span> 首頁</a>
+            <a href="mock_exam.html" class="nav-btn-link"><span>⏱</span> 衝刺練習中心</a>
+            <a href="formulas.html" class="nav-btn-link"><span>🧮</span> 公式試算</a>
+            <a href="concepts_pk.html" class="nav-btn-link"><span>⚖️</span> 觀念 PK</a>
+            <a href="ai_governance.html" class="nav-btn-link"><span>⚖</span> AI 法規</a>
+            <a href="errata.html" class="nav-btn-link"><span>🛠</span> 勘誤與筆記</a>
+            <a href="mindmap.html" class="nav-btn-link"><span>🗺️</span> 心智圖</a>
+            <button type="button" class="theme-toggle-btn" id="theme-toggle" title="切換深色／淺色模式" aria-label="切換深色／淺色模式">🌙</button>
+        </div>
+    </header>
+
+    <main class="sp-container">
+        <section class="sp-hero">
+            <div class="sp-hero-top">
+                <div>
+                    <span class="sp-hero-badge">🎯 個人化備戰儀表板 · 自動儲存進度</span>
+                    <h2>考前 30 天／7 天衝刺讀書計畫表</h2>
+                    <p>
+                        依照 iPAS AI 應用規劃師（初級＋中級）命題權重規劃每日任務。勾選進度與考試日期皆自動儲存在瀏覽器本機
+                        <code>localStorage</code>，點擊任務標籤即可直達對應考點速記、公式試算機、觀念 PK 卡與 17 份官方考古題。
+                    </p>
+                </div>
+
+                <div class="countdown-box">
+                    <div class="countdown-label">
+                        <span>⏳ 考試倒數設定（選填）</span>
+                        <span id="countdown-date-label"></span>
+                    </div>
+                    <div class="countdown-input-row">
+                        <input type="date" id="exam-date-input" class="countdown-input" aria-label="選擇考試日期">
+                        <button type="button" id="btn-clear-date" class="countdown-clear-btn">清除</button>
+                    </div>
+                    <div class="countdown-display" id="countdown-display">
+                        設定日期後將自動標示「今日建議進度」
+                    </div>
+                </div>
+            </div>
+
+            <div class="sp-progress-wrap">
+                <div class="sp-progress-header">
+                    <div class="sp-progress-stats" id="progress-stats">
+                        目前進度：<span>0 / 0</span> 項任務（<span>0%</span>）
+                    </div>
+                    <div class="sp-progress-actions">
+                        <a href="mock_exam.html" class="sp-btn-secondary" style="text-decoration:none;">💾 進度備份／還原</a>
+                        <button type="button" id="btn-reset-plan" class="sp-btn-danger">↺ 重設本計畫進度</button>
+                    </div>
+                </div>
+                <div class="sp-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+                    <div class="sp-bar-fill" id="progress-fill"></div>
+                </div>
+                <div class="sp-progress-sub">
+                    <span id="progress-days-done">已完成天數：0 天</span>
+                    <span id="progress-hint">小提醒：完成率達 85% 以上再搭配 2 次模擬考 ≥ 70 分，上榜機率大幅提升！</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick All-Site Resource Directory -->
+        <details class="sp-resource-strip">
+            <summary>
+                <span>🧭 全站學習資源快速傳送門（點擊展開 16 大核心頁面＋考古題入口）</span>
+                <span style="font-size:0.8rem;color:var(--primary);">展開 / 收合 ▾</span>
+            </summary>
+            <div class="sp-resource-grid">
+                <a class="sp-res-link" href="quick_notes_l11.html">⚡ 初級 L11 考點速記</a>
+                <a class="sp-res-link" href="quick_notes_l12.html">⚡ 初級 L12 生成式 AI</a>
+                <a class="sp-res-link" href="quick_notes_l21.html">⚡ 中級 L21 技術應用規劃</a>
+                <a class="sp-res-link" href="quick_notes_l22.html">⚡ 中級 L22 大數據處理</a>
+                <a class="sp-res-link" href="quick_notes_l23.html">⚡ 中級 L23 機器學習</a>
+                <a class="sp-res-link" href="quick_notes_coding.html">💻 程式與套件速記</a>
+                <a class="sp-res-link" href="study_guide_notes.html">📖 學習指引精華筆記</a>
+                <a class="sp-res-link" href="official_glossary_analysis.html">📘 專有名詞深度大典</a>
+                <a class="sp-res-link" href="syllabus.html">📋 評鑑內容對照表</a>
+                <a class="sp-res-link" href="ai_course.html">🎓 AI 課程投影片</a>
+                <a class="sp-res-link" href="mindmap.html">🗺️ 全站互動心智圖</a>
+                <a class="sp-res-link" href="errata.html">🛠 勘誤與補充總表</a>
+                <a class="sp-res-link" href="formulas.html">🧮 計算題公式試算機</a>
+                <a class="sp-res-link" href="concepts_pk.html">⚖️ 易混淆觀念 PK 卡</a>
+                <a class="sp-res-link" href="ai_governance.html">🏛 AI 法規與治理速查</a>
+                <a class="sp-res-link" href="mock_exam.html">⏱ 模擬考＆錯題中心</a>
+                <a class="sp-res-link" href="index.html?subj=115_2_1">📝 115-2 中級第一科</a>
+                <a class="sp-res-link" href="index.html?subj=115_2_2">📝 115-2 中級第二科</a>
+                <a class="sp-res-link" href="index.html?subj=115_2_3">📝 115-2 中級第三科</a>
+                <a class="sp-res-link" href="index.html?subj=primary_115_4_1">📝 115-4 初級第一科</a>
+                <a class="sp-res-link" href="index.html?subj=primary_115_4_2">📝 115-4 初級第二科</a>
+            </div>
+        </details>
+
+        <!-- Toolbar -->
+        <div class="sp-toolbar">
+            <div class="sp-tabs" role="tablist" aria-label="讀書計畫模式切換">
+                <button type="button" class="sp-tab-btn active" role="tab" aria-selected="true" id="tab-30d" data-plan="30d">
+                    <span>🗓</span> 30 天完整衝刺
+                </button>
+                <button type="button" class="sp-tab-btn" role="tab" aria-selected="false" id="tab-7d" data-plan="7d">
+                    <span>🔥</span> 7 天考前急救
+                </button>
+            </div>
+
+            <div class="sp-filters" aria-label="任務篩選">
+                <button type="button" class="sp-pill active" data-filter="all">全部天數</button>
+                <button type="button" class="sp-pill" data-filter="pending">未完成</button>
+                <button type="button" class="sp-pill" data-filter="done">已完成</button>
+                <button type="button" class="sp-btn-secondary" id="btn-jump-today" style="display:none;">📍 跳至今日</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Plan Output -->
+        <div id="plan-container" aria-live="polite"></div>
+
+        <footer class="sp-footer">
+            iPAS AI 應用規劃師 考前衝刺讀書計畫表 · 進度儲存於瀏覽器 <code>ai_exam_study_plan_progress</code> ·
+            <a href="index.html">回題庫首頁</a> ｜ <a href="mock_exam.html">前往模擬考與進度備份</a>
+        </footer>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "ai_exam_study_plan_progress";
+
+        // 30-Day Full Plan (4 Phases, Day 1 - Day 30)
+        const PLAN_30D = [
+            {
+                id: "p1",
+                cls: "",
+                title: "第一階段：全局建立與基礎打底（Day 1 – Day 7）",
+                goal: "掌握考試範圍、建立全站知識地圖，完成初級 L11/L12 與中級大綱掃描。",
+                days: [
+                    {
+                        day: 1,
+                        title: "熟悉考綱與全站資源盤點",
+                        time: "60 分鐘",
+                        tasks: [
+                            { text: "瀏覽初級與中級官方評鑑內容對照表，標記自己較弱的科目代碼", links: [{ label: "評鑑對照表", href: "syllabus.html" }] },
+                            { text: "用互動心智圖建立 6 大核心模組與考古題的對應印象", links: [{ label: "全站心智圖", href: "mindmap.html" }] },
+                            { text: "在上方設定你的考試日期，啟用倒數提醒與今日定位", links: [] }
+                        ],
+                        tip: "先看懂命題範圍（L11/L12/L21/L22/L23）再讀書，避免花太多時間在非考點細節。"
+                    },
+                    {
+                        day: 2,
+                        title: "AI 基礎概論（L11）快速通關",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "精讀初級 L11 考點速記：AI 定義、機器學習三大範式與資料類型", links: [{ label: "L11 考點速記", href: "quick_notes_l11.html" }] },
+                            { text: "完成易混淆觀念：Supervised / Unsupervised / Reinforcement Learning", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "試寫 115-1 初級第一科前 25 題暖身", links: [{ label: "115-1 初級 L11", href: "index.html?subj=primary_115_1_1" }] }
+                        ],
+                        tip: "L11 是中級 L21/L23 的地基，特別留意監督式 vs 非監督式應用情境。"
+                    },
+                    {
+                        day: 3,
+                        title: "生成式 AI 應用與規劃（L12）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "精讀初級 L12 考點速記：LLM、Prompt Engineering、RAG、幻覺與風險", links: [{ label: "L12 考點速記", href: "quick_notes_l12.html" }] },
+                            { text: "對照 RAG vs Fine-tuning vs Prompt Engineering 的適用時機", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "練習 115-1 初級第二科 50 題並檢視解析", links: [{ label: "115-1 初級 L12", href: "index.html?subj=primary_115_1_2" }] }
+                        ],
+                        tip: "考試常問「如何降低幻覺又不必重訓模型」→ 優先選 RAG + 檢索驗證。"
+                    },
+                    {
+                        day: 4,
+                        title: "官方學習指引與專有名詞掃描",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "閱讀官方學習指引精華筆記，整理 AI 專案導入流程", links: [{ label: "學習指引筆記", href: "study_guide_notes.html" }] },
+                            { text: "瀏覽專有名詞深度大典，先收藏 15 個不熟的縮寫名詞", links: [{ label: "專有名詞大典", href: "official_glossary_analysis.html" }] },
+                            { text: "查看勘誤與補充總表，先避開已知題庫爭議或陷阱", links: [{ label: "勘誤與筆記", href: "errata.html" }] }
+                        ],
+                        tip: "縮寫名詞（如 XAI、DPIA、ETL、LOA、RAG）是選擇題最愛考的送分題。"
+                    },
+                    {
+                        day: 5,
+                        title: "AI 課程核心投影片（基礎篇）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "快速翻閱 AI 課程投影片核心單元與流程圖", links: [{ label: "AI 課程投影片", href: "ai_course.html" }] },
+                            { text: "練習 115-2 初級第一科 50 題，目標 ≥ 75 分", links: [{ label: "115-2 初級 L11", href: "index.html?subj=primary_115_2_1" }] },
+                            { text: "記錄答錯題目的關鍵字到自己的筆記本", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] }
+                        ],
+                        tip: "不要逐字背投影片，重點放在「架構圖輸入→處理→輸出」的邏輯。"
+                    },
+                    {
+                        day: 6,
+                        title: "初級 L12 刷題與觀念補強",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "完成 115-2 初級第二科 50 題", links: [{ label: "115-2 初級 L12", href: "index.html?subj=primary_115_2_2" }] },
+                            { text: "比較 Generative AI vs Discriminative AI 差異與應用", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "隨機 5 題快刷維持手感", links: [{ label: "隨機 5 題快刷", href: "mock_exam.html" }] }
+                        ],
+                        tip: "鑑別式重分類/預測邊界 P(y|x)，生成式重學習分布與產生新內容 P(x,y)。"
+                    },
+                    {
+                        day: 7,
+                        title: "第一週複盤日（初級驗收）",
+                        time: "60 分鐘",
+                        tasks: [
+                            { text: "複習本週所有錯題，確認每題都能說出「為什麼錯」", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] },
+                            { text: "完成 115-3 初級第一科 & 第二科各 25 題抽測", links: [{ label: "115-3 初級 L11", href: "index.html?subj=primary_115_3_1" }, { label: "115-3 初級 L12", href: "index.html?subj=primary_115_3_2" }] },
+                            { text: "檢查本週讀書進度並適度休息", links: [] }
+                        ],
+                        tip: "第一週能穩定把初級拉到 70–80 分，第二週切入中級會非常順！"
+                    }
+                ]
+            },
+            {
+                id: "p2",
+                cls: "phase-2",
+                title: "第二階段：中級三科核心精熟（Day 8 – Day 16）",
+                goal: "攻克中級 L21 / L22 / L23 三大考科與計算公式、Python/SQL 程式速記。",
+                days: [
+                    {
+                        day: 8,
+                        title: "中級 L21：人工智慧技術應用與規劃（上）",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "精讀 L21 考點速記前半部：需求盤點、專案評估、ROI 與技術選型", links: [{ label: "L21 考點速記", href: "quick_notes_l21.html" }] },
+                            { text: "搭配學習指引確認企業導入 AI 的關鍵成功因素與風險", links: [{ label: "學習指引筆記", href: "study_guide_notes.html" }] },
+                            { text: "練習 114-2 中級第一科 25 題", links: [{ label: "114-2 中級 L21", href: "index.html?subj=114_2_1" }] }
+                        ],
+                        tip: "L21 偏情境規劃題，解題時先辨識「痛點、資料可用性、評估指標、法規風險」。"
+                    },
+                    {
+                        day: 9,
+                        title: "中級 L21：技術應用與規劃（下）＋治理",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "完成 L21 考點速記後半部，重點看模型部署、監控與漂移（Drift）", links: [{ label: "L21 考點速記", href: "quick_notes_l21.html" }] },
+                            { text: "閱讀 AI 法規與治理速查：EU AI Act 四級風險與 NIST AI RMF", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "完成 114-2 中級第一科剩餘 25 題", links: [{ label: "114-2 中級 L21", href: "index.html?subj=114_2_1" }] }
+                        ],
+                        tip: "Data Drift（輸入分布變）vs Concept Drift（特徵與標籤關係變）幾乎必考。"
+                    },
+                    {
+                        day: 10,
+                        title: "中級 L22：大數據處理架構（ETL / Lake / Warehouse）",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "精讀 L22 考點速記前半部：大數據 5V、Hadoop/Spark、ETL/ELT 架構", links: [{ label: "L22 考點速記", href: "quick_notes_l22.html" }] },
+                            { text: "背熟 ETL vs ELT、Data Lake vs Data Warehouse vs Lakehouse PK 表", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "練習 114-2 中級第二科前 25 題", links: [{ label: "114-2 中級 L22", href: "index.html?subj=114_2_2" }] }
+                        ],
+                        tip: "Data Lake 存原始多樣資料（Schema-on-read），Data Warehouse 存結構化資料（Schema-on-write）。"
+                    },
+                    {
+                        day: 11,
+                        title: "中級 L22：統計分析、視覺化與隱私去識別化",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "精讀 L22 考點速記後半部：假設檢定、相關係數、視覺化圖表選用", links: [{ label: "L22 考點速記", href: "quick_notes_l22.html" }] },
+                            { text: "秒殺必考陷阱：假名化 vs 匿名化 vs 去識別化", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "完成 114-2 中級第二科剩餘 25 題", links: [{ label: "114-2 中級 L22", href: "index.html?subj=114_2_2" }] }
+                        ],
+                        tip: "假名化「有對照表可還原，仍屬個資」；匿名化「不可逆還原，不屬個資」。"
+                    },
+                    {
+                        day: 12,
+                        title: "中級 L23：數學基礎與數值優化",
+                        time: "110 分鐘",
+                        tasks: [
+                            { text: "精讀 L23 考點速記：機率統計、線性代數、梯度下降與損失函數", links: [{ label: "L23 考點速記", href: "quick_notes_l23.html" }] },
+                            { text: "實際操作互動公式：Cosine Similarity、Gradient Descent、Z-score & Min-Max", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "比較 Batch GD vs SGD vs Mini-batch 優缺點", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] }
+                        ],
+                        tip: "考場不能用電腦，把公式試算機裡的「手算步驟」各親手算一遍最有效！"
+                    },
+                    {
+                        day: 13,
+                        title: "中級 L23：機器學習演算法與集成學習",
+                        time: "110 分鐘",
+                        tasks: [
+                            { text: "複習決策樹、隨機森林、XGBoost、SVM、KNN、K-Means", links: [{ label: "L23 考點速記", href: "quick_notes_l23.html" }] },
+                            { text: "操作公式試算機：Entropy & Information Gain、R²", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "對照 L1 vs L2 正則化、Bagging vs Boosting vs Stacking", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] }
+                        ],
+                        tip: "L1 (Lasso) 產生稀疏權重可做特徵選擇；L2 (Ridge) 壓縮權重接近 0 抑制共線性。"
+                    },
+                    {
+                        day: 14,
+                        title: "中級 L23：深度學習、降維與評估指標",
+                        time: "110 分鐘",
+                        tasks: [
+                            { text: "操作公式試算機：Confusion Matrix、CNN Output Size、PCA Explained Variance", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "熟記 Precision vs Recall vs F1 vs Specificity、PCA vs LDA vs t-SNE vs UMAP", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "練習 114-2 中級第三科 50 題", links: [{ label: "114-2 中級 L23", href: "index.html?subj=114_2_3" }] }
+                        ],
+                        tip: "CNN 輸出尺寸公式：⌊(N - K + 2P) / S⌋ + 1，務必記熟向下取整。"
+                    },
+                    {
+                        day: 15,
+                        title: "程式與套件速記（Python / pandas / sklearn / SQL）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "瀏覽程式速記：pandas 缺值處理、StandardScaler、train_test_split、交叉驗證", links: [{ label: "程式速記", href: "quick_notes_coding.html" }] },
+                            { text: "重點複習 fit() / transform() / fit_transform() 防資料外洩（Data Leakage）", links: [{ label: "程式速記", href: "quick_notes_coding.html" }] },
+                            { text: "隨機 5 題快刷 × 2 組", links: [{ label: "隨機 5 題快刷", href: "mock_exam.html" }] }
+                        ],
+                        tip: "切分 train/test 後，StandardScaler 只能對 training set 做 fit()！"
+                    },
+                    {
+                        day: 16,
+                        title: "第二週複盤與法規治理專題",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "完整閱讀 AI 法規與治理速查：ISO/IEC 42001、GDPR、台灣 AI 基本法草案", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "完成法規治理頁內建的 5 題自我測驗", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "複習 114-2 中級三科的所有錯題", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] }
+                        ],
+                        tip: "近年 AI 治理與新興趨勢（Agentic AI、MCP、Physical AI）出題比例持續上升。"
+                    }
+                ]
+            },
+            {
+                id: "p3",
+                cls: "phase-3",
+                title: "第三階段：115 年考古題實戰衝刺（Day 17 – Day 24）",
+                goal: "完整刷完 115 年第一次與第二次中級三科、初級 115-3/115-4，建立考試節奏。",
+                days: [
+                    {
+                        day: 17,
+                        title: "實戰：115-1 中級第一科（L21）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "限時 70 分鐘完成 115-1 中級第一科 50 題", links: [{ label: "115-1 中級 L21", href: "index.html?subj=115_1_1" }] },
+                            { text: "逐題訂正錯題並收藏高難度題目", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] },
+                            { text: "針對弱項回查 L21 考點速記", links: [{ label: "L21 考點速記", href: "quick_notes_l21.html" }] }
+                        ],
+                        tip: "記錄每科平均答題時間，中級考試 90 分鐘寫 50 題，每題約 1.5 分鐘。"
+                    },
+                    {
+                        day: 18,
+                        title: "實戰：115-1 中級第二科（L22）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "限時 70 分鐘完成 115-1 中級第二科 50 題", links: [{ label: "115-1 中級 L22", href: "index.html?subj=115_1_2" }] },
+                            { text: "檢視資料前處理、統計檢定與隱私相關錯題", links: [{ label: "L22 考點速記", href: "quick_notes_l22.html" }] },
+                            { text: "用專有名詞大典查清楚題幹中看不懂的術語", links: [{ label: "專有名詞大典", href: "official_glossary_analysis.html" }] }
+                        ],
+                        tip: "看到題目提到「極端值／偏態」→ 中位數、IQR、RobustScaler；常態分布 → 平均數、Z-score。"
+                    },
+                    {
+                        day: 19,
+                        title: "實戰：115-1 中級第三科（L23）",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "限時 75 分鐘完成 115-1 中級第三科 50 題", links: [{ label: "115-1 中級 L23", href: "index.html?subj=115_1_3" }] },
+                            { text: "凡遇到計算題，重新用公式試算機核對手算步驟", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "檢查 Overfitting vs Underfitting 與 Bias-Variance Tradeoff 觀念", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] }
+                        ],
+                        tip: "第三科計算題不要硬背數字，掌握「分子是什麼、分母是什麼、單位是什麼」。"
+                    },
+                    {
+                        day: 20,
+                        title: "實戰：115-2 中級第一科（L21）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "完成最新 115-2 中級第一科 50 題", links: [{ label: "115-2 中級 L21", href: "index.html?subj=115_2_1" }] },
+                            { text: "比對與 115-1、114-2 的重複考點與新趨勢", links: [{ label: "勘誤與筆記", href: "errata.html" }] },
+                            { text: "複習 CNN vs RNN vs Transformer 比較表", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] }
+                        ],
+                        tip: "最新一期考古題最能反映當前命題老師的出題風格與新技術焦點。"
+                    },
+                    {
+                        day: 21,
+                        title: "實戰：115-2 中級第二科（L22）",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "完成最新 115-2 中級第二科 50 題", links: [{ label: "115-2 中級 L22", href: "index.html?subj=115_2_2" }] },
+                            { text: "彙整錯題並回看 L22 考點速記", links: [{ label: "L22 考點速記", href: "quick_notes_l22.html" }] },
+                            { text: "複習 AI 課程投影片中的資料治理與實戰流程", links: [{ label: "AI 課程投影片", href: "ai_course.html" }] }
+                        ],
+                        tip: "大數據題常把「概念名詞」換句話說，練習圈出題幹關鍵字（即時/批次、結構/非結構）。"
+                    },
+                    {
+                        day: 22,
+                        title: "實戰：115-2 中級第三科（L23）",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "完成最新 115-2 中級第三科 50 題", links: [{ label: "115-2 中級 L23", href: "index.html?subj=115_2_3" }] },
+                            { text: "重做所有答錯的公式題與程式邏輯題", links: [{ label: "公式試算機", href: "formulas.html" }, { label: "程式速記", href: "quick_notes_coding.html" }] },
+                            { text: "將易忘的 5 個考點加入收藏", links: [{ label: "重點收藏", href: "mock_exam.html" }] }
+                        ],
+                        tip: "檢查錯題原因：是「觀念不會」、「公式背錯」還是「題幹看錯（何者『不』正確）」？"
+                    },
+                    {
+                        day: 23,
+                        title: "初級最新題庫衝刺：115-4 初級雙科",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "完成 115-4 初級第一科 50 題", links: [{ label: "115-4 初級 L11", href: "index.html?subj=primary_115_4_1" }] },
+                            { text: "完成 115-4 初級第二科 50 題", links: [{ label: "115-4 初級 L12", href: "index.html?subj=primary_115_4_2" }] },
+                            { text: "整理初級與中級共通的高頻考點", links: [{ label: "L12 考點速記", href: "quick_notes_l12.html" }] }
+                        ],
+                        tip: "考中級的同學也要刷初級最新生成式 AI 題，往往直接變成中級情境題！"
+                    },
+                    {
+                        day: 24,
+                        title: "第一次跨科 50 題完整模擬考",
+                        time: "110 分鐘",
+                        tasks: [
+                            { text: "開啟 90 分鐘倒數模擬考（選「中級」或「初級」），途中不查資料", links: [{ label: "開始模擬考", href: "mock_exam.html" }] },
+                            { text: "檢視各科得分率與是否通過 70% 及格門檻", links: [{ label: "模擬考報告", href: "mock_exam.html" }] },
+                            { text: "匯出一次學習進度 JSON 備份，防止資料遺失", links: [{ label: "進度備份", href: "mock_exam.html" }] }
+                        ],
+                        tip: "模擬考最重要的是練習時間分配與穩定心態，遇到不會的先猜並標記跳過。"
+                    }
+                ]
+            },
+            {
+                id: "p4",
+                cls: "phase-4",
+                title: "第四階段：弱點清零與考前總複習（Day 25 – Day 30）",
+                goal: "徹底消滅跨科錯題、熟記所有公式與口訣，調整作息以最佳狀態上考場。",
+                days: [
+                    {
+                        day: 25,
+                        title: "弱點科目針對性補洞",
+                        time: "90 分鐘",
+                        tasks: [
+                            { text: "依 Day 24 模擬考報告中得分率最低的科目，重讀對應考點速記", links: [{ label: "L21", href: "quick_notes_l21.html" }, { label: "L22", href: "quick_notes_l22.html" }, { label: "L23", href: "quick_notes_l23.html" }] },
+                            { text: "重刷該科目跨科錯題總本中的所有錯題", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] },
+                            { text: "用隨機 5 題快刷 × 2 組檢驗手感", links: [{ label: "隨機 5 題快刷", href: "mock_exam.html" }] }
+                        ],
+                        tip: "把弱科從 55 分拉到 70 分，比把強科從 85 分拉到 90 分划算得多！"
+                    },
+                    {
+                        day: 26,
+                        title: "14 大易混淆觀念 PK 總驗收",
+                        time: "80 分鐘",
+                        tasks: [
+                            { text: "遮住表格內容，逐一默念 14 張 PK 卡的「考試秒殺口訣」", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "複習學習指引與專有名詞大典中的高頻縮寫", links: [{ label: "學習指引筆記", href: "study_guide_notes.html" }, { label: "專有名詞大典", href: "official_glossary_analysis.html" }] },
+                            { text: "確認勘誤與補充總表中所有易誤解題目", links: [{ label: "勘誤與筆記", href: "errata.html" }] }
+                        ],
+                        tip: "能用一句話講清楚兩個名詞的差別，代表考試絕對不會被誘答選項騙到。"
+                    },
+                    {
+                        day: 27,
+                        title: "8 大必考公式無提示默寫＋手算",
+                        time: "80 分鐘",
+                        tasks: [
+                            { text: "拿出白紙默寫：Confusion Matrix、Entropy/IG、Cosine、GD、R²、標準化、CNN 輸出、PCA 解釋變異", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "自己改數字手算一遍，再用公式試算機對答案", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "瀏覽程式速記中的模型評估函式與參數意義", links: [{ label: "程式速記", href: "quick_notes_coding.html" }] }
+                        ],
+                        tip: "注意 Recall 分母是 TP+FN（實際為正），Precision 分母是 TP+FP（預測為正）。"
+                    },
+                    {
+                        day: 28,
+                        title: "AI 法規治理＆新興趨勢最後掃描",
+                        time: "60 分鐘",
+                        tasks: [
+                            { text: "快速複習歐盟 AI 法案四級風險、ISO 42001 PDCA、NIST AI RMF", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "確認 GDPR 核心權利（被遺忘權、資料可攜權、DPIA）與台灣 AI 基本法原則", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "複習 Agentic AI、MCP、Physical AI、XAI 定義", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] }
+                        ],
+                        tip: "不可接受風險＝直接禁止（社會評分、潛意識操控等）；高風險＝需嚴格合規與人工監督。"
+                    },
+                    {
+                        day: 29,
+                        title: "第二次模擬考＋錯題與收藏總清點",
+                        time: "100 分鐘",
+                        tasks: [
+                            { text: "再執行一次 50 題計時模擬考，目標穩定 ≥ 75 分", links: [{ label: "開始模擬考", href: "mock_exam.html" }] },
+                            { text: "只複習「重點收藏」與今日新錯的題目", links: [{ label: "重點收藏", href: "mock_exam.html" }] },
+                            { text: "不再刷全新難題，避免動搖信心", links: [] }
+                        ],
+                        tip: "考前一天看熟悉的錯題與收藏，效果遠大於焦慮地找新題目做。"
+                    },
+                    {
+                        day: 30,
+                        title: "考前最終定心日：輕量回顧＋準考證檢查",
+                        time: "45 分鐘",
+                        tasks: [
+                            { text: "輕量瀏覽心智圖與考點速記標題，喚醒整體記憶", links: [{ label: "全站心智圖", href: "mindmap.html" }, { label: "L11", href: "quick_notes_l11.html" }, { label: "L12", href: "quick_notes_l12.html" }] },
+                            { text: "快速掃描一次觀念 PK 口訣與 8 大公式", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }, { label: "公式試算機", href: "formulas.html" }] },
+                            { text: "準備身分證件、文具、確認考場交通與提早睡覺", links: [] }
+                        ],
+                        tip: "祝你考試順利、穩穩高分通過！記住：先寫有把握的，注意「何者非／錯誤」等反向題幹。"
+                    }
+                ]
+            }
+        ];
+
+        // 7-Day Emergency Cram Plan
+        const PLAN_7D = [
+            {
+                id: "u1",
+                cls: "phase-urgent",
+                title: "7 天考前急救模式：高投資報酬率搶分路線（Day 1 – Day 7）",
+                goal: "時間有限時，直接鎖定「高頻考點速記 ＋ 公式 ＋ 易混淆 PK ＋ 最新考古題 ＋ 錯題清零」。",
+                days: [
+                    {
+                        day: 1,
+                        title: "全局定位＋初級雙科速通（L11 / L12）",
+                        time: "3 小時",
+                        tasks: [
+                            { text: "15 分鐘瀏覽評鑑對照表與心智圖，鎖定必考模組", links: [{ label: "評鑑對照表", href: "syllabus.html" }, { label: "全站心智圖", href: "mindmap.html" }] },
+                            { text: "精讀 L11 與 L12 考點速記", links: [{ label: "L11 考點速記", href: "quick_notes_l11.html" }, { label: "L12 考點速記", href: "quick_notes_l12.html" }] },
+                            { text: "完成最新 115-4 初級第一、二科", links: [{ label: "115-4 初級 L11", href: "index.html?subj=primary_115_4_1" }, { label: "115-4 初級 L12", href: "index.html?subj=primary_115_4_2" }] }
+                        ],
+                        tip: "急救第一天先把基本盤拿穩，遇到不熟名詞直接查大典。"
+                    },
+                    {
+                        day: 2,
+                        title: "中級 L21 技術應用規劃＋法規治理",
+                        time: "3 小時",
+                        tasks: [
+                            { text: "精讀 L21 考點速記與學習指引精華", links: [{ label: "L21 考點速記", href: "quick_notes_l21.html" }, { label: "學習指引筆記", href: "study_guide_notes.html" }] },
+                            { text: "速記 EU AI Act、ISO 42001、NIST RMF、GDPR 與台灣 AI 基本法", links: [{ label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "刷 115-2 中級第一科 50 題＋訂正", links: [{ label: "115-2 中級 L21", href: "index.html?subj=115_2_1" }] }
+                        ],
+                        tip: "情境題先判斷資料隱私、模型監控、業務 ROI 三大主軸。"
+                    },
+                    {
+                        day: 3,
+                        title: "中級 L22 大數據處理＋去識別化陷阱",
+                        time: "3 小時",
+                        tasks: [
+                            { text: "精讀 L22 考點速記（ETL/ELT、資料湖倉、統計檢定）", links: [{ label: "L22 考點速記", href: "quick_notes_l22.html" }] },
+                            { text: "背熟「假名化 vs 匿名化」「ETL vs ELT」「Lake vs Warehouse」", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "刷 115-2 中級第二科 50 題＋訂正", links: [{ label: "115-2 中級 L22", href: "index.html?subj=115_2_2" }] }
+                        ],
+                        tip: "大數據考點重複率高，錯題一定要回到 L22 速記把觀念補齊。"
+                    },
+                    {
+                        day: 4,
+                        title: "中級 L23 機器學習＋8 大必考公式",
+                        time: "3.5 小時",
+                        tasks: [
+                            { text: "精讀 L23 考點速記重點章節", links: [{ label: "L23 考點速記", href: "quick_notes_l23.html" }] },
+                            { text: "把 8 大公式試算機全部操作與手算 1 遍", links: [{ label: "公式試算機", href: "formulas.html" }] },
+                            { text: "刷 115-2 中級第三科 50 題＋訂正", links: [{ label: "115-2 中級 L23", href: "index.html?subj=115_2_3" }] }
+                        ],
+                        tip: "Confusion Matrix 與 CNN 輸出尺寸幾乎每次都考，務必拿到分數！"
+                    },
+                    {
+                        day: 5,
+                        title: "14 大易混淆 PK＋程式速記＋勘誤排雷",
+                        time: "3 小時",
+                        tasks: [
+                            { text: "完整走過 14 張易混淆觀念 PK 卡並背口訣", links: [{ label: "觀念 PK 卡", href: "concepts_pk.html" }] },
+                            { text: "速讀程式速記（防 Data Leakage、常用函式）", links: [{ label: "程式速記", href: "quick_notes_coding.html" }] },
+                            { text: "查看勘誤總表＋補刷 115-1 弱科", links: [{ label: "勘誤與筆記", href: "errata.html" }, { label: "115-1 中級 L23", href: "index.html?subj=115_1_3" }] }
+                        ],
+                        tip: "把「最容易搞混的一對」直接比對記憶，是考前 3 天最快的提分方法。"
+                    },
+                    {
+                        day: 6,
+                        title: "90 分鐘全真模擬考＋跨科錯題清零",
+                        time: "3 小時",
+                        tasks: [
+                            { text: "執行 50 題限時模擬考（先考你的目標級別）", links: [{ label: "開始模擬考", href: "mock_exam.html" }] },
+                            { text: "打開跨科錯題總本，將所有錯題重做一遍直到全對", links: [{ label: "跨科錯題總本", href: "mock_exam.html" }] },
+                            { text: "利用專有名詞大典與課程投影片補看最後幾個盲點", links: [{ label: "專有名詞大典", href: "official_glossary_analysis.html" }, { label: "AI 課程投影片", href: "ai_course.html" }] }
+                        ],
+                        tip: "備份你的學習進度 JSON，明天考前用手機也能快速翻閱收藏題。"
+                    },
+                    {
+                        day: 7,
+                        title: "考前最終衝刺：口訣、公式、法規＋早睡",
+                        time: "1.5 小時",
+                        tasks: [
+                            { text: "快速複習 8 大公式、14 張 PK 卡秒殺口訣、AI 法規風險等級", links: [{ label: "公式試算機", href: "formulas.html" }, { label: "觀念 PK 卡", href: "concepts_pk.html" }, { label: "AI 法規速查", href: "ai_governance.html" }] },
+                            { text: "隨機 5 題快刷 × 2 組暖手", links: [{ label: "隨機 5 題快刷", href: "mock_exam.html" }] },
+                            { text: "整理證件文具、放鬆心情、確保睡眠充足", links: [] }
+                        ],
+                        tip: "相信這 7 天的集中火力！進考場放慢審題、留意反向題幹，穩穩過關。"
+                    }
+                ]
+            }
+        ];
+
+        // State load & save
+        function loadState() {
+            const fallback = { activeTab: "30d", examDate: "", checked: {} };
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== "object") return fallback;
+                return {
+                    activeTab: parsed.activeTab === "7d" ? "7d" : "30d",
+                    examDate: typeof parsed.examDate === "string" ? parsed.examDate : "",
+                    checked: parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {}
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        let state = loadState();
+        let activeFilter = "all";
+
+        // Elements
+        const planContainer = document.getElementById("plan-container");
+        const progressStats = document.getElementById("progress-stats");
+        const progressFill = document.getElementById("progress-fill");
+        const progressTrack = document.getElementById("progress-track");
+        const progressDaysDone = document.getElementById("progress-days-done");
+        const examDateInput = document.getElementById("exam-date-input");
+        const countdownDisplay = document.getElementById("countdown-display");
+        const countdownDateLabel = document.getElementById("countdown-date-label");
+        const btnClearDate = document.getElementById("btn-clear-date");
+        const btnResetPlan = document.getElementById("btn-reset-plan");
+        const btnJumpToday = document.getElementById("btn-jump-today");
+
+        function getActivePlanData() {
+            return state.activeTab === "7d" ? PLAN_7D : PLAN_30D;
+        }
+
+        function getTaskKey(planId, dayNum, taskIdx) {
+            return `${planId}-d${dayNum}-t${taskIdx}`;
+        }
+
+        function getDaysRemaining() {
+            if (!state.examDate) return null;
+            const parts = state.examDate.split("-").map(Number);
+            if (parts.length !== 3) return null;
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const exam = new Date(parts[0], parts[1] - 1, parts[2]);
+            return Math.round((exam.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+        }
+
+        function getSuggestedTodayDay() {
+            const diff = getDaysRemaining();
+            if (diff === null || diff < 0) return null;
+            const totalDays = state.activeTab === "7d" ? 7 : 30;
+            if (diff === 0) return totalDays;
+            if (diff >= totalDays) return 1;
+            return totalDays - diff;
+        }
+
+        function updateCountdownUI() {
+            examDateInput.value = state.examDate || "";
+            const diff = getDaysRemaining();
+            countdownDisplay.className = "countdown-display";
+            if (diff === null) {
+                countdownDateLabel.textContent = "";
+                countdownDisplay.textContent = "設定日期後將自動標示「今日建議進度」";
+                btnJumpToday.style.display = "none";
+                return;
+            }
+            countdownDateLabel.textContent = state.examDate;
+            if (diff > 0) {
+                if (diff <= 7) countdownDisplay.classList.add("urgent");
+                countdownDisplay.innerHTML = `距離考試還有 <span class="countdown-num">${diff}</span> 天`;
+                btnJumpToday.style.display = "inline-block";
+            } else if (diff === 0) {
+                countdownDisplay.classList.add("today");
+                countdownDisplay.innerHTML = `🔥 今天就是考試日！保持平常心，加油！`;
+                btnJumpToday.style.display = "inline-block";
+            } else {
+                countdownDisplay.classList.add("past");
+                countdownDisplay.textContent = `已過設定日期 ${Math.abs(diff)} 天（可重新設定）`;
+                btnJumpToday.style.display = "none";
+            }
+        }
+
+        function updateProgressUI() {
+            const phases = getActivePlanData();
+            let totalTasks = 0;
+            let doneTasks = 0;
+            let totalDays = 0;
+            let doneDays = 0;
+
+            phases.forEach((phase) => {
+                phase.days.forEach((d) => {
+                    totalDays++;
+                    let dayDone = 0;
+                    d.tasks.forEach((_, idx) => {
+                        totalTasks++;
+                        if (state.checked[getTaskKey(state.activeTab, d.day, idx)]) {
+                            doneTasks++;
+                            dayDone++;
+                        }
+                    });
+                    if (d.tasks.length > 0 && dayDone === d.tasks.length) doneDays++;
+                });
+            });
+
+            const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            progressStats.innerHTML = `目前進度：<span>${doneTasks} / ${totalTasks}</span> 項任務（<span>${pct}%</span>）`;
+            progressFill.style.width = `${pct}%`;
+            progressTrack.setAttribute("aria-valuenow", String(pct));
+            progressDaysDone.textContent = `已完成天數：${doneDays} / ${totalDays} 天`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderPlan() {
+            const phases = getActivePlanData();
+            const suggestedDay = getSuggestedTodayDay();
+            let html = "";
+            let visibleDayCount = 0;
+
+            phases.forEach((phase) => {
+                let phaseDone = 0;
+                let phaseTotal = 0;
+                const filteredDays = phase.days.filter((d) => {
+                    let dayDone = 0;
+                    d.tasks.forEach((_, idx) => {
+                        phaseTotal++;
+                        if (state.checked[getTaskKey(state.activeTab, d.day, idx)]) {
+                            phaseDone++;
+                            dayDone++;
+                        }
+                    });
+                    const isComplete = d.tasks.length > 0 && dayDone === d.tasks.length;
+                    if (activeFilter === "pending") return !isComplete;
+                    if (activeFilter === "done") return isComplete;
+                    return true;
+                });
+
+                if (filteredDays.length === 0) return;
+                visibleDayCount += filteredDays.length;
+
+                html += `
+                    <section class="sp-phase" aria-label="${escapeHtml(phase.title)}">
+                        <div class="sp-phase-header ${phase.cls}">
+                            <div>
+                                <h3 class="sp-phase-title">${escapeHtml(phase.title)}</h3>
+                                <div class="sp-phase-goal">${escapeHtml(phase.goal)}</div>
+                            </div>
+                            <span class="sp-phase-meta">階段完成 ${phaseDone} / ${phaseTotal}</span>
+                        </div>
+                        <div class="sp-days-grid">
+                `;
+
+                filteredDays.forEach((d) => {
+                    let dayDone = 0;
+                    d.tasks.forEach((_, idx) => {
+                        if (state.checked[getTaskKey(state.activeTab, d.day, idx)]) dayDone++;
+                    });
+                    const isComplete = d.tasks.length > 0 && dayDone === d.tasks.length;
+                    const isToday = suggestedDay === d.day;
+
+                    const cardClasses = ["sp-day-card"];
+                    if (isComplete) cardClasses.push("is-complete");
+                    if (isToday) cardClasses.push("is-today");
+
+                    html += `
+                        <article class="${cardClasses.join(" ")}" id="sp-day-${d.day}">
+                            <div class="sp-day-head">
+                                <div>
+                                    <div class="sp-day-badge-row">
+                                        <span class="sp-day-num">Day ${d.day}</span>
+                                        <span class="sp-day-time">⏱ ${escapeHtml(d.time)}</span>
+                                        ${isToday ? '<span class="sp-today-tag">📍 今日建議</span>' : ""}
+                                    </div>
+                                    <h4 class="sp-day-title">${escapeHtml(d.title)}</h4>
+                                </div>
+                                <span class="sp-day-check-count">${dayDone}/${d.tasks.length}</span>
+                            </div>
+                            <ul class="sp-task-list">
+                    `;
+
+                    d.tasks.forEach((t, idx) => {
+                        const key = getTaskKey(state.activeTab, d.day, idx);
+                        const isChecked = !!state.checked[key];
+                        const linksHtml = (t.links || []).map((lk) =>
+                            `<a class="sp-inline-link" href="${escapeHtml(lk.href)}">↗ ${escapeHtml(lk.label)}</a>`
+                        ).join("");
+                        html += `
+                            <li class="sp-task-item${isChecked ? " checked" : ""}">
+                                <input type="checkbox" class="sp-task-checkbox" id="chk-${key}" data-key="${key}" ${isChecked ? "checked" : ""}>
+                                <div class="sp-task-body">
+                                    <label class="sp-task-label" for="chk-${key}">
+                                        <span class="sp-task-text">${escapeHtml(t.text)}</span>
+                                    </label>
+                                    ${linksHtml ? `<div class="sp-task-links">${linksHtml}</div>` : ""}
+                                </div>
+                            </li>
+                        `;
+                    });
+
+                    html += `
+                            </ul>
+                            ${d.tip ? `<div class="sp-day-tip">💡 ${escapeHtml(d.tip)}</div>` : ""}
+                        </article>
+                    `;
+                });
+
+                html += `</div></section>`;
+            });
+
+            if (visibleDayCount === 0) {
+                html = `<div class="sp-empty">目前篩選條件下沒有符合的天數。可以切換回「全部天數」檢視完整計畫。</div>`;
+            }
+
+            planContainer.innerHTML = html;
+            updateProgressUI();
+        }
+
+        function setActiveTab(planId) {
+            state.activeTab = planId === "7d" ? "7d" : "30d";
+            saveState();
+            document.querySelectorAll(".sp-tab-btn").forEach((btn) => {
+                const active = btn.dataset.plan === state.activeTab;
+                btn.classList.toggle("active", active);
+                btn.setAttribute("aria-selected", String(active));
+            });
+            updateCountdownUI();
+            renderPlan();
+        }
+
+        // Event Delegation for checkboxes
+        planContainer.addEventListener("change", (e) => {
+            const target = e.target;
+            if (!target.classList.contains("sp-task-checkbox")) return;
+            const key = target.dataset.key;
+            if (!key) return;
+            if (target.checked) {
+                state.checked[key] = true;
+            } else {
+                delete state.checked[key];
+            }
+            saveState();
+            renderPlan();
+        });
+
+        // Tabs
+        document.querySelectorAll(".sp-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => setActiveTab(btn.dataset.plan));
+        });
+
+        // Filters
+        document.querySelectorAll(".sp-pill").forEach((pill) => {
+            pill.addEventListener("click", () => {
+                activeFilter = pill.dataset.filter;
+                document.querySelectorAll(".sp-pill").forEach((p) => p.classList.toggle("active", p === pill));
+                renderPlan();
+            });
+        });
+
+        // Countdown Date Picker
+        examDateInput.addEventListener("change", () => {
+            state.examDate = examDateInput.value || "";
+            saveState();
+            updateCountdownUI();
+            renderPlan();
+        });
+        btnClearDate.addEventListener("click", () => {
+            state.examDate = "";
+            saveState();
+            updateCountdownUI();
+            renderPlan();
+        });
+
+        // Jump to today
+        btnJumpToday.addEventListener("click", () => {
+            const day = getSuggestedTodayDay();
+            if (!day) return;
+            if (activeFilter !== "all") {
+                activeFilter = "all";
+                document.querySelectorAll(".sp-pill").forEach((p) => p.classList.toggle("active", p.dataset.filter === "all"));
+                renderPlan();
+            }
+            const el = document.getElementById(`sp-day-${day}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        // Reset current plan progress
+        btnResetPlan.addEventListener("click", () => {
+            const label = state.activeTab === "7d" ? "「7 天考前急救」" : "「30 天完整衝刺」";
+            if (!confirm(`確定要重設${label}的所有已勾選任務嗎？（另一個計畫與考試日期會保留）`)) return;
+            const prefix = `${state.activeTab}-`;
+            Object.keys(state.checked).forEach((k) => {
+                if (k.startsWith(prefix)) delete state.checked[k];
+            });
+            saveState();
+            renderPlan();
+        });
+
+        // Theme Toggle
+        const themeBtn = document.getElementById("theme-toggle");
+        const applyThemeIcon = (theme) => {
+            if (themeBtn) themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        };
+        applyThemeIcon(document.documentElement.getAttribute("data-theme") || "light");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                try { localStorage.setItem("theme", next); } catch (e) {}
+                applyThemeIcon(next);
+            });
+        }
+
+        // Mobile subpage menu toggle
+        (function () {
+            const btn = document.getElementById("btn-subpage-menu");
+            const actions = document.querySelector("header.notes-header-sticky .header-actions");
+            if (!btn || !actions) return;
+            const setOpen = (open) => {
+                actions.classList.toggle("is-open", open);
+                btn.setAttribute("aria-expanded", String(open));
+                btn.textContent = open ? "✕ 收合" : "☰ 選單";
+            };
+            btn.addEventListener("click", () => setOpen(!actions.classList.contains("is-open")));
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 992) setOpen(false);
+            });
+        })();
+
+        // Initial render
+        setActiveTab(state.activeTab);
+    </script>
+</body>
+</html>

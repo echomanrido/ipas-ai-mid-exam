@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>易混淆觀念 PK 對照卡 — iPAS AI 應用規劃師考前衝刺</title>
+    <meta name="description" content="整理 iPAS AI 應用規劃師 16 組最高頻易混淆觀念 PK 對照卡：假名化 vs 匿名化、L1 vs L2 正則化、Bagging vs Boosting、RAG vs Fine-tuning、Precision vs Recall、PCA vs LDA、ETL vs ELT、Data Lake vs Lakehouse、CNN vs RNN vs Transformer 等，附考試秒殺口訣與速記連結。">
+    <link rel="canonical" href="https://echomanrido.github.io/ipas-ai-mid-exam/concepts_pk.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="易混淆觀念 PK 對照卡 — iPAS AI 應用規劃師考前衝刺">
+    <meta property="og:description" content="16 組 iPAS AI 經典考試陷阱並排比較表、考試秒殺口訣、即時搜尋與分類篩選，一眼看破選項陷阱。">
+    <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/concepts_pk.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=20261223_plan4">
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem("theme");
+                const theme = saved === "dark" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --pk-vs-bg: #fee2e2;
+            --pk-vs-text: #dc2626;
+            --pk-mnemonic-bg: #fffbeb;
+            --pk-mnemonic-border: #fcd34d;
+            --pk-mnemonic-title: #b45309;
+            --pk-mnemonic-text: #78350f;
+            --pk-trap-bg: #f8fafc;
+            --pk-trap-border: #cbd5e1;
+            --pk-th-bg: #f1f5f9;
+            --pk-dim-bg: #f8fafc;
+            --pk-row-alt: #fafcff;
+            --pk-pill-active-bg: #2563eb;
+            --pk-pill-active-text: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --pk-vs-bg: rgba(239, 68, 68, 0.2);
+            --pk-vs-text: #fca5a5;
+            --pk-mnemonic-bg: rgba(245, 158, 11, 0.12);
+            --pk-mnemonic-border: rgba(251, 191, 36, 0.4);
+            --pk-mnemonic-title: #fbbf24;
+            --pk-mnemonic-text: #fef3c7;
+            --pk-trap-bg: rgba(15, 23, 42, 0.65);
+            --pk-trap-border: #334155;
+            --pk-th-bg: #1e293b;
+            --pk-dim-bg: #111a2e;
+            --pk-row-alt: rgba(30, 41, 59, 0.35);
+            --pk-pill-active-bg: #3b82f6;
+            --pk-pill-active-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+        }
+
+        /* Sticky unified header */
+        .notes-header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .notes-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .notes-title-main {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        .notes-subject-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        /* Page Container */
+        .pk-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 4rem;
+        }
+
+        /* Hero Card */
+        .pk-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pk-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #ef4444, #f59e0b);
+        }
+
+        .pk-hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-hero-title {
+            margin: 0 0 0.5rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .pk-hero-desc {
+            margin: 0;
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            line-height: 1.65;
+        }
+
+        .pk-stats-grid {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-stat-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 1rem;
+            min-width: 96px;
+            text-align: center;
+        }
+
+        .pk-stat-num {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .pk-stat-label {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Controls Panel */
+        .pk-controls {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .pk-search-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-search-wrap {
+            position: relative;
+            flex: 1 1 280px;
+            min-width: 220px;
+        }
+
+        .pk-search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .pk-search-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.7rem 2.4rem 0.7rem 2.55rem;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .pk-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .pk-search-clear {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.2rem 0.45rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .pk-search-clear:hover {
+            color: var(--text-primary);
+            background: var(--border-color);
+        }
+
+        .pk-search-clear.visible {
+            display: inline-flex;
+        }
+
+        .pk-action-btns {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.58rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .pk-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .pk-pills-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pk-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .pk-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pk-pill.active {
+            background: var(--pk-pill-active-bg);
+            color: var(--pk-pill-active-text);
+            border-color: var(--pk-pill-active-bg);
+        }
+
+        .pk-pill-count {
+            font-size: 0.74rem;
+            padding: 0.05rem 0.4rem;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.2);
+            color: inherit;
+            font-weight: 700;
+        }
+
+        .pk-pill.active .pk-pill-count {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .pk-result-status {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* PK Card List */
+        .pk-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pk-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .pk-card:hover {
+            border-color: var(--primary);
+        }
+
+        .pk-card.is-open {
+            box-shadow: var(--shadow-md);
+        }
+
+        .pk-card-header {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 1.1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            color: inherit;
+        }
+
+        .pk-card-header:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        .pk-card-head-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pk-card-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .pk-index-num {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            margin-right: 0.15rem;
+        }
+
+        .pk-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.18rem 0.58rem;
+            border-radius: 9999px;
+            border: 1px solid transparent;
+        }
+
+        .pk-badge-cat {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: rgba(37, 99, 235, 0.22);
+        }
+
+        .pk-badge-hot {
+            background: var(--pk-vs-bg);
+            color: var(--pk-vs-text);
+            border-color: rgba(220, 38, 38, 0.2);
+        }
+
+        .pk-badge-subj {
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+
+        .pk-card-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            line-height: 1.4;
+        }
+
+        .vs-chip {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: var(--pk-vs-text);
+            background: var(--pk-vs-bg);
+            padding: 0.08rem 0.42rem;
+            border-radius: 6px;
+            vertical-align: middle;
+        }
+
+        .pk-card-subtitle {
+            margin: 0.3rem 0 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .pk-chevron {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+            transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .pk-card.is-open .pk-chevron {
+            transform: rotate(180deg);
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        /* Collapsible Body */
+        .pk-card-body {
+            display: none;
+            padding: 0 1.25rem 1.25rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pk-card.is-open .pk-card-body {
+            display: block;
+        }
+
+        .pk-table-wrap {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .pk-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 620px;
+        }
+
+        .pk-table th,
+        .pk-table td {
+            padding: 0.72rem 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        .pk-table th:last-child,
+        .pk-table td:last-child {
+            border-right: none;
+        }
+
+        .pk-table tbody tr:last-child th,
+        .pk-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pk-table thead th {
+            background: var(--pk-th-bg);
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .pk-table tbody th.pk-dim-col {
+            background: var(--pk-dim-bg);
+            color: var(--text-primary);
+            font-weight: 700;
+            width: 132px;
+            min-width: 112px;
+            position: sticky;
+            left: 0;
+            z-index: 1;
+        }
+
+        .pk-table tbody tr:nth-child(even) td {
+            background: var(--pk-row-alt);
+        }
+
+        .pk-table code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            background: rgba(148, 163, 184, 0.16);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+        }
+
+        /* Mnemonic Box */
+        .pk-mnemonic {
+            background: var(--pk-mnemonic-bg);
+            border: 1px solid var(--pk-mnemonic-border);
+            border-left: 4px solid #f59e0b;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pk-mnemonic-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--pk-mnemonic-title);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .pk-mnemonic-text {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--pk-mnemonic-text);
+            line-height: 1.55;
+        }
+
+        /* Exam Trap Tip */
+        .pk-trap {
+            background: var(--pk-trap-bg);
+            border: 1px dashed var(--pk-trap-border);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem 0.95rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .pk-trap strong {
+            color: var(--text-primary);
+        }
+
+        /* Footer Links */
+        .pk-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-links-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pk-quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-light);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .pk-quick-link:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .pk-quick-link.secondary {
+            color: var(--text-secondary);
+            background: var(--bg-main);
+            border-color: var(--border-color);
+        }
+
+        .pk-quick-link.secondary:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Empty State */
+        .pk-empty {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            display: none;
+        }
+
+        .pk-empty.visible {
+            display: block;
+        }
+
+        .pk-empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pk-empty-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 0.4rem;
+        }
+
+        .pk-empty-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0 0 1rem;
+        }
+
+        /* Highlight match */
+        mark.pk-hl {
+            background: #fde68a;
+            color: #1e293b;
+            padding: 0 0.15rem;
+            border-radius: 3px;
+        }
+
+        [data-theme="dark"] mark.pk-hl {
+            background: rgba(251, 191, 36, 0.35);
+            color: #fef3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .pk-container {
+                padding: 1rem 0.85rem 3rem;
+            }
+
+            .pk-hero {
+                padding: 1.25rem 1.15rem;
+            }
+
+            .pk-hero-title {
+                font-size: 1.38rem;
+            }
+
+            .pk-card-header {
+                padding: 0.95rem 1rem;
+            }
+
+            .pk-card-body {
+                padding: 0 1rem 1rem;
+            }
+
+            .pk-card-title {
+                font-size: 1.02rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="notes-header-sticky">
+        <div class="notes-title-group">
+            <h1 class="notes-title-main">
+                <span>⚔️</span> 易混淆觀念 PK 對照卡
+            </h1>
+            <span class="notes-subject-badge">iPAS AI 應用規劃師 · 考前必背</span>
+        </div>
+        <button type="button" class="subpage-menu-btn" id="btn-subpage-menu" aria-expanded="false" aria-label="展開或收合選單">☰ 選單</button>
+        <div class="header-actions">
+            <a href="index.html" class="nav-btn-link" title="返回考古題測驗"><span>🏠</span> 首頁</a>
+            <a href="quick_notes_l11.html" class="nav-btn-link" title="初級科目一考點速記"><span>⚡</span> L11</a>
+            <a href="quick_notes_l12.html" class="nav-btn-link" title="初級科目二考點速記"><span>⚡</span> L12</a>
+            <a href="quick_notes_l21.html" class="nav-btn-link" title="中級科目1考點速記"><span>⚡</span> L21</a>
+            <a href="quick_notes_l22.html" class="nav-btn-link" title="中級科目2考點速記"><span>⚡</span> L22</a>
+            <a href="quick_notes_l23.html" class="nav-btn-link" title="中級科目3考點速記"><span>⚡</span> L23</a>
+            <a href="concepts_pk.html" class="nav-btn-link active" title="易混淆觀念 PK 對照卡" style="background-color: var(--primary); color: white; border-color: var(--primary);"><span>⚔️</span> 觀念 PK</a>
+            <a href="mindmap.html" class="nav-btn-link" title="全站學習心智圖"><span>🗺️</span> 心智圖</a>
+            <a href="syllabus.html" class="nav-btn-link" title="考試評鑑大綱對照表"><span>📋</span> 大綱對照</a>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" title="切換深淺色模式" aria-label="切換深淺色模式">
+                <span id="sun-icon">☀️</span>
+                <span id="moon-icon" class="hidden">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="pk-container">
+        <section class="pk-hero">
+            <div class="pk-hero-top">
+                <div>
+                    <h2 class="pk-hero-title">一眼看破 iPAS AI 考試最常出的「雙胞胎陷阱題」</h2>
+                    <p class="pk-hero-desc">
+                        精選初級與中級 <strong>16 組最高頻易混淆觀念</strong>，提供並排比較表、<strong>考試秒殺口訣</strong>、常見誘答陷阱與對應的考點速記直達連結。支援關鍵字即時搜尋、分類篩選與個別展開／收合，考前 10 分鐘快速掃雷。
+                    </p>
+                </div>
+                <div class="pk-stats-grid" aria-label="頁面統計">
+                    <div class="pk-stat-box">
+                        <span class="pk-stat-num" id="stat-total-cards">16</span>
+                        <span class="pk-stat-label">PK 對照組</span>
+                    </div>
+                    <div class="pk-stat-box">
+                        <span class="pk-stat-num" id="stat-total-cats">5</span>
+                        <span class="pk-stat-label">核心分類</span>
+                    </div>
+                    <div class="pk-stat-box">
+                        <span class="pk-stat-num" id="stat-open-cards">2</span>
+                        <span class="pk-stat-label">目前展開</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pk-controls" aria-label="搜尋與篩選控制列">
+            <div class="pk-search-row">
+                <div class="pk-search-wrap">
+                    <span class="pk-search-icon" aria-hidden="true">🔍</span>
+                    <input
+                        type="search"
+                        id="pk-search-input"
+                        class="pk-search-input"
+                        placeholder="搜尋觀念、縮寫、關鍵字或口訣（例：RAG、Lasso、假名化、F1、ETL、變異數…）"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="pk-search-clear" class="pk-search-clear" aria-label="清除搜尋">✕</button>
+                </div>
+                <div class="pk-action-btns">
+                    <button type="button" id="btn-expand-all" class="pk-btn">📂 全部展開</button>
+                    <button type="button" id="btn-collapse-all" class="pk-btn">📁 全部收合</button>
+                </div>
+            </div>
+            <div class="pk-pills-row">
+                <div class="pk-pills" id="pk-category-pills" role="tablist" aria-label="觀念分類篩選"></div>
+                <div class="pk-result-status" id="pk-result-status">顯示 16 / 16 組對照卡</div>
+            </div>
+        </section>
+
+        <section class="pk-list" id="pk-list" aria-live="polite"></section>
+
+        <section class="pk-empty" id="pk-empty">
+            <div class="pk-empty-icon">🧐</div>
+            <h3 class="pk-empty-title">找不到符合條件的 PK 對照卡</h3>
+            <p class="pk-empty-desc">試試看縮短關鍵字（例如 `L1`、`RAG`、`湖`、`梯度`）或切換回「全部」分類。</p>
+            <button type="button" id="btn-reset-filters" class="pk-btn">↺ 重設搜尋與分類</button>
+        </section>
+    </main>
+
+    <script>
+        const PK_DATA = [
+            {
+                id: "pk-deid",
+                category: "資料治理與隱私",
+                hotTag: "必考陷阱",
+                subjects: ["L21", "L22"],
+                titleParts: ["假名化", "匿名化", "去識別化"],
+                subtitle: "GDPR 與個資法最常考的「可逆性」與「從屬關係」辨析",
+                columns: ["比較面向", "假名化 (Pseudonymization)", "匿名化 (Anonymization)", "去識別化 (De-identification)"],
+                rows: [
+                    ["可逆性 / 能否還原", "<strong>可逆</strong>（持有額外對照表／密鑰即可還原個人身分）", "<strong>不可逆</strong>（合理技術與成本下皆無法再識別個人）", "<strong>廣義統稱</strong>，包含假名化與匿名化等降低識別風險的手法"],
+                    ["法律定位 (GDPR)", "<strong>仍屬於個人資料</strong>，須受個資法與安全維護義務規範", "<strong>不再屬於個人資料</strong>，可自由分享、研究或公開使用", "視處理結果是否可回溯，決定是否仍適用個資法"],
+                    ["常見技術手法", "代號置換、Tokenization、對稱加密／可逆雜湊 (Hash + Secret Key)", "k-匿名性 (k-anonymity)、l-多樣性、差分隱私 (DP)、資料聚合與擾動", "刪除直接識別碼、遮罩、區間化、雜訊注入、假名化、匿名化"],
+                    ["適用場景", "醫院內部追蹤病患長期療效、金融風控跨部門串接", "政府統計公開資料集、跨機構 AI 聯合研究與模型訓練", "企業資料治理流程總稱（需搭配再識別風險評估）"]
+                ],
+                mnemonic: "「去識是老爸，下面兩兄弟：假名有鑰匙（可逆＝算個資），匿名斬後路（不可逆＝不算個資）。」",
+                trap: "選項常把「假名化」說成「已完成匿名化，不再受個資法規範」——錯！只要對照表還存在，假名化就依然是個人資料。",
+                links: [
+                    { label: "⚡ 考點速記 L21（AI 治理與法規）", url: "quick_notes_l21.html", primary: true },
+                    { label: "⚡ 考點速記 L22（大數據治理）", url: "quick_notes_l22.html", primary: false }
+                ],
+                keywords: "GDPR 個資 隱私 k-anonymity 差分隱私 可逆 不可逆 雜湊 Tokenization"
+            },
+            {
+                id: "pk-l1l2",
+                category: "機器學習基礎",
+                hotTag: "必考陷阱",
+                subjects: ["L23"],
+                titleParts: ["L1 (Lasso) 正則化", "L2 (Ridge) 正則化"],
+                subtitle: "防止過擬合的兩種懲罰項：誰會把權重歸零做特徵選擇？",
+                columns: ["比較面向", "L1 正則化 (Lasso 迴歸)", "L2 正則化 (Ridge 嶺迴歸)"],
+                rows: [
+                    ["懲罰項公式", "<code>λ Σ|w_i|</code>（權重<strong>絕對值</strong>總和，曼哈頓距離）", "<code>λ Σw_i²</code>（權重<strong>平方</strong>總和，歐幾里得距離）"],
+                    ["幾何形狀", "<strong>菱形</strong>（有尖角，等高線容易撞上座標軸）", "<strong>圓形 / 球形</strong>（平滑無尖角，等高線不易正好落在軸上）"],
+                    ["對權重影響", "會將不重要特徵的權重壓成<strong>精確的 0</strong>", "僅將權重等比例縮小並<strong>趨近於 0</strong>，通常不為 0"],
+                    ["稀疏性與特徵選擇", "<strong>產生稀疏解</strong>，內建<strong>特徵選擇 (Feature Selection)</strong> 效果", "<strong>不具稀疏性</strong>，保留所有特徵（共線性下分散權重）"],
+                    ["多重共線性處理", "可能隨機挑出其中一個特徵，其餘設為 0", "表現穩定，能有效緩解多重共線性（將權重平均分攤）"]
+                ],
+                mnemonic: "「L1 Lasso 菱形尖，權重歸零挑特徵（稀疏）；L2 Ridge 圓滑順，權重縮小不歸零（穩共線）。」",
+                trap: "考題問「哪種正則化適合處理高維稀疏資料並自動淘汰無用特徵？」必選 L1 (Lasso)；若同時需要兩者優點則選 Elastic Net。",
+                links: [
+                    { label: "⚡ 考點速記 L23（正則化與模型訓練）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "Lasso Ridge Elastic Net 絕對值 平方 稀疏 特徵選擇 過擬合 懲罰項 共線性"
+            },
+            {
+                id: "pk-ensemble",
+                category: "機器學習基礎",
+                hotTag: "高頻易混",
+                subjects: ["L23"],
+                titleParts: ["Bagging", "Boosting", "Stacking"],
+                subtitle: "三大集成學習 (Ensemble Learning) 流派：並行、串行與元學習",
+                columns: ["比較面向", "Bagging", "Boosting", "Stacking"],
+                rows: [
+                    ["訓練方式", "<strong>並行 (Parallel)</strong>：各模型獨立訓練、彼此不干擾", "<strong>串行 (Sequential)</strong>：後一個模型專注修正前一個的錯誤", "<strong>分層 (Layered)</strong>：多模型並行訓練後，再交給 Meta-learner 整合"],
+                    ["基學習器類型", "通常為<strong>同質</strong>、強學習器（如深決策樹）", "通常為<strong>同質</strong>、弱學習器（如淺決策樹樹樁）", "通常為<strong>異質</strong>模型（如 RF + XGBoost + SVM）"],
+                    ["主要降低目標", "主要降低 <strong>變異數 (Variance)</strong>（抗過擬合）", "主要降低 <strong>偏誤 (Bias)</strong>（提升準確率）", "同時追求更低 Bias 與更佳泛化能力"],
+                    ["抽樣與權重", "Bootstrap <strong>有放回隨機抽樣</strong>，投票/平均等權重", "調整<strong>樣本權重</strong>或擬合<strong>殘差</strong>，表現越好模型權重越高", "使用 <strong>K-fold</strong> 預測結果作為下一層特徵，避免資料洩漏"],
+                    ["代表演算法", "Random Forest (隨機森林)", "AdaBoost、GBDT、XGBoost、LightGBM、CatBoost", "Logistic Regression / Ridge 當 Meta-model"]
+                ],
+                mnemonic: "「Bagging 平行打群架降變異（RF）；Boosting 接力補破綻降偏誤（XGBoost）；Stacking 異質組隊找裁判（Meta）。」",
+                trap: "小心把「XGBoost」誤歸類為降低 Variance 的 Bagging！Boosting 是串行降 Bias，過度迭代反而可能過擬合。",
+                links: [
+                    { label: "⚡ 考點速記 L23（集成學習演算法）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "集成學習 Random Forest AdaBoost GBDT XGBoost LightGBM Bootstrap 變異數 偏誤"
+            },
+            {
+                id: "pk-rag-ft",
+                category: "深度學習與 GenAI",
+                hotTag: "必考陷阱",
+                subjects: ["L12", "L21"],
+                titleParts: ["RAG", "Fine-tuning", "Prompt Engineering"],
+                subtitle: "企業導入大型語言模型 (LLM) 的三大優化策略怎麼選？",
+                columns: ["比較面向", "Prompt Engineering", "RAG (檢索增強生成)", "Fine-tuning (微調)"],
+                rows: [
+                    ["是否改變模型權重", "<strong>否</strong>（僅調整輸入提示詞）", "<strong>否</strong>（外掛知識庫檢索後塞入 Context）", "<strong>是</strong>（以特定領域資料更新模型參數）"],
+                    ["即時知識更新", "低（受限於手動貼入長度）", "<strong>極高</strong>（更新向量資料庫即可生效）", "低（知識寫入參數，更新需重新訓練）"],
+                    ["降低幻覺與可追溯性", "中（依賴指令約束）", "<strong>極高</strong>（可附引用來源，回答有憑有據）", "中（無法直接附上外部即時出處）"],
+                    ["擅長任務", "快速原型、格式規範、角色設定、推理引導", "企業內部文件問答、最新法規查詢、高合規場景", "學習<strong>特定語氣風格、專業格式、複雜領域行為</strong>"],
+                    ["建置成本與門檻", "<strong>最低</strong>（零訓練成本，立刻上線）", "<strong>中</strong>（需建置切塊 Chunking、Embedding 與向量庫）", "<strong>最高</strong>（需高品質標註資料集與 GPU 算力）"]
+                ],
+                mnemonic: "「改講話方式用 Prompt，查最新資料靠 RAG（可追溯抗幻覺），養專屬性格才 Fine-tune（最貴不即時）。」",
+                trap: "題目問「法規每月更新、回答須附上出處條文，應優先採用？」答案一定是 <strong>RAG</strong>，不是 Fine-tuning！",
+                links: [
+                    { label: "⚡ 考點速記 L12（生成式 AI 應用）", url: "quick_notes_l12.html", primary: true },
+                    { label: "⚡ 考點速記 L21（NLP 與 LLM）", url: "quick_notes_l21.html", primary: false }
+                ],
+                keywords: "LLM 向量資料庫 幻覺 Chunking Embedding 微調 提示工程 可追溯"
+            },
+            {
+                id: "pk-metrics",
+                category: "模型評估與最佳化",
+                hotTag: "必考陷阱",
+                subjects: ["L23", "L22"],
+                titleParts: ["Precision", "Recall", "F1-Score", "Specificity"],
+                subtitle: "混淆矩陣四大指標：寧可錯殺 vs 寧可放過？",
+                columns: ["比較面向", "Precision (精確率)", "Recall (召回率 / Sensitivity)", "F1-Score", "Specificity (特異度)"],
+                rows: [
+                    ["計算公式", "<code>TP / (TP + FP)</code>", "<code>TP / (TP + FN)</code>", "<code>2 × (P×R) / (P+R)</code>", "<code>TN / (TN + FP)</code>"],
+                    ["白話定義", "模型說「是」的裡面，<strong>有多少真的是對的</strong>", "所有「真的是」的裡面，<strong>模型抓出了多少</strong>", "Precision 與 Recall 的<strong>調和平均數</strong>", "所有「真的不是」的裡面，<strong>模型正確排除多少</strong>"],
+                    ["最怕犯的錯", "怕 <strong>FP 假陽性</strong>（誤報／狼來了）", "怕 <strong>FN 假陰性</strong>（漏報／放過罪犯）", "兩者失衡（任一過低分數就會大幅下降）", "怕 <strong>FP 假陽性</strong>（把正常人誤判有病）"],
+                    ["經典考題場景", "<strong>垃圾信過濾</strong>（別把重要信誤判成垃圾）、高單價推薦", "<strong>癌症篩檢、金融詐欺、災難預警</strong>（寧可錯殺不可漏網）", "<strong>資料高度不平衡</strong>且誤報、漏報成本皆高時", "醫療檢測確認<strong>健康者不會被過度治療</strong>"]
+                ],
+                mnemonic: "「P 看預測準（怕誤報 FP，如垃圾信）；R 看抓得全（怕漏報 FN，如癌症篩檢）；F1 調和平衡；S 守住正常人（TN/(TN+FP)）。」",
+                trap: "不平衡資料集（例如詐欺交易只佔 1%）切勿只看 <code>Accuracy</code>（全猜正常就有 99%），應看 Recall、Precision、F1 或 PR-AUC。",
+                links: [
+                    { label: "⚡ 考點速記 L23（混淆矩陣與評估指標）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "TP TN FP FN 敏感度 Sensitivity 特異度 精確率 召回率 調和平均 癌症 垃圾信 詐欺 不平衡"
+            },
+            {
+                id: "pk-dimred",
+                category: "機器學習基礎",
+                hotTag: "高頻易混",
+                subjects: ["L23"],
+                titleParts: ["PCA", "LDA", "t-SNE", "UMAP"],
+                subtitle: "四大降維演算法：線性 vs 非線性、非監督 vs 監督式",
+                columns: ["比較面向", "PCA (主成分分析)", "LDA (線性判別分析)", "t-SNE", "UMAP"],
+                rows: [
+                    ["監督性質", "<strong>非監督式</strong>（不使用類別標籤 y）", "<strong>監督式</strong>（需要類別標籤 y）", "非監督式", "非監督式（亦支援監督/半監督）"],
+                    ["線性與否", "<strong>線性降維</strong>", "<strong>線性降維</strong>", "<strong>非線性降維</strong>（流形學習）", "<strong>非線性降維</strong>（拓撲流形學習）"],
+                    ["核心最佳化目標", "最大化投影後的<strong>整體變異數</strong>（保留資訊量）", "最大化<strong>類間距離</strong>、最小化<strong>類內距離</strong>", "最小化高低維機率分佈的 <strong>KL 散度</strong>", "保留<strong>局部結構</strong>同時兼顧更多<strong>全域結構</strong>"],
+                    ["最大降維維度", "≤ 特徵數 <code>d</code>", "≤ 類別數 <strong><code>C - 1</code></strong>", "通常僅用於 2D / 3D 視覺化", "可用於 2D / 3D 視覺化或下游 ML 特徵降維"],
+                    ["速度與新資料投影", "快，支援 <code>transform()</code> 處理新資料", "快，支援新資料投影", "<strong>慢</strong>，難以直接投影新資料、距離大小易失真", "比 t-SNE <strong>快很多</strong>，支援新資料投影"]
+                ],
+                mnemonic: "「PCA 無標找最大變異，LDA 有標拉開類別差（最多 C-1 維）；t-SNE 慢畫局部圖，UMAP 快又保全域。」",
+                trap: "考題最愛考：① LDA 屬於<strong>監督式</strong>而非非監督式；② PCA 的主要目標是最大化變異數而非區分類別。",
+                links: [
+                    { label: "⚡ 考點速記 L23（降維與特徵工程）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "降維 主成分 線性判別 流形 視覺化 KL散度 監督式 非監督式 C-1"
+            },
+            {
+                id: "pk-etl-elt",
+                category: "資料工程與架構",
+                hotTag: "高頻易混",
+                subjects: ["L22"],
+                titleParts: ["ETL", "ELT"],
+                subtitle: "資料管線 (Data Pipeline) 順序對調背後的架構大變革",
+                columns: ["比較面向", "ETL (Extract → Transform → Load)", "ELT (Extract → Load → Transform)"],
+                rows: [
+                    ["轉換 (Transform) 時機", "<strong>寫入目標前</strong>（在中間伺服器或 Staging 區完成）", "<strong>寫入目標後</strong>（直接利用目標端雲端算力進行轉換）"],
+                    ["儲存資料形態", "僅存入<strong>已清理、結構化</strong>的資料（Raw Data 常丟棄）", "保留<strong>原始資料 (Raw Data)</strong>，可隨時依新需求重算"],
+                    ["架構對應", "傳統 <strong>Data Warehouse</strong>（地端算力與儲存成本高）", "現代 <strong>雲端 Data Lake / Lakehouse</strong>（儲存便宜、彈性擴充）"],
+                    ["Schema 策略", "<strong>Schema-on-Write</strong>（寫入時嚴格規範格式）", "<strong>Schema-on-Read</strong>（讀取或建模時再套用結構）"],
+                    ["優點 / 限制", "合規隱私控管較容易（敏感欄位載入前已遮罩）；但彈性較低", "開發速度快、適合 AI/非結構化資料；但須注意原始區權限治理"]
+                ],
+                mnemonic: "「ETL 先洗菜再進冰箱（傳統倉儲、省空間）；ELT 整籃先冰再慢慢切（雲端資料湖、留原始好給 AI）。」",
+                trap: "若題目強調「先完整保存多格式原始資料，未來不同分析或 AI 團隊再各自轉換」，答案是 <strong>ELT</strong>。",
+                links: [
+                    { label: "⚡ 考點速記 L22（ETL/ELT 與資料處理）", url: "quick_notes_l22.html", primary: true }
+                ],
+                keywords: "資料管線 Data Pipeline Schema-on-Write Schema-on-Read 雲端 原始資料 Staging"
+            },
+            {
+                id: "pk-lakehouse",
+                category: "資料工程與架構",
+                hotTag: "必考陷阱",
+                subjects: ["L22"],
+                titleParts: ["Data Warehouse", "Data Lake", "Data Lakehouse"],
+                subtitle: "三大企業資料儲存架構演進：結構化、原始多格式到兩者融合",
+                columns: ["比較面向", "Data Warehouse (資料倉儲)", "Data Lake (資料湖)", "Data Lakehouse (湖倉一體)"],
+                rows: [
+                    ["支援資料類型", "<strong>結構化</strong>資料為主（關聯表）", "<strong>結構化 + 半結構化 + 非結構化</strong>（影片、文字、Log）", "全類型資料皆支援"],
+                    ["Schema 機制", "<strong>Schema-on-Write</strong>（寫入前定義）", "<strong>Schema-on-Read</strong>（讀取時定義）", "兼顧彈性與 Schema 強制驗證／演進"],
+                    ["ACID 交易與品質", "<strong>高</strong>（支援 ACID、品質佳）", "低（易因缺乏治理變成 <strong>Data Swamp 資料沼澤</strong>）", "<strong>高</strong>（透過 Delta Lake / Apache Iceberg 提供 ACID）"],
+                    ["儲存成本", "較高", "<strong>極低</strong>（物件儲存如 S3 / GCS / ADLS）", "<strong>低</strong>（存於物件儲存層）"],
+                    ["主要應用場景", "BI 報表、財務統計、SQL 高併發查詢", "AI/ML 原始資料保存、即時串流與探索", "單一平台同時滿足 <strong>BI 報表 + AI/ML</strong>"]
+                ],
+                mnemonic: "「倉儲整齊做 BI（貴、結構化）；資料湖亂丟餵 AI（便宜、小心變沼澤）；湖倉一體全都要（ACID＋低價）。」",
+                trap: "考題常問「缺乏元數據管理與資料品質控管的資料湖，最終會惡化成什麼？」必答：<strong>資料沼澤 (Data Swamp)</strong>。",
+                links: [
+                    { label: "⚡ 考點速記 L22（資料架構與倉儲）", url: "quick_notes_l22.html", primary: true }
+                ],
+                keywords: "資料倉儲 資料湖 湖倉一體 Data Swamp Delta Lake Iceberg ACID BI 非結構化"
+            },
+            {
+                id: "pk-fit",
+                category: "模型評估與最佳化",
+                hotTag: "必考陷阱",
+                subjects: ["L11", "L23"],
+                titleParts: ["Overfitting (過擬合)", "Underfitting (欠擬合)"],
+                subtitle: "模型訓練兩大病症：從訓練／驗證誤差判斷病因與對症下藥",
+                columns: ["比較面向", "Underfitting (欠擬合)", "Overfitting (過擬合)"],
+                rows: [
+                    ["訓練集表現", "<strong>誤差高</strong>（連考古題都考不好）", "<strong>誤差極低</strong>（考古題幾乎背到 100 分）"],
+                    ["驗證／測試集表現", "<strong>誤差高</strong>", "<strong>誤差高</strong>（泛化能力差，遇到新題就爆）"],
+                    ["Bias / Variance", "<strong>高偏誤 (High Bias)</strong>、低變異數", "低偏誤、<strong>高變異數 (High Variance)</strong>"],
+                    ["常見原因", "模型過於簡單、特徵不足、訓練不足、正則化太強", "模型過於複雜、訓練資料太少或雜訊多、訓練太久"],
+                    ["標準解法", "增加模型複雜度、<strong>增加有效特徵</strong>、降低正則化強度、延長訓練", "<strong>增加訓練資料／資料增強</strong>、L1/L2 正則化、Dropout、<strong>Early Stopping</strong>、降維/剪枝"]
+                ],
+                mnemonic: "「欠擬合是沒讀懂（訓練差＋測試差 → 加複雜度）；過擬合是死背題（訓練神＋測試爛 → 加資料／正則化／Dropout）。」",
+                trap: "注意：<strong>增加訓練資料</strong>可以有效緩解 <strong>Overfitting</strong>，但對 <strong>Underfitting</strong> 幾乎沒幫助（要先提升模型表達能力）！",
+                links: [
+                    { label: "⚡ 考點速記 L23（過擬合與正則化）", url: "quick_notes_l23.html", primary: true },
+                    { label: "⚡ 考點速記 L11（AI 基礎概念）", url: "quick_notes_l11.html", primary: false }
+                ],
+                keywords: "泛化能力 Dropout Early Stopping 資料增強 正則化 訓練誤差 驗證誤差"
+            },
+            {
+                id: "pk-learning",
+                category: "機器學習基礎",
+                hotTag: "核心必懂",
+                subjects: ["L11", "L23"],
+                titleParts: ["監督式學習", "非監督式學習", "強化學習"],
+                subtitle: "三大機器學習範式：有無標籤？靠回饋獎勵試錯？",
+                columns: ["比較面向", "監督式 (Supervised)", "非監督式 (Unsupervised)", "強化學習 (Reinforcement)"],
+                rows: [
+                    ["訓練資料特徵", "成對輸入與<strong>正確答案標籤 (x, y)</strong>", "<strong>無標籤資料 (x)</strong>", "無固定標籤，透過與<strong>環境互動取得獎勵 (Reward)</strong>"],
+                    ["學習目標", "學習輸入到輸出的映射函式，做精準預測", "挖掘資料隱藏的<strong>結構、分群或低維表示</strong>", "學習最佳<strong>策略 (Policy)</strong>，最大化長期累積獎勵"],
+                    ["核心元件 / 任務", "分類 (Classification)、迴歸 (Regression)", "分群 (Clustering)、降維、關聯規則、異常偵測", "Agent、Environment、State、Action、Reward、探索與利用"],
+                    ["經典演算法", "線性/邏輯迴歸、決策樹、SVM、隨機森林、CNN", "K-Means、DBSCAN、PCA、Apriori、Autoencoder", "Q-Learning、DQN、PPO、Actor-Critic"],
+                    ["代表應用", "房價預測、詐欺偵測、影像瑕疵分類", "顧客分群 RFM、購物籃分析、資料壓縮視覺化", "AlphaGo、自駕車決策、機器人控制、<strong>RLHF</strong>"]
+                ],
+                mnemonic: "「監督有標準答案（分類/迴歸）；非監督沒答案找規律（分群/降維）；強化靠獎懲練絕招（AlphaGo/RLHF）。」",
+                trap: "常考陷阱：<code>RLHF</code>（人類回饋強化學習）是微調 LLM 對齊人類偏好的關鍵技術，結合了獎勵模型與強化學習 (如 PPO)。",
+                links: [
+                    { label: "⚡ 考點速記 L11（機器學習三大範式）", url: "quick_notes_l11.html", primary: true },
+                    { label: "⚡ 考點速記 L23（監督與非監督演算法）", url: "quick_notes_l23.html", primary: false }
+                ],
+                keywords: "Supervised Unsupervised Reinforcement RLHF Agent Reward Policy K-Means SVM"
+            },
+            {
+                id: "pk-gen-disc",
+                category: "深度學習與 GenAI",
+                hotTag: "高頻易混",
+                subjects: ["L11", "L12", "L21"],
+                titleParts: ["生成式 AI (Generative)", "判別式 AI (Discriminative)"],
+                subtitle: "預測「條件機率 P(y|x)」劃邊界，還是學習「聯合分佈 P(x,y)」創造新內容？",
+                columns: ["比較面向", "判別式 AI (Discriminative)", "生成式 AI (Generative)"],
+                rows: [
+                    ["機率建模目標", "學習條件機率 <strong><code>P(y|x)</code></strong>", "學習聯合機率 <strong><code>P(x, y)</code></strong> 或資料分佈 <strong><code>P(x)</code></strong>"],
+                    ["核心任務", "找決策邊界、進行<strong>分類、預測、偵測</strong>", "學資料分佈規律、<strong>創造全新內容</strong>（文字/影像/音訊/程式）"],
+                    ["輸出結果", "類別標籤或數值（例：垃圾信 / 貓 92%）", "全新樣本（例：文章、圖片、程式碼、合成資料）"],
+                    ["代表模型", "Logistic Regression、SVM、Decision Tree、標準 CNN 分類器", "GPT/LLM、Diffusion Model、GAN、VAE、<strong>Naive Bayes</strong>"],
+                    ["主要風險", "誤判、邊界不準、偏差", "<strong>幻覺 (Hallucination)</strong>、著作權/深偽 (Deepfake) 風險"]
+                ],
+                mnemonic: "「判別學 P(y|x) 當考官打分數（分辨貓狗）；生成學 P(x,y) 當創作者畫新圖（畫一隻貓）。」",
+                trap: "經典必考冷知識：傳統機器學習的 <strong>Naive Bayes (單純貝氏)</strong> 雖然常拿來做分類，但在數學本質上屬於<strong>生成式模型</strong>！",
+                links: [
+                    { label: "⚡ 考點速記 L11（生成式 vs 鑑別式）", url: "quick_notes_l11.html", primary: true },
+                    { label: "⚡ 考點速記 L12（生成式 AI 原理）", url: "quick_notes_l12.html", primary: false }
+                ],
+                keywords: "鑑別式 P(y|x) P(x,y) Naive Bayes GAN VAE Diffusion LLM 幻覺 Deepfake"
+            },
+            {
+                id: "pk-gd",
+                category: "模型評估與最佳化",
+                hotTag: "高頻易混",
+                subjects: ["L23"],
+                titleParts: ["Batch GD", "SGD", "Mini-batch GD"],
+                subtitle: "三大梯度下降法：每次更新權重到底要看幾筆資料？",
+                columns: ["比較面向", "Batch Gradient Descent", "Stochastic GD (SGD)", "Mini-batch GD"],
+                rows: [
+                    ["每次更新使用樣本數", "<strong>全部訓練資料 N 筆</strong>", "<strong>隨機 1 筆</strong>樣本", "<strong>一小批 B 筆</strong>（如 32 / 64 / 128）"],
+                    ["梯度方向與收斂路徑", "精準穩定、直線平滑收斂", "<strong>震盪劇烈</strong>、雜訊大", "兼顧穩定與效率（微幅震盪）"],
+                    ["計算與記憶體需求", "大數據下<strong>極慢且耗記憶體</strong>", "單步極快、記憶體極低，但無法善用 GPU 平行化", "<strong>最適合 GPU/TPU 向量化平行運算</strong>"],
+                    ["跳脫局部最佳解能力", "較弱（容易卡在局部極小值或鞍點）", "較強（雜訊震盪有助跳脫局部最佳）", "中等偏強（深度學習實務預設）"]
+                ],
+                mnemonic: "「Batch 全看穩但慢，SGD 看一筆抖又快，Mini-batch 折衷吃滿 GPU（實務標配）。」",
+                trap: "別把 <code>Epoch</code>（完整看過全部資料一次）跟 <code>Batch Size</code>（每次更新看的筆數）搞混；若 N=1000、Batch=100，則 1 個 Epoch 有 10 個 Iteration (Step)。",
+                links: [
+                    { label: "⚡ 考點速記 L23（最佳化與梯度下降）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "梯度下降 Gradient Descent Epoch Batch Size Iteration 收斂 GPU 鞍點 局部最佳"
+            },
+            {
+                id: "pk-arch",
+                category: "深度學習與 GenAI",
+                hotTag: "必考陷阱",
+                subjects: ["L21", "L23"],
+                titleParts: ["CNN", "RNN / LSTM", "Transformer"],
+                subtitle: "深度學習三大骨幹網路：空間、時序與自注意力機制的世紀對決",
+                columns: ["比較面向", "CNN (卷積神經網路)", "RNN / LSTM / GRU", "Transformer"],
+                rows: [
+                    ["擅長資料型態", "<strong>空間／網格資料</strong>（影像、影片幀、頻譜圖）", "<strong>序列／時序資料</strong>（語音、股價、短文字）", "<strong>長序列與多模態</strong>（LLM、ViT、跨模態理解）"],
+                    ["核心機制", "<strong>卷積核 (Filter)</strong> 局部感受野 + 權重共享 + 池化 (Pooling)", "<strong>循環隱藏狀態</strong>逐步傳遞（LSTM 用門控緩解梯度消失）", "<strong>自注意力機制 (Self-Attention)</strong> + 位置編碼 (Positional Encoding)"],
+                    ["平行運算能力", "<strong>高</strong>（空間卷積可高度平行）", "<strong>低</strong>（必須依時間步 t 順序計算，難平行）", "<strong>極高</strong>（所有 Token 同步運算，可擴展至千億參數）"],
+                    ["長距離依賴處理", "需堆疊多層才能擴大感受野", "受限於序列長度，易遺忘早期資訊", "<strong>極強</strong>（任意兩位置注意力距離皆為 O(1)）"],
+                    ["典型缺點", "對旋轉/尺度變化較敏感，不直接建模全域關係", "訓練慢、易梯度消失/爆炸（標準 RNN）", "標準 Self-Attention 計算複雜度為 <strong><code>O(n²)</code></strong>"]
+                ],
+                mnemonic: "「CNN 抓空間（影像濾鏡）；RNN 跑時間（接力難平行）；Transformer 全注意（平行吃大數據，複雜度 O(n²)）。」",
+                trap: "常考題：① Transformer 因為沒有循環結構，必須加入 <strong>Positional Encoding（位置編碼）</strong>才能感知語序；② 標準 RNN 難以解決長距離依賴的主因是<strong>梯度消失／爆炸</strong>。",
+                links: [
+                    { label: "⚡ 考點速記 L21（CV / NLP / Transformer）", url: "quick_notes_l21.html", primary: true },
+                    { label: "⚡ 考點速記 L23（神經網路架構）", url: "quick_notes_l23.html", primary: false }
+                ],
+                keywords: "卷積 池化 LSTM GRU Self-Attention 位置編碼 梯度消失 O(n^2) 平行運算 ViT"
+            },
+            {
+                id: "pk-bias-var",
+                category: "模型評估與最佳化",
+                hotTag: "必考陷阱",
+                subjects: ["L23", "L11"],
+                titleParts: ["偏誤 (Bias)", "變異數 (Variance)"],
+                subtitle: "Bias-Variance Tradeoff：射箭打靶看「準度」還是「穩定度」？",
+                columns: ["比較面向", "偏誤 (Bias)", "變異數 (Variance)"],
+                rows: [
+                    ["數學／直覺定義", "模型預測期望值與<strong>真實答案之間的系統性差距</strong>", "換不同訓練資料集後，<strong>模型預測結果的波動程度</strong>"],
+                    ["射箭打靶比喻", "箭都射在歪一邊同一個角落（<strong>離靶心遠</strong>）", "箭分散在整個靶面四處亂飛（<strong>不夠集中</strong>）"],
+                    ["對應問題", "高偏誤 → <strong>欠擬合 (Underfitting)</strong>", "高變異數 → <strong>過擬合 (Overfitting)</strong>"],
+                    ["隨模型複雜度變化", "模型越複雜，Bias <strong>越低</strong>", "模型越複雜，Variance <strong>越高</strong>"],
+                    ["總誤差分解公式", "<code>總誤差 = Bias² + Variance + 不可約雜訊 (Irreducible Error)</code>", "目標是找到總誤差最低的<strong>平衡甜蜜點</strong>"]
+                ],
+                mnemonic: "「Bias 是射歪（不夠準＝欠擬合）；Variance 是散彈（不夠穩＝過擬合）；模型越複雜，歪變小、散變大。」",
+                trap: "別把統計學的「偏誤 (Bias)」跟 AI 倫理的「演算法偏見 (Algorithmic Bias)」混為一談！兩者英文同字但在考題語境完全不同。",
+                links: [
+                    { label: "⚡ 考點速記 L23（Bias-Variance 權衡）", url: "quick_notes_l23.html", primary: true }
+                ],
+                keywords: "Bias-Variance Tradeoff 總誤差 不可約雜訊 打靶 欠擬合 過擬合 模型複雜度"
+            },
+            {
+                id: "pk-ml-tasks",
+                category: "機器學習基礎",
+                hotTag: "核心必懂",
+                subjects: ["L11", "L23"],
+                titleParts: ["分類 (Classification)", "迴歸 (Regression)", "分群 (Clustering)"],
+                subtitle: "看到題目場景一秒判斷：預測類別、預測數值，還是無標籤分群？",
+                columns: ["比較面向", "分類 (Classification)", "迴歸 (Regression)", "分群 (Clustering)"],
+                rows: [
+                    ["學習類型", "監督式（有標籤）", "監督式（有標籤）", "非監督式（<strong>無標籤</strong>）"],
+                    ["輸出結果型態", "<strong>離散類別</strong>（是/否、A/B/C 級）", "<strong>連續數值</strong>（金額、溫度、機率值）", "<strong>自動產生的群組編號</strong>（Cluster 0/1/2）"],
+                    ["常用評估指標", "Accuracy、Precision、Recall、F1、ROC-AUC", "MAE、MSE、RMSE、R²", "Silhouette Score（輪廓係數）、Elbow Method、SSE"],
+                    ["代表演算法", "<strong>Logistic Regression</strong>、SVM、決策樹、RF", "Linear Regression、Ridge、Lasso、SVR", "K-Means、階層式分群 (Hierarchical)、DBSCAN"]
+                ],
+                mnemonic: "「分類猜類別、迴歸猜數字、分群沒答案自己抱團（注意 Logistic Regression 是分類！）。」",
+                trap: "全台灣考過最多次的陷阱：<strong>Logistic Regression（邏輯迴歸）</strong>名字有「迴歸」，但它是用來做<strong>分類</strong>的演算法！",
+                links: [
+                    { label: "⚡ 考點速記 L11（AI 基礎題型辨識）", url: "quick_notes_l11.html", primary: true },
+                    { label: "⚡ 考點速記 L23（評估指標與分群）", url: "quick_notes_l23.html", primary: false }
+                ],
+                keywords: "Logistic Regression 線性迴歸 K-Means DBSCAN Silhouette RMSE R2 分類 迴歸 分群"
+            },
+            {
+                id: "pk-prompting",
+                category: "深度學習與 GenAI",
+                hotTag: "高頻易混",
+                subjects: ["L12", "L21"],
+                titleParts: ["Zero-shot", "Few-shot", "Chain-of-Thought (CoT)"],
+                subtitle: "三大經典提示工程技巧：不給範例、給範例，還是引導一步步思考？",
+                columns: ["比較面向", "Zero-shot (零樣本)", "Few-shot (少樣本)", "Chain-of-Thought (思維鏈 CoT)"],
+                rows: [
+                    ["提示中提供範例", "<strong>0 個範例</strong>，直接下達指令", "提供 <strong>1～數個輸入／輸出範例</strong>", "在範例或指令中要求展示<strong>中間推理步驟</strong>"],
+                    ["最擅長任務", "簡單明確的摘要、翻譯、情緒分類", "統一輸出格式、特定分類標準、小眾規則", "<strong>數學計算、多步驟邏輯推理、常識推論</strong>"],
+                    ["Token 消耗與成本", "<strong>最低</strong>", "中（範例佔用 Context）", "較高（會產生較長的中間思考輸出）"],
+                    ["經典觸發詞", "「請將以下評論分類為正面或負面…」", "「範例1：… → 正面；範例2：… → 負面」", "「請<strong>一步一步思考</strong> (Let's think step by step)」"]
+                ],
+                mnemonic: "「Zero 直接做，Few 先看例題抄格式，CoT 寫算式解數學與邏輯。」",
+                trap: "考試若提到「LLM 在多步驟數學題答錯率高，工程師改在提示中加入中間推導過程以顯著提升準確率」，答案就是 <strong>CoT (思維鏈)</strong>。",
+                links: [
+                    { label: "⚡ 考點速記 L12（提示工程技巧）", url: "quick_notes_l12.html", primary: true },
+                    { label: "⚡ 考點速記 L21（LLM 推論策略）", url: "quick_notes_l21.html", primary: false }
+                ],
+                keywords: "Prompt Engineering 提示工程 零樣本 少樣本 思維鏈 推理 Step by step LLM"
+            }
+        ];
+
+        const CATEGORIES = [
+            "全部",
+            "資料治理與隱私",
+            "機器學習基礎",
+            "深度學習與 GenAI",
+            "資料工程與架構",
+            "模型評估與最佳化"
+        ];
+
+        const state = {
+            category: "全部",
+            query: "",
+            openIds: new Set(["pk-deid", "pk-l1l2"])
+        };
+
+        const els = {
+            pills: document.getElementById("pk-category-pills"),
+            list: document.getElementById("pk-list"),
+            empty: document.getElementById("pk-empty"),
+            search: document.getElementById("pk-search-input"),
+            clearBtn: document.getElementById("pk-search-clear"),
+            status: document.getElementById("pk-result-status"),
+            expandAll: document.getElementById("btn-expand-all"),
+            collapseAll: document.getElementById("btn-collapse-all"),
+            resetFilters: document.getElementById("btn-reset-filters"),
+            statTotal: document.getElementById("stat-total-cards"),
+            statCats: document.getElementById("stat-total-cats"),
+            statOpen: document.getElementById("stat-open-cards")
+        };
+
+        const escapeHtml = (str) =>
+            String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+
+        const stripHtml = (str) => String(str).replace(/<[^>]+>/g, " ");
+
+        const cardSearchText = (card) => {
+            const parts = [
+                card.category,
+                card.hotTag,
+                card.subjects.join(" "),
+                card.titleParts.join(" "),
+                card.subtitle,
+                card.columns.join(" "),
+                card.rows.map((r) => r.map(stripHtml).join(" ")).join(" "),
+                card.mnemonic,
+                stripHtml(card.trap),
+                card.keywords || ""
+            ];
+            return parts.join(" ").toLowerCase();
+        };
+
+        const searchIndex = new Map(PK_DATA.map((c) => [c.id, cardSearchText(c)]));
+
+        const getFilteredCards = () => {
+            const q = state.query.trim().toLowerCase();
+            return PK_DATA.filter((card) => {
+                if (state.category !== "全部" && card.category !== state.category) {
+                    return false;
+                }
+                if (!q) return true;
+                const tokens = q.split(/\s+/).filter(Boolean);
+                const haystack = searchIndex.get(card.id) || "";
+                return tokens.every((tok) => haystack.includes(tok));
+            });
+        };
+
+        const countByCategory = (cat) => {
+            const q = state.query.trim().toLowerCase();
+            const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+            return PK_DATA.filter((card) => {
+                if (cat !== "全部" && card.category !== cat) return false;
+                if (!tokens.length) return true;
+                const haystack = searchIndex.get(card.id) || "";
+                return tokens.every((tok) => haystack.includes(tok));
+            }).length;
+        };
+
+        const renderPills = () => {
+            els.pills.innerHTML = CATEGORIES.map((cat) => {
+                const count = countByCategory(cat);
+                const active = state.category === cat ? " active" : "";
+                return `<button type="button" class="pk-pill${active}" data-cat="${escapeHtml(cat)}" role="tab" aria-selected="${state.category === cat}">
+                    ${escapeHtml(cat)} <span class="pk-pill-count">${count}</span>
+                </button>`;
+            }).join("");
+
+            els.pills.querySelectorAll(".pk-pill").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    state.category = btn.getAttribute("data-cat") || "全部";
+                    render();
+                });
+            });
+        };
+
+        const buildTitleHtml = (parts) =>
+            parts
+                .map((p, i) =>
+                    i === 0
+                        ? `<span>${escapeHtml(p)}</span>`
+                        : `<span class="vs-chip">VS</span><span>${escapeHtml(p)}</span>`
+                )
+                .join("");
+
+        const updateStats = (filtered) => {
+            els.statTotal.textContent = String(PK_DATA.length);
+            els.statCats.textContent = String(CATEGORIES.length - 1);
+            els.statOpen.textContent = String(state.openIds.size);
+            els.status.textContent = `顯示 ${filtered.length} / ${PK_DATA.length} 組對照卡`;
+        };
+
+        const renderCards = () => {
+            const filtered = getFilteredCards();
+            const isSearching = state.query.trim().length > 0;
+
+            if (filtered.length === 0) {
+                els.list.innerHTML = "";
+                els.empty.classList.add("visible");
+                updateStats(filtered);
+                return;
+            }
+
+            els.empty.classList.remove("visible");
+
+            els.list.innerHTML = filtered
+                .map((card) => {
+                    const globalIdx = PK_DATA.indexOf(card) + 1;
+                    const idxLabel = `#${String(globalIdx).padStart(2, "0")}`;
+                    const isOpen = isSearching || state.openIds.has(card.id);
+                    const theadHtml = card.columns
+                        .map((col) => `<th>${escapeHtml(col)}</th>`)
+                        .join("");
+                    const tbodyHtml = card.rows
+                        .map((row) => {
+                            const cells = row
+                                .map((cell, ci) =>
+                                    ci === 0
+                                        ? `<th class="pk-dim-col" scope="row">${cell}</th>`
+                                        : `<td>${cell}</td>`
+                                )
+                                .join("");
+                            return `<tr>${cells}</tr>`;
+                        })
+                        .join("");
+
+                    const linksHtml = card.links
+                        .map(
+                            (lnk) =>
+                                `<a href="${escapeHtml(lnk.url)}" class="pk-quick-link${lnk.primary ? "" : " secondary"}">${escapeHtml(lnk.label)} →</a>`
+                        )
+                        .join("");
+
+                    const subjBadges = card.subjects
+                        .map((s) => `<span class="pk-badge pk-badge-subj">${escapeHtml(s)}</span>`)
+                        .join("");
+
+                    return `
+                        <article class="pk-card${isOpen ? " is-open" : ""}" id="${escapeHtml(card.id)}" data-card-id="${escapeHtml(card.id)}">
+                            <button type="button" class="pk-card-header" aria-expanded="${isOpen}" aria-controls="body-${escapeHtml(card.id)}">
+                                <div class="pk-card-head-main">
+                                    <div class="pk-card-meta">
+                                        <span class="pk-index-num">${idxLabel}</span>
+                                        <span class="pk-badge pk-badge-cat">${escapeHtml(card.category)}</span>
+                                        <span class="pk-badge pk-badge-hot">🔥 ${escapeHtml(card.hotTag)}</span>
+                                        ${subjBadges}
+                                    </div>
+                                    <h3 class="pk-card-title">${buildTitleHtml(card.titleParts)}</h3>
+                                    <p class="pk-card-subtitle">${escapeHtml(card.subtitle)}</p>
+                                </div>
+                                <span class="pk-chevron" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="pk-card-body" id="body-${escapeHtml(card.id)}">
+                                <div class="pk-table-wrap">
+                                    <table class="pk-table">
+                                        <thead><tr>${theadHtml}</tr></thead>
+                                        <tbody>${tbodyHtml}</tbody>
+                                    </table>
+                                </div>
+                                <div class="pk-mnemonic">
+                                    <div class="pk-mnemonic-label">💡 考試秒殺口訣</div>
+                                    <p class="pk-mnemonic-text">${escapeHtml(card.mnemonic)}</p>
+                                </div>
+                                <div class="pk-trap">
+                                    <strong>⚠️ 常見考題陷阱：</strong>${card.trap}
+                                </div>
+                                <div class="pk-card-footer">
+                                    <div class="pk-links-group">${linksHtml}</div>
+                                    <a href="index.html" class="pk-quick-link secondary">📝 去刷考古題</a>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                })
+                .join("");
+
+            els.list.querySelectorAll(".pk-card-header").forEach((headerBtn) => {
+                headerBtn.addEventListener("click", () => {
+                    const cardEl = headerBtn.closest(".pk-card");
+                    if (!cardEl) return;
+                    const id = cardEl.getAttribute("data-card-id");
+                    const nowOpen = !cardEl.classList.contains("is-open");
+                    cardEl.classList.toggle("is-open", nowOpen);
+                    headerBtn.setAttribute("aria-expanded", String(nowOpen));
+                    if (nowOpen) {
+                        state.openIds.add(id);
+                    } else {
+                        state.openIds.delete(id);
+                    }
+                    els.statOpen.textContent = String(state.openIds.size);
+                });
+            });
+
+            updateStats(filtered);
+        };
+
+        const render = () => {
+            renderPills();
+            renderCards();
+        };
+
+        // Search events
+        els.search.addEventListener("input", () => {
+            state.query = els.search.value;
+            els.clearBtn.classList.toggle("visible", state.query.length > 0);
+            render();
+        });
+
+        els.clearBtn.addEventListener("click", () => {
+            state.query = "";
+            els.search.value = "";
+            els.clearBtn.classList.remove("visible");
+            els.search.focus();
+            render();
+        });
+
+        els.expandAll.addEventListener("click", () => {
+            getFilteredCards().forEach((c) => state.openIds.add(c.id));
+            renderCards();
+        });
+
+        els.collapseAll.addEventListener("click", () => {
+            getFilteredCards().forEach((c) => state.openIds.delete(c.id));
+            renderCards();
+        });
+
+        els.resetFilters.addEventListener("click", () => {
+            state.category = "全部";
+            state.query = "";
+            els.search.value = "";
+            els.clearBtn.classList.remove("visible");
+            render();
+        });
+
+        // Theme toggle synced with localStorage.theme
+        const syncThemeIcons = (theme) => {
+            const sun = document.getElementById("sun-icon");
+            const moon = document.getElementById("moon-icon");
+            if (!sun || !moon) return;
+            if (theme === "dark") {
+                sun.classList.remove("hidden");
+                moon.classList.add("hidden");
+            } else {
+                sun.classList.add("hidden");
+                moon.classList.remove("hidden");
+            }
+        };
+
+        const currentTheme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        syncThemeIcons(currentTheme);
+
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                localStorage.setItem("theme", next);
+                syncThemeIcons(next);
+            });
+        }
+
+        // Initial render
+        render();
+    </script>
+
+    <script>
+        (function () {
+            const btn = document.getElementById("btn-subpage-menu");
+            const actions = document.querySelector("header.notes-header-sticky .header-actions");
+            if (!btn || !actions) return;
+            const setOpen = (open) => {
+                actions.classList.toggle("is-open", open);
+                btn.setAttribute("aria-expanded", String(open));
+                btn.textContent = open ? "✕ 收合" : "☰ 選單";
+            };
+            btn.addEventListener("click", () => setOpen(!actions.classList.contains("is-open")));
+            actions.querySelectorAll("a, button:not(.theme-toggle-btn)").forEach((el) => {
+                el.addEventListener("click", () => {
+                    if (window.innerWidth <= 992) setOpen(false);
+                });
+            });
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 992) setOpen(false);
+            });
+        })();
+    </script>
+</body>
+</html>

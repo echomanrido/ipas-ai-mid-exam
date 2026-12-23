@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 法規與治理速查表｜歐盟 AI 法案、ISO 42001、NIST AI RMF、GDPR 與台灣 AI 基本法 - iPAS AI 應用規劃師</title>
+    <meta name="description" content="iPAS AI 應用規劃師必考法規與治理速查表：完整整理歐盟 AI 法案四級風險金字塔與罰則、ISO/IEC 42001 PDCA、NIST AI RMF 1.0 四大核心功能、GDPR 關鍵條款、台灣 AI 基本法草案七大原則與個資法，以及 Agentic AI、MCP、Physical AI、Responsible AI、XAI 新興趨勢與 5 題自我檢測。">
+    <link rel="canonical" href="https://echomanrido.github.io/ipas-ai-mid-exam/ai_governance.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI 法規與治理速查表｜EU AI Act、ISO 42001、NIST RMF、GDPR、台灣 AI 基本法">
+    <meta property="og:description" content="涵蓋歐盟 AI 法案四級風險金字塔、ISO/IEC 42001、NIST AI RMF 1.0、GDPR 條款、台灣 AI 基本法草案七大原則與新興 AI 趨勢，附分類篩選、搜尋、摺疊卡片與 5 題自測。">
+    <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/ai_governance.html">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=20261223_plan4">
+    <script>
+        (function () {
+            try {
+                const t = localStorage.getItem("theme");
+                if (t === "dark" || t === "light") {
+                    document.documentElement.setAttribute("data-theme", t);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        /* Page Layout */
+        .notes-header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .notes-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .notes-title-main {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .notes-subject-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .nav-btn-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-btn-link.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .gov-main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 4rem;
+        }
+
+        /* Hero Section */
+        .gov-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.85rem 2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gov-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, #059669, #f59e0b);
+        }
+
+        .gov-hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .gov-hero h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+            line-height: 1.3;
+        }
+
+        .gov-hero p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            max-width: 780px;
+        }
+
+        .gov-stat-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-top: 1.15rem;
+        }
+
+        .gov-stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.78rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .search-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1 1 280px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            font-size: 0.95rem;
+            pointer-events: none;
+            color: var(--text-muted);
+        }
+
+        .gov-search-input {
+            width: 100%;
+            padding: 0.62rem 2.3rem 0.62rem 2.45rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .gov-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .btn-clear-search {
+            position: absolute;
+            right: 0.55rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0.2rem 0.35rem;
+            display: none;
+        }
+
+        .btn-clear-search.visible {
+            display: inline-block;
+        }
+
+        .collapse-controls {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .btn-subtle {
+            padding: 0.48rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-subtle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .filter-tags-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pills-group {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 0.38rem 0.82rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .result-count {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Collapsible Module Cards */
+        .gov-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .gov-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .gov-card:hover {
+            border-color: rgba(37, 99, 235, 0.35);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gov-card-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.1rem 1.4rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-primary);
+            transition: background-color var(--transition-fast);
+        }
+
+        .gov-card-header:hover {
+            background: var(--bg-main);
+        }
+
+        .gov-card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+
+        .gov-cat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.22rem 0.62rem;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .badge-eu { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; }
+        .badge-iso { background: rgba(124, 58, 237, 0.14); color: #6d28d9; }
+        .badge-nist { background: rgba(14, 116, 144, 0.14); color: #0e7490; }
+        .badge-gdpr { background: rgba(16, 185, 129, 0.14); color: #047857; }
+        .badge-taiwan { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+        .badge-trends { background: rgba(236, 72, 153, 0.14); color: #be185d; }
+
+        [data-theme="dark"] .badge-eu { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+        [data-theme="dark"] .badge-iso { background: rgba(167, 139, 250, 0.22); color: #c4b5fd; }
+        [data-theme="dark"] .badge-nist { background: rgba(34, 211, 238, 0.2); color: #67e8f9; }
+        [data-theme="dark"] .badge-gdpr { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+        [data-theme="dark"] .badge-taiwan { background: rgba(251, 191, 36, 0.2); color: #fcd34d; }
+        [data-theme="dark"] .badge-trends { background: rgba(244, 114, 182, 0.22); color: #f9a8d4; }
+
+        .gov-card-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .gov-chevron {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: transform var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .gov-card.is-collapsed .gov-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .gov-card-body {
+            padding: 0 1.4rem 1.4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .gov-card.is-collapsed .gov-card-body {
+            display: none;
+        }
+
+        .gov-lead {
+            margin: 1rem 0 1.15rem;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* EU AI Act Pyramid */
+        .pyramid-layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 380px) 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .pyramid-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0;
+        }
+
+        .pyramid-tier {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0.72rem 0.9rem;
+            border-radius: 10px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+            text-align: center;
+            user-select: none;
+        }
+
+        .pyramid-tier small {
+            font-size: 0.72rem;
+            font-weight: 600;
+            opacity: 0.92;
+            margin-top: 0.1rem;
+        }
+
+        .pyramid-tier:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pyramid-tier.is-selected {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
+        .tier-unacceptable { width: 52%; background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .tier-high { width: 68%; background: linear-gradient(135deg, #ea580c, #c2410c); }
+        .tier-limited { width: 84%; background: linear-gradient(135deg, #d97706, #b45309); }
+        .tier-minimal { width: 100%; background: linear-gradient(135deg, #059669, #047857); }
+
+        .pyramid-detail-panel {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+        }
+
+        .pyramid-detail-panel h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+            color: var(--text-primary);
+        }
+
+        .pyramid-detail-panel p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 0.5rem;
+        }
+
+        .pyramid-detail-panel ul {
+            margin: 0.35rem 0 0 1.2rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        /* Grids & Sub-cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin: 0.9rem 0;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin: 0.9rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin: 0.9rem 0;
+        }
+
+        .mini-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1rem;
+        }
+
+        .mini-card h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .mini-card p, .mini-card li {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .mini-card ul {
+            margin: 0.35rem 0 0 1.15rem;
+        }
+
+        .accent-top-blue { border-top: 3px solid #2563eb; }
+        .accent-top-purple { border-top: 3px solid #7c3aed; }
+        .accent-top-teal { border-top: 3px solid #0891b2; }
+        .accent-top-green { border-top: 3px solid #059669; }
+        .accent-top-amber { border-top: 3px solid #d97706; }
+        .accent-top-red { border-top: 3px solid #dc2626; }
+        .accent-top-pink { border-top: 3px solid #db2777; }
+
+        /* Tables */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 0.9rem 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .gov-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            min-width: 560px;
+        }
+
+        .gov-table th, .gov-table td {
+            padding: 0.7rem 0.85rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        .gov-table thead th {
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        .gov-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .gov-table td {
+            color: var(--text-secondary);
+        }
+
+        .gov-table td strong {
+            color: var(--text-primary);
+        }
+
+        /* Callout / Exam Tip */
+        .exam-tip {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+            font-size: 0.87rem;
+            color: var(--text-primary);
+            line-height: 1.65;
+        }
+
+        [data-theme="dark"] .exam-tip {
+            background: rgba(251, 191, 36, 0.12);
+        }
+
+        .mnemonic-box {
+            margin-top: 0.85rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            background: rgba(37, 99, 235, 0.08);
+            border-left: 4px solid var(--primary);
+            font-size: 0.87rem;
+            color: var(--text-primary);
+            line-height: 1.65;
+        }
+
+        [data-theme="dark"] .mnemonic-box {
+            background: rgba(59, 130, 246, 0.14);
+        }
+
+        .risk-pill {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+        }
+        .rp-red { background: #dc2626; }
+        .rp-orange { background: #ea580c; }
+        .rp-amber { background: #d97706; }
+        .rp-green { background: #059669; }
+
+        /* Quiz Section */
+        .quiz-section {
+            margin-top: 1.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-header h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0;
+        }
+
+        .quiz-score-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+        }
+
+        .quiz-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .quiz-q {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+            line-height: 1.55;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        .quiz-opt-btn {
+            text-align: left;
+            padding: 0.58rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            line-height: 1.45;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .quiz-opt-btn:disabled {
+            cursor: default;
+        }
+
+        .quiz-opt-btn.is-correct {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: #059669;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .quiz-opt-btn.is-wrong {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: #dc2626;
+            color: var(--text-primary);
+        }
+
+        .quiz-feedback {
+            margin-top: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            line-height: 1.55;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: rgba(16, 185, 129, 0.12);
+            border-left: 3px solid #059669;
+            color: var(--text-primary);
+        }
+
+        .quiz-feedback.wrong {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid #dc2626;
+            color: var(--text-primary);
+        }
+
+        .quiz-summary-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        /* Related Links Footer */
+        .related-links {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        @media (max-width: 992px) {
+            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pyramid-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .gov-main { padding: 1rem 0.85rem 3rem; }
+            .gov-hero { padding: 1.35rem 1.2rem; }
+            .gov-hero h2 { font-size: 1.35rem; }
+            .grid-2, .grid-3, .grid-4, .quiz-options { grid-template-columns: 1fr; }
+            .gov-card-header { padding: 0.95rem 1rem; }
+            .gov-card-body { padding: 0 1rem 1.1rem; }
+            .quiz-section { padding: 1.15rem 1rem; }
+            .tier-unacceptable { width: 64%; }
+            .tier-high { width: 76%; }
+            .tier-limited { width: 88%; }
+            .tier-minimal { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="notes-header-sticky">
+        <div class="notes-title-group">
+            <h1 class="notes-title-main">
+                <span>⚖️</span> AI 法規與治理速查表
+            </h1>
+            <span class="notes-subject-badge">iPAS 必考 · EU AI Act · ISO 42001 · GDPR</span>
+        </div>
+        <button type="button" class="subpage-menu-btn" id="btn-subpage-menu" aria-expanded="false" aria-label="展開或收合選單">☰ 選單</button>
+        <div class="header-actions">
+            <a href="index.html" class="nav-btn-link"><span>🏠</span> 首頁</a>
+            <a href="quick_notes_l11.html" class="nav-btn-link"><span>⚡</span> L11 速記</a>
+            <a href="quick_notes_l21.html" class="nav-btn-link"><span>⚡</span> L21 速記</a>
+            <a href="study_guide_notes.html" class="nav-btn-link"><span>📖</span> 學習指引</a>
+            <a href="official_glossary_analysis.html" class="nav-btn-link"><span>📘</span> 專有名詞</a>
+            <a href="mindmap.html" class="nav-btn-link"><span>🗺️</span> 心智圖</a>
+            <a href="syllabus.html" class="nav-btn-link"><span>📋</span> 大綱對照</a>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" title="切換深淺色模式" aria-label="切換深淺色模式">
+                <span id="sun-icon">☀️</span>
+                <span id="moon-icon" class="hidden">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="gov-main">
+        <!-- Hero -->
+        <section class="gov-hero">
+            <div class="gov-hero-top">
+                <div>
+                    <h2>⚖️ AI 法規、標準與治理架構一頁式速查</h2>
+                    <p>整合 iPAS AI 應用規劃師（初級 L11/L12 與中級 L21/L23）最常出現的國際法規、管理標準與新興治理考點：<strong>歐盟 AI 法案四級風險金字塔</strong>、<strong>ISO/IEC 42001 (AIMS)</strong>、<strong>NIST AI RMF 1.0</strong>、<strong>GDPR 關鍵條款</strong>、<strong>台灣 AI 基本法草案七大原則與個資法</strong>，以及 <strong>Agentic AI / MCP / Physical AI / Responsible AI / XAI</strong>。</p>
+                </div>
+            </div>
+            <div class="gov-stat-row">
+                <span class="gov-stat-chip">🏛️ 6 大核心模組</span>
+                <span class="gov-stat-chip">🔺 互動式 EU AI Act 風險金字塔</span>
+                <span class="gov-stat-chip">🔎 支援關鍵字搜尋與分類篩選</span>
+                <span class="gov-stat-chip">✅ 內建 5 題治理自我檢測</span>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="control-panel" aria-label="搜尋與篩選控制列">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <input type="text" id="gov-search" class="gov-search-input" placeholder="搜尋法規、條款或關鍵字（例：罰則、高風險、PDCA、DPIA、被遺忘權、假名化、特種個資、MCP、SHAP）...">
+                    <button type="button" id="btn-clear-search" class="btn-clear-search" aria-label="清除搜尋">&times;</button>
+                </div>
+                <div class="collapse-controls">
+                    <button type="button" id="btn-expand-all" class="btn-subtle">全部展開</button>
+                    <button type="button" id="btn-collapse-all" class="btn-subtle">全部收合</button>
+                </div>
+            </div>
+            <div class="filter-tags-row">
+                <div class="pills-group" role="tablist" aria-label="分類篩選">
+                    <button type="button" class="filter-pill active" data-cat="all">全部模組 (6)</button>
+                    <button type="button" class="filter-pill" data-cat="eu">🇪🇺 EU AI Act</button>
+                    <button type="button" class="filter-pill" data-cat="iso">📐 ISO 42001</button>
+                    <button type="button" class="filter-pill" data-cat="nist">🛡️ NIST AI RMF</button>
+                    <button type="button" class="filter-pill" data-cat="gdpr">🔐 GDPR</button>
+                    <button type="button" class="filter-pill" data-cat="taiwan">🇹🇼 台灣法規</button>
+                    <button type="button" class="filter-pill" data-cat="trends">🚀 新興趨勢</button>
+                </div>
+                <span class="result-count" id="result-count">顯示 6 / 6 個模組</span>
+            </div>
+        </section>
+
+        <div class="empty-state" id="empty-state">
+            找不到符合條件的模組，請嘗試清除搜尋關鍵字或切換回「全部模組」。
+        </div>
+
+        <div class="gov-cards-list" id="gov-cards-list">
+            <!-- 1. EU AI Act -->
+            <article class="gov-card" id="sec-eu" data-category="eu">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-eu">🇪🇺 歐盟法規</span>
+                        <h3 class="gov-card-title">1. 歐盟 AI 法案 (EU AI Act) 四級風險金字塔與罰則</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead">全球首部全面性 AI 監管法規（2024 年 8 月正式生效，採分階段施行），核心採用<strong>「風險導向 (Risk-based Approach)」</strong>分級管制。點擊下方金字塔任一層級，即可切換檢視範例與義務。</p>
+
+                    <div class="pyramid-layout">
+                        <div class="pyramid-stack" role="group" aria-label="EU AI Act 四級風險金字塔">
+                            <button type="button" class="pyramid-tier tier-unacceptable is-selected" data-tier="unacceptable">
+                                <span>不可接受風險</span>
+                                <small>Unacceptable · 全面禁止</small>
+                            </button>
+                            <button type="button" class="pyramid-tier tier-high" data-tier="high">
+                                <span>高風險</span>
+                                <small>High Risk · 嚴格合規審查</small>
+                            </button>
+                            <button type="button" class="pyramid-tier tier-limited" data-tier="limited">
+                                <span>有限風險</span>
+                                <small>Limited Risk · 透明度義務</small>
+                            </button>
+                            <button type="button" class="pyramid-tier tier-minimal" data-tier="minimal">
+                                <span>極小風險</span>
+                                <small>Minimal Risk · 自由使用 / 自願準則</small>
+                            </button>
+                        </div>
+
+                        <div class="pyramid-detail-panel" id="pyramid-detail-panel">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="gov-table">
+                            <thead>
+                                <tr>
+                                    <th>風險等級</th>
+                                    <th>監管方式 / 主要義務</th>
+                                    <th>典型考題範例</th>
+                                    <th>違規最高罰則（取較高者）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="risk-pill rp-red">不可接受風險</span><br>Unacceptable</td>
+                                    <td><strong>全面禁止</strong>（自 2025/02 起適用）</td>
+                                    <td>社會信用評分、潛意識操縱脆弱族群、職場/學校情緒辨識、無差別網路抓人臉建庫、即時遠端生物辨識（除少數執法例外）</td>
+                                    <td><strong>€3,500 萬歐元</strong> 或全球年營業額 <strong>7%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="risk-pill rp-orange">高風險</span><br>High Risk</td>
+                                    <td>上市前需合格評定、風險管理系統、資料治理、技術文件、事件記錄、人類監督 (Human Oversight)、註冊 EU 資料庫</td>
+                                    <td>醫療器材診斷 AI、招募/面試履歷篩選、信用評分與放貸、大學入學/考試評分、關鍵基礎設施控制、執法與司法輔助</td>
+                                    <td><strong>€1,500 萬歐元</strong> 或全球年營業額 <strong>3%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="risk-pill rp-amber">有限風險</span><br>Limited Risk</td>
+                                    <td><strong>透明度義務</strong>：明確告知使用者正在與 AI 互動，AI 生成內容需標示</td>
+                                    <td>客服聊天機器人 (Chatbot)、Deepfake 深偽影音、情緒偵測通知、生成式 AI 產出之文字/影像/音訊標記</td>
+                                    <td>依透明度義務違規處最高 <strong>€1,500 萬</strong> 或 <strong>3%</strong>；提供不實資訊給監管機構最高 <strong>€750 萬</strong> 或 <strong>1%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="risk-pill rp-green">極小風險</span><br>Minimal Risk</td>
+                                    <td>無強制義務，鼓勵遵循自願性行為準則 (Code of Conduct)</td>
+                                    <td>垃圾郵件過濾器、電子遊戲 AI NPC、一般電商商品推薦（非操縱性）</td>
+                                    <td>原則無罰則（仍須符合 GDPR 等既有法規）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="mini-card accent-top-blue">
+                            <h4>🤖 GPAI 通用型 AI 模型義務</h4>
+                            <ul>
+                                <li>所有 GPAI 模型：提供技術文件、遵守歐盟著作權法、公開訓練資料摘要。</li>
+                                <li>具「系統性風險」模型（訓練算力超過 <code>10²⁵ FLOPs</code>）：額外進行模型評估、對抗性測試（紅隊演練）、事件通報與資安防護。</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-purple">
+                            <h4>📅 施行時程速記</h4>
+                            <ul>
+                                <li><strong>2024/08</strong>：法案正式生效。</li>
+                                <li><strong>2025/02（+6 個月）</strong>：禁用「不可接受風險」AI、AI 素養要求。</li>
+                                <li><strong>2025/08（+12 個月）</strong>：GPAI 義務與監管機構規則生效。</li>
+                                <li><strong>2026/08（+24 個月）</strong>：多數高風險系統全面適用（特定產品附隨 AI 延至 2027/08）。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exam-tip">
+                        <strong>💡 考試陷阱：</strong>看到「社會評分、職場情緒監控、潛意識操縱」→ <strong>不可接受（禁止，7%）</strong>；看到「招募篩選、信用評估、醫療診斷、關鍵基礎設施」→ <strong>高風險（需合規審查，3%）</strong>；看到「Chatbot 告知、Deepfake 浮水印」→ <strong>有限風險（透明度）</strong>。罰則口訣：<strong>「禁 7、高 3、騙 1」</strong>（3500 萬/7%、1500 萬/3%、750 萬/1%），中小企業與新創則取金額<strong>較低者</strong>。
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. ISO/IEC 42001 -->
+            <article class="gov-card" id="sec-iso" data-category="iso">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-iso">📐 國際標準</span>
+                        <h3 class="gov-card-title">2. ISO/IEC 42001 (AIMS AI 管理系統) PDCA 重點</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead"><strong>ISO/IEC 42001:2023</strong> 是全球第一個可驗證（可發證）的 <strong>AI 管理系統 (AIMS, Artificial Intelligence Management System)</strong> 國際標準，適用於 AI 的開發者、提供者與使用者組織，採與 ISO/IEC 27001 相同的高階結構 (Annex SL) 與 <strong>PDCA 循環</strong>。</p>
+
+                    <div class="grid-4">
+                        <div class="mini-card accent-top-blue">
+                            <h4>📋 P — Plan 規劃</h4>
+                            <p><strong>條文 4、5、6</strong></p>
+                            <ul>
+                                <li>4. 組織背景與利害關係人</li>
+                                <li>5. 領導力與 AI 政策制定</li>
+                                <li>6. AI 風險評估、<strong>AI 衝擊評估 (AIIA)</strong>、AI 目標與<strong>適用性聲明 (SoA)</strong></li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-green">
+                            <h4>⚙️ D — Do 執行</h4>
+                            <p><strong>條文 7、8</strong></p>
+                            <ul>
+                                <li>7. 資源、能力、認知與文件化資訊</li>
+                                <li>8. 營運規劃與控制、執行風險處理與 AI 系統全生命週期管理（資料、開發、部署、第三方）</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-amber">
+                            <h4>🔍 C — Check 查核</h4>
+                            <p><strong>條文 9</strong></p>
+                            <ul>
+                                <li>9.1 監督、量測、分析與評估 KPI</li>
+                                <li>9.2 內部稽核 (Internal Audit)</li>
+                                <li>9.3 管理階層審查 (Management Review)</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-purple">
+                            <h4>🔄 A — Act 改善</h4>
+                            <p><strong>條文 10</strong></p>
+                            <ul>
+                                <li>10.1 持續改善 (Continual Improvement)</li>
+                                <li>10.2 不符合事項與矯正措施 (Nonconformity &amp; Corrective Action)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="gov-table">
+                            <thead>
+                                <tr>
+                                    <th>相關標準 / 附錄</th>
+                                    <th>核心內容</th>
+                                    <th>考題關鍵字</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ISO/IEC 42001 Annex A</strong></td>
+                                    <td>參考控制措施（共 9 大控制領域、38 項控制項），含 AI 政策、內部組織、資源、衝擊評估、系統生命週期、資料品質、透明度、第三方關係</td>
+                                    <td>需搭配 <strong>SoA (適用性聲明)</strong> 說明納入或排除理由</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ISO/IEC 23894</strong></td>
+                                    <td>AI 風險管理指引（對齊 ISO 31000 框架）</td>
+                                    <td>非驗證標準，提供<strong>風險管理流程與方法論</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ISO/IEC 42005</strong></td>
+                                    <td>AI 系統衝擊評估 (AI System Impact Assessment) 指引</td>
+                                    <td>評估對個人、社會與組織的潛在影響</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ISO/IEC 27001 / 27701</strong></td>
+                                    <td>資訊安全管理系統 (ISMS) 與隱私資訊管理系統 (PIMS)</td>
+                                    <td>可與 42001 整合建立「資安 + 隱私 + AI」三位一體治理</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mnemonic-box">
+                        <strong>🧠 記憶口訣：</strong>看到「<strong>可驗證的 AI 管理系統</strong>」選 <strong>ISO/IEC 42001</strong>；看到「<strong>AI 風險管理指引</strong>」選 <strong>ISO/IEC 23894</strong>；看到「<strong>SoA 適用性聲明 + PDCA</strong>」就是 ISO 管理系統家族的招牌特色！
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. NIST AI RMF 1.0 -->
+            <article class="gov-card" id="sec-nist" data-category="nist">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-nist">🛡️ 風險框架</span>
+                        <h3 class="gov-card-title">3. NIST AI RMF 1.0 四大核心功能 (Govern / Map / Measure / Manage)</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead">由美國國家標準與技術研究院 (NIST) 於 2023 年發布的<strong>自願性 (Voluntary)</strong> AI 風險管理框架。特色是 <strong>GOVERN 貫穿全場</strong>，包覆 MAP、MEASURE、MANAGE 三個反覆循環的操作核心。</p>
+
+                    <div class="grid-4">
+                        <div class="mini-card accent-top-blue">
+                            <h4>👑 Govern 治理</h4>
+                            <p><strong>（橫跨全域的核心）</strong></p>
+                            <ul>
+                                <li>建立風險管理文化與問責制度</li>
+                                <li>定義角色、權責與政策</li>
+                                <li>管理第三方與供應鏈風險</li>
+                                <li>組織風險偏好與容忍度</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-teal">
+                            <h4>🗺️ Map 映射</h4>
+                            <p><strong>（識別脈絡與風險）</strong></p>
+                            <ul>
+                                <li>界定 AI 系統目的、部署情境與利害關係人</li>
+                                <li>評估系統限制與假設</li>
+                                <li>識別對個人、群體、社會的潛在衝擊</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-amber">
+                            <h4>📏 Measure 量測</h4>
+                            <p><strong>（量化評估與監測）</strong></p>
+                            <ul>
+                                <li>以定量/定性指標分析偏誤、準確度、穩健性</li>
+                                <li>獨立測試與基準評估 (Benchmarking)</li>
+                                <li>持續追蹤上線後模型漂移與風險</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-green">
+                            <h4>🛠️ Manage 管理</h4>
+                            <p><strong>（排定優先順序與處置）</strong></p>
+                            <ul>
+                                <li>依風險等級配置資源與緩解措施</li>
+                                <li>制定應變、退場與通報機制</li>
+                                <li>定期回饋並更新控制措施</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mini-card accent-top-purple">
+                        <h4>✨ NIST AI RMF 七大可信任 AI 特徵 (Characteristics of Trustworthy AI)</h4>
+                        <p style="margin-top:0.35rem;">
+                            1. <strong>有效且可靠</strong> (Valid &amp; Reliable)　·　
+                            2. <strong>安全</strong> (Safe)　·　
+                            3. <strong>資安與韌性</strong> (Secure &amp; Resilient)　·　
+                            4. <strong>可問責與透明</strong> (Accountable &amp; Transparent)　·　
+                            5. <strong>可解釋與可詮釋</strong> (Explainable &amp; Interpretable)　·　
+                            6. <strong>隱私增強</strong> (Privacy-Enhanced)　·　
+                            7. <strong>公平且管理有害偏誤</strong> (Fair with Harmful Bias Managed)
+                        </p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <strong>💡 延伸考點：</strong>NIST 另於 2024 年發布 <strong>Generative AI Profile (NIST AI 600-1)</strong>，專門針對生成式 AI 的 12 項風險（如幻覺/虛構 Confabulation、資料外洩、資訊完整性、智慧財產權等）提供對應建議。記住：<strong>NIST AI RMF 是「自願性」非強制法規</strong>，而 EU AI Act 才具法律強制力！
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. GDPR -->
+            <article class="gov-card" id="sec-gdpr" data-category="gdpr">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-gdpr">🔐 隱私保護</span>
+                        <h3 class="gov-card-title">4. GDPR 關鍵條款（被遺忘權、可攜權、自動化決策、假名化 vs 匿名化、DPIA）</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead">歐盟《一般資料保護規則》(General Data Protection Regulation) 具<strong>域外效力</strong>：只要處理歐盟境內居民的個資，不論企業設於何處皆須遵守。最高罰鍰為 <strong>€2,000 萬歐元或全球年營業額 4%</strong>（一般違規 €1,000 萬或 2%）。</p>
+
+                    <div class="grid-3">
+                        <div class="mini-card accent-top-green">
+                            <h4>🗑️ 被遺忘權 (Art. 17)</h4>
+                            <p>Right to Erasure：當資料不再符合蒐集目的、當事人撤回同意或資料被違法處理時，得要求刪除。<strong>AI 挑戰：</strong>模型已訓練完成，難以直接忘記單筆資料（衍伸 <em>Machine Unlearning</em> 技術）。</p>
+                        </div>
+                        <div class="mini-card accent-top-blue">
+                            <h4>📦 資料可攜權 (Art. 20)</h4>
+                            <p>Right to Data Portability：當事人有權以<strong>結構化、常用且機器可讀格式</strong>（如 JSON / CSV）取得其提供之個資，並要求傳輸至另一控制者（避免平台鎖定）。</p>
+                        </div>
+                        <div class="mini-card accent-top-red">
+                            <h4>🤖 自動化決策 (Art. 22)</h4>
+                            <p>Automated Decision-Making &amp; Profiling：原則禁止<strong>「完全自動化」且產生法律效果或重大影響</strong>（如核貸、拒保、自動解僱）的決策；例外（明示同意、契約必要、法律授權）須保障<strong>人工介入權、表達意見權與異議權</strong>。</p>
+                        </div>
+                        <div class="mini-card accent-top-amber">
+                            <h4>🧾 DPIA 影響評估 (Art. 35)</h4>
+                            <p>Data Protection Impact Assessment：在進行<strong>高風險個資處理</strong>（如大規模特徵分析、大規模敏感個資、系統性監控公開場所、導入新技術如 AI）<strong>前</strong>，必須事先執行風險評估並規劃緩解措施。</p>
+                        </div>
+                        <div class="mini-card accent-top-purple">
+                            <h4>⏱️ 72 小時通報與 DPO</h4>
+                            <p><strong>Art. 33</strong>：個資外洩須於知悉後 <strong>72 小時內</strong>通報監管機構。<br><strong>Art. 37</strong>：公部門或大規模監控/處理特種個資者須指派<strong>資料保護長 (DPO)</strong>。</p>
+                        </div>
+                        <div class="mini-card accent-top-teal">
+                            <h4>⚖️ 六大合法性基礎 (Art. 6)</h4>
+                            <p>① 明示同意、② 履行契約、③ 法定義務、④ 保護重大利益、⑤ 公共利益/公權力、⑥ 正當利益。另含 <strong>Privacy by Design &amp; by Default (Art. 25)</strong> 原則。</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="gov-table">
+                            <thead>
+                                <tr>
+                                    <th>比較項目</th>
+                                    <th>假名化 (Pseudonymisation)</th>
+                                    <th>匿名化 (Anonymisation)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>可逆性</strong></td>
+                                    <td><strong>可逆</strong>（在持有額外對照表/金鑰時可還原回特定個人）</td>
+                                    <td><strong>不可逆</strong>（考量所有合理可能手段皆無法再識別個人）</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>是否仍屬個資 / 受 GDPR 規範？</strong></td>
+                                    <td><strong>是！仍屬於個人資料</strong>，必須遵守 GDPR 規範（但可作為安全防護措施）</td>
+                                    <td><strong>否！不再屬於個人資料</strong>，原則不受 GDPR 限制</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>常見技術範例</strong></td>
+                                    <td>雜湊 (Hash)、Token 化、將姓名替換為代碼 ID（並另存對照表）</td>
+                                    <td>K-匿名化 (k-anonymity)、L-多樣性、差分隱私 (Differential Privacy)、資料高度聚合/刪除識別碼</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="exam-tip">
+                        <strong>💡 超級高頻陷阱：</strong>「假名化後的資料不受 GDPR 規範」是<strong>錯的</strong>！只有「<strong>不可逆的匿名化</strong>」資料才脫離個資法/GDPR 範圍。
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Taiwan AI Basic Act Draft & PDPA -->
+            <article class="gov-card" id="sec-taiwan" data-category="taiwan">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-taiwan">🇹🇼 台灣法規</span>
+                        <h3 class="gov-card-title">5. 台灣 AI 基本法草案七大原則 &amp; 個人資料保護法重點</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead">台灣《人工智慧基本法（草案）》定位為<strong>原則性、框架性上位法</strong>（由國科會推動），旨在兼顧創新發展與風險治理，並與國際標準（EU AI Act / NIST / ISO）接軌；實務落地則配合<strong>《個人資料保護法》</strong>與各部會指引（如金管會、數發部 AI 評測指引）。</p>
+
+                    <div class="table-wrap">
+                        <table class="gov-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%;">#</th>
+                                    <th style="width: 24%;">七大基本原則</th>
+                                    <th>核心內涵速記</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>1</strong></td><td><strong>永續發展與福祉</strong></td><td>兼顧社會包容、環境永續與世代福祉，縮小數位落差，增進人類整體利益。</td></tr>
+                                <tr><td><strong>2</strong></td><td><strong>人類自主</strong></td><td>以人為本，尊重人類自主權與基本權利，支持人類監督 (Human-in-the-loop)。</td></tr>
+                                <tr><td><strong>3</strong></td><td><strong>隱私保護與資料治理</strong></td><td>妥善保護個資與隱私，落實<strong>資料最小化</strong>，強化資料品質與開放治理。</td></tr>
+                                <tr><td><strong>4</strong></td><td><strong>資安與安全</strong></td><td>強化系統安全性與資安防護，避免惡意攻擊、濫用與重大危害。</td></tr>
+                                <tr><td><strong>5</strong></td><td><strong>透明與可解釋</strong></td><td>適當揭露 AI 應用與決策邏輯，提升使用者理解與信任。</td></tr>
+                                <tr><td><strong>6</strong></td><td><strong>公平與不歧視</strong></td><td>避免演算法偏見與對特定族群產生不當歧視，維持結果公平。</td></tr>
+                                <tr><td><strong>7</strong></td><td><strong>問責</strong></td><td>明確權責歸屬（開發者/提供者/部署者），建立救濟與責任承擔機制。</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="mini-card accent-top-amber">
+                            <h4>📜 台灣《個人資料保護法》高頻考點</h4>
+                            <ul>
+                                <li><strong>第 6 條「特種個資」（原則禁止蒐集/處理/利用）</strong>：<strong>病歷、醫療、基因、性生活、健康檢查、犯罪前科</strong>（口訣：<em>「病醫基性健前」</em>）。</li>
+                                <li><strong>第 3 條「當事人五大權利」</strong>（不得預先拋棄或以特約限制）：查詢或閱覽、製給複製本、補充或更正、停止蒐集/處理/利用、刪除。</li>
+                                <li><strong>第 8 條告知義務 &amp; 特定目的原則</strong>：蒐集個資須有特定目的、符合法定情形，並明確告知當事人目的、類別、期間/地區/對象/方式。</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-red">
+                            <h4>🔄 台灣個資法 vs 歐盟 GDPR 差異</h4>
+                            <ul>
+                                <li><strong>個資法有獨立「特種個資」6 類</strong>，GDPR 第 9 條另明確包含種族、政治見解、宗教信仰、工會成員、生物特徵等。</li>
+                                <li><strong>資料可攜權</strong>：GDPR 有明文 (Art. 20)；台灣現行個資法未單獨定名為「可攜權」（僅有查詢/製給複製本）。</li>
+                                <li><strong>裁罰上限</strong>：GDPR 最高 4% 全球營業額；台灣個資法經修法提高未善盡安全維護義務之罰鍰（最高可處新臺幣 1,500 萬元，情節重大者），並有刑事責任。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mnemonic-box">
+                        <strong>🧠 七大原則口訣：</strong>「<strong>永、人、隱、安、透、公、責</strong>」＝ 永續福祉、人類自主、隱私治理、資安安全、透明可解釋、公平不歧視、問責。<br>
+                        <strong>特種個資口訣：</strong>「<strong>病醫基性健前</strong>」（注意：<strong>身分證字號、指紋、財務資料</strong>不算第 6 條特種個資，是常考陷阱！）。
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Emerging Trends -->
+            <article class="gov-card" id="sec-trends" data-category="trends">
+                <button type="button" class="gov-card-header" aria-expanded="true">
+                    <div class="gov-card-title-wrap">
+                        <span class="gov-cat-badge badge-trends">🚀 新興趨勢</span>
+                        <h3 class="gov-card-title">6. 新興趨勢速記：Agentic AI / MCP / Physical AI / Responsible AI / XAI</h3>
+                    </div>
+                    <span class="gov-chevron" aria-hidden="true">▼</span>
+                </button>
+                <div class="gov-card-body">
+                    <p class="gov-lead">近兩年 AI 技術由「被動問答的聊天機器人」演進至「能規劃、呼叫工具並與實體互動的智慧系統」，也帶動對應的協定標準與治理挑戰，已成為新式考題重點。</p>
+
+                    <div class="grid-3">
+                        <div class="mini-card accent-top-pink">
+                            <h4>🤖 Agentic AI（代理式 AI）</h4>
+                            <p>能自主<strong>感知環境、拆解任務 (Planning)、記憶 (Memory) 並呼叫外部工具 (Tool Use)</strong> 以達成目標的 AI 系統（如 ReAct 循環）。</p>
+                            <ul>
+                                <li><strong>風險與治理：</strong>越權執行、Prompt Injection、目標偏移、無限迴圈。</li>
+                                <li><strong>對策：</strong>最小權限原則、沙盒隔離、高風險動作採 <strong>Human-in-the-Loop</strong>。</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-blue">
+                            <h4>🔌 MCP (Model Context Protocol)</h4>
+                            <p>由 Anthropic 推動的開放標準，常被比喻為 <strong>AI 應用的「USB-C 通用介面」</strong>，統一 LLM 與外部資料源、工具及 API 的連接方式，取代各平台各自客製整合 (M×N → M+N)。</p>
+                            <ul>
+                                <li><strong>架構：</strong>Host（AI 應用）↔ Client ↔ Server（提供 Tools / Resources / Prompts）。</li>
+                                <li><strong>治理重點：</strong>權杖認證、工具權限控管、防範惡意 MCP Server。</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-teal">
+                            <h4>🦾 Physical AI（實體 AI）</h4>
+                            <p>將 AI 模型結合感測器、致動器與機器人本體（又稱<strong>具身智慧 Embodied AI</strong>），能理解物理世界規律並即時操作（如人形機器人、自駕車、智慧製造機械手臂）。</p>
+                            <ul>
+                                <li><strong>關鍵詞：</strong>世界模型 (World Model)、Sim-to-Real（模擬轉現實）。</li>
+                                <li><strong>治理重點：</strong>功能安全 (Functional Safety)、實體碰撞防護與緊急停止機制。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="mini-card accent-top-green">
+                            <h4>🌟 Responsible AI（負責任 AI）</h4>
+                            <p>確保 AI 在開發與部署過程中符合倫理、法律與社會價值的整體實踐框架。</p>
+                            <ul>
+                                <li><strong>核心支柱：</strong>公平性 (Fairness)、可解釋/透明度 (Transparency)、隱私與資安 (Privacy &amp; Security)、問責 (Accountability)、可靠性與安全 (Reliability &amp; Safety)、包容性 (Inclusiveness)。</li>
+                                <li><strong>實務工具：</strong>Guardrails（安全護欄）、Red Teaming（紅隊測試）、Model Card / Datasheet。</li>
+                            </ul>
+                        </div>
+                        <div class="mini-card accent-top-purple">
+                            <h4>🔎 XAI（可解釋人工智慧）</h4>
+                            <p>解決深度學習「黑箱問題 (Black-box)」，讓人類理解模型<strong>為何做出該預測</strong>，是醫療、金融、法規合規的關鍵。</p>
+                            <ul>
+                                <li><strong>本質可解釋 (Intrinsic)：</strong>決策樹、線性/邏輯迴歸。</li>
+                                <li><strong>事後解釋 (Post-hoc)：</strong><strong>LIME</strong>（局部線性近似）、<strong>SHAP</strong>（賽局理論 Shapley 值，兼顧局部與全域）、<strong>Grad-CAM</strong>（影像熱區）、<strong>反事實解釋</strong>（Counterfactual）。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exam-tip">
+                        <strong>💡 一句話秒記：</strong><strong>Agentic AI</strong>＝會自己規劃做事的代理；<strong>MCP</strong>＝接資料與工具的 USB-C；<strong>Physical AI</strong>＝走進真實物理世界的 AI；<strong>Responsible AI</strong>＝倫理與安全治理大傘；<strong>XAI</strong>＝打開黑箱（<strong>SHAP</strong> 基於 Shapley 值、<strong>LIME</strong> 局部替代）。
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Interactive 5-Question Self-Check Quiz -->
+        <section class="quiz-section" id="quiz-section" aria-label="AI 法規與治理 5 題自我檢測">
+            <div class="quiz-header">
+                <h3>✅ 5 題治理重點自我檢測</h3>
+                <span class="quiz-score-badge" id="quiz-score-badge">已作答 0 / 5 · 得分 0</span>
+            </div>
+            <div id="quiz-container"></div>
+            <div class="quiz-summary-bar">
+                <span id="quiz-status-text" style="font-size:0.88rem;color:var(--text-secondary);">點選選項即可立即檢視解析與正確答案。</span>
+                <button type="button" id="btn-reset-quiz" class="btn-subtle">🔄 重新作答</button>
+            </div>
+        </section>
+
+        <!-- Related Links -->
+        <div class="related-links">
+            <a href="index.html" class="nav-btn-link">🏠 返回考古題首頁</a>
+            <a href="quick_notes_l11.html" class="nav-btn-link">⚡ 初級一 L11 速記</a>
+            <a href="quick_notes_l12.html" class="nav-btn-link">⚡ 初級二 L12 速記</a>
+            <a href="quick_notes_l21.html" class="nav-btn-link">⚡ 中級 L21 速記</a>
+            <a href="quick_notes_l23.html" class="nav-btn-link">⚡ 中級 L23 速記</a>
+            <a href="study_guide_notes.html" class="nav-btn-link">📖 官方學習指引精華</a>
+            <a href="official_glossary_analysis.html" class="nav-btn-link">📘 專有名詞大典</a>
+            <a href="syllabus.html" class="nav-btn-link">📋 評鑑大綱對照</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Theme toggle synced with localStorage.theme
+            const getPreferredTheme = () => {
+                try {
+                    return localStorage.getItem("theme") || "light";
+                } catch (e) {
+                    return "light";
+                }
+            };
+
+            const setTheme = (theme) => {
+                document.documentElement.setAttribute("data-theme", theme);
+                try {
+                    localStorage.setItem("theme", theme);
+                } catch (e) {}
+                const sun = document.getElementById("sun-icon");
+                const moon = document.getElementById("moon-icon");
+                if (sun && moon) {
+                    if (theme === "dark") {
+                        sun.classList.remove("hidden");
+                        moon.classList.add("hidden");
+                    } else {
+                        sun.classList.add("hidden");
+                        moon.classList.remove("hidden");
+                    }
+                }
+            };
+
+            setTheme(getPreferredTheme());
+            const themeBtn = document.getElementById("theme-toggle");
+            if (themeBtn) {
+                themeBtn.addEventListener("click", () => {
+                    const current = document.documentElement.getAttribute("data-theme") || "light";
+                    setTheme(current === "dark" ? "light" : "dark");
+                });
+            }
+
+            // 2. Unified mobile subpage menu toggle
+            const menuBtn = document.getElementById("btn-subpage-menu");
+            const headerActions = document.querySelector("header.notes-header-sticky .header-actions");
+            if (menuBtn && headerActions) {
+                const setOpen = (open) => {
+                    headerActions.classList.toggle("is-open", open);
+                    menuBtn.setAttribute("aria-expanded", String(open));
+                    menuBtn.textContent = open ? "✕ 收合" : "☰ 選單";
+                };
+                menuBtn.addEventListener("click", () => setOpen(!headerActions.classList.contains("is-open")));
+                window.addEventListener("resize", () => {
+                    if (window.innerWidth > 992) setOpen(false);
+                });
+            }
+
+            // 3. EU AI Act Pyramid interactive details
+            const pyramidData = {
+                unacceptable: {
+                    title: "🔴 不可接受風險 (Unacceptable Risk) — 全面禁止",
+                    desc: "嚴重威脅基本人權與安全之 AI 應用，自 2025 年 2 月起全面禁用。最高罰則 €3,500 萬歐元或全球年營業額 7%。",
+                    items: [
+                        "潛意識操縱技術或利用年齡、身心障礙等弱點誘導危害行為",
+                        "政府或企業實施「社會信用評分」(Social Scoring)",
+                        "職場與教育機構使用「情緒辨識」(Emotion Recognition) 系統（醫療/安全例外）",
+                        "無差別從網路或監視器抓取人臉建置辨識資料庫",
+                        "公共場合即時遠端生物辨識（僅限極少數執法例外）"
+                    ]
+                },
+                high: {
+                    title: "🟠 高風險 (High Risk) — 嚴格合規與上市前審查",
+                    desc: "對健康、安全與基本權利具重大影響，須通過合格評定、建立風險管理、技術文件、事件記錄與人類監督機制。最高罰則 €1,500 萬歐元或全球年營業額 3%。",
+                    items: [
+                        "關鍵基礎設施（水電、交通、數位基礎設施）控制元件",
+                        "醫療器材與安全元件（依歐盟既有產品安全法規附件）",
+                        "招募篩選、升遷評估、考績決定等人力資源 AI",
+                        "信用評分、放貸核准、保險風險定價與理賠判斷",
+                        "教育入學與考試評分、執法與司法輔助系統"
+                    ]
+                },
+                limited: {
+                    title: "🟡 有限風險 (Limited Risk) — 透明度義務",
+                    desc: "風險較低但可能造成混淆或誤導，重點在於「誠實揭露」：讓使用者清楚知道內容或互動對象來自 AI。",
+                    items: [
+                        "客服聊天機器人 (Chatbot)：須明確告知使用者正與 AI 互動",
+                        "Deepfake 深偽影像/音訊/影片：須明確標記為人工生成或竄改",
+                        "生成式 AI 產出內容：應提供可機讀標記或浮水印"
+                    ]
+                },
+                minimal: {
+                    title: "🟢 極小風險 (Minimal Risk) — 自由使用 / 自願準則",
+                    desc: "絕大多數日常應用屬於此層級，EU AI Act 不課予額外強制義務，僅鼓勵採取自願性行為準則 (Code of Conduct)。",
+                    items: [
+                        "電子郵件垃圾信件過濾器",
+                        "電子遊戲中的 AI NPC 角色",
+                        "一般非操縱性庫存管理與推薦系統"
+                    ]
+                }
+            };
+
+            const detailPanel = document.getElementById("pyramid-detail-panel");
+            const tierButtons = document.querySelectorAll(".pyramid-tier");
+            const renderTier = (key) => {
+                const info = pyramidData[key];
+                if (!info || !detailPanel) return;
+                detailPanel.innerHTML = "";
+                const h4 = document.createElement("h4");
+                h4.textContent = info.title;
+                const p = document.createElement("p");
+                p.textContent = info.desc;
+                const ul = document.createElement("ul");
+                info.items.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+                detailPanel.appendChild(h4);
+                detailPanel.appendChild(p);
+                detailPanel.appendChild(ul);
+                tierButtons.forEach((btn) => btn.classList.toggle("is-selected", btn.dataset.tier === key));
+            };
+            renderTier("unacceptable");
+            tierButtons.forEach((btn) => {
+                btn.addEventListener("click", () => renderTier(btn.dataset.tier));
+            });
+
+            // 4. Collapsible cards
+            const cards = Array.from(document.querySelectorAll(".gov-card"));
+            cards.forEach((card) => {
+                const header = card.querySelector(".gov-card-header");
+                if (!header) return;
+                header.addEventListener("click", () => {
+                    const collapsed = card.classList.toggle("is-collapsed");
+                    header.setAttribute("aria-expanded", String(!collapsed));
+                });
+            });
+
+            const expandAllBtn = document.getElementById("btn-expand-all");
+            const collapseAllBtn = document.getElementById("btn-collapse-all");
+            if (expandAllBtn) {
+                expandAllBtn.addEventListener("click", () => {
+                    cards.forEach((c) => {
+                        c.classList.remove("is-collapsed");
+                        const h = c.querySelector(".gov-card-header");
+                        if (h) h.setAttribute("aria-expanded", "true");
+                    });
+                });
+            }
+            if (collapseAllBtn) {
+                collapseAllBtn.addEventListener("click", () => {
+                    cards.forEach((c) => {
+                        c.classList.add("is-collapsed");
+                        const h = c.querySelector(".gov-card-header");
+                        if (h) h.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+
+            // 5. Category filter tabs + live search
+            const searchInput = document.getElementById("gov-search");
+            const clearBtn = document.getElementById("btn-clear-search");
+            const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+            const resultCount = document.getElementById("result-count");
+            const emptyState = document.getElementById("empty-state");
+            let activeCat = "all";
+
+            const applyFilters = () => {
+                const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+                if (clearBtn) clearBtn.classList.toggle("visible", q.length > 0);
+                let visibleCount = 0;
+                cards.forEach((card) => {
+                    const catMatch = activeCat === "all" || card.dataset.category === activeCat;
+                    const textMatch = !q || card.textContent.toLowerCase().includes(q);
+                    const show = catMatch && textMatch;
+                    card.classList.toggle("hidden", !show);
+                    if (show) {
+                        visibleCount++;
+                        if (q) {
+                            card.classList.remove("is-collapsed");
+                            const h = card.querySelector(".gov-card-header");
+                            if (h) h.setAttribute("aria-expanded", "true");
+                        }
+                    }
+                });
+                if (resultCount) resultCount.textContent = `顯示 ${visibleCount} / ${cards.length} 個模組`;
+                if (emptyState) emptyState.classList.toggle("visible", visibleCount === 0);
+            };
+
+            filterPills.forEach((pill) => {
+                pill.addEventListener("click", () => {
+                    activeCat = pill.dataset.cat || "all";
+                    filterPills.forEach((p) => p.classList.toggle("active", p === pill));
+                    applyFilters();
+                });
+            });
+
+            if (searchInput) searchInput.addEventListener("input", applyFilters);
+            if (clearBtn) {
+                clearBtn.addEventListener("click", () => {
+                    if (searchInput) searchInput.value = "";
+                    applyFilters();
+                    if (searchInput) searchInput.focus();
+                });
+            }
+
+            // 6. Interactive 5-question governance self-check quiz
+            const quizQuestions = [
+                {
+                    q: "1. 依據歐盟《人工智慧法案》(EU AI Act)，企業使用 AI 進行「招募履歷篩選與員工升遷評估」，屬於哪一個風險等級？",
+                    options: ["不可接受風險（全面禁止）", "高風險（High Risk）", "有限風險（Limited Risk）", "極小風險（Minimal Risk）"],
+                    answer: 1,
+                    explain: "招募、篩選、考績與升遷等人力資源 AI 系統直接影響個人工作權益，在 EU AI Act 中歸類為「高風險」，須落實資料治理、技術文件、人類監督與合規審查。"
+                },
+                {
+                    q: "2. 關於 GDPR 中「假名化 (Pseudonymisation)」與「匿名化 (Anonymisation)」的敘述，下列何者正確？",
+                    options: [
+                        "假名化資料已不屬於個資，完全不受 GDPR 規範",
+                        "匿名化資料仍須提供被遺忘權與資料可攜權",
+                        "假名化資料在保有對照表時可還原，仍屬個資並受 GDPR 規範",
+                        "兩者在法律定義上完全相同，可互換使用"
+                    ],
+                    answer: 2,
+                    explain: "假名化為可逆技術（搭配額外資訊仍可識別特定個人），因此仍屬個人資料、受 GDPR 規範；只有不可逆的「匿名化」資料才脫離 GDPR 範圍。"
+                },
+                {
+                    q: "3. 下列哪一項國際標準是全球首個「可驗證、可發證」的 AI 管理系統 (AIMS) 標準，且採用 PDCA 循環架構？",
+                    options: ["NIST AI RMF 1.0", "ISO/IEC 42001", "ISO/IEC 23894", "GDPR"],
+                    answer: 1,
+                    explain: "ISO/IEC 42001:2023 是全球第一個可驗證的 AI 管理系統 (AIMS) 標準，採 Annex SL 與 PDCA 循環；NIST AI RMF 為自願性框架，ISO/IEC 23894 為 AI 風險管理指引（非驗證標準）。"
+                },
+                {
+                    q: "4. 台灣《個人資料保護法》第 6 條所稱之「特種個資」（原則禁止蒐集處理利用），不包含下列哪一項？",
+                    options: ["病歷與醫療紀錄", "健康檢查與基因資料", "犯罪前科紀錄", "身分證統一編號與財務信用資料"],
+                    answer: 3,
+                    explain: "第 6 條特種個資僅有六項：病歷、醫療、基因、性生活、健康檢查、犯罪前科（口訣：病醫基性健前）。身分證字號與財務資料屬於一般個資。"
+                },
+                {
+                    q: "5. 下列哪一個新興標準常被比喻為 AI 應用連接外部工具與資料源的「USB-C 通用介面」？",
+                    options: ["MCP (Model Context Protocol)", "DPIA (Data Protection Impact Assessment)", "SHAP (Shapley Additive exPlanations)", "AIIA (AI Impact Assessment)"],
+                    answer: 0,
+                    explain: "MCP (Model Context Protocol) 定義了 Host / Client / Server 架構，統一 LLM 與各種外部工具、資料庫及 API 的連接標準，因此常被稱為 AI 的 USB-C 介面。"
+                }
+            ];
+
+            const quizContainer = document.getElementById("quiz-container");
+            const scoreBadge = document.getElementById("quiz-score-badge");
+            const statusText = document.getElementById("quiz-status-text");
+            const resetQuizBtn = document.getElementById("btn-reset-quiz");
+            let userAnswers = new Array(quizQuestions.length).fill(null);
+
+            const updateQuizStats = () => {
+                const answered = userAnswers.filter((a) => a !== null).length;
+                const score = userAnswers.reduce((sum, a, idx) => sum + (a === quizQuestions[idx].answer ? 1 : 0), 0);
+                if (scoreBadge) scoreBadge.textContent = `已作答 ${answered} / ${quizQuestions.length} · 得分 ${score}`;
+                if (statusText) {
+                    if (answered === quizQuestions.length) {
+                        statusText.textContent = score === quizQuestions.length
+                            ? "🎉 全數答對！法規與治理考點掌握度滿分！"
+                            : `完成測驗！答對 ${score} / ${quizQuestions.length} 題，建議再複習標紅題目的對應模組。`;
+                    } else {
+                        statusText.textContent = "點選選項即可立即檢視解析與正確答案。";
+                    }
+                }
+            };
+
+            const renderQuiz = () => {
+                if (!quizContainer) return;
+                quizContainer.innerHTML = "";
+                quizQuestions.forEach((item, qIdx) => {
+                    const wrap = document.createElement("div");
+                    wrap.className = "quiz-item";
+
+                    const qEl = document.createElement("div");
+                    qEl.className = "quiz-q";
+                    qEl.textContent = item.q;
+                    wrap.appendChild(qEl);
+
+                    const optsEl = document.createElement("div");
+                    optsEl.className = "quiz-options";
+
+                    const feedbackEl = document.createElement("div");
+                    feedbackEl.className = "quiz-feedback";
+
+                    item.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "quiz-opt-btn";
+                        btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+                        btn.addEventListener("click", () => {
+                            if (userAnswers[qIdx] !== null) return;
+                            userAnswers[qIdx] = oIdx;
+                            const isCorrect = oIdx === item.answer;
+                            Array.from(optsEl.querySelectorAll("button")).forEach((b, bIdx) => {
+                                b.disabled = true;
+                                if (bIdx === item.answer) b.classList.add("is-correct");
+                                else if (bIdx === oIdx && !isCorrect) b.classList.add("is-wrong");
+                            });
+                            feedbackEl.classList.add("show", isCorrect ? "correct" : "wrong");
+                            feedbackEl.textContent = `${isCorrect ? "✅ 答對了！" : `❌ 答錯了（正解：${String.fromCharCode(65 + item.answer)}）。`} ${item.explain}`;
+                            updateQuizStats();
+                        });
+                        optsEl.appendChild(btn);
+                    });
+
+                    wrap.appendChild(optsEl);
+                    wrap.appendChild(feedbackEl);
+                    quizContainer.appendChild(wrap);
+                });
+                updateQuizStats();
+            };
+
+            renderQuiz();
+            if (resetQuizBtn) {
+                resetQuizBtn.addEventListener("click", () => {
+                    userAnswers = new Array(quizQuestions.length).fill(null);
+                    renderQuiz();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
