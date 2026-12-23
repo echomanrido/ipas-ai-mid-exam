@@ -3,328 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全站學習心智圖 — AI 學習王 | iPAS AI 應用規劃師</title>
-    <meta name="description" content="iPAS AI 應用規劃師全站互動式學習心智圖，一圖掌握 850 題考古題、399 個考點速記、60 篇技術百科、532 個專有名詞、277 核心頁 AI 課程投影片與 6 大實戰案例。">
+    <title>全站學習架構互動心智圖 — AI 學習王 | iPAS AI 應用規劃師</title>
+    <meta name="description" content="iPAS AI 應用規劃師全站互動式雙向輻射心智圖，一圖掌握 850 題考古題、399 個考點速記、60 篇技術百科、532 個專有名詞、277 核心頁 AI 課程投影片與 6 大實戰案例。">
     <link rel="canonical" href="https://echomanrido.github.io/ipas-ai-mid-exam/mindmap.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="全站學習心智圖 — AI 學習王 | iPAS AI 應用規劃師">
-    <meta property="og:description" content="一圖掌握 iPAS AI 應用規劃師全站學習資源與備考路線，支援展開收合、搜尋高亮、拖曳縮放與一鍵直達各頁。">
+    <meta property="og:title" content="全站學習架構互動心智圖 — AI 學習王 | iPAS AI 應用規劃師">
+    <meta property="og:description" content="雙向貝茲曲線互動式心智圖，支援放大、縮小、重設、全覽、拖曳平移與點擊直達全站 850 題與所有教材。">
     <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/mindmap.html">
-    <link rel="stylesheet" href="styles.css?v=20261222_plan3">
+    <link rel="stylesheet" href="styles.css?v=20261223_plan4">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
-        :root {
-            --mm-bg: #f8fafc;
-            --mm-grid: rgba(148, 163, 184, 0.22);
-            --mm-line: #94a3b8;
-            --mm-card: #ffffff;
-            --mm-border: #e2e8f0;
-            --mm-text: #0f172a;
-            --mm-muted: #64748b;
-            --mm-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-        }
-        [data-theme="dark"] {
-            --mm-bg: #0b1120;
-            --mm-grid: rgba(51, 65, 85, 0.45);
-            --mm-line: #475569;
-            --mm-card: #151f32;
-            --mm-border: #26354d;
-            --mm-text: #f8fafc;
-            --mm-muted: #94a3b8;
-            --mm-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-        }
-
         html, body {
             margin: 0;
             padding: 0;
-            background: var(--mm-bg);
-            color: var(--mm-text);
+            background: #060b14;
+            color: #f8fafc;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        .mm-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1rem;
-            background: var(--mm-card);
-            border-bottom: 1px solid var(--mm-border);
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .mm-search-wrap {
-            flex: 1 1 200px;
-            min-width: 160px;
-            max-width: 320px;
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: var(--mm-bg);
-            border: 1px solid var(--mm-border);
-            border-radius: 9999px;
-            padding: 0.25rem 0.75rem;
-            min-height: 38px;
-        }
-        .mm-search-wrap input {
+        /* Header card matching the dark tech aesthetic */
+        .mm-shell {
             flex: 1;
-            min-width: 0;
-            border: none;
-            background: transparent;
-            color: var(--mm-text);
-            font-size: 0.88rem;
-            outline: none;
+            display: flex;
+            flex-direction: column;
+            max-width: 1480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0.9rem 1rem 1.25rem;
+            box-sizing: border-box;
+            gap: 0;
         }
 
-        .mm-tool-group {
+        .mm-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #080f1d;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            min-height: calc(100vh - 96px);
+        }
+
+        .mm-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(180deg, #0d1629 0%, #0a1222 100%);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .mm-heading {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
-            flex-wrap: wrap;
+            gap: 0.7rem;
+            min-width: 0;
         }
 
-        .mm-btn {
+        .mm-heading-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.3rem;
-            min-height: 36px;
-            padding: 0.35rem 0.7rem;
-            border-radius: 8px;
-            border: 1px solid var(--mm-border);
-            background: var(--mm-card);
-            color: var(--mm-text);
-            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .mm-heading-title {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .mm-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .mm-ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            min-height: 40px;
+            padding: 0.4rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: #141d2f;
+            color: #e2e8f0;
+            font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.15s ease;
         }
-        .mm-btn:hover {
-            border-color: var(--primary, #2563eb);
-            color: var(--primary, #2563eb);
-        }
-        .mm-btn.is-active {
-            background: var(--primary, #2563eb);
-            color: #ffffff;
-            border-color: var(--primary, #2563eb);
+
+        .mm-ctrl-btn:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            background: #18253d;
         }
 
-        .mm-zoom-label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--mm-muted);
-            min-width: 44px;
-            text-align: center;
+        .mm-ctrl-btn.is-active {
+            border-color: #38bdf8;
+            background: rgba(14, 165, 233, 0.2);
+            color: #7dd3fc;
         }
 
-        /* Mind map interactive canvas */
+        .mm-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #0b1324;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 10px;
+            padding: 0.2rem 0.7rem;
+            min-height: 40px;
+            flex: 0 1 210px;
+            min-width: 150px;
+        }
+
+        .mm-search-bar input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: #f8fafc;
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .mm-search-bar input::placeholder {
+            color: #64748b;
+        }
+
+        /* Interactive SVG Canvas */
         .mm-viewport {
             flex: 1;
             position: relative;
             overflow: hidden;
-            min-height: calc(100vh - 125px);
-            background-color: var(--mm-bg);
-            background-image: radial-gradient(var(--mm-grid) 1.15px, transparent 1.15px);
-            background-size: 22px 22px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.09) 0%, rgba(8, 15, 29, 0) 58%),
+                #060d19;
             cursor: grab;
             touch-action: none;
             user-select: none;
+            min-height: 540px;
         }
+
         .mm-viewport.is-dragging {
             cursor: grabbing;
         }
 
-        .mm-stage {
+        .mm-viewport svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mm-node-link {
+            cursor: pointer;
+        }
+
+        .mm-node-link rect {
+            transition: filter 0.15s ease, fill 0.15s ease, stroke-width 0.15s ease;
+        }
+
+        .mm-node-link:hover rect {
+            filter: brightness(1.22) drop-shadow(0 0 8px var(--glow, rgba(56, 189, 248, 0.65)));
+            stroke-width: 2.2;
+        }
+
+        .mm-node-link.is-dimmed {
+            opacity: 0.2;
+        }
+
+        .mm-node-link.is-highlight rect {
+            stroke: #facc15 !important;
+            stroke-width: 2.6 !important;
+            fill: rgba(250, 204, 21, 0.16) !important;
+            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.75));
+        }
+
+        .mm-zoom-badge {
             position: absolute;
-            top: 0;
-            left: 0;
-            transform-origin: 0 0;
-            padding: 40px 60px;
-            min-width: max-content;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #94a3b8;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            pointer-events: none;
         }
 
         .mm-hint {
             position: absolute;
-            bottom: 14px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.78);
-            color: #f8fafc;
-            font-size: 0.76rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: #cbd5e1;
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.35rem 0.9rem;
+            padding: 0.32rem 0.85rem;
             border-radius: 9999px;
+            white-space: nowrap;
             pointer-events: none;
-            white-space: nowrap;
-            z-index: 15;
             backdrop-filter: blur(6px);
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Tree Layout with crisp CSS connectors */
-        .mm-tree-root {
-            display: flex;
-            align-items: center;
-            gap: 44px;
-        }
-
-        .mm-root-node {
-            background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
-            color: #ffffff;
-            border-radius: 18px;
-            padding: 1.15rem 1.45rem;
-            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.35);
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            text-align: center;
-            max-width: 240px;
-            flex-shrink: 0;
-        }
-        .mm-root-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            margin: 0 0 0.3rem 0;
-            line-height: 1.3;
-        }
-        .mm-root-sub {
-            font-size: 0.78rem;
-            color: #e0e7ff;
-            margin: 0;
-            line-height: 1.45;
-        }
-
-        .mm-branches {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            position: relative;
-        }
-
-        .mm-branch {
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .mm-branch-connector {
-            width: 30px;
-            height: 2px;
-            background: var(--mm-line);
-            flex-shrink: 0;
-        }
-
-        .mm-node-row {
-            display: flex;
-            align-items: center;
-            gap: 0;
-        }
-
-        .mm-node {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background: var(--mm-card);
-            border: 1.5px solid var(--mm-border);
-            border-left-width: 4px;
-            border-left-color: var(--node-color, #2563eb);
-            border-radius: 12px;
-            padding: 0.55rem 0.85rem;
-            box-shadow: var(--mm-shadow);
-            color: var(--mm-text);
-            font-size: 0.88rem;
-            font-weight: 700;
-            white-space: nowrap;
-            transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-        .mm-node.is-match {
-            background: rgba(250, 204, 21, 0.25);
-            border-color: #eab308;
-            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.28);
-        }
-        .mm-node a {
-            color: inherit;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-        .mm-node a:hover {
-            color: var(--node-color, #2563eb);
-            text-decoration: underline;
-        }
-        .mm-node-badge {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.1rem 0.42rem;
-            border-radius: 9999px;
-            background: var(--mm-bg);
-            color: var(--mm-muted);
-            border: 1px solid var(--mm-border);
-        }
-        .mm-toggle-btn {
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
-            border: 1.5px solid var(--node-color, #2563eb);
-            background: var(--mm-card);
-            color: var(--node-color, #2563eb);
-            font-size: 0.78rem;
-            font-weight: 800;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            margin-left: 0.35rem;
-            flex-shrink: 0;
-            padding: 0;
-        }
-        .mm-toggle-btn:hover {
-            background: var(--node-color, #2563eb);
-            color: #ffffff;
-        }
-
-        .mm-children {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-left: 26px;
-            padding-left: 18px;
-            border-left: 2px solid var(--node-color, var(--mm-line));
-            position: relative;
-        }
-        .mm-children.is-collapsed {
-            display: none;
-        }
-        .mm-child-wrap {
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-        .mm-child-wrap::before {
-            content: "";
-            position: absolute;
-            left: -18px;
-            top: 50%;
-            width: 18px;
-            height: 2px;
-            background: var(--node-color, var(--mm-line));
-            opacity: 0.7;
-        }
-
-        /* Outline List View (great for mobile vertical reading) */
+        /* Optional List Outline View */
         .mm-outline {
             display: none;
-            max-width: 960px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 1.15rem 1rem 3rem;
-            box-sizing: border-box;
+            padding: 1.15rem 1rem 2rem;
+            overflow-y: auto;
+            flex: 1;
+            background: #080f1d;
         }
         .mm-outline.is-active {
             display: block;
@@ -332,83 +249,77 @@
         .mm-viewport.is-hidden {
             display: none;
         }
-        .mm-outline-card {
-            background: var(--mm-card);
-            border: 1px solid var(--mm-border);
-            border-left: 5px solid var(--node-color, #2563eb);
-            border-radius: 14px;
-            padding: 1rem 1.1rem;
-            margin-bottom: 1rem;
-            box-shadow: var(--mm-shadow);
-        }
-        .mm-outline-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-size: 1.05rem;
-            font-weight: 800;
-            margin: 0 0 0.7rem 0;
-            color: var(--mm-text);
-        }
         .mm-outline-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 0.55rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.9rem;
         }
-        .mm-outline-link {
+        .mm-outline-card {
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-top: 3px solid var(--c, #38bdf8);
+            border-radius: 14px;
+            padding: 0.9rem;
+        }
+        .mm-outline-card h3 {
+            margin: 0 0 0.6rem;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--c, #38bdf8);
+        }
+        .mm-outline-list {
             display: flex;
             flex-direction: column;
-            gap: 0.15rem;
-            padding: 0.65rem 0.75rem;
-            border-radius: 10px;
-            background: var(--mm-bg);
-            border: 1px solid var(--mm-border);
+            gap: 0.4rem;
+        }
+        .mm-outline-item {
+            display: block;
+            padding: 0.5rem 0.65rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: #e2e8f0;
             text-decoration: none;
-            color: var(--mm-text);
-            font-size: 0.88rem;
-            font-weight: 700;
-            min-height: 44px;
-            justify-content: center;
-            transition: border-color 0.15s ease, transform 0.12s ease;
+            font-size: 0.84rem;
+            font-weight: 600;
+            min-height: 40px;
+            box-sizing: border-box;
+            line-height: 1.45;
         }
-        .mm-outline-link:hover {
-            border-color: var(--node-color, #2563eb);
-            transform: translateY(-1px);
-        }
-        .mm-outline-link.is-match {
-            background: rgba(250, 204, 21, 0.25);
-            border-color: #eab308;
-        }
-        .mm-outline-sub {
-            font-size: 0.76rem;
-            font-weight: 500;
-            color: var(--mm-muted);
-        }
-        .mm-outline-group-title {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--mm-muted);
-            margin: 0.75rem 0 0.35rem;
+        .mm-outline-item:hover {
+            border-color: var(--c, #38bdf8);
+            background: rgba(56, 189, 248, 0.08);
         }
 
         @media (max-width: 768px) {
-            .mm-toolbar {
-                padding: 0.55rem 0.65rem;
-                gap: 0.4rem;
+            .mm-shell {
+                padding: 0.5rem 0.45rem 0.8rem;
             }
-            .mm-search-wrap {
-                max-width: none;
+            .mm-card {
+                border-radius: 16px;
+                min-height: calc(100dvh - 82px);
+            }
+            .mm-card-header {
+                padding: 0.8rem 0.85rem;
+                gap: 0.6rem;
+            }
+            .mm-heading-title {
+                font-size: 1.05rem;
+            }
+            .mm-controls {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .mm-search-bar {
                 flex: 1 1 100%;
-                min-height: 42px;
+                order: 10;
             }
-            .mm-btn {
-                min-height: 40px;
-                padding: 0.35rem 0.6rem;
-                font-size: 0.8rem;
+            .mm-ctrl-btn {
+                padding: 0.35rem 0.7rem;
+                font-size: 0.82rem;
             }
-            .mm-outline-grid {
-                grid-template-columns: 1fr;
+            .mm-viewport {
+                min-height: 460px;
             }
         }
     </style>
@@ -419,7 +330,7 @@
             <h1 class="notes-title-main">
                 <span>🗺️</span> 全站學習心智圖
             </h1>
-            <span class="notes-subject-badge">iPAS AI 應用規劃師 · 學習全景與備考路線</span>
+            <span class="notes-subject-badge">iPAS AI 應用規劃師 · 互動架構全景</span>
         </div>
         <button type="button" class="subpage-menu-btn" id="btn-subpage-menu" aria-expanded="false" aria-label="展開或收合選單">☰ 選單</button>
         <div class="header-actions">
@@ -429,172 +340,151 @@
             <a href="quick_notes_l21.html" class="nav-btn-link"><span>⚡</span> 考點速記</a>
             <a href="quick_notes_coding.html" class="nav-btn-link"><span>💻</span> 程式速記</a>
             <a href="syllabus.html" class="nav-btn-link"><span>📋</span> 評鑑對照表</a>
-            <button id="theme-toggle" class="theme-toggle-btn" title="切換深淺色模式">
-                <span id="sun-icon">☀️</span>
-                <span id="moon-icon" class="hidden">🌙</span>
-            </button>
         </div>
     </header>
 
-    <div class="mm-toolbar">
-        <div class="mm-search-wrap">
-            <span>🔍</span>
-            <input type="search" id="mm-search" placeholder="搜尋節點（例：L22、RAG、AOI、115-2）" aria-label="搜尋心智圖節點">
-        </div>
-        <div class="mm-tool-group">
-            <button type="button" class="mm-btn is-active" id="btn-view-map">🗺️ 心智圖</button>
-            <button type="button" class="mm-btn" id="btn-view-outline">📑 清單大綱</button>
-        </div>
-        <div class="mm-tool-group" id="map-controls">
-            <button type="button" class="mm-btn" id="btn-expand-all">展開全部</button>
-            <button type="button" class="mm-btn" id="btn-collapse-all">收合子層</button>
-            <button type="button" class="mm-btn" id="btn-zoom-out" title="縮小">−</button>
-            <span class="mm-zoom-label" id="mm-zoom-label">100%</span>
-            <button type="button" class="mm-btn" id="btn-zoom-in" title="放大">＋</button>
-            <button type="button" class="mm-btn" id="btn-reset-view" title="重置視角">↺ 重置</button>
-        </div>
-    </div>
+    <div class="mm-shell">
+        <section class="mm-card">
+            <div class="mm-card-header">
+                <div class="mm-heading">
+                    <span class="mm-heading-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                    </span>
+                    <h2 class="mm-heading-title">全站學習架構互動心智圖 (Interactive Mindmap)</h2>
+                </div>
+                <div class="mm-controls">
+                    <div class="mm-search-bar">
+                        <span style="font-size:0.9rem;opacity:0.75;">🔍</span>
+                        <input type="search" id="mm-search" placeholder="搜尋節點（如 L22、RAG、115-2）" aria-label="搜尋心智圖節點">
+                    </div>
+                    <button type="button" class="mm-ctrl-btn" id="btn-zoom-in">＋ 放大</button>
+                    <button type="button" class="mm-ctrl-btn" id="btn-zoom-out">－ 縮小</button>
+                    <button type="button" class="mm-ctrl-btn" id="btn-reset">❖ 重設</button>
+                    <button type="button" class="mm-ctrl-btn is-active" id="btn-fit">⛁ 全覽</button>
+                    <button type="button" class="mm-ctrl-btn" id="btn-outline">📑 清單</button>
+                </div>
+            </div>
 
-    <!-- Interactive Pan/Zoom Mind Map Viewport -->
-    <div class="mm-viewport" id="mm-viewport">
-        <div class="mm-stage" id="mm-stage">
-            <div class="mm-tree-root" id="mm-tree-root"></div>
-        </div>
-        <div class="mm-hint" id="mm-hint">拖曳平移 · 滾輪／按鈕縮放 · 點擊 ＋/− 展開收合 · 點擊節點直達頁面</div>
-    </div>
+            <div class="mm-viewport" id="mm-viewport">
+                <svg id="mm-svg" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="glow-root" x="-30%" y="-30%" width="160%" height="160%">
+                            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.55"/>
+                        </filter>
+                        <linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0284c7"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                    </defs>
+                    <g id="mm-panzoom-group"></g>
+                </svg>
+                <div class="mm-zoom-badge" id="mm-zoom-badge">100%</div>
+                <div class="mm-hint" id="mm-hint">拖曳平移 · 滾輪／按鈕縮放 · 點擊任一節點直達該頁或該科</div>
+            </div>
 
-    <!-- Vertical Outline View (Mobile Friendly) -->
-    <main class="mm-outline" id="mm-outline"></main>
+            <div class="mm-outline" id="mm-outline"></div>
+        </section>
+    </div>
 
     <script>
-        const MINDMAP_DATA = {
-            title: "👑 iPAS AI 應用規劃師",
-            sub: "全站學習全景圖\n850 題真題 · 399 考點 · 60 篇百科",
-            children: [
-                {
-                    label: "📝 考古題測驗",
-                    badge: "850 題 / 17 科",
-                    color: "#2563eb",
-                    expanded: true,
-                    children: [
-                        {
-                            label: "中級考古題",
-                            badge: "9 科 · 450 題",
-                            color: "#2563eb",
-                            expanded: false,
-                            children: [
-                                { label: "114-2 第一科（AI 技術應用）", badge: "50 題", url: "index.html?subj=114_2_1" },
-                                { label: "114-2 第二科（大數據分析）", badge: "50 題", url: "index.html?subj=114_2_2" },
-                                { label: "114-2 第三科（機器學習）", badge: "50 題", url: "index.html?subj=114_2_3" },
-                                { label: "115-1 第一科（AI 技術應用）", badge: "50 題", url: "index.html?subj=115_1_1" },
-                                { label: "115-1 第二科（大數據分析）", badge: "50 題", url: "index.html?subj=115_1_2" },
-                                { label: "115-1 第三科（機器學習）", badge: "50 題", url: "index.html?subj=115_1_3" },
-                                { label: "115-2 第一科（AI 技術應用）", badge: "50 題", url: "index.html?subj=115_2_1" },
-                                { label: "115-2 第二科（大數據分析）", badge: "50 題", url: "index.html?subj=115_2_2" },
-                                { label: "115-2 第三科（機器學習）", badge: "50 題", url: "index.html?subj=115_2_3" }
-                            ]
-                        },
-                        {
-                            label: "初級考古題",
-                            badge: "8 科 · 400 題",
-                            color: "#3b82f6",
-                            expanded: false,
-                            children: [
-                                { label: "115-1 初級第一科（基礎概論）", badge: "50 題", url: "index.html?subj=primary_115_1_1" },
-                                { label: "115-1 初級第二科（生成式 AI）", badge: "50 題", url: "index.html?subj=primary_115_1_2" },
-                                { label: "115-2 初級第一科（基礎概論）", badge: "50 題", url: "index.html?subj=primary_115_2_1" },
-                                { label: "115-2 初級第二科（生成式 AI）", badge: "50 題", url: "index.html?subj=primary_115_2_2" },
-                                { label: "115-3 初級第一科（基礎概論）", badge: "50 題", url: "index.html?subj=primary_115_3_1" },
-                                { label: "115-3 初級第二科（生成式 AI）", badge: "50 題", url: "index.html?subj=primary_115_3_2" },
-                                { label: "115-4 初級第一科（基礎概論）", badge: "50 題", url: "index.html?subj=primary_115_4_1" },
-                                { label: "115-4 初級第二科（生成式 AI）", badge: "50 題", url: "index.html?subj=primary_115_4_2" }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    label: "⚡ 核心考點速記",
-                    badge: "399 考點",
-                    color: "#059669",
-                    expanded: true,
-                    children: [
-                        { label: "初級一（L11）：人工智慧基礎概論", badge: "32 考點", url: "quick_notes_l11.html", sub: "物理 AI、圖靈測試、ML 三大範式" },
-                        { label: "初級二（L12）：生成式 AI 應用與規劃", badge: "20 考點", url: "quick_notes_l12.html", sub: "Prompt 工程、RAG、風險治理" },
-                        { label: "中級 1（L21）：人工智慧技術應用", badge: "84 考點", url: "quick_notes_l21.html", sub: "歐盟 AI 法案、NLP / CV / GenAI" },
-                        { label: "中級 2（L22）：大數據處理分析", badge: "80 考點", url: "quick_notes_l22.html", sub: "Spark / Lakehouse / 差分隱私 / 聯邦學習" },
-                        { label: "中級 3（L23）：機器學習技術與應用", badge: "88 考點", url: "quick_notes_l23.html", sub: "梯度下降、正則化、ML / DL 演算法" },
-                        { label: "AI 程式實戰速記（Python）", badge: "64 考點", url: "quick_notes_coding.html", sub: "NumPy / pandas / sklearn / PyTorch / Keras" },
-                        { label: "官方學習指引核心精華", badge: "31 章節", url: "study_guide_notes.html", sub: "中級官方指引濃縮與複習勾選" }
-                    ]
-                },
-                {
-                    label: "🎓 AI 核心課程投影片",
-                    badge: "277 核心頁 / 554 頁",
-                    color: "#d97706",
-                    expanded: true,
-                    url: "ai_course.html",
-                    children: [
-                        { label: "互動式簡報教學系統", badge: "雙模式", url: "ai_course.html", sub: "大綱 / 詳解切換・Mermaid 流程圖" },
-                        { label: "產業 AI 三日班 6 大單元", badge: "275 頁", url: "ai_course.html", sub: "完整貫通 AI 規劃到部署實務" },
-                        { label: "全篇總結與全域架構圖", badge: "2 頁", url: "ai_course.html", sub: "整合歷屆考古題一鍵直達" }
-                    ]
-                },
-                {
-                    label: "📘 知識庫與規範",
-                    badge: "大典 · 百科 · 大綱",
-                    color: "#7c3aed",
-                    expanded: true,
-                    children: [
-                        { label: "官方考題專有名詞深度剖析大典", badge: "532 詞", url: "official_glossary_analysis.html", sub: "142 評鑑細項・跨科高頻必考詞直達" },
-                        { label: "技術百科（60 篇演算法條目）", badge: "60 篇", url: "index.html", sub: "含數學公式、優缺點與相關考古題" },
-                        { label: "考試科目與評鑑內容規範對照表", badge: "官方大綱", url: "syllabus.html", sub: "初級與中級評鑑細項與官方圖片" }
-                    ]
-                },
-                {
-                    label: "🏭 六大實戰案例",
-                    badge: "端到端教材",
-                    color: "#0891b2",
-                    expanded: false,
-                    children: [
-                        { label: "生活實例 1：智慧家庭節能與健康管家", badge: "單元一～六", url: "case_life_1.html" },
-                        { label: "生活實例 2：個人智慧旅遊規劃師", badge: "深度擴充", url: "case_life_2.html" },
-                        { label: "工業實例 1：PCB／金屬表面 AOI 瑕疵檢測", badge: "智慧工廠", url: "case_ind_1.html" },
-                        { label: "工業實例 2：馬達／軸承預測性維護", badge: "PdM 派工", url: "case_ind_2.html" },
-                        { label: "機電丙級 1：順序控制與異常診斷", badge: "全攻略", url: "case_mecha_1.html" },
-                        { label: "機電丙級 2：形狀／材質分類分揀升級", badge: "智慧升級", url: "case_mecha_2.html" }
-                    ]
-                },
-                {
-                    label: "🚀 推薦 4 階段備考路線",
-                    badge: "Learning Path",
-                    color: "#e11d48",
-                    expanded: false,
-                    children: [
-                        { label: "階段 1：打底觀念（L11 / L12 速記）", badge: "基礎", url: "quick_notes_l11.html" },
-                        { label: "階段 2：深化核心（L21 / L22 / L23 ＋ 程式）", badge: "進階", url: "quick_notes_l21.html" },
-                        { label: "階段 3：真題實戰（背題模式 → 僅錯題衝刺）", badge: "850 題", url: "index.html" },
-                        { label: "階段 4：總檢視（專有名詞大典 ＋ 6 大案例）", badge: "貫通", url: "official_glossary_analysis.html" }
-                    ]
-                }
-            ]
+        // Bilateral Mindmap Data (Left & Right symmetrical branches around central root)
+        const ROOT = {
+            title: "iPAS AI 應用規劃師",
+            sub: "全站學習系統 (850題 / 399考點)"
         };
 
-        // Theme management (synced with whole site)
-        const sunIcon = document.getElementById("sun-icon");
-        const moonIcon = document.getElementById("moon-icon");
-        const applyTheme = (theme) => {
-            document.documentElement.setAttribute("data-theme", theme);
-            localStorage.setItem("theme", theme);
-            if (sunIcon && moonIcon) {
-                sunIcon.classList.toggle("hidden", theme === "dark");
-                moonIcon.classList.toggle("hidden", theme !== "dark");
+        const LEFT_BRANCHES = [
+            {
+                title: "中級考古題 (9科·450題)",
+                color: "#38bdf8",
+                url: "index.html",
+                items: [
+                    { label: "114-2 第一科：AI 技術應用 (50題)", url: "index.html?subj=114_2_1" },
+                    { label: "114-2 第二科：大數據分析 (50題)", url: "index.html?subj=114_2_2" },
+                    { label: "114-2 第三科：機器學習 (50題)", url: "index.html?subj=114_2_3" },
+                    { label: "115-1 第一科：AI 技術應用 (50題)", url: "index.html?subj=115_1_1" },
+                    { label: "115-1 第二科：大數據分析 (50題)", url: "index.html?subj=115_1_2" },
+                    { label: "115-1 第三科：機器學習 (50題)", url: "index.html?subj=115_1_3" },
+                    { label: "115-2 第一科：AI 技術應用 (50題)", url: "index.html?subj=115_2_1" },
+                    { label: "115-2 第二科：大數據分析 (50題)", url: "index.html?subj=115_2_2" },
+                    { label: "115-2 第三科：機器學習 (50題)", url: "index.html?subj=115_2_3" }
+                ]
+            },
+            {
+                title: "初級考古題 (8科·400題)",
+                color: "#a855f7",
+                url: "index.html",
+                items: [
+                    { label: "115-1 初級一：基礎概論 (50題)", url: "index.html?subj=primary_115_1_1" },
+                    { label: "115-1 初級二：生成式 AI (50題)", url: "index.html?subj=primary_115_1_2" },
+                    { label: "115-2 初級一：基礎概論 (50題)", url: "index.html?subj=primary_115_2_1" },
+                    { label: "115-2 初級二：生成式 AI (50題)", url: "index.html?subj=primary_115_2_2" },
+                    { label: "115-3 初級一：基礎概論 (50題)", url: "index.html?subj=primary_115_3_1" },
+                    { label: "115-3 初級二：生成式 AI (50題)", url: "index.html?subj=primary_115_3_2" },
+                    { label: "115-4 初級一：基礎概論 (50題)", url: "index.html?subj=primary_115_4_1" },
+                    { label: "115-4 初級二：生成式 AI (50題)", url: "index.html?subj=primary_115_4_2" }
+                ]
+            },
+            {
+                title: "備考工具與學習路線",
+                color: "#ec4899",
+                url: "index.html",
+                items: [
+                    { label: "首頁全域即時搜尋 (850題+百科)", url: "index.html" },
+                    { label: "背題模式 (每頁直接開關)", url: "index.html?subj=115_2_1" },
+                    { label: "僅錯題篩選與進度記憶", url: "index.html" },
+                    { label: "官方評鑑內容規範對照表", url: "syllabus.html" }
+                ]
             }
-        };
-        applyTheme(localStorage.getItem("theme") || "light");
-        document.getElementById("theme-toggle").addEventListener("click", () => {
-            const cur = document.documentElement.getAttribute("data-theme");
-            applyTheme(cur === "dark" ? "light" : "dark");
-        });
+        ];
+
+        const RIGHT_BRANCHES = [
+            {
+                title: "核心考點速記 (399考點)",
+                color: "#10b981",
+                url: "quick_notes_l21.html",
+                items: [
+                    { label: "初級一 L11：AI 基礎概論 (32考點)", url: "quick_notes_l11.html" },
+                    { label: "初級二 L12：生成式 AI (20考點)", url: "quick_notes_l12.html" },
+                    { label: "中級 1 L21：AI 技術應用 (84考點)", url: "quick_notes_l21.html" },
+                    { label: "中級 2 L22：大數據分析 (80考點)", url: "quick_notes_l22.html" },
+                    { label: "中級 3 L23：機器學習技術 (88考點)", url: "quick_notes_l23.html" },
+                    { label: "AI 程式實戰速記 Python (64考點)", url: "quick_notes_coding.html" },
+                    { label: "官方學習指引精華 (31章節)", url: "study_guide_notes.html" }
+                ]
+            },
+            {
+                title: "知識大典與 AI 課程",
+                color: "#f59e0b",
+                url: "ai_course.html",
+                items: [
+                    { label: "專有名詞深度剖析大典 (532詞)", url: "official_glossary_analysis.html" },
+                    { label: "技術百科 (60篇演算法條目)", url: "index.html" },
+                    { label: "AI 核心課程投影片 (277核心頁)", url: "ai_course.html" },
+                    { label: "產業 AI 三日班 6大單元 (554頁)", url: "ai_course.html" },
+                    { label: "Mermaid 互動流程圖 (全螢幕)", url: "ai_course.html" }
+                ]
+            },
+            {
+                title: "六大端到端實戰案例",
+                color: "#06b6d4",
+                url: "case_life_1.html",
+                items: [
+                    { label: "生活 1：智慧家庭節能與健康管家", url: "case_life_1.html" },
+                    { label: "生活 2：個人智慧旅遊規劃師", url: "case_life_2.html" },
+                    { label: "工業 1：PCB/金屬 AOI 瑕疵檢測", url: "case_ind_1.html" },
+                    { label: "工業 2：馬達/軸承預測性維護", url: "case_ind_2.html" },
+                    { label: "機電 1：順序控制與異常診斷", url: "case_mecha_1.html" },
+                    { label: "機電 2：形狀/材質分類分揀升級", url: "case_mecha_2.html" }
+                ]
+            }
+        ];
 
         // Mobile subpage menu toggle
         (function () {
@@ -607,274 +497,403 @@
                 btn.textContent = open ? "✕ 收合" : "☰ 選單";
             };
             btn.addEventListener("click", () => setOpen(!actions.classList.contains("is-open")));
-            actions.querySelectorAll("a, button:not(.theme-toggle-btn)").forEach((el) => {
-                el.addEventListener("click", () => {
-                    if (window.innerWidth <= 992) setOpen(false);
-                });
-            });
-            window.addEventListener("resize", () => {
-                if (window.innerWidth > 992) setOpen(false);
-            });
+            window.addEventListener("resize", () => { if (window.innerWidth > 992) setOpen(false); });
         })();
 
-        // Helper: search match checking
-        let searchQuery = "";
-        const nodeMatches = (node, q) => {
-            if (!q) return false;
-            const text = `${node.label || ""} ${node.badge || ""} ${node.sub || ""}`.toLowerCase();
-            return text.includes(q);
-        };
-        const subtreeMatches = (node, q) => {
-            if (!q) return false;
-            if (nodeMatches(node, q)) return true;
-            if (node.children) return node.children.some((c) => subtreeMatches(c, q));
-            return false;
-        };
-
-        // Render Mind Map Tree
-        const treeRoot = document.getElementById("mm-tree-root");
-        const createNodeElement = (node, inheritColor) => {
-            const color = node.color || inheritColor || "#2563eb";
-            const hasChildren = Array.isArray(node.children) && node.children.length > 0;
-            const q = searchQuery.trim().toLowerCase();
-            const isMatch = q && nodeMatches(node, q);
-            const forceExpand = q && subtreeMatches(node, q);
-
-            const wrap = document.createElement("div");
-            wrap.className = "mm-node-row";
-
-            const card = document.createElement("div");
-            card.className = "mm-node" + (isMatch ? " is-match" : "");
-            card.style.setProperty("--node-color", color);
-
-            if (node.url) {
-                const a = document.createElement("a");
-                a.href = node.url;
-                a.textContent = node.label;
-                if (node.sub) a.title = node.sub;
-                card.appendChild(a);
-            } else {
-                const span = document.createElement("span");
-                span.textContent = node.label;
-                if (node.sub) span.title = node.sub;
-                card.appendChild(span);
+        // Helper to create SVG elements
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const svgEl = (tag, attrs = {}, parent = null) => {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                el.setAttribute(k, v);
             }
+            if (parent) parent.appendChild(el);
+            return el;
+        };
 
-            if (node.badge) {
-                const b = document.createElement("span");
-                b.className = "mm-node-badge";
-                b.textContent = node.badge;
-                card.appendChild(b);
+        // Measure visual text width (CJK = ~13px, ASCII = ~7.4px)
+        const measureText = (str, cjk = 12.5, ascii = 7.2) => {
+            let w = 0;
+            for (const ch of String(str)) {
+                w += ch.charCodeAt(0) > 127 ? cjk : ascii;
             }
-
-            let childrenBox = null;
-            if (hasChildren) {
-                const isOpen = forceExpand || node.expanded !== false;
-                const toggleBtn = document.createElement("button");
-                toggleBtn.type = "button";
-                toggleBtn.className = "mm-toggle-btn";
-                toggleBtn.textContent = isOpen ? "−" : "+";
-                toggleBtn.title = isOpen ? "收合" : "展開";
-                toggleBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    node.expanded = !(node.expanded !== false);
-                    renderTree();
-                });
-                card.appendChild(toggleBtn);
-
-                childrenBox = document.createElement("div");
-                childrenBox.className = "mm-children" + (isOpen ? "" : " is-collapsed");
-                childrenBox.style.setProperty("--node-color", color);
-                node.children.forEach((child) => {
-                    const cw = document.createElement("div");
-                    cw.className = "mm-child-wrap";
-                    cw.style.setProperty("--node-color", child.color || color);
-                    cw.appendChild(createNodeElement(child, color));
-                    childrenBox.appendChild(cw);
-                });
-            }
-
-            wrap.appendChild(card);
-            if (childrenBox) wrap.appendChild(childrenBox);
-            return wrap;
+            return w;
         };
 
-        const renderTree = () => {
-            treeRoot.innerHTML = "";
-            const rootEl = document.createElement("div");
-            rootEl.className = "mm-root-node";
-            rootEl.innerHTML = `<h2 class="mm-root-title">${MINDMAP_DATA.title}</h2><p class="mm-root-sub">${MINDMAP_DATA.sub.replace(/\n/g, "<br>")}</p>`;
-            treeRoot.appendChild(rootEl);
-
-            const branches = document.createElement("div");
-            branches.className = "mm-branches";
-            MINDMAP_DATA.children.forEach((branch) => {
-                const b = document.createElement("div");
-                b.className = "mm-branch";
-                const conn = document.createElement("div");
-                conn.className = "mm-branch-connector";
-                conn.style.background = branch.color || "var(--mm-line)";
-                b.appendChild(conn);
-                b.appendChild(createNodeElement(branch, branch.color));
-                branches.appendChild(b);
-            });
-            treeRoot.appendChild(branches);
-        };
-
-        // Render Vertical Outline View
-        const outlineEl = document.getElementById("mm-outline");
-        const renderOutline = () => {
-            const q = searchQuery.trim().toLowerCase();
-            outlineEl.innerHTML = "";
-            MINDMAP_DATA.children.forEach((branch) => {
-                const card = document.createElement("section");
-                card.className = "mm-outline-card";
-                card.style.setProperty("--node-color", branch.color || "#2563eb");
-                const title = document.createElement("h2");
-                title.className = "mm-outline-title";
-                title.innerHTML = `<span>${branch.label}</span><span class="mm-node-badge">${branch.badge || ""}</span>`;
-                card.appendChild(title);
-
-                const addItems = (items, container) => {
-                    const grid = document.createElement("div");
-                    grid.className = "mm-outline-grid";
-                    let hasDirectLinks = false;
-                    items.forEach((item) => {
-                        if (item.children && item.children.length > 0) {
-                            const gTitle = document.createElement("div");
-                            gTitle.className = "mm-outline-group-title";
-                            gTitle.textContent = `${item.label}（${item.badge || ""}）`;
-                            container.appendChild(gTitle);
-                            addItems(item.children, container);
-                        } else {
-                            hasDirectLinks = true;
-                            const a = document.createElement("a");
-                            a.className = "mm-outline-link" + (q && nodeMatches(item, q) ? " is-match" : "");
-                            a.href = item.url || "index.html";
-                            a.innerHTML = `<span>${item.label}</span>` +
-                                (item.sub || item.badge ? `<span class="mm-outline-sub">${[item.badge, item.sub].filter(Boolean).join(" · ")}</span>` : "");
-                            grid.appendChild(a);
-                        }
-                    });
-                    if (hasDirectLinks) container.appendChild(grid);
-                };
-                if (branch.children) addItems(branch.children, card);
-                outlineEl.appendChild(card);
-            });
-        };
-
-        // Pan & Zoom state
+        const group = document.getElementById("mm-panzoom-group");
         const viewport = document.getElementById("mm-viewport");
-        const stage = document.getElementById("mm-stage");
-        const zoomLabel = document.getElementById("mm-zoom-label");
-        let scale = window.innerWidth <= 768 ? 0.7 : 0.92;
-        let panX = 20;
-        let panY = 20;
-        const applyTransform = () => {
-            stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-            zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+        const zoomBadge = document.getElementById("mm-zoom-badge");
+
+        // Layout constants
+        const LEAF_H = 30;
+        const LEAF_GAP = 8;
+        const BRANCH_GAP = 36;
+        const CAT_W = 204;
+        const CAT_H = 42;
+        const ROOT_W = 224;
+        const ROOT_H = 68;
+        const GAP_ROOT_TO_CAT = 96;
+        const GAP_CAT_TO_LEAF = 84;
+        const PAD = 48;
+
+        let mapBounds = { x: 0, y: 0, w: 1200, h: 800 };
+        let nodeRecords = [];
+
+        const branchHeight = (b) => {
+            const n = b.items.length;
+            return Math.max(CAT_H, n * LEAF_H + (n - 1) * LEAF_GAP);
         };
-        const resetView = () => {
-            scale = window.innerWidth <= 768 ? 0.65 : 0.9;
-            panX = 16;
-            panY = 24;
+
+        const buildMindmapSVG = () => {
+            group.innerHTML = "";
+            nodeRecords = [];
+
+            const leftTotalH = LEFT_BRANCHES.reduce((s, b) => s + branchHeight(b), 0) + (LEFT_BRANCHES.length - 1) * BRANCH_GAP;
+            const rightTotalH = RIGHT_BRANCHES.reduce((s, b) => s + branchHeight(b), 0) + (RIGHT_BRANCHES.length - 1) * BRANCH_GAP;
+            const maxH = Math.max(leftTotalH, rightTotalH);
+
+            const cx = 0;
+            const cy = 0;
+
+            let minX = -ROOT_W / 2;
+            let maxX = ROOT_W / 2;
+            const minY = -maxH / 2 - PAD;
+            const maxY = maxH / 2 + PAD;
+
+            const edgesLayer = svgEl("g", { class: "mm-edges" }, group);
+            const nodesLayer = svgEl("g", { class: "mm-nodes" }, group);
+
+            const renderSide = (branches, dir) => {
+                const totalH = branches.reduce((s, b) => s + branchHeight(b), 0) + (branches.length - 1) * BRANCH_GAP;
+                let curY = -totalH / 2;
+
+                branches.forEach((b) => {
+                    const bh = branchHeight(b);
+                    const bCenterY = curY + bh / 2;
+
+                    const catX = dir === -1
+                        ? cx - ROOT_W / 2 - GAP_ROOT_TO_CAT - CAT_W
+                        : cx + ROOT_W / 2 + GAP_ROOT_TO_CAT;
+
+                    const rootEdgeX = dir === -1 ? cx - ROOT_W / 2 : cx + ROOT_W / 2;
+                    const catEdgeToRootX = dir === -1 ? catX + CAT_W : catX;
+                    const midX1 = (rootEdgeX + catEdgeToRootX) / 2;
+
+                    // Thick smooth bezier curve: Root -> Category
+                    svgEl("path", {
+                        d: `M ${rootEdgeX} ${cy} C ${midX1} ${cy}, ${midX1} ${bCenterY}, ${catEdgeToRootX} ${bCenterY}`,
+                        fill: "none",
+                        stroke: b.color,
+                        "stroke-width": 2.4,
+                        "stroke-opacity": 0.9
+                    }, edgesLayer);
+
+                    // Category node pill
+                    const catG = svgEl("g", {
+                        class: "mm-node-link",
+                        style: `--glow: ${b.color};`
+                    }, nodesLayer);
+                    catG.dataset.text = b.title.toLowerCase();
+                    svgEl("rect", {
+                        x: catX,
+                        y: bCenterY - CAT_H / 2,
+                        width: CAT_W,
+                        height: CAT_H,
+                        rx: 12,
+                        fill: "#0f172a",
+                        stroke: b.color,
+                        "stroke-width": 2
+                    }, catG);
+                    const catTxt = svgEl("text", {
+                        x: catX + CAT_W / 2,
+                        y: bCenterY + 5,
+                        "text-anchor": "middle",
+                        fill: "#f8fafc",
+                        "font-size": 13.5,
+                        "font-weight": 800
+                    }, catG);
+                    catTxt.textContent = b.title;
+                    catG.addEventListener("click", (e) => {
+                        if (didDrag) return;
+                        window.location.href = b.url;
+                    });
+                    nodeRecords.push(catG);
+
+                    minX = Math.min(minX, catX);
+                    maxX = Math.max(maxX, catX + CAT_W);
+
+                    // Leaf nodes
+                    let leafY = curY;
+                    const catEdgeToLeafX = dir === -1 ? catX : catX + CAT_W;
+                    b.items.forEach((item) => {
+                        const leafW = Math.max(180, Math.ceil(measureText(item.label) + 34));
+                        const leafX = dir === -1
+                            ? catX - GAP_CAT_TO_LEAF - leafW
+                            : catX + CAT_W + GAP_CAT_TO_LEAF;
+                        const leafCenterY = leafY + LEAF_H / 2;
+                        const leafEdgeX = dir === -1 ? leafX + leafW : leafX;
+                        const midX2 = (catEdgeToLeafX + leafEdgeX) / 2;
+
+                        // Subtle dashed bezier curve: Category -> Leaf
+                        svgEl("path", {
+                            d: `M ${catEdgeToLeafX} ${bCenterY} C ${midX2} ${bCenterY}, ${midX2} ${leafCenterY}, ${leafEdgeX} ${leafCenterY}`,
+                            fill: "none",
+                            stroke: b.color,
+                            "stroke-width": 1.4,
+                            "stroke-opacity": 0.65,
+                            "stroke-dasharray": "4 3"
+                        }, edgesLayer);
+
+                        const leafG = svgEl("g", {
+                            class: "mm-node-link",
+                            style: `--glow: ${b.color};`
+                        }, nodesLayer);
+                        leafG.dataset.text = `${item.label} ${b.title}`.toLowerCase();
+                        svgEl("rect", {
+                            x: leafX,
+                            y: leafY,
+                            width: leafW,
+                            height: LEAF_H,
+                            rx: 8,
+                            fill: "#0b1426",
+                            stroke: b.color,
+                            "stroke-opacity": 0.72,
+                            "stroke-width": 1.35
+                        }, leafG);
+                        const lt = svgEl("text", {
+                            x: leafX + leafW / 2,
+                            y: leafCenterY + 4.5,
+                            "text-anchor": "middle",
+                            fill: "#e2e8f0",
+                            "font-size": 12,
+                            "font-weight": 600
+                        }, leafG);
+                        lt.textContent = item.label;
+                        leafG.addEventListener("click", () => {
+                            if (didDrag) return;
+                            window.location.href = item.url;
+                        });
+                        nodeRecords.push(leafG);
+
+                        minX = Math.min(minX, leafX);
+                        maxX = Math.max(maxX, leafX + leafW);
+
+                        leafY += LEAF_H + LEAF_GAP;
+                    });
+
+                    curY += bh + BRANCH_GAP;
+                });
+            };
+
+            renderSide(LEFT_BRANCHES, -1);
+            renderSide(RIGHT_BRANCHES, 1);
+
+            // Central glowing root node (rendered last on top)
+            const rootG = svgEl("g", { filter: "url(#glow-root)" }, nodesLayer);
+            svgEl("rect", {
+                x: cx - ROOT_W / 2,
+                y: cy - ROOT_H / 2,
+                width: ROOT_W,
+                height: ROOT_H,
+                rx: 18,
+                fill: "url(#root-grad)",
+                stroke: "#7dd3fc",
+                "stroke-width": 2.4
+            }, rootG);
+            const rt1 = svgEl("text", {
+                x: cx,
+                y: cy - 5,
+                "text-anchor": "middle",
+                fill: "#ffffff",
+                "font-size": 16,
+                "font-weight": 800
+            }, rootG);
+            rt1.textContent = ROOT.title;
+            const rt2 = svgEl("text", {
+                x: cx,
+                y: cy + 16,
+                "text-anchor": "middle",
+                fill: "#dbeafe",
+                "font-size": 11.5,
+                "font-weight": 600
+            }, rootG);
+            rt2.textContent = ROOT.sub;
+
+            mapBounds = {
+                x: minX - PAD,
+                y: minY,
+                w: (maxX - minX) + PAD * 2,
+                h: maxY - minY
+            };
+        };
+
+        // Pan & Zoom Controller
+        let scale = 1;
+        let tx = 0;
+        let ty = 0;
+        let isDragging = false;
+        let didDrag = false;
+        let startX = 0, startY = 0, startTx = 0, startTy = 0;
+
+        const applyTransform = () => {
+            group.setAttribute("transform", `translate(${tx}, ${ty}) scale(${scale})`);
+            zoomBadge.textContent = `${Math.round(scale * 100)}%`;
+        };
+
+        const fitAll = () => {
+            const rect = viewport.getBoundingClientRect();
+            const vw = rect.width || window.innerWidth;
+            const vh = rect.height || 520;
+            const sx = vw / mapBounds.w;
+            const sy = vh / mapBounds.h;
+            scale = Math.max(0.22, Math.min(1.1, Math.min(sx, sy) * 0.96));
+            tx = vw / 2 - (mapBounds.x + mapBounds.w / 2) * scale;
+            ty = vh / 2 - (mapBounds.y + mapBounds.h / 2) * scale;
             applyTransform();
         };
 
-        let isDragging = false;
-        let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+        const resetCenter = () => {
+            const rect = viewport.getBoundingClientRect();
+            const vw = rect.width || window.innerWidth;
+            const vh = rect.height || 520;
+            scale = vw <= 768 ? 0.55 : 0.9;
+            tx = vw / 2;
+            ty = vh / 2;
+            applyTransform();
+        };
+
+        const zoomBy = (factor) => {
+            const rect = viewport.getBoundingClientRect();
+            const mx = rect.width / 2;
+            const my = rect.height / 2;
+            const next = Math.max(0.2, Math.min(2.4, scale * factor));
+            tx = mx - (mx - tx) * (next / scale);
+            ty = my - (my - ty) * (next / scale);
+            scale = next;
+            applyTransform();
+        };
+
         viewport.addEventListener("pointerdown", (e) => {
-            if (e.target.closest("a, button, input")) return;
             isDragging = true;
+            didDrag = false;
             startX = e.clientX;
             startY = e.clientY;
-            startPanX = panX;
-            startPanY = panY;
+            startTx = tx;
+            startTy = ty;
             viewport.classList.add("is-dragging");
-            viewport.setPointerCapture(e.pointerId);
         });
-        viewport.addEventListener("pointermove", (e) => {
+        window.addEventListener("pointermove", (e) => {
             if (!isDragging) return;
-            panX = startPanX + (e.clientX - startX);
-            panY = startPanY + (e.clientY - startY);
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+            tx = startTx + dx;
+            ty = startTy + dy;
             applyTransform();
         });
-        const stopDrag = (e) => {
+        window.addEventListener("pointerup", () => {
             if (!isDragging) return;
             isDragging = false;
             viewport.classList.remove("is-dragging");
-            try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
-        };
-        viewport.addEventListener("pointerup", stopDrag);
-        viewport.addEventListener("pointercancel", stopDrag);
+            setTimeout(() => { didDrag = false; }, 30);
+        });
 
         viewport.addEventListener("wheel", (e) => {
             e.preventDefault();
-            const delta = e.deltaY < 0 ? 0.1 : -0.1;
-            const nextScale = Math.min(2.0, Math.max(0.35, +(scale + delta).toFixed(2)));
             const rect = viewport.getBoundingClientRect();
             const mx = e.clientX - rect.left;
             const my = e.clientY - rect.top;
-            panX = mx - (mx - panX) * (nextScale / scale);
-            panY = my - (my - panY) * (nextScale / scale);
-            scale = nextScale;
+            const factor = e.deltaY < 0 ? 1.12 : 0.89;
+            const next = Math.max(0.2, Math.min(2.4, scale * factor));
+            tx = mx - (mx - tx) * (next / scale);
+            ty = my - (my - ty) * (next / scale);
+            scale = next;
             applyTransform();
         }, { passive: false });
 
-        // Expand / Collapse all
-        const setAllExpanded = (node, val) => {
-            if (node.children) {
-                node.expanded = val;
-                node.children.forEach((c) => setAllExpanded(c, val));
-            }
+        // Build optional vertical outline view
+        const outlineEl = document.getElementById("mm-outline");
+        const buildOutline = () => {
+            outlineEl.innerHTML = "";
+            const grid = document.createElement("div");
+            grid.className = "mm-outline-grid";
+            [...LEFT_BRANCHES, ...RIGHT_BRANCHES].forEach((b) => {
+                const card = document.createElement("div");
+                card.className = "mm-outline-card";
+                card.style.setProperty("--c", b.color);
+                card.innerHTML = `<h3>${b.title}</h3>`;
+                const list = document.createElement("div");
+                list.className = "mm-outline-list";
+                b.items.forEach((it) => {
+                    const a = document.createElement("a");
+                    a.className = "mm-outline-item";
+                    a.href = it.url;
+                    a.textContent = it.label;
+                    a.dataset.text = `${it.label} ${b.title}`.toLowerCase();
+                    list.appendChild(a);
+                });
+                card.appendChild(list);
+                grid.appendChild(card);
+            });
+            outlineEl.appendChild(grid);
         };
-        document.getElementById("btn-expand-all").addEventListener("click", () => {
-            MINDMAP_DATA.children.forEach((c) => setAllExpanded(c, true));
-            renderTree();
-        });
-        document.getElementById("btn-collapse-all").addEventListener("click", () => {
-            MINDMAP_DATA.children.forEach((c) => setAllExpanded(c, false));
-            renderTree();
-        });
-        document.getElementById("btn-zoom-in").addEventListener("click", () => {
-            scale = Math.min(2.0, +(scale + 0.15).toFixed(2));
-            applyTransform();
-        });
-        document.getElementById("btn-zoom-out").addEventListener("click", () => {
-            scale = Math.max(0.35, +(scale - 0.15).toFixed(2));
-            applyTransform();
-        });
-        document.getElementById("btn-reset-view").addEventListener("click", resetView);
 
-        // View switcher (default outline on small phones <= 640px for instant readability)
-        const btnMap = document.getElementById("btn-view-map");
-        const btnOutline = document.getElementById("btn-view-outline");
-        const mapControls = document.getElementById("map-controls");
-        const setView = (mode) => {
-            const isMap = mode === "map";
-            btnMap.classList.toggle("is-active", isMap);
-            btnOutline.classList.toggle("is-active", !isMap);
-            viewport.classList.toggle("is-hidden", !isMap);
-            outlineEl.classList.toggle("is-active", !isMap);
-            mapControls.style.display = isMap ? "flex" : "none";
+        // Controls
+        const btnOutline = document.getElementById("btn-outline");
+        const btnFit = document.getElementById("btn-fit");
+        let isOutline = false;
+
+        document.getElementById("btn-zoom-in").addEventListener("click", () => zoomBy(1.2));
+        document.getElementById("btn-zoom-out").addEventListener("click", () => zoomBy(0.82));
+        document.getElementById("btn-reset").addEventListener("click", () => {
+            if (isOutline) { isOutline = false; syncView(); }
+            resetCenter();
+        });
+        btnFit.addEventListener("click", () => {
+            if (isOutline) { isOutline = false; syncView(); }
+            fitAll();
+        });
+
+        const syncView = () => {
+            viewport.classList.toggle("is-hidden", isOutline);
+            outlineEl.classList.toggle("is-active", isOutline);
+            btnOutline.classList.toggle("is-active", isOutline);
+            btnFit.classList.toggle("is-active", !isOutline);
         };
-        btnMap.addEventListener("click", () => setView("map"));
-        btnOutline.addEventListener("click", () => setView("outline"));
+        btnOutline.addEventListener("click", () => {
+            isOutline = !isOutline;
+            syncView();
+        });
 
-        // Live search
+        // Search highlight across both SVG map and Outline view
         document.getElementById("mm-search").addEventListener("input", (e) => {
-            searchQuery = e.target.value;
-            renderTree();
-            renderOutline();
+            const q = e.target.value.trim().toLowerCase();
+            nodeRecords.forEach((el) => {
+                if (!q) {
+                    el.classList.remove("is-highlight", "is-dimmed");
+                    return;
+                }
+                const hit = el.dataset.text.includes(q);
+                el.classList.toggle("is-highlight", hit);
+                el.classList.toggle("is-dimmed", !hit);
+            });
+            outlineEl.querySelectorAll(".mm-outline-item").forEach((a) => {
+                a.style.display = (!q || a.dataset.text.includes(q)) ? "block" : "none";
+            });
         });
 
-        // Init
-        renderTree();
-        renderOutline();
-        applyTransform();
-        if (window.innerWidth <= 640) {
-            setView("outline");
+        // Touch hint
+        if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+            document.getElementById("mm-hint").textContent = "拖曳平移 · 點擊放大／全覽 · 點擊節點直達該頁";
         }
+
+        // Init & auto-fit nicely on load and resize
+        buildMindmapSVG();
+        buildOutline();
+        requestAnimationFrame(() => fitAll());
+        window.addEventListener("resize", () => {
+            if (!isOutline) fitAll();
+        });
     </script>
 </body>
 </html>
