@@ -1,0 +1,46 @@
+name: Update Last-Updated Timestamp
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update Taiwan timestamp in index.html
+        run: |
+          NOW_DISPLAY=$(TZ=Asia/Taipei date +"%Y-%m-%d %H:%M")
+          NOW_ISO=$(TZ=Asia/Taipei date +"%Y-%m-%dT%H:%M:00+08:00")
+          python3 - <<EOF
+          import re
+          path = "index.html"
+          txt = open(path, encoding="utf-8").read()
+          new_txt, n = re.subn(
+              r'<time id="last-updated-time" datetime="[^"]*">[^<]*</time>',
+              '<time id="last-updated-time" datetime="${NOW_ISO}">${NOW_DISPLAY} (台灣時間)</time>',
+              txt,
+              count=1
+          )
+          if n == 1 and new_txt != txt:
+              open(path, "w", encoding="utf-8").write(new_txt)
+          EOF
+
+      - name: Commit & push if changed
+        run: |
+          if ! git diff --quiet index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Chore: Auto-update timestamp [skip ci]"
+            git push
+          fi

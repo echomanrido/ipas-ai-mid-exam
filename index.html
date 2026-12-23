@@ -10,7 +10,7 @@
     <meta property="og:title" content="AI 應用規劃師（中級／初級）考古題學習系統 — AI 學習王">
     <meta property="og:description" content="收錄 iPAS AI 應用規劃師中級與初級歷屆考古題詳解、考點速記、程式實戰速記、專有名詞大典與 AI 核心課程投影片。">
     <meta property="og:url" content="https://echomanrido.github.io/ipas-ai-mid-exam/">
-    <link rel="stylesheet" href="styles.css?v=20261222_plan3">
+    <link rel="stylesheet" href="styles.css?v=20261223_plan4">
     <script>
         window.MathJax = {
             tex: {
@@ -942,7 +942,7 @@
 
                 <!-- 最後更新日期時間 -->
                 <footer class="site-last-updated" style="margin-top: 1.15rem; padding-bottom: 0.5rem; font-size: 0.84rem; color: var(--text-muted); text-align: center;">
-                    🕒 最後更新：<time id="last-updated-time" datetime="2026-12-23T15:22:00+08:00">2026-12-23 15:22 (台灣時間)</time>
+                    🕒 最後更新：<time id="last-updated-time" datetime="2026-12-23T18:45:00+08:00">2026-12-23 18:45 (台灣時間)</time>
                 </footer>
             </section>
 
@@ -2295,7 +2295,7 @@
                 renderRelatedQuestions(wikiKey);
             };
 
-            const renderRelatedQuestions = (wikiKey) => {
+            const renderRelatedQuestions = async (wikiKey) => {
                 wikiRelatedQuestions.innerHTML = "";
                 if (wikiKey === "ExamSyllabus" || wikiKey === "MLMethodology") {
                     wikiRelatedQuestions.innerHTML = "<p style='color: var(--text-muted); font-size: 0.95rem; font-style: italic; margin-top: 1rem;'>💡 此條目為官方能力鑑定學習大綱與方法論指引，不針對單一考題進行關聯跳轉。</p>";
@@ -2323,55 +2323,59 @@
                     "primary_115_4_2": "115年第四次初級 - 第二科"
                 };
 
-                for (let subjKey in EXAM_DATA) {
-                    const subj = EXAM_DATA[subjKey];
-                    subj.questions.forEach((question, index) => {
-                        let isMatch = false;
-                        if (question.ml_method) {
-                            const method = question.ml_method.trim().toLowerCase();
-                            const key = wikiKey.toLowerCase();
-                            const keywords = (WIKI_DATA[wikiKey] && WIKI_DATA[wikiKey].keywords) ? WIKI_DATA[wikiKey].keywords : [wikiKey];
-                            
-                            // Check keywords mapping
-                            isMatch = keywords.some(kw => {
-                                const kwLow = kw.toLowerCase();
-                                return method.includes(kwLow) || kwLow.includes(method);
-                            });
+                // Lazy-load full 850-question search index if needed
+                let allRows = window.__searchIndexCache || null;
+                if (!allRows) {
+                    wikiRelatedQuestions.innerHTML = "<span style='color: var(--text-muted); font-size: 0.9rem;'>⏳ 正在檢索 850 題考古題中的相關題目...</span>";
+                    try {
+                        if (!window.__searchIndexPromise) {
+                            window.__searchIndexPromise = fetch("data/search_index.json")
+                                .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+                                .then(d => { window.__searchIndexCache = d; return d; })
+                                .catch(e => { window.__searchIndexPromise = null; throw e; });
                         }
-                        
-                        if (isMatch) {
-                            foundAny = true;
-                            
-                            const qLink = document.createElement("a");
-                            qLink.style.cssText = "color: var(--primary); font-weight: 500; font-size: 0.95rem; text-decoration: none; cursor: pointer; display: block; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: var(--bg-main); transition: all 0.2s;";
-                            
-                            qLink.innerHTML = `✏️ <b>${subjShortNames[subjKey]}</b> - 第 ${question.id} 題 <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: normal; margin-left: 0.5rem; display: block; margin-top: 0.25rem;">${question.question.substring(0, 90)}...</span>`;
-                            
-                            qLink.addEventListener("mouseenter", () => {
-                                qLink.style.borderColor = "var(--primary)";
-                                qLink.style.backgroundColor = "var(--primary-light)";
-                            });
-                            qLink.addEventListener("mouseleave", () => {
-                                qLink.style.borderColor = "var(--border-color)";
-                                qLink.style.backgroundColor = "var(--bg-main)";
-                            });
-                            
-                            qLink.addEventListener("click", () => {
-                                // Jump directly to this question
-                                loadSubject(subjKey);
-                                currentQuestionIdx = index;
-                                renderSidebarGrid();
-                                renderQuestion();
-                                updateStats();
-                            });
-                            
-                            wikiRelatedQuestions.appendChild(qLink);
-                        }
-                    });
+                        allRows = await window.__searchIndexPromise;
+                    } catch (err) {
+                        console.error("Failed to load search index for wiki related questions:", err);
+                        allRows = [];
+                    }
+                    // If user switched to another wiki article while fetching, abort stale render
+                    if (activeWikiKey !== wikiKey) return;
+                    wikiRelatedQuestions.innerHTML = "";
                 }
 
+                const keywords = (WIKI_DATA[wikiKey] && WIKI_DATA[wikiKey].keywords) ? WIKI_DATA[wikiKey].keywords : [wikiKey];
+                allRows.forEach((row) => {
+                    let isMatch = false;
+                    if (row.m) {
+                        const method = row.m.trim().toLowerCase();
+                        isMatch = keywords.some(kw => {
+                            const kwLow = String(kw).toLowerCase();
+                            return method.includes(kwLow) || kwLow.includes(method);
+                        });
+                    }
+                    if (!isMatch) return;
+
+                    foundAny = true;
+                    const qLink = document.createElement("a");
+                    qLink.style.cssText = "color: var(--primary); font-weight: 500; font-size: 0.95rem; text-decoration: none; cursor: pointer; display: block; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: var(--bg-main); transition: all 0.2s;";
+                    qLink.innerHTML = `✏️ <b>${subjShortNames[row.s] || row.sn}</b> - 第 ${row.id} 題 <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: normal; margin-left: 0.5rem; display: block; margin-top: 0.25rem;">${String(row.q).substring(0, 90)}...</span>`;
+                    qLink.addEventListener("mouseenter", () => {
+                        qLink.style.borderColor = "var(--primary)";
+                        qLink.style.backgroundColor = "var(--primary-light)";
+                    });
+                    qLink.addEventListener("mouseleave", () => {
+                        qLink.style.borderColor = "var(--border-color)";
+                        qLink.style.backgroundColor = "var(--bg-main)";
+                    });
+                    qLink.addEventListener("click", () => {
+                        loadSubject(row.s, row.i);
+                    });
+                    wikiRelatedQuestions.appendChild(qLink);
+                });
+
                 if (!foundAny) {
-                    wikiRelatedQuestions.innerHTML = "<span style='color: var(--text-muted); font-size: 0.9rem;'>此演算法目前在 200 題考古題中尚無直接對應的題目。</span>";
+                    wikiRelatedQuestions.innerHTML = "<span style='color: var(--text-muted); font-size: 0.9rem;'>此演算法目前在 850 題考古題中尚無直接對應的題目。</span>";
                 }
             };
 
